@@ -771,3 +771,74 @@ html.printing *{animation:none!important;transition:none!important}
 #documents .sidepick{display:flex;width:max-content;max-width:100%;margin:0 auto}
 #documents .dtools{justify-content:center}
 .find .go,.ag .go{font-size:13.5px;font-weight:600;color:var(--pihs);display:inline-flex;align-items:center;gap:6px}
+
+/* executive delivery and constraints (management paper, 21 Oct 2026) */
+.dv{--c:var(--mt)}
+.dv .good{--sc:var(--good);--ss:var(--goodsoft)}.dv .gold{--sc:var(--goldink);--ss:var(--goldsoft)}.dv .blue{--sc:var(--pihs);--ss:var(--psoft)}.dv .red{--sc:var(--red);--ss:var(--redsoft)}
+.dvbar i.good,.dvleg i.good,.dvt.good i{background:var(--good)}.dvbar i.gold,.dvleg i.gold,.dvt.gold i{background:var(--gold)}.dvbar i.blue,.dvleg i.blue,.dvt.blue i{background:var(--pihs)}.dvbar i.red,.dvleg i.red,.dvt.red i{background:var(--red)}
+.dvm{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.dvm h4{font-size:clamp(17px,2.1vw,22px);font-weight:760;letter-spacing:-.01em;margin:8px 0 6px;text-wrap:balance}
+.dvm p{font-size:13px;color:var(--ink3);margin:0}
+.dvside{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:650;color:var(--mt);background:var(--mtsoft);padding:4px 10px;border-radius:999px}
+.dvside .sd{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dvbar{display:flex;gap:3px;height:12px;border-radius:999px;overflow:hidden;margin-bottom:12px}
+.dvbar i{display:block;height:100%}
+.dvleg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.dvleg button{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:650;letter-spacing:.02em;color:var(--ink2);box-shadow:inset 0 0 0 1px var(--line);transition:background-color .15s,box-shadow .15s}
+.dvleg button i{width:9px;height:9px;border-radius:50%}
+.dvleg button b{font-variant-numeric:tabular-nums;color:var(--ink);font-size:13.5px}
+.dvleg button:hover{background:var(--alt)}
+.dvleg button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}.dvleg button[aria-pressed=true] b{color:var(--bg)}
+.dvleg button:focus-visible,.dvt:focus-visible,.dvtools button:focus-visible,.dvr summary:focus-visible{outline:2px solid var(--mt);outline-offset:2px}
+.dvboard{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-bottom:18px}
+.dvt{display:grid;grid-template-columns:20px 1fr 10px;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;background:var(--ss);color:var(--ink);font-size:14px;font-weight:620;line-height:1.25;transition:transform .15s var(--ease),opacity .2s}
+.dvt .ic{color:var(--sc);width:18px;height:18px}
+.dvt i{width:9px;height:9px;border-radius:50%}
+.dvt:hover{transform:translateY(-1px)}
+.dvt.dim{opacity:.35}
+.dvtools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px;font-size:13px;color:var(--ink3)}
+.dvtools button{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:10px;font-weight:650;color:var(--mt);font-size:13.5px}
+.dvtools button:hover{background:var(--mtsoft)}
+.dvrows{display:grid}
+.dvr{border-top:1px solid var(--line);scroll-margin-top:90px}
+.dvr summary{list-style:none;display:grid;grid-template-columns:40px 1fr auto 20px;align-items:center;gap:12px;padding:14px 0;cursor:pointer}
+.dvr summary::-webkit-details-marker{display:none}
+.dvi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--ss);color:var(--sc)}
+.dvi .ic{width:20px;height:20px}
+.dvw{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;min-width:0}
+.dvw b{font-size:16.5px;font-weight:700;letter-spacing:-.01em}
+.dvs{display:inline-flex;align-items:center;font-size:11.5px;font-weight:750;letter-spacing:.03em;padding:4px 9px;border-radius:999px;background:var(--ss);color:var(--sc);line-height:1.2}
+.dvn{display:flex;gap:4px}
+.dvn em{font-style:normal;min-width:26px;height:24px;display:grid;place-items:center;border-radius:8px;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;background:var(--alt);color:var(--ink2)}
+.dvn em:last-child{background:var(--redsoft);color:var(--red)}
+.dvr summary>.ic{color:var(--ink3);transition:transform .2s var(--ease)}
+.dvr[open] summary>.ic{transform:rotate(180deg)}
+.dvg{display:grid;grid-template-columns:.85fr 1.2fr 1.15fr 1.15fr;gap:10px;padding:0 0 18px 52px}
+.dvc{border-radius:16px;padding:14px 15px;background:var(--alt)}
+.dvc h5{font-size:12px!important;font-weight:750!important;letter-spacing:.03em;color:var(--ink3)!important;margin:0 0 8px!important}
+.dvc.c{background:var(--ss);box-shadow:inset 3px 0 0 var(--sc)}
+.dvc.c h5{color:var(--sc)!important}
+.dvc.r{background:color-mix(in srgb,var(--redsoft) 70%,var(--card))}
+.dvc.r h5{color:var(--red)!important}
+.dvc p,.dvc li{font-size:14px;line-height:1.48;color:var(--ink2);margin:0}
+.dvc ul{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.dvc li{position:relative;padding-left:14px}
+.dvc li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.45}
+@media (max-width:1100px){.dvg{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.dvg{grid-template-columns:1fr;padding-left:0}.dvr summary{grid-template-columns:36px 1fr 18px}.dvn{display:none}.dvi{width:36px;height:36px}.dvm{flex-direction:column}.dvboard{grid-template-columns:1fr 1fr}.dvt{font-size:13px;grid-template-columns:18px 1fr 8px;gap:8px;padding:10px}}
+.paper-print .blk.dv{break-inside:auto}
+.paper-print .dvr{break-inside:avoid}
+.paper-print .dvg{grid-template-columns:1fr 1fr;padding-left:0;gap:6px}
+.paper-print .dvc{padding:8px 10px;border-radius:10px}
+.paper-print .dvc p,.paper-print .dvc li{font-size:10.5px;line-height:1.38}
+.paper-print .dvc ul{gap:3px}
+.paper-print .dvr summary{padding:8px 0;grid-template-columns:30px 1fr auto 0}
+.paper-print .dvr summary>.ic{display:none}
+.paper-print .dvi{width:30px;height:30px;border-radius:9px}
+.paper-print .dvboard{grid-template-columns:repeat(4,1fr);gap:5px}.paper-print .dvt{font-size:10.5px;padding:7px 8px;border-radius:9px}
+.paper-print .dvleg button{min-height:26px;font-size:10px}
+.paper-print .dvm h4{font-size:15px}
+.paper-print .dvi .ic{display:block}
+.dvm .go{white-space:normal}.dv,.dv *{min-width:0}.dvleg button{text-align:left;line-height:1.25;padding-block:6px}
+@media (max-width:640px){.blk .bh{flex-wrap:wrap;gap:6px 12px}.blk .go{white-space:normal}}
+@media (max-width:640px){.chips{margin:16px -14px 0;padding:0 14px}}

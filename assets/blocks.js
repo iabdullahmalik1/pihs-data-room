@@ -168,6 +168,21 @@ const R = {
       <label class="gsel"><span>Subject</span><select data-f="th"><option value="">All subjects</option>${Object.entries(ctx.themes).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select></label></div>
       <div class="glist" data-glist>${gList(allGrievances(ctx), ctx)}</div></section>`;
   },
+  delivery(b, ctx) {
+    const ST = b.status, order = ['almost', 'impl', 'partial', 'prog', 'nv'];
+    const cnt = k => b.rows.filter(r => r.s === k).length;
+    const chip = k => `<span class="dvs ${ST[k][1]}">${esc(ST[k][0])}</span>`;
+    const src = ctx.docTitle(b.doc) ? `<a class="go" href="#/v/${b.doc}">${ic('file-text', 's')}${esc(ctx.docTitle(b.doc))}</a>` : '';
+    const mast = `<header class="dvm"><div><span class="dvside"><i class="sd mt"></i>Management side</span><h4>${esc(b.head.title)}</h4><p>${esc(b.head.foot)}</p></div>${src}</header>`;
+    const bar = `<div class="dvbar" role="img" aria-label="Current position across ${b.rows.length} workstreams">${order.filter(cnt).map(k => `<i class="${ST[k][1]}" style="flex:${cnt(k)}"></i>`).join('')}</div>
+      <div class="dvleg">${order.filter(cnt).map(k => `<button type="button" data-dvf="${k}" aria-pressed="false"><i class="${ST[k][1]}"></i><span>${esc(ST[k][0])}</span><b>${cnt(k)}</b></button>`).join('')}</div>`;
+    const board = `<div class="dvboard">${b.rows.map((r, k) => `<a href="#dv-${k}" data-dvgo="${k}" class="dvt ${ST[r.s][1]}">${ic(r.i)}<span>${esc(r.w)}</span><i></i></a>`).join('')}</div>`;
+    const col = (h, xs, cls) => `<div class="dvc ${cls}"><h5>${esc(h)}</h5>${xs.length > 1 ? `<ul>${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p>${esc(xs[0])}</p>`}</div>`;
+    const rows = b.rows.map((r, k) => `<details class="dvr ${ST[r.s][1]}" id="dv-${k}" data-s="${r.s}"${ctx.print ? ' open' : ''}><summary><span class="dvi">${ic(r.i)}</span><span class="dvw"><b>${esc(r.w)}</b>${chip(r.s)}</span><span class="dvn" aria-hidden="true"><em>${r.d.length}</em><em>${r.c.length}</em><em>${r.r.length}</em></span>${ic('chevron-down')}</summary>
+      <div class="dvg">${col(b.head.cols[0], r.p, 'p')}${col(b.head.cols[1], r.d, 'd')}${col(b.head.cols[2], r.c, 'c')}${col(b.head.cols[3], r.r, 'r')}</div></details>`).join('');
+    const tools = ctx.print ? '' : `<div class="dvtools"><span>${b.rows.length} workstreams</span><button type="button" data-dvall>${ic('layers', 's')}Open all</button></div>`;
+    return `<section class="blk dv" data-dv>${mast}${bar}${board}${tools}<div class="dvrows">${rows}</div><p class="note">Counts on each row: work undertaken, current position, roadblocks. Text as written in the management paper.</p></section>`;
+  },
   meeting(b, ctx) {
     const m = ctx.meetings.find(x => x.id === b.id);
     const meta = `<section class="blk"><dl class="metagrid"><dt>Date</dt><dd>${esc(m.date)}</dd><dt>Venue</dt><dd>${esc(m.venue)}</dd><dt>Format</dt><dd>${esc(m.format)}</dd><dt>Present</dt><dd>${esc(m.present)}</dd><dt>Purpose</dt><dd>${esc(m.purpose)}</dd><dt>Record</dt><dd>Points are recorded by subject and attributed by side. No statement is attributed to an individual.</dd></dl></section>`;
@@ -203,6 +218,18 @@ export function wire(root, ctx) {
     reg.querySelectorAll('.seg[data-f]').forEach(seg => seg.querySelectorAll('button').forEach(b => b.onclick = () => { st[seg.dataset.f] = b.dataset.v; seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); paint(); }));
     const sel = reg.querySelector('select[data-f]'); sel.onchange = () => { st.th = sel.value; paint(); };
     reg._set = (th, by) => { st.th = th; st.by = by; sel.value = th; reg.querySelectorAll('.seg[data-f="by"] button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === by))); paint(); reg.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  });
+  root.querySelectorAll('[data-dv]').forEach(dv => {
+    const rows = [...dv.querySelectorAll('.dvr')]; let f = '';
+    dv.querySelectorAll('[data-dvf]').forEach(btn => btn.onclick = () => {
+      f = f === btn.dataset.dvf ? '' : btn.dataset.dvf;
+      dv.querySelectorAll('[data-dvf]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.dvf === f)));
+      rows.forEach(r => r.hidden = !!f && r.dataset.s !== f);
+      dv.querySelectorAll('.dvt').forEach((t, k) => t.classList.toggle('dim', !!f && rows[k].dataset.s !== f));
+    });
+    dv.querySelectorAll('[data-dvgo]').forEach(a => a.onclick = e => { e.preventDefault(); const r = rows[+a.dataset.dvgo]; r.hidden = false; r.open = true; r.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
+    const all = dv.querySelector('[data-dvall]');
+    if (all) all.onclick = () => { const open = !rows.every(r => r.open); rows.forEach(r => r.open = open); all.lastChild.textContent = open ? 'Close all' : 'Open all'; };
   });
   root.querySelectorAll('.gcell').forEach(c => c.onclick = () => { const reg = root.querySelector('[data-greg]'); reg?._set(c.dataset.th, c.dataset.by); });
 }

@@ -1,6 +1,8 @@
 """Visual summaries for each document. Every figure is taken from the document itself; 'find' points the
 "Open in document" link at the page or sheet that holds the text. Run before build.py writes the manifest."""
-import json, pathlib
+import json, pathlib, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import delivery as Dv
 
 V = {}
 
@@ -138,6 +140,8 @@ V['je-tb-working-a3'] = [
         'The full FY 2025-26 journal of about 18,400 lines.',
         'The classified trial balance, income statement and cash flows before the Board adjustments.'], 'find': 'Trial'},
 ]
+
+V['exec-delivery-brief'] = [{**Dv.block(), 'doc': None}]
 
 if __name__ == '__main__':
     out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'visuals.json'

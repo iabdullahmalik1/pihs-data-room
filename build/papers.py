@@ -4,6 +4,7 @@ print route turns into a PDF. Figures come from build/model.py and the documents
 import json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import model as Mo
+import delivery as Dv
 from model import FY26, BUD27, BUD28
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -52,7 +53,7 @@ agenda = {
                 {'h': 'Sitting 1: the facts', 'date': 'Thursday 26 November 2026', 'dur': 'About 3 hours', 'items': [
                     {'t': 'Opening: purpose, ground rules, record of decisions', 'm': 10, 'lead': 'Chair', 'docs': []},
                     {'t': 'Record of 23 and 24 November and the grievance register from all sides', 'm': 20, 'lead': 'Shareholder side', 'docs': ['notes-23nov', 'notes-24nov', 'grievances']},
-                    {'t': 'Work delivered since mid 2025: each lead for 15 minutes, with evidence', 'm': 60, 'lead': 'Management team', 'docs': ['wellwrong']},
+                    {'t': 'Work delivered since mid 2025: each lead for 15 minutes, with evidence', 'm': 60, 'lead': 'Management team', 'docs': ['wellwrong', 'exec-delivery-brief']},
                     {'t': 'FY 2025-26 accounts and the July to October funds report', 'm': 30, 'lead': 'Finance Office', 'docs': ['annual-accounts-fy26', 'funds-report-jul-oct26']},
                     {'t': 'Budget FY 2026-27 against Q1 actuals', 'm': 30, 'lead': 'Finance Office', 'docs': ['budget-fy27']},
                     {'t': 'Rent: contract, arrears and the rate', 'm': 20, 'lead': 'Both sides', 'docs': ['financial']},
@@ -144,7 +145,7 @@ grievances = {
 wellwrong = {
     'id': 'wellwrong', 'n': 4, 'title': 'What went well and what went wrong', 'short': 'Well and wrong',
     'kind': 'Board paper', 'date': '2026-11-25',
-    'lede': 'An account of the period from mid 2025 to November 2026, drawn from the accounts, the budget workbook, the funds report and both meetings.',
+    'lede': 'An account of the period from mid 2025 to November 2026, drawn from the accounts, the budget workbook, the funds report, both meetings and the management\'s executive delivery brief of 21 October 2026.',
     'sections': [
         {'h': 'The record', 'blocks': [
             {'t': 'two',
@@ -173,6 +174,7 @@ wellwrong = {
                  'The second medical college inspection had not been requested; faculty leave because of the road.',
                  '400 sponsored students are fed and housed while no sponsor payment has arrived.']}},
         ]},
+        {'h': 'Executive delivery and constraints', 'blocks': [Dv.block()]},
         {'h': 'Revenue across the year', 'blocks': [
             {'t': 'line', 'title': 'Monthly revenue and surplus before provision, FY 2025-26, Rs M', 'cats': Mo.FY26_MONTHS,
              'series': [{'n': 'Revenue', 'c': 'pihs', 'v': Mo.FY26_REV}, {'n': 'Surplus before provision', 'c': 'mt', 'v': Mo.FY26_SURPLUS_PRE}],

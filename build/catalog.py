@@ -347,6 +347,7 @@ IMPORT = {
     'annual-accounts-fy26/PIHS Annual Accounts FY2025-26.docx': 'annual-accounts-fy26.docx',
     'wajid-statement-fy26/PIHS Wajid Sb Drawings and Loan Statement FY2025-26.xlsx': 'wajid-statement-fy26.xlsx',
     'ncapital-performance-review/N Capital PIHS Institutional Performance Opportunity Review v0.1.pdf': 'ncapital-performance-review.pdf',
+    'exec-delivery-brief/PIHS Chairman Executive Delivery Brief.pdf': 'exec-delivery-brief.pdf',
     'ncapital-advisory-strategy/N Capital PIHS Advisory Strategy v0.1.pdf': 'ncapital-advisory-strategy.pdf',
     'je-tb-working-a3/PIHS Journal Entries TB Classified Working A_3.xlsx': 'je-tb-working-a3.xlsx',
     'tb-dashboard-jul25-may26/PIHS Trial Balance Dashboard Jul25-May26.xlsx': 'tb-dashboard-jul25-may26.xlsx',
@@ -425,6 +426,19 @@ NEW_DOCS = [
         'files': [{'name': 'PIHS Funds Report Jul to Oct 2026.docx', 'label': 'Report'}],
         'sections': [],
     },
+    {
+        'id': 'exec-delivery-brief', 'party': 'ft', 'by': 'Management team',
+        'title': 'Executive delivery and constraints: Chairman briefing',
+        'kind': 'Management working paper', 'date': '2026-10-21', 'period': '', 'access': 'board',
+        'summary': 'Eleven workstreams, each with the inherited problem, the work undertaken, the current position and the roadblocks. One is almost resolved, six are partially resolved, one is implemented without effect, two are in progress and one is not verified.',
+        'topics': ['governance', 'people', 'students'],
+        'files': [{'name': 'PIHS Chairman Executive Delivery Brief.pdf', 'label': 'Brief (PDF)'}],
+        'sections': [
+            {'page': 1, 'label': 'Governance, academics, exams, ERP and LMS', 'topics': ['governance']},
+            {'page': 2, 'label': 'Finance and internal controls, administration', 'topics': ['governance']},
+            {'page': 3, 'label': 'Student affairs, conduct, HR, document control, infrastructure', 'topics': ['people', 'students']},
+        ],
+    },
 ]
 # Board papers rendered from data/papers.json by build/print_papers.py
 import json as _json, pathlib as _pl
@@ -440,7 +454,7 @@ for _p in _PP:
 _by = {d['id']: d for d in DOCS + NEW_DOCS}
 # Only documents shared in chat for these sittings, the meeting notes and the board papers
 MEETING_SET = ['notes-23nov', 'notes-24nov', 'budget-fy27', 'funds-report-jul-oct26', 'annual-accounts-fy26',
-               'wajid-statement-fy26', 'ncapital-performance-review', 'je-tb-working-a3'] + [p['id'] for p in _PP if not p['id'].startswith('notes-')]
+               'wajid-statement-fy26', 'exec-delivery-brief', 'ncapital-performance-review', 'je-tb-working-a3'] + [p['id'] for p in _PP if not p['id'].startswith('notes-')]
 _by = {d['id']: d for d in DOCS + NEW_DOCS}
 DOCS = [_by[i] for i in MEETING_SET]
 IMPORT = {k: v for k, v in IMPORT.items() if k.split('/')[0] in MEETING_SET}
