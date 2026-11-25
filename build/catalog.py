@@ -330,7 +330,7 @@ REVENUE = [
     {'fy': 'FY 2023-24', 'value': 38093603, 'source': 'fs-2024', 'page': 5, 'basis': 'Audited'},
     {'fy': 'FY 2024-25', 'value': 45308683, 'source': 'fs-2025', 'page': 5, 'basis': 'Audited'},
     {'fy': 'FY 2025-26', 'value': 57017860, 'source': 'fs-2026', 'page': 5, 'basis': 'Audited'},
-    {'fy': 'FY 2025-26', 'value': 263759000, 'source': 'annual-accounts-fy26', 'page': 2, 'basis': 'Management accounts'},
+    {'fy': 'FY 2025-26', 'value': 263763692, 'source': 'annual-accounts-fy26', 'page': 2, 'basis': 'Management accounts'},
 ]
 
 # one-time import of staged originals: destination (files/<id>/<name>) <- staged source
