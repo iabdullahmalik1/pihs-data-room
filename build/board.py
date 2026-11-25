@@ -33,7 +33,7 @@ EVENTS = [
     {'d': '2026-11-11', 't': 'Accounts adjustments approved', 's': '22 adjusting entries to the FY 2025-26 accounts.', 'k': 'finance', 'doc': 'annual-accounts-fy26'},
     {'d': '2026-11-23', 't': 'Meeting with the PIHS side', 's': 'Premises visit and discussion.', 'k': 'meetings', 'doc': 'notes-23nov'},
     {'d': '2026-11-24', 't': 'Management working session', 's': 'Accounts, governance and the board agenda.', 'k': 'meetings', 'doc': 'notes-24nov'},
-    {'d': '2026-11-26', 't': 'Board meeting', 's': 'Grievances, work delivered, accounts, budget and rent.', 'k': 'board', 'now': True},
+    {'d': '2026-11-26', 't': 'Board meeting', 's': 'The year in review, the accounts, matters raised and the year ahead.', 'k': 'board', 'now': True},
     {'d': '2027-12-31', 't': 'Rental discount ends', 's': 'The settlement through shareholding covers the discount to this date.', 'k': 'premises', 'doc': 'affidavit-feb2026'},
     {'d': '2028-01-01', 't': 'Medical college rent steps up', 's': 'Rs 42.5 lakh a month under the lease.', 'k': 'premises', 'doc': 'lease-pmdc-2026'},
     {'d': '2029-01-01', 't': '8% a year from here', 's': 'Annual increase applies until the lease ends.', 'k': 'premises', 'doc': 'lease-pmdc-2026'},
@@ -41,16 +41,22 @@ EVENTS = [
 ]
 
 # ------------------------------------------------------------------ agenda (under 3 hours, no times)
+# Order: look back first (report, accounts, business review), then hear both sides, then plan the year ahead.
 AGENDA = [
-    {'t': 'Opening and purpose of the meeting', 'by': 'Chair', 's': None, 'docs': []},
-    {'t': 'Grievances', 'by': 'Both sides', 's': 'grievances', 'docs': ['notes-23nov']},
-    {'t': 'Work delivered in the past year', 'by': 'Management team', 's': 'worked', 'docs': ['exec-delivery-brief']},
-    {'t': 'Roadblocks', 'by': 'Management team', 's': 'notworked', 'docs': ['exec-delivery-brief']},
-    {'t': 'Organisation, payroll and open posts', 'by': 'Management team', 's': 'people', 'docs': ['payroll-oct26', 'hr-vacancies-nov26', 'hr-inductions']},
+    {'t': 'Opening and background', 'by': 'Chair', 's': 'background', 'docs': []},
+    {'t': 'The year in review', 'by': 'Management team', 's': 'review', 'docs': ['exec-delivery-brief']},
     {'t': 'Financial accounts FY 2025-26', 'by': 'Finance Office', 's': 'accounts', 'docs': ['annual-accounts-fy26', 'funds-report-jul-oct26']},
-    {'t': 'Budget FY 2026-27', 'by': 'Finance Office', 's': 'budget', 'docs': ['budget-fy27']},
+    {'t': 'Business review: what worked and what did not', 'by': 'Management team', 's': 'business', 'docs': ['budget-fy27']},
+    {'t': 'Matters raised by both sides', 'by': 'Both sides', 's': 'matters', 'docs': ['notes-23nov', 'notes-24nov']},
+    {'t': 'People and organisation', 'by': 'Management team', 's': 'people', 'docs': ['payroll-oct26', 'hr-vacancies-nov26', 'hr-inductions']},
     {'t': 'Premises and rent', 'by': 'Shareholder side', 's': 'rent', 'docs': ['affidavit-feb2026', 'lease-pmdc-2026']},
-    {'t': 'Close and date of the next meeting', 'by': 'Chair', 's': None, 'docs': []},
+    {'t': 'Budget FY 2026-27 and the year ahead', 'by': 'Finance Office', 's': 'budget', 'docs': ['budget-fy27']},
+    {'t': 'Close: decisions, actions and next meeting', 'by': 'Chair', 's': None, 'docs': []},
+]
+FLOW = [
+    {'t': 'Look back', 'i': 'history', 'x': 'The year in review, the accounts and the business review.', 'items': [2, 4]},
+    {'t': 'Hear both sides', 'i': 'message-square', 'x': 'The matters each side raised before the board.', 'items': [5, 5]},
+    {'t': 'Plan the year ahead', 'i': 'target', 'x': 'People, premises and the budget.', 'items': [6, 8]},
 ]
 
 # ------------------------------------------------------------------ grievances (raised before the board; heated points held back)
@@ -77,27 +83,43 @@ GRIEV = {
     ],
 }
 
-WORKED = [
+HIGHLIGHTS = [  # from the management team's delivery brief and the accounts
     ('calendar-check', 'Classes run to an academic calendar and timetable, against fewer than 10% held before.'),
     ('network', 'Department heads are in post and work to written workflows.'),
     ('file-text', 'Policies, the SOP directory and the Code of Conduct are drafted.'),
     ('book-open', 'Full FY 2025-26 accounts are prepared, with banks reconciled.'),
-    ('calculator', 'A two-year budget with a projection to FY 2028-29 is prepared.'),
+    ('calculator', 'A budget for FY 2026-27, with a projection to FY 2028-29, is prepared.'),
     ('users', 'Payroll runs on attendance, and most faculty are paid through the bank.'),
     ('monitor', 'The LMS handles enrolment, fee vouchers, defaulter blocks and exam registration.'),
     ('graduation-cap', 'August exams ran to the manual, and a mock final was held in November.'),
 ]
 
-NOTWORKED = [
-    ('trending-down', 'Admissions fell: Allied Health 18 of 100, Pharmacy 4 of 175.'),
-    ('megaphone', 'No marketing ran from April to July 2026, the peak window.'),
-    ('scale', 'Fee standardisation led to a strike and refunds.'),
-    ('line-chart', 'Monthly revenue fell from about Rs 27M in Fall 2025 to Rs 15M by June.'),
-    ('banknote', 'A surplus of Rs 92.6M ended the year as Rs 1.39M of cash.'),
-    ('file-text', 'Policies, SOPs, the Code of Conduct and the FY27 budget await Board approval.'),
-    ('users', 'Salary delays make staff hard to keep; 33 posts are open.'),
-    ('folder', 'FY 2024-25 accounts and closing balances are not available, and student files are incomplete.'),
+# business review: one row per area, what worked and what did not, each with its evidence
+REVIEW = [
+    {'i': 'graduation-cap', 'a': 'Students and demand',
+     'w': 'Nursing still carries the institute: BSN and Post-RN hold about 63% of students and 79% of budgeted fees.',
+     'n': 'The 2026 intake fell far short of the seats on offer. Allied Health filled 18 of 100, and Pharm-D kept 4 of 175 after refunds.'},
+    {'i': 'line-chart', 'a': 'Revenue and pricing',
+     'w': 'The teaching business earned Rs 263.8M in FY 2025-26, 82% of it from tuition.',
+     'n': 'Monthly revenue fell from Rs 33.1M in November 2025 to Rs 15.1M in June 2026. PIHS charges about Rs 1.5 lakh a semester, while rivals ask Rs 30,000 to Rs 1 lakh.'},
+    {'i': 'megaphone', 'a': 'Marketing and admissions',
+     'w': 'An in-house admissions CRM now records every lead and follow-up.',
+     'n': 'No marketing ran in the April to July 2026 admissions window. Marketing was 2% of revenue last year, and Rs 0.7M of the Rs 6.4M first-quarter budget was spent.'},
+    {'i': 'banknote', 'a': 'Cash and collections',
+     'w': 'Collections in the first quarter of FY 2026-27 ran ahead of budget: Rs 69.7M against Rs 62.2M.',
+     'n': 'Cash stayed thin: Rs 1.39M at 30 June 2026 against a surplus of Rs 92.6M. The budget expects a quarter of gross fees to go uncollected.'},
+    {'i': 'building-2', 'a': 'Costs and premises',
+     'w': 'Running costs of Rs 170.4M left a 35% surplus in FY 2025-26.',
+     'n': 'Costs are now set to grow faster than revenue. The FY 2026-27 budget has Rs 274.0M of costs against Rs 248.7M of revenue, and rent rises to 22% of revenue.'},
+    {'i': 'users', 'a': 'People',
+     'w': 'Department heads are in post, and payroll runs on attendance.',
+     'n': '33 posts are open, including senior faculty in DPT, Pharm-D and Allied Health, and the road makes new staff hard to keep.'},
+    {'i': 'network', 'a': 'Operations and governance',
+     'w': 'Classes run to a calendar, exams follow the manual, and the LMS runs enrolment and fee vouchers.',
+     'n': 'Policies, SOPs, the Code of Conduct and the budget are drafted but not yet approved, so the year ran without agreed targets.'},
 ]
+SEATS = [('BSN cohort after refunds', 120, 200), ('Allied Health, 2026 intake', 18, 100), ('Pharm-D, three batches', 4, 175)]
+RC = [('FY 2025-26', 263.8, 170.4, 'Actual', 92.6), ('FY 2026-27', 248.7, 274.0, 'Budget', -25.3), ('FY 2027-28', 296.7, 289.6, 'Projection', 7.2), ('FY 2028-29', 337.1, 316.8, 'Projection', 20.3)]
 
 # ------------------------------------------------------------------ people (Payroll Oct 2026; HR vacancy lists Nov 2026; HR induction summary)
 PAY = {  # staff, monthly basic (Rs), excluding the five executive board posts not paid through payroll at present
@@ -175,26 +197,33 @@ MARKET = [  # asking rents on zameen.com, November 2026, Rs per sq ft a month
 # ------------------------------------------------------------------ sections of the board meeting space
 D = lambda *ids: list(ids)
 SECTIONS = [
-    {'id': 'agenda', 'nav': 'Agenda', 'i': 'clipboard-list', 'title': 'Agenda', 'lede': 'Nine items, under three hours. Each item opens its section and documents.',
-     'docs': D('notes-23nov', 'notes-24nov'),
-     'blocks': [{'t': 'agenda'}]},
-    {'id': 'timeline', 'nav': 'Timeline', 'i': 'history', 'title': 'Timeline of events', 'lede': 'From the lease in 2022 to the end of the medical college lease in 2058.',
-     'docs': D('affidavit-feb2026', 'lease-pmdc-2026', 'annual-accounts-fy26'),
-     'blocks': [{'t': 'timeline'}]},
-    {'id': 'grievances', 'nav': 'Grievances', 'i': 'message-square-warning', 'title': 'Grievances', 'lede': 'Raised by each side before the board.',
+    {'id': 'agenda', 'n': 0, 'nav': 'Agenda', 'i': 'clipboard-list', 'title': 'Agenda', 'lede': 'Nine items, under three hours. Open any item to see its section and documents.',
+     'docs': [], 'blocks': [{'t': 'flow', 'items': FLOW}, {'t': 'agenda'}]},
+    {'id': 'background', 'nav': 'Background', 'i': 'history', 'title': 'Opening and background', 'lede': 'How we got here, from the lease in 2022 to the end of the medical college lease in 2058.',
+     'docs': [], 'blocks': [{'t': 'timeline'}]},
+    {'id': 'review', 'nav': 'Year in review', 'i': 'calendar-check', 'title': 'The year in review', 'lede': 'The management team\'s report on the past year: what it inherited, what it did and where each workstream stands.',
+     'docs': D('exec-delivery-brief'),
+     'blocks': [{'t': 'ilist', 'tone': 'good', 'h': 'Delivered this year', 'items': HIGHLIGHTS}, Dv.block()]},
+    {'id': 'accounts', 'nav': 'Accounts FY 2025-26', 'i': 'book-open', 'title': 'Financial accounts FY 2025-26', 'lede': 'The year to 30 June 2026, after the 22 adjustments approved on 11 November.',
+     'docs': D('annual-accounts-fy26', 'funds-report-jul-oct26'),
+     'blocks': [{'t': 'kpis', 'items': [{'v': 'Rs 263.8M', 'l': 'Revenue'}, {'v': 'Rs 170.4M', 'l': 'Operating costs'},
+                                        {'v': 'Rs 92.6M', 'l': 'Surplus, 35%', 'tone': 'good'}, {'v': 'Rs 1.39M', 'l': 'Cash at 30 June', 'tone': 'red'}]},
+                {'t': 'line', 'w': 'half', 'h': 'Revenue by month', 'unit': 'Rs M', 'cats': ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                 'v': [22.49, 26.81, 27.84, 24.14, 33.09, 25.71, 20.08, 20.11, 18.24, 15.03, 15.09, 15.12], 'doc': 'annual-accounts-fy26'},
+                {'t': 'hbars', 'w': 'half', 'h': 'Where costs went', 'unit': 'Rs M', 'items': [('Salaries', 53.2), ('Rent', 50.5), ('Utilities', 14.7), ('Provision for doubtful fees', 14.4),
+                                                                                  ('Exam costs', 12.1), ('Cafeteria', 6.6), ('Marketing', 5.1), ('All other costs', 13.7)]},
+                {'t': 'split', 'h': 'Where revenue came from', 'unit': 'Rs M', 'items': [('Tuition', 215.8), ('Admission', 37.0), ('Exams', 10.9)]}]},
+    {'id': 'business', 'nav': 'Business review', 'i': 'scale', 'title': 'Business review: what worked and what did not', 'lede': 'A high-level view, area by area, drawn from the accounts, the budget and the year\'s reports.',
+     'docs': D('budget-fy27', 'annual-accounts-fy26', 'exec-delivery-brief', 'notes-23nov'),
+     'blocks': [{'t': 'lead', 'x': 'PIHS is better run than a year ago, but fewer students now pay for a cost base that keeps growing.'},
+                {'t': 'review', 'items': REVIEW},
+                {'t': 'fill', 'w': 'half', 'h': 'Seats filled', 'items': SEATS, 'doc': 'notes-23nov'},
+                {'t': 'rc', 'w': 'half', 'h': 'Revenue and costs by year', 'unit': 'Rs M', 'items': RC, 'doc': 'budget-fy27'}]},
+    {'id': 'matters', 'nav': 'Matters raised', 'i': 'message-square', 'title': 'Matters raised by both sides', 'lede': 'The grievances each side raised before the board, side by side.',
      'docs': D('notes-23nov', 'notes-24nov'),
      'blocks': [{'t': 'glist', 'side': 'pihs', 'h': 'PIHS side', 'items': GRIEV['pihs']},
                 {'t': 'glist', 'side': 'sh', 'h': 'Shareholder side', 'items': GRIEV['sh']}]},
-    {'id': 'worked', 'nav': 'What worked', 'i': 'thumbs-up', 'title': 'What worked', 'lede': 'Work delivered in the past year, with the management team\'s own account of each workstream.',
-     'docs': D('exec-delivery-brief', 'annual-accounts-fy26', 'budget-fy27'),
-     'blocks': [{'t': 'ilist', 'tone': 'good', 'items': WORKED}, Dv.block()]},
-    {'id': 'notworked', 'nav': 'What did not work', 'i': 'triangle-alert', 'title': 'What did not work', 'lede': 'Results that fell short and the roadblocks behind them.',
-     'docs': D('exec-delivery-brief', 'annual-accounts-fy26', 'funds-report-jul-oct26'),
-     'blocks': [{'t': 'ilist', 'tone': 'bad', 'items': NOTWORKED},
-                {'t': 'line', 'h': 'Monthly revenue, FY 2025-26', 'unit': 'Rs M',
-                 'cats': ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
-                 'v': [22.49, 26.81, 27.84, 24.14, 33.09, 25.71, 20.08, 20.11, 18.24, 15.03, 15.09, 15.12], 'doc': 'annual-accounts-fy26'}]},
-    {'id': 'people', 'nav': 'People and payroll', 'i': 'users', 'title': 'People and payroll', 'lede': 'Who works where, what the payroll costs each month, and the posts still open.',
+    {'id': 'people', 'nav': 'People', 'i': 'users', 'title': 'People and organisation', 'lede': 'Who works where, what the payroll costs each month, and the posts still open.',
      'docs': D('payroll-oct26', 'hr-vacancies-nov26', 'hr-inductions'),
      'blocks': [{'t': 'kpis', 'items': [{'v': str(STAFF), 'l': 'Staff on payroll'}, {'v': f'Rs {BASIC / 1e6:.2f}M', 'l': 'Basic salary a month'},
                                         {'v': str(VAC_OPEN['acad'] + VAC_OPEN['adm']), 'l': 'Open posts', 'tone': 'red'}, {'v': '65', 'l': 'New inductions recorded'}],
@@ -206,17 +235,20 @@ SECTIONS = [
                                                                            'note': 'From the HR vacancy lists, with the HR Manager and Finance Manager posts added. FSc has one lecturer above requirement.'}]},
                     {'l': 'Salary bands', 'i': 'layers', 'blocks': [{'t': 'bands', 'h': 'Staff by monthly basic salary', 'items': BANDS}]},
                     {'l': 'New inductions', 'i': 'trending-up', 'blocks': [{'t': 'induct', 'h': 'New inductions recorded by HR', 'groups': {'Academic': INDUCT['acad'], 'Administration': INDUCT['adm']}}]}]}]},
-    {'id': 'accounts', 'nav': 'Accounts FY 2025-26', 'i': 'book-open', 'title': 'Financial accounts FY 2025-26', 'lede': 'The year to 30 June 2026, after the 22 adjustments approved on 11 November.',
-     'docs': D('annual-accounts-fy26', 'funds-report-jul-oct26', 'je-tb-working-a3'),
-     'blocks': [{'t': 'kpis', 'items': [{'v': 'Rs 263.8M', 'l': 'Revenue'}, {'v': 'Rs 170.4M', 'l': 'Operating costs'},
-                                        {'v': 'Rs 92.6M', 'l': 'Surplus, 35%', 'tone': 'good'}, {'v': 'Rs 1.39M', 'l': 'Cash at 30 June', 'tone': 'red'}]},
-                {'t': 'line', 'w': 'half', 'h': 'Revenue by month', 'unit': 'Rs M', 'cats': ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
-                 'v': [22.49, 26.81, 27.84, 24.14, 33.09, 25.71, 20.08, 20.11, 18.24, 15.03, 15.09, 15.12], 'doc': 'annual-accounts-fy26'},
-                {'t': 'hbars', 'w': 'half', 'h': 'Where costs went', 'unit': 'Rs M', 'items': [('Salaries', 53.2), ('Rent', 50.5), ('Utilities', 14.7), ('Provision for doubtful fees', 14.4),
-                                                                                  ('Exam costs', 12.1), ('Cafeteria', 6.6), ('Marketing', 5.1), ('All other costs', 13.7)]},
-                {'t': 'split', 'h': 'Where revenue came from', 'unit': 'Rs M', 'items': [('Tuition', 215.8), ('Admission', 37.0), ('Exams', 10.9)]},
-                {'t': 'note', 'tone': 'info', 'x': 'FY 2024-25 accounts and their closing balances are not available, so opening balances for FY 2025-26 are not verified.'}]},
-    {'id': 'budget', 'nav': 'Budget FY 2026-27', 'i': 'calculator', 'title': 'Budget FY 2026-27', 'lede': 'The budget for this year, the first quarter against it, and the projection to FY 2028-29.',
+    {'id': 'rent', 'nav': 'Premises and rent', 'i': 'building-2', 'title': 'Premises and rent', 'lede': 'How the space is shared, what rent has been and what the leases set for the years ahead.',
+     'docs': D('affidavit-feb2026', 'lease-pmdc-2026'),
+     'blocks': [{'t': 'space', 'total': AREA_TOTAL, 'pihs': AREA_PIHS, 'pmc': AREA_PMC, 'land': '22 kanals 9 marlas'},
+                {'t': 'rentyears', 'h': 'Monthly rent by year', 'rows': RENT_ROWS},
+                {'t': 'psf', 'h': 'Rent per sq ft a month', 'rows': RENT_ROWS, 'market': MARKET},
+                {'t': 'terms', 'h': 'Medical college lease', 'items': [
+                    ('calendar', '33 years', 'January 2026 to December 2058'), ('trending-up', '8% a year', 'From January 2029'),
+                    ('wallet', 'Rs 1 crore', 'Refundable security deposit'), ('lock', '5 years', 'Lock-in period'),
+                    ('zap', 'Tenant pays', 'Utilities, taxes and 15% withholding'), ('scale', 'Arbitration', 'Then the courts at Islamabad')]},
+                {'t': 'paid', 'h': 'Rent paid against rent due, PIHS', 'unit': 'Rs M', 'items': [
+                    {'l': 'FY 2025-26', 'due': 50.45, 'paid': 40.7}, {'l': 'July to October 2026', 'due': 17.6, 'paid': 11.63}],
+                 'note': 'Rent owed at 30 June 2026 was Rs 19.5M.'},
+                {'t': 'share', 'h': 'Rent as a share of revenue', 'items': [('FY 2025-26, PIHS', 19.1), ('FY 2026-27 budget', 22.3)], 'band': [10, 20]}]},
+    {'id': 'budget', 'nav': 'Budget FY 2026-27', 'i': 'calculator', 'title': 'Budget FY 2026-27 and the year ahead', 'lede': 'This year\'s budget, the first quarter against it, and the projection to FY 2028-29.',
      'docs': D('budget-fy27'),
      'blocks': [{'t': 'kpis', 'items': [{'v': 'Rs 248.7M', 'l': 'Net revenue'}, {'v': 'Rs 274.0M', 'l': 'Operating costs'},
                                         {'v': '(Rs 25.3M)', 'l': 'Operating result', 'tone': 'red'}, {'v': 'Rs 69.5M', 'l': 'Funding needed with capex'}]},
@@ -229,26 +261,20 @@ SECTIONS = [
                 {'t': 'cols', 'w': 'half', 'h': 'Operating result by year', 'unit': 'Rs M', 'cats': ['FY 2026-27', 'FY 2027-28', 'FY 2028-29'], 'v': [-25.3, 7.2, 20.3]},
                 {'t': 'hbars', 'w': 'half', 'h': 'Largest costs, FY 2026-27', 'unit': 'Rs M', 'items': [('Salaries', 96.4), ('Rent', 55.4), ('Marketing', 23.3), ('Accreditation and affiliation', 21.2),
                                                                                            ('Building maintenance', 16.3), ('Utilities and internet', 15.3)]}]},
-    {'id': 'rent', 'nav': 'Premises and rent', 'i': 'building-2', 'title': 'Premises and rent', 'lede': 'How the space is shared, what rent has been and what the leases set for the years ahead.',
-     'docs': D('affidavit-feb2026', 'lease-pmdc-2026', 'annual-accounts-fy26', 'funds-report-jul-oct26'),
-     'blocks': [{'t': 'space', 'total': AREA_TOTAL, 'pihs': AREA_PIHS, 'pmc': AREA_PMC, 'land': '22 kanals 9 marlas'},
-                {'t': 'rentyears', 'h': 'Monthly rent by year', 'rows': RENT_ROWS},
-                {'t': 'psf', 'h': 'Rent per sq ft a month', 'rows': RENT_ROWS, 'market': MARKET},
-                {'t': 'terms', 'h': 'Medical college lease', 'items': [
-                    ('calendar', '33 years', 'January 2026 to December 2058'), ('trending-up', '8% a year', 'From January 2029'),
-                    ('wallet', 'Rs 1 crore', 'Refundable security deposit'), ('lock', '5 years', 'Lock-in period'),
-                    ('zap', 'Tenant pays', 'Utilities, taxes and 15% withholding'), ('scale', 'Arbitration', 'Then the courts at Islamabad')]},
-                {'t': 'paid', 'h': 'Rent paid against rent due, PIHS', 'unit': 'Rs M', 'items': [
-                    {'l': 'FY 2025-26', 'due': 50.45, 'paid': 40.7}, {'l': 'July to October 2026', 'due': 17.6, 'paid': 11.63}],
-                 'note': 'Rent owed at 30 June 2026 was Rs 19.5M.'},
-                {'t': 'share', 'h': 'Rent as a share of revenue', 'items': [('FY 2025-26, PIHS', 19.1), ('FY 2026-27 budget', 22.3)], 'band': [10, 20]}]},
 ]
 
 # section papers listed in the Board meeting category (each prints to a PDF)
+_num = {a['s']: k + 1 for k, a in enumerate(AGENDA) if a['s']}
 for s in SECTIONS:
     s['pdf'] = f"board-{s['id']}"
+    s.setdefault('n', _num.get(s['id']))
+assert all(s['n'] is not None for s in SECTIONS)
 
-OUT = {'cats': CATS, 'events': EVENTS, 'agenda': AGENDA, 'sections': SECTIONS,
+SHORT = {'exec-delivery-brief': 'Delivery brief', 'annual-accounts-fy26': 'Annual accounts', 'funds-report-jul-oct26': 'Funds report', 'budget-fy27': 'Budget workbook',
+         'notes-23nov': 'Notes, 23 Nov', 'notes-24nov': 'Notes, 24 Nov', 'payroll-oct26': 'Payroll', 'hr-vacancies-nov26': 'Open posts', 'hr-inductions': 'Inductions',
+         'affidavit-feb2026': 'Affidavit', 'lease-pmdc-2026': 'Medical college lease'}
+
+OUT = {'short': SHORT, 'cats': CATS, 'events': EVENTS, 'agenda': AGENDA, 'flow': FLOW, 'sections': SECTIONS,
        'meeting': {'title': 'Board meeting', 'date': '2026-11-26', 'sub': 'Prime Institute of Health Sciences', 'limit': 'Under 3 hours'}}
 
 if __name__ == '__main__':

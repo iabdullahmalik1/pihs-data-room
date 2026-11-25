@@ -1,4 +1,17 @@
 {
+ "short": {
+  "exec-delivery-brief": "Delivery brief",
+  "annual-accounts-fy26": "Annual accounts",
+  "funds-report-jul-oct26": "Funds report",
+  "budget-fy27": "Budget workbook",
+  "notes-23nov": "Notes, 23 Nov",
+  "notes-24nov": "Notes, 24 Nov",
+  "payroll-oct26": "Payroll",
+  "hr-vacancies-nov26": "Open posts",
+  "hr-inductions": "Inductions",
+  "affidavit-feb2026": "Affidavit",
+  "lease-pmdc-2026": "Medical college lease"
+ },
  "cats": [
   {
    "k": "board",
@@ -137,7 +150,7 @@
   {
    "d": "2026-11-26",
    "t": "Board meeting",
-   "s": "Grievances, work delivered, accounts, budget and rent.",
+   "s": "The year in review, the accounts, matters raised and the year ahead.",
    "k": "board",
    "now": true
   },
@@ -172,43 +185,17 @@
  ],
  "agenda": [
   {
-   "t": "Opening and purpose of the meeting",
+   "t": "Opening and background",
    "by": "Chair",
-   "s": null,
+   "s": "background",
    "docs": []
   },
   {
-   "t": "Grievances",
-   "by": "Both sides",
-   "s": "grievances",
-   "docs": [
-    "notes-23nov"
-   ]
-  },
-  {
-   "t": "Work delivered in the past year",
+   "t": "The year in review",
    "by": "Management team",
-   "s": "worked",
+   "s": "review",
    "docs": [
     "exec-delivery-brief"
-   ]
-  },
-  {
-   "t": "Roadblocks",
-   "by": "Management team",
-   "s": "notworked",
-   "docs": [
-    "exec-delivery-brief"
-   ]
-  },
-  {
-   "t": "Organisation, payroll and open posts",
-   "by": "Management team",
-   "s": "people",
-   "docs": [
-    "payroll-oct26",
-    "hr-vacancies-nov26",
-    "hr-inductions"
    ]
   },
   {
@@ -221,11 +208,30 @@
    ]
   },
   {
-   "t": "Budget FY 2026-27",
-   "by": "Finance Office",
-   "s": "budget",
+   "t": "Business review: what worked and what did not",
+   "by": "Management team",
+   "s": "business",
    "docs": [
     "budget-fy27"
+   ]
+  },
+  {
+   "t": "Matters raised by both sides",
+   "by": "Both sides",
+   "s": "matters",
+   "docs": [
+    "notes-23nov",
+    "notes-24nov"
+   ]
+  },
+  {
+   "t": "People and organisation",
+   "by": "Management team",
+   "s": "people",
+   "docs": [
+    "payroll-oct26",
+    "hr-vacancies-nov26",
+    "hr-inductions"
    ]
   },
   {
@@ -238,24 +244,91 @@
    ]
   },
   {
-   "t": "Close and date of the next meeting",
+   "t": "Budget FY 2026-27 and the year ahead",
+   "by": "Finance Office",
+   "s": "budget",
+   "docs": [
+    "budget-fy27"
+   ]
+  },
+  {
+   "t": "Close: decisions, actions and next meeting",
    "by": "Chair",
    "s": null,
    "docs": []
   }
  ],
+ "flow": [
+  {
+   "t": "Look back",
+   "i": "history",
+   "x": "The year in review, the accounts and the business review.",
+   "items": [
+    2,
+    4
+   ]
+  },
+  {
+   "t": "Hear both sides",
+   "i": "message-square",
+   "x": "The matters each side raised before the board.",
+   "items": [
+    5,
+    5
+   ]
+  },
+  {
+   "t": "Plan the year ahead",
+   "i": "target",
+   "x": "People, premises and the budget.",
+   "items": [
+    6,
+    8
+   ]
+  }
+ ],
  "sections": [
   {
    "id": "agenda",
+   "n": 0,
    "nav": "Agenda",
    "i": "clipboard-list",
    "title": "Agenda",
-   "lede": "Nine items, under three hours. Each item opens its section and documents.",
-   "docs": [
-    "notes-23nov",
-    "notes-24nov"
-   ],
+   "lede": "Nine items, under three hours. Open any item to see its section and documents.",
+   "docs": [],
    "blocks": [
+    {
+     "t": "flow",
+     "items": [
+      {
+       "t": "Look back",
+       "i": "history",
+       "x": "The year in review, the accounts and the business review.",
+       "items": [
+        2,
+        4
+       ]
+      },
+      {
+       "t": "Hear both sides",
+       "i": "message-square",
+       "x": "The matters each side raised before the board.",
+       "items": [
+        5,
+        5
+       ]
+      },
+      {
+       "t": "Plan the year ahead",
+       "i": "target",
+       "x": "People, premises and the budget.",
+       "items": [
+        6,
+        8
+       ]
+      }
+     ]
+    },
     {
      "t": "agenda"
     }
@@ -263,130 +336,34 @@
    "pdf": "board-agenda"
   },
   {
-   "id": "timeline",
-   "nav": "Timeline",
+   "id": "background",
+   "nav": "Background",
    "i": "history",
-   "title": "Timeline of events",
-   "lede": "From the lease in 2022 to the end of the medical college lease in 2058.",
-   "docs": [
-    "affidavit-feb2026",
-    "lease-pmdc-2026",
-    "annual-accounts-fy26"
-   ],
+   "title": "Opening and background",
+   "lede": "How we got here, from the lease in 2022 to the end of the medical college lease in 2058.",
+   "docs": [],
    "blocks": [
     {
      "t": "timeline"
     }
    ],
-   "pdf": "board-timeline"
+   "pdf": "board-background",
+   "n": 1
   },
   {
-   "id": "grievances",
-   "nav": "Grievances",
-   "i": "message-square-warning",
-   "title": "Grievances",
-   "lede": "Raised by each side before the board.",
+   "id": "review",
+   "nav": "Year in review",
+   "i": "calendar-check",
+   "title": "The year in review",
+   "lede": "The management team's report on the past year: what it inherited, what it did and where each workstream stands.",
    "docs": [
-    "notes-23nov",
-    "notes-24nov"
-   ],
-   "blocks": [
-    {
-     "t": "glist",
-     "side": "pihs",
-     "h": "PIHS side",
-     "items": [
-      [
-       "trending-down",
-       "The nursing market is saturated: 36 colleges in Islamabad, charging Rs 30,000 to Rs 1 lakh a semester."
-      ],
-      [
-       "building-2",
-       "About one year remains to settle a 5 to 10 year plan for the premises."
-      ],
-      [
-       "users",
-       "Student numbers are too small for the cost and staff structure."
-      ],
-      [
-       "map-pin",
-       "New faculty and staff leave within a week because of the road."
-      ],
-      [
-       "shield-check",
-       "Inspection teams complain about the location and the journey."
-      ],
-      [
-       "graduation-cap",
-       "The university passed only 10% to 20% of applicants and did not hold a second entry test."
-      ],
-      [
-       "wallet",
-       "The finance function is weak and runs on ad hoc arrangements."
-      ],
-      [
-       "scale",
-       "Fee standardisation went ahead against the PIHS side's view and led to the strike and refunds."
-      ]
-     ]
-    },
-    {
-     "t": "glist",
-     "side": "sh",
-     "h": "Shareholder side",
-     "items": [
-      [
-       "calendar",
-       "Rent is paid irregularly, at times up to six months late."
-      ],
-      [
-       "target",
-       "There are no KPIs, and no one owns last year's results."
-      ],
-      [
-       "file-text",
-       "The two-year budget and financial reporting were not delivered on time."
-      ],
-      [
-       "megaphone",
-       "No marketing ran in the peak admissions season."
-      ],
-      [
-       "network",
-       "The organogram was drawn but never put in place."
-      ],
-      [
-       "banknote",
-       "Most payments are made in cash, against the Accounts Manual."
-      ],
-      [
-       "heart",
-       "The sponsored batch runs at a loss."
-      ],
-      [
-       "layers",
-       "The premium space earns no revenue, and 800 resident students have not led to new income."
-      ]
-     ]
-    }
-   ],
-   "pdf": "board-grievances"
-  },
-  {
-   "id": "worked",
-   "nav": "What worked",
-   "i": "thumbs-up",
-   "title": "What worked",
-   "lede": "Work delivered in the past year, with the management team's own account of each workstream.",
-   "docs": [
-    "exec-delivery-brief",
-    "annual-accounts-fy26",
-    "budget-fy27"
+    "exec-delivery-brief"
    ],
    "blocks": [
     {
      "t": "ilist",
      "tone": "good",
+     "h": "Delivered this year",
      "items": [
       [
        "calendar-check",
@@ -406,7 +383,7 @@
       ],
       [
        "calculator",
-       "A two-year budget with a projection to FY 2028-29 is prepared."
+       "A budget for FY 2026-27, with a projection to FY 2028-29, is prepared."
       ],
       [
        "users",
@@ -716,61 +693,47 @@
      ]
     }
    ],
-   "pdf": "board-worked"
+   "pdf": "board-review",
+   "n": 2
   },
   {
-   "id": "notworked",
-   "nav": "What did not work",
-   "i": "triangle-alert",
-   "title": "What did not work",
-   "lede": "Results that fell short and the roadblocks behind them.",
+   "id": "accounts",
+   "nav": "Accounts FY 2025-26",
+   "i": "book-open",
+   "title": "Financial accounts FY 2025-26",
+   "lede": "The year to 30 June 2026, after the 22 adjustments approved on 11 November.",
    "docs": [
-    "exec-delivery-brief",
     "annual-accounts-fy26",
     "funds-report-jul-oct26"
    ],
    "blocks": [
     {
-     "t": "ilist",
-     "tone": "bad",
+     "t": "kpis",
      "items": [
-      [
-       "trending-down",
-       "Admissions fell: Allied Health 18 of 100, Pharmacy 4 of 175."
-      ],
-      [
-       "megaphone",
-       "No marketing ran from April to July 2026, the peak window."
-      ],
-      [
-       "scale",
-       "Fee standardisation led to a strike and refunds."
-      ],
-      [
-       "line-chart",
-       "Monthly revenue fell from about Rs 27M in Fall 2025 to Rs 15M by June."
-      ],
-      [
-       "banknote",
-       "A surplus of Rs 92.6M ended the year as Rs 1.39M of cash."
-      ],
-      [
-       "file-text",
-       "Policies, SOPs, the Code of Conduct and the FY27 budget await Board approval."
-      ],
-      [
-       "users",
-       "Salary delays make staff hard to keep; 33 posts are open."
-      ],
-      [
-       "folder",
-       "FY 2024-25 accounts and closing balances are not available, and student files are incomplete."
-      ]
+      {
+       "v": "Rs 263.8M",
+       "l": "Revenue"
+      },
+      {
+       "v": "Rs 170.4M",
+       "l": "Operating costs"
+      },
+      {
+       "v": "Rs 92.6M",
+       "l": "Surplus, 35%",
+       "tone": "good"
+      },
+      {
+       "v": "Rs 1.39M",
+       "l": "Cash at 30 June",
+       "tone": "red"
+      }
      ]
     },
     {
      "t": "line",
-     "h": "Monthly revenue, FY 2025-26",
+     "w": "half",
+     "h": "Revenue by month",
      "unit": "Rs M",
      "cats": [
       "Jul",
@@ -801,15 +764,296 @@
       15.12
      ],
      "doc": "annual-accounts-fy26"
+    },
+    {
+     "t": "hbars",
+     "w": "half",
+     "h": "Where costs went",
+     "unit": "Rs M",
+     "items": [
+      [
+       "Salaries",
+       53.2
+      ],
+      [
+       "Rent",
+       50.5
+      ],
+      [
+       "Utilities",
+       14.7
+      ],
+      [
+       "Provision for doubtful fees",
+       14.4
+      ],
+      [
+       "Exam costs",
+       12.1
+      ],
+      [
+       "Cafeteria",
+       6.6
+      ],
+      [
+       "Marketing",
+       5.1
+      ],
+      [
+       "All other costs",
+       13.7
+      ]
+     ]
+    },
+    {
+     "t": "split",
+     "h": "Where revenue came from",
+     "unit": "Rs M",
+     "items": [
+      [
+       "Tuition",
+       215.8
+      ],
+      [
+       "Admission",
+       37.0
+      ],
+      [
+       "Exams",
+       10.9
+      ]
+     ]
     }
    ],
-   "pdf": "board-notworked"
+   "pdf": "board-accounts",
+   "n": 3
+  },
+  {
+   "id": "business",
+   "nav": "Business review",
+   "i": "scale",
+   "title": "Business review: what worked and what did not",
+   "lede": "A high-level view, area by area, drawn from the accounts, the budget and the year's reports.",
+   "docs": [
+    "budget-fy27",
+    "annual-accounts-fy26",
+    "exec-delivery-brief",
+    "notes-23nov"
+   ],
+   "blocks": [
+    {
+     "t": "lead",
+     "x": "PIHS is better run than a year ago, but fewer students now pay for a cost base that keeps growing."
+    },
+    {
+     "t": "review",
+     "items": [
+      {
+       "i": "graduation-cap",
+       "a": "Students and demand",
+       "w": "Nursing still carries the institute: BSN and Post-RN hold about 63% of students and 79% of budgeted fees.",
+       "n": "The 2026 intake fell far short of the seats on offer. Allied Health filled 18 of 100, and Pharm-D kept 4 of 175 after refunds."
+      },
+      {
+       "i": "line-chart",
+       "a": "Revenue and pricing",
+       "w": "The teaching business earned Rs 263.8M in FY 2025-26, 82% of it from tuition.",
+       "n": "Monthly revenue fell from Rs 33.1M in November 2025 to Rs 15.1M in June 2026. PIHS charges about Rs 1.5 lakh a semester, while rivals ask Rs 30,000 to Rs 1 lakh."
+      },
+      {
+       "i": "megaphone",
+       "a": "Marketing and admissions",
+       "w": "An in-house admissions CRM now records every lead and follow-up.",
+       "n": "No marketing ran in the April to July 2026 admissions window. Marketing was 2% of revenue last year, and Rs 0.7M of the Rs 6.4M first-quarter budget was spent."
+      },
+      {
+       "i": "banknote",
+       "a": "Cash and collections",
+       "w": "Collections in the first quarter of FY 2026-27 ran ahead of budget: Rs 69.7M against Rs 62.2M.",
+       "n": "Cash stayed thin: Rs 1.39M at 30 June 2026 against a surplus of Rs 92.6M. The budget expects a quarter of gross fees to go uncollected."
+      },
+      {
+       "i": "building-2",
+       "a": "Costs and premises",
+       "w": "Running costs of Rs 170.4M left a 35% surplus in FY 2025-26.",
+       "n": "Costs are now set to grow faster than revenue. The FY 2026-27 budget has Rs 274.0M of costs against Rs 248.7M of revenue, and rent rises to 22% of revenue."
+      },
+      {
+       "i": "users",
+       "a": "People",
+       "w": "Department heads are in post, and payroll runs on attendance.",
+       "n": "33 posts are open, including senior faculty in DPT, Pharm-D and Allied Health, and the road makes new staff hard to keep."
+      },
+      {
+       "i": "network",
+       "a": "Operations and governance",
+       "w": "Classes run to a calendar, exams follow the manual, and the LMS runs enrolment and fee vouchers.",
+       "n": "Policies, SOPs, the Code of Conduct and the budget are drafted but not yet approved, so the year ran without agreed targets."
+      }
+     ]
+    },
+    {
+     "t": "fill",
+     "w": "half",
+     "h": "Seats filled",
+     "items": [
+      [
+       "BSN cohort after refunds",
+       120,
+       200
+      ],
+      [
+       "Allied Health, 2026 intake",
+       18,
+       100
+      ],
+      [
+       "Pharm-D, three batches",
+       4,
+       175
+      ]
+     ],
+     "doc": "notes-23nov"
+    },
+    {
+     "t": "rc",
+     "w": "half",
+     "h": "Revenue and costs by year",
+     "unit": "Rs M",
+     "items": [
+      [
+       "FY 2025-26",
+       263.8,
+       170.4,
+       "Actual",
+       92.6
+      ],
+      [
+       "FY 2026-27",
+       248.7,
+       274.0,
+       "Budget",
+       -25.3
+      ],
+      [
+       "FY 2027-28",
+       296.7,
+       289.6,
+       "Projection",
+       7.2
+      ],
+      [
+       "FY 2028-29",
+       337.1,
+       316.8,
+       "Projection",
+       20.3
+      ]
+     ],
+     "doc": "budget-fy27"
+    }
+   ],
+   "pdf": "board-business",
+   "n": 4
+  },
+  {
+   "id": "matters",
+   "nav": "Matters raised",
+   "i": "message-square",
+   "title": "Matters raised by both sides",
+   "lede": "The grievances each side raised before the board, side by side.",
+   "docs": [
+    "notes-23nov",
+    "notes-24nov"
+   ],
+   "blocks": [
+    {
+     "t": "glist",
+     "side": "pihs",
+     "h": "PIHS side",
+     "items": [
+      [
+       "trending-down",
+       "The nursing market is saturated: 36 colleges in Islamabad, charging Rs 30,000 to Rs 1 lakh a semester."
+      ],
+      [
+       "building-2",
+       "About one year remains to settle a 5 to 10 year plan for the premises."
+      ],
+      [
+       "users",
+       "Student numbers are too small for the cost and staff structure."
+      ],
+      [
+       "map-pin",
+       "New faculty and staff leave within a week because of the road."
+      ],
+      [
+       "shield-check",
+       "Inspection teams complain about the location and the journey."
+      ],
+      [
+       "graduation-cap",
+       "The university passed only 10% to 20% of applicants and did not hold a second entry test."
+      ],
+      [
+       "wallet",
+       "The finance function is weak and runs on ad hoc arrangements."
+      ],
+      [
+       "scale",
+       "Fee standardisation went ahead against the PIHS side's view and led to the strike and refunds."
+      ]
+     ]
+    },
+    {
+     "t": "glist",
+     "side": "sh",
+     "h": "Shareholder side",
+     "items": [
+      [
+       "calendar",
+       "Rent is paid irregularly, at times up to six months late."
+      ],
+      [
+       "target",
+       "There are no KPIs, and no one owns last year's results."
+      ],
+      [
+       "file-text",
+       "The two-year budget and financial reporting were not delivered on time."
+      ],
+      [
+       "megaphone",
+       "No marketing ran in the peak admissions season."
+      ],
+      [
+       "network",
+       "The organogram was drawn but never put in place."
+      ],
+      [
+       "banknote",
+       "Most payments are made in cash, against the Accounts Manual."
+      ],
+      [
+       "heart",
+       "The sponsored batch runs at a loss."
+      ],
+      [
+       "layers",
+       "The premium space earns no revenue, and 800 resident students have not led to new income."
+      ]
+     ]
+    }
+   ],
+   "pdf": "board-matters",
+   "n": 5
   },
   {
    "id": "people",
-   "nav": "People and payroll",
+   "nav": "People",
    "i": "users",
-   "title": "People and payroll",
+   "title": "People and organisation",
    "lede": "Who works where, what the payroll costs each month, and the posts still open.",
    "docs": [
     "payroll-oct26",
@@ -1341,302 +1585,8 @@
      ]
     }
    ],
-   "pdf": "board-people"
-  },
-  {
-   "id": "accounts",
-   "nav": "Accounts FY 2025-26",
-   "i": "book-open",
-   "title": "Financial accounts FY 2025-26",
-   "lede": "The year to 30 June 2026, after the 22 adjustments approved on 11 November.",
-   "docs": [
-    "annual-accounts-fy26",
-    "funds-report-jul-oct26",
-    "je-tb-working-a3"
-   ],
-   "blocks": [
-    {
-     "t": "kpis",
-     "items": [
-      {
-       "v": "Rs 263.8M",
-       "l": "Revenue"
-      },
-      {
-       "v": "Rs 170.4M",
-       "l": "Operating costs"
-      },
-      {
-       "v": "Rs 92.6M",
-       "l": "Surplus, 35%",
-       "tone": "good"
-      },
-      {
-       "v": "Rs 1.39M",
-       "l": "Cash at 30 June",
-       "tone": "red"
-      }
-     ]
-    },
-    {
-     "t": "line",
-     "w": "half",
-     "h": "Revenue by month",
-     "unit": "Rs M",
-     "cats": [
-      "Jul",
-      "Aug",
-      "Sep",
-      "Oct",
-      "Nov",
-      "Dec",
-      "Jan",
-      "Feb",
-      "Mar",
-      "Apr",
-      "May",
-      "Jun"
-     ],
-     "v": [
-      22.49,
-      26.81,
-      27.84,
-      24.14,
-      33.09,
-      25.71,
-      20.08,
-      20.11,
-      18.24,
-      15.03,
-      15.09,
-      15.12
-     ],
-     "doc": "annual-accounts-fy26"
-    },
-    {
-     "t": "hbars",
-     "w": "half",
-     "h": "Where costs went",
-     "unit": "Rs M",
-     "items": [
-      [
-       "Salaries",
-       53.2
-      ],
-      [
-       "Rent",
-       50.5
-      ],
-      [
-       "Utilities",
-       14.7
-      ],
-      [
-       "Provision for doubtful fees",
-       14.4
-      ],
-      [
-       "Exam costs",
-       12.1
-      ],
-      [
-       "Cafeteria",
-       6.6
-      ],
-      [
-       "Marketing",
-       5.1
-      ],
-      [
-       "All other costs",
-       13.7
-      ]
-     ]
-    },
-    {
-     "t": "split",
-     "h": "Where revenue came from",
-     "unit": "Rs M",
-     "items": [
-      [
-       "Tuition",
-       215.8
-      ],
-      [
-       "Admission",
-       37.0
-      ],
-      [
-       "Exams",
-       10.9
-      ]
-     ]
-    },
-    {
-     "t": "note",
-     "tone": "info",
-     "x": "FY 2024-25 accounts and their closing balances are not available, so opening balances for FY 2025-26 are not verified."
-    }
-   ],
-   "pdf": "board-accounts"
-  },
-  {
-   "id": "budget",
-   "nav": "Budget FY 2026-27",
-   "i": "calculator",
-   "title": "Budget FY 2026-27",
-   "lede": "The budget for this year, the first quarter against it, and the projection to FY 2028-29.",
-   "docs": [
-    "budget-fy27"
-   ],
-   "blocks": [
-    {
-     "t": "kpis",
-     "items": [
-      {
-       "v": "Rs 248.7M",
-       "l": "Net revenue"
-      },
-      {
-       "v": "Rs 274.0M",
-       "l": "Operating costs"
-      },
-      {
-       "v": "(Rs 25.3M)",
-       "l": "Operating result",
-       "tone": "red"
-      },
-      {
-       "v": "Rs 69.5M",
-       "l": "Funding needed with capex"
-      }
-     ]
-    },
-    {
-     "t": "split",
-     "w": "half",
-     "h": "Fees by programme",
-     "unit": "Rs M",
-     "items": [
-      [
-       "BSN",
-       205.1
-      ],
-      [
-       "Post-RN",
-       82.8
-      ],
-      [
-       "FSc and diploma",
-       23.1
-      ],
-      [
-       "DPT",
-       21.6
-      ],
-      [
-       "Allied Health",
-       19.7
-      ],
-      [
-       "Pharm-D",
-       12.6
-      ]
-     ],
-     "sub": [
-      "638 students",
-      "442 students",
-      "268 students",
-      "136 students",
-      "152 students",
-      "73 students"
-     ]
-    },
-    {
-     "t": "pairs",
-     "w": "half",
-     "h": "First quarter, budget against actual",
-     "unit": "Rs M",
-     "items": [
-      {
-       "l": "Fees collected",
-       "b": 62.2,
-       "a": 69.7,
-       "good": "up"
-      },
-      {
-       "l": "Salaries",
-       "b": 24.1,
-       "a": 14.8
-      },
-      {
-       "l": "Rent paid",
-       "b": 13.2,
-       "a": 7.75
-      },
-      {
-       "l": "Marketing",
-       "b": 6.4,
-       "a": 0.7
-      },
-      {
-       "l": "Capital works",
-       "b": 11.0,
-       "a": 0.0
-      }
-     ],
-     "note": "July to September 2026, cash basis."
-    },
-    {
-     "t": "cols",
-     "w": "half",
-     "h": "Operating result by year",
-     "unit": "Rs M",
-     "cats": [
-      "FY 2026-27",
-      "FY 2027-28",
-      "FY 2028-29"
-     ],
-     "v": [
-      -25.3,
-      7.2,
-      20.3
-     ]
-    },
-    {
-     "t": "hbars",
-     "w": "half",
-     "h": "Largest costs, FY 2026-27",
-     "unit": "Rs M",
-     "items": [
-      [
-       "Salaries",
-       96.4
-      ],
-      [
-       "Rent",
-       55.4
-      ],
-      [
-       "Marketing",
-       23.3
-      ],
-      [
-       "Accreditation and affiliation",
-       21.2
-      ],
-      [
-       "Building maintenance",
-       16.3
-      ],
-      [
-       "Utilities and internet",
-       15.3
-      ]
-     ]
-    }
-   ],
-   "pdf": "board-budget"
+   "pdf": "board-people",
+   "n": 6
   },
   {
    "id": "rent",
@@ -1646,9 +1596,7 @@
    "lede": "How the space is shared, what rent has been and what the leases set for the years ahead.",
    "docs": [
     "affidavit-feb2026",
-    "lease-pmdc-2026",
-    "annual-accounts-fy26",
-    "funds-report-jul-oct26"
+    "lease-pmdc-2026"
    ],
    "blocks": [
     {
@@ -1877,7 +1825,167 @@
      ]
     }
    ],
-   "pdf": "board-rent"
+   "pdf": "board-rent",
+   "n": 7
+  },
+  {
+   "id": "budget",
+   "nav": "Budget FY 2026-27",
+   "i": "calculator",
+   "title": "Budget FY 2026-27 and the year ahead",
+   "lede": "This year's budget, the first quarter against it, and the projection to FY 2028-29.",
+   "docs": [
+    "budget-fy27"
+   ],
+   "blocks": [
+    {
+     "t": "kpis",
+     "items": [
+      {
+       "v": "Rs 248.7M",
+       "l": "Net revenue"
+      },
+      {
+       "v": "Rs 274.0M",
+       "l": "Operating costs"
+      },
+      {
+       "v": "(Rs 25.3M)",
+       "l": "Operating result",
+       "tone": "red"
+      },
+      {
+       "v": "Rs 69.5M",
+       "l": "Funding needed with capex"
+      }
+     ]
+    },
+    {
+     "t": "split",
+     "w": "half",
+     "h": "Fees by programme",
+     "unit": "Rs M",
+     "items": [
+      [
+       "BSN",
+       205.1
+      ],
+      [
+       "Post-RN",
+       82.8
+      ],
+      [
+       "FSc and diploma",
+       23.1
+      ],
+      [
+       "DPT",
+       21.6
+      ],
+      [
+       "Allied Health",
+       19.7
+      ],
+      [
+       "Pharm-D",
+       12.6
+      ]
+     ],
+     "sub": [
+      "638 students",
+      "442 students",
+      "268 students",
+      "136 students",
+      "152 students",
+      "73 students"
+     ]
+    },
+    {
+     "t": "pairs",
+     "w": "half",
+     "h": "First quarter, budget against actual",
+     "unit": "Rs M",
+     "items": [
+      {
+       "l": "Fees collected",
+       "b": 62.2,
+       "a": 69.7,
+       "good": "up"
+      },
+      {
+       "l": "Salaries",
+       "b": 24.1,
+       "a": 14.8
+      },
+      {
+       "l": "Rent paid",
+       "b": 13.2,
+       "a": 7.75
+      },
+      {
+       "l": "Marketing",
+       "b": 6.4,
+       "a": 0.7
+      },
+      {
+       "l": "Capital works",
+       "b": 11.0,
+       "a": 0.0
+      }
+     ],
+     "note": "July to September 2026, cash basis."
+    },
+    {
+     "t": "cols",
+     "w": "half",
+     "h": "Operating result by year",
+     "unit": "Rs M",
+     "cats": [
+      "FY 2026-27",
+      "FY 2027-28",
+      "FY 2028-29"
+     ],
+     "v": [
+      -25.3,
+      7.2,
+      20.3
+     ]
+    },
+    {
+     "t": "hbars",
+     "w": "half",
+     "h": "Largest costs, FY 2026-27",
+     "unit": "Rs M",
+     "items": [
+      [
+       "Salaries",
+       96.4
+      ],
+      [
+       "Rent",
+       55.4
+      ],
+      [
+       "Marketing",
+       23.3
+      ],
+      [
+       "Accreditation and affiliation",
+       21.2
+      ],
+      [
+       "Building maintenance",
+       16.3
+      ],
+      [
+       "Utilities and internet",
+       15.3
+      ]
+     ]
+    }
+   ],
+   "pdf": "board-budget",
+   "n": 8
   }
  ],
  "meeting": {

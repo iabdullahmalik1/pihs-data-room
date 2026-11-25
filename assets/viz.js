@@ -13,7 +13,8 @@ const neg = v => v < 0 ? `(${n1(-v)})` : n1(v);
 
 let C = null;   // context: docTitle(id), print, go(hash)
 export function setCtx(c) { C = c; }
-const docLink = id => C && C.docTitle(id) ? `<a class="src" href="#/v/${id}">${ic('file-text', 's')}${esc(C.docTitle(id))}</a>` : '';
+export const docHref = id => (C?.docHref ? C.docHref(id) : `#/d/${id}`);
+const docLink = id => C && C.docTitle(id) ? `<a class="src" href="${docHref(id)}">${ic('file-text', 's')}${esc(C.docTitle(id))}</a>` : '';
 const card = (h, body, { cls = '', doc = '', sub = '' } = {}) => _card(h, body, { cls: cls + (_W ? ' ' + _W : ''), doc, sub });
 let _W = '';
 const _card = (h, body, { cls = '', doc = '', sub = '' } = {}) =>
@@ -27,10 +28,33 @@ const R = {
   note(b) { return `<div class="callout ${b.tone || ''}">${ic(b.tone === 'warn' ? 'triangle-alert' : 'info')}<p>${esc(b.x)}</p></div>`; },
 
   ilist(b) {
-    return card(null, `<ul class="ilist two ${b.tone}">${b.items.map(([i, t]) => `<li><span class="ii">${ic(i)}</span><span>${esc(t)}</span></li>`).join('')}</ul>`, { cls: 'flush' });
+    return card(b.h || null, `<ul class="ilist two ${b.tone}">${b.items.map(([i, t]) => `<li><span class="ii">${ic(i)}</span><span>${esc(t)}</span></li>`).join('')}</ul>`, { cls: b.h ? 'full ilcard' : 'flush' });
   },
   glist(b) {
     return card(null, `<header class="gh ${b.side}"><i class="dot"></i><h3>${esc(b.h)}</h3><span class="cnt">${b.items.length}</span></header><ul class="ilist">${b.items.map(([i, t]) => `<li><span class="ii">${ic(i)}</span><span>${esc(t)}</span></li>`).join('')}</ul>`, { cls: 'flush half' });
+  },
+
+  /* agenda flow and business review */
+  flow(b) {
+    return `<section class="flow">${b.items.map((f, k) => `<div class="fl"><span class="fli">${ic(f.i)}</span><div><b>${esc(f.t)}</b><span>${esc(f.x)}</span><em class="num">${f.items[0] === f.items[1] ? `Item ${f.items[0]}` : `Items ${f.items[0]} to ${f.items[1]}`}</em></div></div>`).join('')}</section>`;
+  },
+  lead(b) { return `<section class="lead"><p>${esc(b.x)}</p></section>`; },
+  review(b) {
+    return card(null, `<div class="rv"><div class="rvh"><span></span><span class="g">${ic('circle-check', 's')}What worked</span><span class="r">${ic('circle-x', 's')}What did not work</span></div>
+      ${b.items.map(r => `<div class="rvr"><div class="rva">${ic(r.i)}<b>${esc(r.a)}</b></div><p class="g"><i>${ic('circle-check', 's')}What worked</i>${esc(r.w)}</p><p class="r"><i>${ic('circle-x', 's')}What did not work</i>${esc(r.n)}</p></div>`).join('')}</div>`, { cls: 'full flush' });
+  },
+  fill(b) {
+    return card(b.h, `<div class="fillc">${b.items.map(([l, v, cap]) => `<div class="sfr"><div class="sfl"><span>${esc(l)}</span><em class="num"><b>${v}</b> of ${cap}</em></div><span class="sft"><i style="width:${(v / cap * 100).toFixed(1)}%"></i></span></div>`).join('')}</div>`, { sub: 'Students against seats', doc: b.doc });
+  },
+  rc(b) {
+    const W = 460, H = 230, T = 30, B = 44, mx = Math.max(...b.items.flatMap(x => [x[1], x[2]])) * 1.1, gw = W / b.items.length, bw = Math.min(34, gw * .3);
+    const y = v => T + (H - T - B) * (1 - v / mx);
+    const g = b.items.map(([l, rv, cs, k, r0], i) => { const cx = (i + .5) * gw, res = r0 ?? rv - cs;
+      return `<rect x="${cx - bw - 2}" y="${y(rv)}" width="${bw}" height="${H - B - y(rv)}" rx="6" class="brev ${k !== 'Actual' ? 'est' : ''}"/><rect x="${cx + 2}" y="${y(cs)}" width="${bw}" height="${H - B - y(cs)}" rx="6" class="bcost ${k !== 'Actual' ? 'est' : ''}"/>
+        <text x="${cx}" y="${Math.min(y(rv), y(cs)) - 9}" class="vl ${res < 0 ? 'neg' : 'pos'}" text-anchor="middle">${res < 0 ? '(' + n1(-res) + ')' : '+' + n1(res)}</text>
+        <text x="${cx}" y="${H - 24}" class="ax" text-anchor="middle">${esc(l)}</text><text x="${cx}" y="${H - 8}" class="ax s" text-anchor="middle">${esc(k)}</text>`; }).join('');
+    return card(b.h, `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(b.h)}"><line x1="0" x2="${W}" y1="${H - B}" y2="${H - B}" class="zl"/>${g}</svg></div>
+      <ul class="leg row"><li><i style="background:var(--pihs)"></i>Revenue</li><li><i style="background:var(--mt)"></i>Costs</li><li><b class="num">+ / ( )</b>Result</li></ul>`, { sub: b.unit, doc: b.doc });
   },
 
   /* charts */
@@ -135,12 +159,12 @@ const R = {
 
   /* agenda and timeline */
   agenda(b, data) {
-    return agendaTable(data);
+    return `<section class="card flush full">${agendaTable(data)}</section>`;
   },
   timeline(b, data) {
     const groups = [['Lease and set-up, 2022 to 2025', e => e.d < '2026'], ['2026', e => e.d >= '2026' && e.d < '2027'], ['Ahead, 2027 to 2058', e => e.d >= '2027']];
     return groups.map(([h, f]) => { const ev = data.events.filter(f);
-      return card(h, `<div class="tgrid">${ev.map(e => `<div class="tcard ${e.k} ${e.now ? 'now' : ''} ${e.d > '2026-11-26' ? 'fut' : ''}"><span class="td num">${esc(fmtDate(e.d))}</span><b>${esc(e.t)}</b><span>${esc(e.s)}</span>${e.doc && C?.docTitle(e.doc) ? `<a class="src" href="#/v/${e.doc}" title="${esc(C.docTitle(e.doc))}">${ic('file-text', 's')}Document</a>` : ''}</div>`).join('')}</div>`, { sub: `${ev.length} events` }); }).join('');
+      return card(h, `<div class="tgrid">${ev.map(e => `<div class="tcard ${e.k} ${e.now ? 'now' : ''} ${e.d > '2026-11-26' ? 'fut' : ''}"><span class="td num">${esc(fmtDate(e.d))}</span><b>${esc(e.t)}</b><span>${esc(e.s)}</span>${e.doc && C?.docTitle(e.doc) ? `<a class="src" href="${docHref(e.doc)}" title="${esc(C.docTitle(e.doc))}">${ic('file-text', 's')}Document</a>` : ''}</div>`).join('')}</div>`, { sub: `${ev.length} events` }); }).join('');
   },
 
   /* management brief, verbatim */
@@ -170,15 +194,15 @@ const R = {
   },
 };
 
-export function agendaTable(data, { compact = false } = {}) {
+export function agendaTable(data) {
   const secs = Object.fromEntries(data.sections.map(s => [s.id, s]));
   const rows = data.agenda.map((a, k) => {
     const s = a.s && secs[a.s];
-    const docs = a.docs.filter(d => C?.docTitle(d)).map(d => `<a class="dchip" href="#/v/${d}">${ic('file-text', 's')}<span>${esc(C.docTitle(d))}</span></a>`).join('');
-    return `<tr><td class="an num">${k + 1}</td><td class="at"><b>${esc(a.t)}</b><span class="ab">${esc(a.by)}</span></td>
-      <td class="as">${s ? `<a class="schip" href="#/board/${s.id}" data-sec="${s.id}">${ic(s.i, 's')}<span>${esc(s.nav)}</span></a>` : ''}</td><td class="ad">${docs}</td></tr>`;
+    const docs = a.docs.filter(d => C?.docTitle(d)).map(d => `<a class="dchip" href="#/board/${s.id}?doc=${d}">${ic('file-text', 's')}<span>${esc(C.docShort ? C.docShort(d) : C.docTitle(d))}</span></a>`).join('');
+    const title = s ? `<a class="atl" href="#/board/${s.id}">${esc(a.t)}${ic('chevron-right', 's')}</a>` : `<b>${esc(a.t)}</b>`;
+    return `<tr class="${s ? 'go' : ''}"><td class="an num">${k + 1}</td><td class="at">${title}<span class="ab">${esc(a.by)}</span></td><td class="ad">${docs}</td></tr>`;
   }).join('');
-  return `<div class="agenda ${compact ? 'compact' : ''}"><table class="atbl"><thead><tr><th>#</th><th>Item</th><th>Section</th><th>Documents</th></tr></thead><tbody>${rows}</tbody></table>
+  return `<div class="agenda"><table class="atbl"><thead><tr><th>#</th><th>Item</th><th>Documents</th></tr></thead><tbody>${rows}</tbody></table>
     <p class="atot">${ic('clock', 's')}<span>${data.agenda.length} items, to finish in under three hours</span></p></div>`;
 }
 

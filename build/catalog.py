@@ -487,8 +487,9 @@ IMPORT.update({
 import json as _json, pathlib as _pl
 _B = _json.loads((_pl.Path(__file__).resolve().parent.parent / 'data' / 'board.json').read_text())
 for _i, _s in enumerate(_B['sections']):
-    _id = f"board-{_s['id']}"; _fn = f"PIHS Board Meeting 26 Nov 2026, {_i + 1:02d} {_s['nav']}.pdf"
-    NEW_DOCS.append({'id': _id, 'party': 'dao', 'by': 'DAO PropTech Consultants', 'cat': 'board', 'title': f"{_i + 1}. {_s['title']}", 'kind': 'Board meeting section',
+    _id = f"board-{_s['id']}"; _n = _s['n']
+    _fn = f"PIHS Board Meeting 26 Nov 2026, {_n:02d} {_s['nav']}.pdf" if _n else "PIHS Board Meeting 26 Nov 2026, Agenda.pdf"
+    NEW_DOCS.append({'id': _id, 'party': 'dao', 'by': 'DAO PropTech Consultants', 'cat': 'board', 'title': f"{_n}. {_s['title']}" if _n else 'Agenda', 'kind': f"Agenda item {_n}" if _n else 'Agenda',
                      'date': '2026-11-26', 'period': '', 'access': 'board', 'summary': _s['lede'], 'topics': ['governance'],
                      'files': [{'name': _fn, 'label': 'Section paper (PDF)'}], 'sections': [], 'order': _i})
     IMPORT[f"{_id}/{_fn}"] = f"{_id}.pdf"

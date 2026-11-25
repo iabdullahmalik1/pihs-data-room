@@ -20,7 +20,9 @@ function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.ad
 
 const S = { m: null, docs: [], byId: {}, board: null, meet: null, links: [], search: null, searchP: null, view: null };
 const PRINT = new URLSearchParams(location.search).get('print');
-const CTX = { docTitle: id => S.byId[id]?.title, print: !!PRINT };
+const CTX = { docTitle: id => S.byId[id]?.title, docShort: id => S.board?.short?.[id] || S.byId[id]?.title, print: !!PRINT,
+  docHref: id => (S.curSec && S.secById?.[S.curSec]?.docs.includes(id) ? `#/board/${S.curSec}?doc=${id}` : `#/d/${id}`) };
+const nf = new Intl.NumberFormat('en-US');
 const KIND_ICON = d => d.files[0]?.view?.type === 'sheet' ? 'file-spreadsheet' : d.cat === 'board' ? 'presentation' : 'file-text';
 
 /* ------------------------------------------------------------------ boot */
@@ -85,20 +87,22 @@ function parseHash() {
 function go(hash, replace = false) { if (replace) history.replaceState(null, '', hash); else history.pushState(null, '', hash); route(); }
 window.addEventListener('popstate', route);
 window.addEventListener('hashchange', route);
+const ALIAS = { timeline: 'background', worked: 'review', notworked: 'business', grievances: 'matters' };
 function route() {
   const { parts, q } = parseHash();
   const top = parts[0] || '';
+  if (top === 'v' && S.byId[parts[1]]) return go(`#/d/${parts[1]}`, true);
   if (top === 'd' && S.byId[parts[1]]) {
     if (S.view === null) renderMain('');
-    if (!$('#dp').classList.contains('on') || S.dpId !== parts[1]) openDoc(parts[1], true);
     openViewer(parts[1], { f: +q.f || 0, p: +q.p || 0, s: q.s || '', q: q.q || '' });
     return;
   }
   closeViewer(true);
-  if (top === 'v' && S.byId[parts[1]]) { if (S.view === null) renderMain(''); openDoc(parts[1], false, q.tab); return; }
-  closeDoc(true);
-  const key = top === 'board' ? `board/${parts[1] || 'agenda'}` : top === 'c' && parts[1] ? `c/${parts[1]}` : '';
+  S.back = location.hash || '#/';
+  if (top === 'board' && ALIAS[parts[1]]) return go(`#/board/${ALIAS[parts[1]]}`, true);
+  const key = top === 'board' ? `board/${S.secById[parts[1]] ? parts[1] : 'agenda'}` : top === 'c' && parts[1] ? `c/${parts[1]}` : '';
   renderMain(key);
+  if (key.startsWith('board/')) showTab(q.doc || '');
 }
 function renderMain(key) {
   if (S.view === key) return;
@@ -115,7 +119,7 @@ const catDocs = k => S.docs.filter(d => d.cat === k);
 function renderHome() {
   const B = S.board, M = B.meeting;
   const cats = B.cats.map(c => { const ds = catDocs(c.k); return `<a class="cat ${c.k}" href="${c.k === 'board' ? '#/board' : '#/c/' + c.k}"><span class="cic">${ic(c.i)}</span><span class="cn">${esc(c.n)}</span><span class="cd">${esc(c.d)}</span><span class="cc num">${ds.length} document${ds.length === 1 ? '' : 's'}${ic('chevron-right', 's')}</span></a>`; }).join('');
-  const ev = B.events.map(e => `<a class="ev ${e.now ? 'now' : ''} ${e.d > M.date ? 'fut' : ''}" href="${e.now ? '#/board' : e.doc ? '#/v/' + e.doc : '#/board/timeline'}"><span class="evd num">${esc(fmtDate(e.d))}</span><b>${esc(e.t)}</b><span>${esc(e.s)}</span></a>`).join('');
+  const ev = B.events.map(e => `<a class="ev ${e.now ? 'now' : ''} ${e.d > M.date ? 'fut' : ''}" href="${e.now ? '#/board' : e.doc ? '#/d/' + e.doc : '#/board/background'}"><span class="evd num">${esc(fmtDate(e.d))}</span><b>${esc(e.t)}</b><span>${esc(e.s)}</span></a>`).join('');
   const links = S.links.map(l => l.u ? `<a class="sys" href="${esc(l.u)}" target="_blank" rel="noopener">${ic(l.i)}<span><b>${esc(l.t)}</b><small>${esc(l.d)}</small></span>${ic('external-link', 's')}</a>` : `<span class="sys off">${ic(l.i)}<span><b>${esc(l.t)}</b><small>Link to be added</small></span></span>`).join('');
   const nowIdx = B.events.findIndex(e => e.now);
   $('#app').innerHTML = `
@@ -130,7 +134,7 @@ function renderHome() {
   <div class="wrap">
     <a class="feature" href="#/board">
       <div class="fl"><span class="fe">${ic('presentation', 's')}${esc(longDate(M.date))}</span><h2>Board meeting</h2>
-        <p>${B.agenda.length} agenda items, ${esc(M.limit.toLowerCase())}. Grievances, work delivered, accounts, budget and rent, each with its documents.</p></div>
+        <p>Nine items, under three hours: the year in review, the accounts, a business review, matters raised by both sides, and the year ahead.</p></div>
       <div class="fr"><span class="btn light">${ic('arrow-right')}Open the meeting</span><button class="btn ghost" data-agenda>${ic('clipboard-list')}Agenda</button></div>
     </a>
     <h2 class="sh">Documents by category</h2>
@@ -151,7 +155,7 @@ const footer = () => `<footer class="foot"><div class="wrap"><div class="fm"><im
 /* ------------------------------------------------------------------ category */
 function docRow(d) {
   const ext = (d.files[0]?.ext || '').toUpperCase();
-  return `<a class="drow" href="#/v/${d.id}"><span class="dic ${d.files[0]?.view?.type === 'sheet' ? 'sheet' : ''}">${ic(KIND_ICON(d))}</span>
+  return `<a class="drow" href="#/d/${d.id}"><span class="dic ${d.files[0]?.view?.type === 'sheet' ? 'sheet' : ''}">${ic(KIND_ICON(d))}</span>
     <span class="dm"><b>${esc(d.title)}</b><span class="dmeta">${esc(d.kind)}<i></i>${esc(fmtDate(d.date))}<i></i>${esc(d.by)}</span><span class="dsum">${esc(d.summary)}</span></span>
     <span class="dx num">${esc(ext)}${ic('chevron-right', 's')}</span></a>`;
 }
@@ -168,115 +172,111 @@ function renderCat(k) {
 /* ------------------------------------------------------------------ board meeting */
 function renderBoard(id, keepScroll) {
   const B = S.board, s = S.secById[id] || S.secById.agenda, i = B.sections.indexOf(s);
-  const side = B.sections.map((x, k) => `<a href="#/board/${x.id}" class="${x.id === s.id ? 'on' : ''}" ${x.id === s.id ? 'aria-current="page"' : ''}>${ic(x.i)}<span>${esc(x.nav)}</span></a>`).join('');
-  const docs = s.docs.filter(d => S.byId[d]).map(d => `<a class="dcard" href="#/v/${d}">${ic(KIND_ICON(S.byId[d]))}<span><b>${esc(S.byId[d].title)}</b><small>${esc(S.byId[d].kind)}, ${esc(fmtDate(S.byId[d].date))}</small></span></a>`).join('');
+  S.curSec = s.id;
+  const num = x => x.n ? `<span class="sbn num">${x.n}</span>` : `<span class="sbn">${ic(x.i, 's')}</span>`;
+  const side = B.sections.map(x => `<a href="#/board/${x.id}" class="${x.id === s.id ? 'on' : ''}" ${x.id === s.id ? 'aria-current="page"' : ''}>${num(x)}<span>${esc(x.nav)}</span></a>`).join('');
+  const docs = s.docs.filter(d => S.byId[d]);
   const pdf = S.byId[s.pdf]?.files[0];
   const prev = B.sections[i - 1], next = B.sections[i + 1];
-  const body = s.id === 'agenda' ? `<section class="card flush">${agendaTable(B)}</section>` : renderBlocks(s.blocks, { ...B, meetings: S.meet.meetings, sides: S.meet.sides });
-  const shell = $('#board');
+  const body = renderBlocks(s.blocks, { ...B, meetings: S.meet.meetings, sides: S.meet.sides });
+  const tabs = docs.length ? `<nav class="stabs" aria-label="Views of this item"><a href="#/board/${s.id}" data-tab="">${ic('chart-column', 's')}<span>Overview</span></a>${docs.map(d => `<a href="#/board/${s.id}?doc=${d}" data-tab="${d}">${ic(KIND_ICON(S.byId[d]), 's')}<span>${esc(CTX.docShort(d))}</span></a>`).join('')}</nav>` : '';
   const html = `<div class="bhead"><div class="bt"><a class="back" href="#/">${ic('arrow-left', 's')}Data room</a><h1>Board meeting<span>${esc(fmtDate(B.meeting.date))}</span></h1></div>
       <div class="bact"><button class="btn sm" data-agenda>${ic('clipboard-list', 's')}Agenda</button></div></div>
-    <div class="blay"><nav class="bside" aria-label="Sections">${side}</nav>
+    <div class="blay"><nav class="bside" aria-label="Agenda items">${side}</nav>
       <main class="bmain" id="bmain" tabindex="-1">
-        <header class="shead"><span class="sn num">${i + 1}</span><div><h2>${esc(s.title)}</h2><p>${esc(s.lede)}</p></div>${pdf ? `<a class="pdfb" href="${encodeURI(pdf.url)}" download="${esc(pdf.name)}" aria-label="Download this section as PDF">${ic('download', 's')}<span>PDF</span></a>` : ''}</header>
-        <div class="sgrid">${body}</div>
-        ${docs ? `<h3 class="dh">Documents for this section</h3><div class="dcards">${docs}</div>` : ''}
-        <nav class="pn">${prev ? `<a href="#/board/${prev.id}" class="p">${ic('arrow-left', 's')}<span><small>Previous</small>${esc(prev.nav)}</span></a>` : '<span></span>'}${next ? `<a href="#/board/${next.id}" class="n"><span><small>Next</small>${esc(next.nav)}</span>${ic('arrow-right', 's')}</a>` : '<span></span>'}</nav>
+        <header class="shead">${s.n ? `<span class="sn num">${s.n}</span>` : `<span class="sn">${ic(s.i)}</span>`}<div><h2>${esc(s.title)}</h2><p>${esc(s.lede)}</p></div>${pdf ? `<a class="pdfb" href="${encodeURI(pdf.url)}" download="${esc(pdf.name)}" aria-label="Download this item as PDF">${ic('download', 's')}<span>PDF</span></a>` : ''}</header>
+        ${tabs}
+        <div class="spanel" data-panel=""><div class="sgrid">${body}</div></div>
+        ${docs.map(d => `<div class="spanel" data-panel="${d}" hidden></div>`).join('')}
+        <nav class="pn">${prev ? `<a href="#/board/${prev.id}" class="p">${ic('arrow-left', 's')}<span><small>${prev.n ? `Item ${prev.n}` : 'Back to'}</small>${esc(prev.nav)}</span></a>` : '<span></span>'}${next ? `<a href="#/board/${next.id}" class="n"><span><small>Item ${next.n}</small>${esc(next.nav)}</span>${ic('arrow-right', 's')}</a>` : '<span></span>'}</nav>
       </main></div>`;
+  const shell = $('#board');
   if (!shell) { $('#app').innerHTML = `<div class="board" id="board">${html}</div>`; }
   else shell.innerHTML = html;
   wire($('#bmain'));
-  $$('.agenda a[data-sec]', $('#bmain')).forEach(a => a.addEventListener('click', () => {}));
   const on = $('.bside a.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
   if (keepScroll) { const top = $('#board').offsetTop; if (scrollY > top) scrollTo(0, 0); } else scrollTo(0, 0);
+  S.tabOf = null;
   $('#bmain').focus({ preventScroll: true });
 }
-
-/* ------------------------------------------------------------------ document page */
-function showDp() {
-  const dp = $('#dp');
-  if (!dp.classList.contains('on')) { dp.hidden = false; requestAnimationFrame(() => dp.classList.add('on')); S.dpReturn = document.activeElement; }
-  document.body.style.overflow = 'hidden'; return dp;
+function showTab(doc) {
+  const m = $('#bmain'), s = S.secById[S.curSec]; if (!m || !s) return;
+  if (doc && !s.docs.includes(doc)) doc = '';
+  const changed = S.tabOf !== null && S.tabOf !== doc; S.tabOf = doc;
+  $$('.stabs a', m).forEach(a => { if (a.dataset.tab === doc) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  $$('.spanel', m).forEach(p => { p.hidden = p.dataset.panel !== doc; });
+  if (doc) { const p = $(`.spanel[data-panel="${doc}"]`, m); if (!p.dataset.ready) { p.dataset.ready = '1'; inlineDoc(p, S.byId[doc]); } }
+  const t = $('.stabs', m);
+  if (t) { t.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); if (changed && t.getBoundingClientRect().top < 60) t.scrollIntoView({ block: 'start' }); }
 }
+
+/* ------------------------------------------------------------------ a document shown inside its agenda item */
+function pickFile(d) { const i = d.files.findIndex(f => f.ext === 'pdf'); if (i >= 0) return i; const j = d.files.findIndex(f => f.view?.type === 'pdf'); return j >= 0 ? j : 0; }
 function extent(d) { const a = []; if (d.pages) a.push(`${d.pages} page${d.pages > 1 ? 's' : ''}`); if (d.sheets) a.push(`${d.sheets} sheet${d.sheets > 1 ? 's' : ''}`); return a.join(', '); }
 function locLabel(d, s) { if (!s) return extent(d); if (s.sheet) return `Sheet: ${s.sheet}`; return `Page ${s.page}`; }
 function sectionHref(d, s) { if (!s) return `#/d/${d.id}`; const f = s.file || 0; return s.sheet ? `#/d/${d.id}?f=${f}&s=${encodeURIComponent(s.sheet)}` : `#/d/${d.id}?f=${f}&p=${s.page}`; }
-function openDoc(id, under = false, tab) {
-  const d = S.byId[id]; S.dpId = id; const dp = showDp();
-  const c = S.board.cats.find(x => x.k === d.cat);
-  const t = tab === 'search' ? 'search' : 'contents';
-  dp.innerHTML = `<div class="dpbar"><button class="ib" id="dpback" aria-label="Close">${ic('arrow-left')}</button><span class="t">${esc(d.title)}</span><a class="btn sm" href="#/d/${d.id}">${ic('file-search', 's')}<span>Open</span></a></div>
-    <div class="dpin"><header class="dph"><span class="cic ${d.cat}">${ic(c?.i || 'file-text')}</span><div><p class="dpk">${esc(c?.n || '')}</p><h1>${esc(d.title)}</h1>
-      <p class="dpmeta">${esc(d.kind)}<i></i>${esc(fmtDate(d.date))}${d.period ? `<i></i>${esc(d.period)}` : ''}<i></i>${esc(d.by)}<i></i>${esc(extent(d))}</p><p class="dps">${esc(d.summary)}</p><div class="dpa"><a class="btn sm" href="#/d/${d.id}">${ic('file-search', 's')}Open the document</a>${d.files[0] ? `<a class="btn sm ghost" href="${encodeURI(d.files[0].url)}" download="${esc(d.files[0].name)}">${ic('download', 's')}Download</a>` : ''}</div></div></header>
-    <div class="seg" role="tablist" aria-label="View"><button role="tab" data-tab="contents" aria-pressed="${t === 'contents'}">${ic('layers', 's')}Contents</button><button role="tab" data-tab="search" aria-pressed="${t === 'search'}">${ic('search', 's')}Search inside</button></div>
-    <div id="dpbody"></div></div>`;
-  $('#dpback').onclick = () => closeDoc();
-  $$('[data-tab]', dp).forEach(b => b.onclick = () => { $$('[data-tab]', dp).forEach(x => x.setAttribute('aria-pressed', String(x === b))); paintTab(d, b.dataset.tab); });
-  paintTab(d, t, parseHash().q.q);
-  if (!under) { dp.scrollTop = 0; dp.tabIndex = -1; dp.focus({ preventScroll: true }); }
+function inlineDoc(box, d) {
+  const fi = pickFile(d), f = d.files[fi], sheet = f.view?.type === 'sheet';
+  box.innerHTML = `<section class="idoc"><header class="idh"><span class="dic ${sheet ? 'sheet' : ''}">${ic(KIND_ICON(d))}</span><div class="idt"><b>${esc(d.title)}</b><span>${esc(d.kind)}<i></i>${esc(fmtDate(d.date))}<i></i>${esc(extent(d))}</span></div>
+    <div class="ida"><a class="btn sm ghost" href="#/d/${d.id}?f=${fi}">${ic('maximize-2', 's')}<span>Full screen</span></a><a class="btn sm ghost" href="${encodeURI(f.url)}" download="${esc(f.name)}">${ic('download', 's')}<span>Download</span></a></div></header>
+    ${d.summary ? `<p class="ids">${esc(d.summary)}</p>` : ''}<div class="idb"></div></section>`;
+  const body = $('.idb', box);
+  return sheet ? inlineSheet(body, f) : inlinePdf(body, f);
 }
-function paintTab(d, tab, q) { const body = $('#dpbody'); if (tab === 'search') return paintSearch(d, body, q); paintStructure(d, body); }
-function closeDoc(instant) {
-  const dp = $('#dp'); if (!dp.classList.contains('on')) return;
-  dp.classList.remove('on'); S.dpId = null; document.body.style.overflow = '';
-  setTimeout(() => { if (!dp.classList.contains('on')) { dp.hidden = true; dp.innerHTML = ''; } }, instant ? 0 : 260);
-  if (/^#\/(v|d)\//.test(location.hash)) history.pushState(null, '', S.view ? `#/${S.view}` : '#/');
-  S.dpReturn?.focus?.({ preventScroll: true });
-}
-function paintStructure(d, body) {
-  const files = `<h3 class="dh">Files</h3><div class="files2">${d.files.map(f => `<a href="${encodeURI(f.url)}" download="${esc(f.name)}">${ic(f.ext === 'xlsx' ? 'file-spreadsheet' : 'file-text')}<span><b>${esc(f.label)}</b><small>${esc(f.name)}</small></span><em>${esc(f.ext.toUpperCase())}, ${esc(f.size)}${ic('download', 's')}</em></a>`).join('')}</div>`;
-  const secs = d.sections.length ? `<h3 class="dh">Sections</h3><div class="slist">${d.sections.map(s => `<button data-h="${sectionHref(d, s)}">${ic(s.sheet ? 'sheet' : 'list', 's')}<span>${esc(s.label)}</span><em>${s.sheet ? 'Sheet' : 'Page ' + s.page}</em></button>`).join('')}</div>` : '';
-  const sheets = d.files.flatMap((f, fi) => f.view?.type === 'sheet' ? f.view.sheets.map(s => ({ fi, s, lab: f.label })) : []);
-  const sh = sheets.length ? `<h3 class="dh">Sheets</h3><div class="slist">${sheets.map(({ fi, s, lab }) => `<button data-h="#/d/${d.id}?f=${fi}&s=${encodeURIComponent(s.name)}">${ic('sheet', 's')}<span>${esc(s.name)}</span><em>${d.files.length > 1 ? esc(lab) + ', ' : ''}${s.rows} rows</em></button>`).join('')}</div>` : '';
-  const pdfF = d.files.findIndex(f => f.view?.type === 'pdf' && !(d.files.some(x => x.ext === 'pdf') && f.view.converted));
-  const pages = pdfF >= 0 ? `<h3 class="dh">Pages</h3><div class="struct" id="pgs">${Array.from({ length: d.files[pdfF].view.pages }, (_, i) => `<button class="pg" data-h="#/d/${d.id}?f=${pdfF}&p=${i + 1}"><span class="pv" data-p="${i + 1}"></span><span>Page ${i + 1}</span></button>`).join('')}</div>` : '';
-  body.innerHTML = files + secs + sh + pages;
-  $$('[data-h]', body).forEach(b => b.onclick = () => go(b.dataset.h));
-  if (pdfF >= 0) renderPageThumbs(d.files[pdfF].view.url);
-}
-async function renderPageThumbs(url) {
+async function inlinePdf(body, f) {
+  body.innerHTML = `<div class="iload"><div class="spin"></div>Loading pages…</div>`;
   const { lib } = await pdfjs();
-  const doc = await lib.getDocument({ url, cMapUrl: 'vendor/pdfjs/cmaps/', cMapPacked: true, standardFontDataUrl: 'vendor/pdfjs/standard_fonts/' }).promise;
+  let doc;
+  try { doc = await lib.getDocument({ url: f.view.url, cMapUrl: 'vendor/pdfjs/cmaps/', cMapPacked: true, standardFontDataUrl: 'vendor/pdfjs/standard_fonts/' }).promise; }
+  catch { body.innerHTML = `<p class="empty">This file cannot be shown here. Use Download to open it.</p>`; return; }
+  const v1 = (await doc.getPage(1)).getViewport({ scale: 1 }), n = doc.numPages;
+  body.innerHTML = `<div class="ipgs">${Array.from({ length: n }, (_, k) => `<figure class="ipg" data-p="${k + 1}" style="aspect-ratio:${v1.width}/${v1.height}"><figcaption class="num">Page ${k + 1} of ${n}</figcaption></figure>`).join('')}</div>`;
   const io = new IntersectionObserver(es => es.forEach(async e => {
     if (!e.isIntersecting) return; io.unobserve(e.target);
-    const pg = await doc.getPage(+e.target.dataset.p); const vp = pg.getViewport({ scale: 1 });
-    const v2 = pg.getViewport({ scale: 300 / vp.width });
-    const cv = document.createElement('canvas'); cv.width = v2.width; cv.height = v2.height;
-    await pg.render({ canvasContext: cv.getContext('2d'), viewport: v2 }).promise;
-    e.target.appendChild(cv);
-  }), { root: $('#dp'), rootMargin: '300px' });
-  $$('#pgs .pv').forEach(x => io.observe(x));
+    const pg = await doc.getPage(+e.target.dataset.p), vp0 = pg.getViewport({ scale: 1 });
+    e.target.style.aspectRatio = `${vp0.width}/${vp0.height}`;
+    const dpr = Math.min(devicePixelRatio || 1, 2), vp = pg.getViewport({ scale: (e.target.clientWidth || 800) * dpr / vp0.width });
+    const cv = document.createElement('canvas'); cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+    await pg.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+    e.target.prepend(cv);
+  }), { rootMargin: '900px 0px' });
+  $$('.ipg', body).forEach(x => io.observe(x));
 }
-function paintSearch(d, body, q0) {
-  body.innerHTML = `<label class="dsr">${ic('search', 's')}<input type="search" id="dsq" placeholder="Search inside this document" value="${esc(q0 || '')}" aria-label="Search inside this document" enterkeyhint="search"></label><div class="dsres" id="dsres"></div>`;
-  const inp = $('#dsq'); let t;
-  const run = async () => {
-    const q = inp.value.trim(), terms = q.toLowerCase().split(/\s+/).filter(Boolean), res = $('#dsres');
-    if (!terms.length) { res.innerHTML = `<p class="empty">Type a word or figure to find every page and sheet that holds it.</p>`; return; }
-    const idx = await loadSearch();
-    const hits = idx.filter(r => r.d === d.id && terms.every(x => r.lx.includes(x)));
-    res.innerHTML = hits.length ? hits.slice(0, 60).map(r => {
-      const href = `#/d/${d.id}?f=${r.f}` + (r.p ? `&p=${r.p}` : `&s=${encodeURIComponent(r.s)}`) + `&q=${encodeURIComponent(q)}`;
-      return `<button data-h="${esc(href)}"><span class="w">${r.p ? `Page ${r.p}` : esc(r.s)}</span><span class="x">${snippet(r.x, terms)}</span></button>`;
-    }).join('') : `<p class="empty">No page or sheet in this document contains “${esc(q)}”.</p>`;
-    $$('[data-h]', res).forEach(b => b.onclick = () => go(b.dataset.h));
-  };
-  inp.addEventListener('input', () => { clearTimeout(t); t = setTimeout(run, 140); });
-  run(); setTimeout(() => inp.focus({ preventScroll: true }), 50);
+async function inlineSheet(body, f) {
+  const sheets = f.view.sheets, cache = {}, LIM = 300;
+  body.innerHTML = `<div class="ish"><div class="ishtabs" role="tablist" aria-label="Sheets">${sheets.map((x, k) => `<button role="tab" data-si="${k}" aria-selected="${k === 0}">${esc(x.name)}</button>`).join('')}</div><div class="ishg"></div></div>`;
+  const g = $('.ishg', body);
+  async function show(k) {
+    $$('[data-si]', body).forEach(b => b.setAttribute('aria-selected', String(+b.dataset.si === k)));
+    g.innerHTML = `<div class="iload"><div class="spin"></div>Loading ${esc(sheets[k].name)}…</div>`;
+    const data = cache[k] ||= await fetch(sheets[k].url).then(r => r.json());
+    const rows = data.data.slice(0, LIM);
+    let cols = 0; rows.forEach(r => { for (let c = r.length - 1; c >= cols; c--) if (r[c]) { cols = c + 1; break; } });
+    const w = data.widths.slice(0, cols);
+    const tr = (r, k2) => { let h = ''; for (let c = 0; c < cols; c++) { const v = r[c] || '', num = isNum(v); let span = 1;
+        if (v && !num && v.length * 7 > w[c]) { while (c + span < cols && !r[c + span] && span < 12) span++; }
+        h += `<td${span > 1 ? ` colspan="${span}"` : ''}${num ? ' class="n"' : ''}>${esc(v)}</td>`; c += span - 1; }
+      return `<tr><th>${k2 + 1}</th>${h}</tr>`; };
+    g.innerHTML = `<div class="ishs"><table style="width:${44 + w.reduce((a, b) => a + b, 0)}px"><colgroup><col style="width:44px">${w.map(x => `<col style="width:${x}px">`).join('')}</colgroup>
+      <thead><tr><th></th>${w.map((_, j) => `<th>${colName(j)}</th>`).join('')}</tr></thead><tbody>${rows.map(tr).join('')}</tbody></table></div>
+      ${data.rows > LIM ? `<p class="fine">The first ${LIM} of ${nf.format(data.rows)} rows. Open full screen for the rest.</p>` : ''}`;
+  }
+  $$('[data-si]', body).forEach(b => b.onclick = () => show(+b.dataset.si));
+  show(0);
 }
 
 /* ------------------------------------------------------------------ print route: one section or meeting notes on A4 */
 function printView(id) {
   document.body.classList.add('print');
-  ['#nav', '#dp', '#vw', '#pal', '#scrim', '#agd'].forEach(s => $(s)?.remove());
+  ['#nav', '#vw', '#pal', '#scrim', '#agd'].forEach(s => $(s)?.remove());
   const B = S.board, data = { ...B, meetings: S.meet.meetings, sides: S.meet.sides };
   let title, lede, body, kicker;
   if (id.startsWith('board-')) {
     const s = S.secById[id.slice(6)]; const i = B.sections.indexOf(s);
-    kicker = `Board meeting, ${fmtDate(B.meeting.date)} · Section ${i + 1}`; title = s.title; lede = s.lede;
-    body = s.id === 'agenda' ? `<section class="card flush">${agendaTable(B)}</section>` : renderBlocks(s.blocks, data);
+    kicker = `Board meeting, ${fmtDate(B.meeting.date)}${s.n ? ` · Agenda item ${s.n}` : ''}`; title = s.title; lede = s.lede;
+    body = renderBlocks(s.blocks, data);
     const docs = s.docs.filter(d => S.byId[d]).map(d => `<li>${esc(S.byId[d].title)}<span>${esc(S.byId[d].kind)}, ${esc(fmtDate(S.byId[d].date))}</span></li>`).join('');
-    if (docs) body += `<section class="card full"><header class="ch"><h3>Documents for this section</h3></header><ul class="plist">${docs}</ul></section>`;
+    if (docs) body += `<section class="card full"><header class="ch"><h3>Documents for this item</h3></header><ul class="plist">${docs}</ul></section>`;
   } else {
     const m = S.meet.meetings.find(x => x.id === id);
     kicker = 'Meeting notes'; title = m.title || `Meeting notes, ${fmtDate(m.date)}`; lede = m.short || '';
@@ -302,7 +302,7 @@ function closePalette() {
   const scrim = $('#scrim'), pal = $('#pal');
   scrim.classList.remove('on'); pal.classList.remove('on');
   setTimeout(() => { scrim.hidden = pal.hidden = true; }, 200);
-  if (!$('#vw').classList.contains('on') && !$('#dp').classList.contains('on')) document.body.style.overflow = '';
+  if (!$('#vw').classList.contains('on')) document.body.style.overflow = '';
 }
 function snippet(text, terms) {
   const lx = text.toLowerCase();
@@ -320,13 +320,13 @@ async function runSearch() {
   palHits = []; palSel = 0;
   if (!terms.length) {
     const recent = S.docs.filter(visible).slice(0, 6);
-    palHits = recent.map(d => ({ href: `#/v/${d.id}` }));
+    palHits = recent.map(d => ({ href: `#/d/${d.id}` }));
     res.innerHTML = `<div class="pal-g">Recent documents</div>` + recent.map((d, i) => hitDoc(d, [], i)).join('');
     paintSel(); return;
   }
   const docHits = S.docs.filter(visible).filter(d => { const hay = `${d.title} ${d.kind} ${d.summary} ${d.by} ${d.period} ${fmtDate(d.date)}`.toLowerCase(); return terms.every(t => hay.includes(t)); });
   let html = '';
-  docHits.slice(0, 6).forEach(d => { palHits.push({ href: `#/v/${d.id}` }); html += (palHits.length === 1 ? '<div class="pal-g">Documents</div>' : '') + hitDoc(d, terms, palHits.length - 1); });
+  docHits.slice(0, 6).forEach(d => { palHits.push({ href: `#/d/${d.id}` }); html += (palHits.length === 1 ? '<div class="pal-g">Documents</div>' : '') + hitDoc(d, terms, palHits.length - 1); });
   // section titles
   const secHits = [];
   S.docs.filter(visible).forEach(d => d.sections.forEach(s => { if (terms.every(t => s.label.toLowerCase().includes(t))) secHits.push({ d, s }); }));
@@ -384,8 +384,7 @@ document.addEventListener('keydown', e => {
     openPalette();
   }
   if (e.key === 'Escape' && !$('#pal').hidden) closePalette();
-  else if (e.key === 'Escape' && $('#vw').classList.contains('on') && !typing) go(`#/v/${V.doc?.id || ''}`);
-  else if (e.key === 'Escape' && $('#dp').classList.contains('on') && !typing) closeDoc();
+  else if (e.key === 'Escape' && $('#vw').classList.contains('on') && !typing) go(S.back || '#/');
 });
 
 /* ------------------------------------------------------------------ viewer shell */
@@ -439,7 +438,7 @@ function openViewer(id, opt) {
       <aside class="side" id="vside-panel" aria-label="Contents"></aside>
       <div class="stage" id="stage"></div>
     </div>`;
-  $('#vclose').onclick = () => go(`#/v/${d.id}`);
+  $('#vclose').onclick = () => go(S.back || '#/');
   $('#vside').onclick = () => { if (matchMedia('(min-width: 1024px)').matches) vw.classList.toggle('noside'); else { vw.classList.remove('noside'); vw.classList.toggle('sideopen'); } };
   $('#vfindbtn').onclick = () => { vw.classList.toggle('findopen'); if (vw.classList.contains('findopen')) $('#vfind input').focus(); };
   $('#vfs').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else vw.requestFullscreen?.().catch(() => toast('Full screen is not available in this browser.')); };
@@ -664,7 +663,7 @@ async function sheetViewer(stage, file, opt) {
     paint();
   }
   function paint() {
-    if (!data) return;
+    if (!data || !grid.isConnected) return;
     const rh = RH(), top = grid.scrollTop, hgt = grid.clientHeight || 600;
     const first = Math.max(0, Math.floor(top / rh) - 10), last = Math.min(data.rows, Math.ceil((top + hgt) / rh) + 10);
     const mset = new Set(matches.map(m => m[0] + ':' + m[1])); const curM = matches[mi];
@@ -684,7 +683,7 @@ async function sheetViewer(stage, file, opt) {
       h += `<tr><th>${r + 1}</th>${cells}</tr>`;
     }
     h += `<tr class="pad"><td colspan="${data.cols + 1}" style="height:${(data.rows - last) * rh}px"></td></tr>`;
-    $('#sbody').innerHTML = h;
+    const sb = $('#sbody'); if (!sb) return; sb.innerHTML = h;
   }
   let raf;
   grid.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); }, { passive: true });

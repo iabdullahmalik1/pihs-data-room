@@ -1,5 +1,5 @@
 {
- "built": "2026-11-26T03:16",
+ "built": "2026-11-26T03:39",
  "parties": {
   "pihs": {
    "name": "PIHS",
@@ -1296,26 +1296,26 @@
   },
   {
    "id": "board-agenda",
-   "title": "1. Agenda",
+   "title": "Agenda",
    "party": "dao",
    "by": "DAO PropTech Consultants",
-   "kind": "Board meeting section",
+   "kind": "Agenda",
    "date": "2026-11-26",
    "access": "board",
-   "summary": "Nine items, under three hours. Each item opens its section and documents.",
+   "summary": "Nine items, under three hours. Open any item to see its section and documents.",
    "topics": [
     "governance"
    ],
    "files": [
     {
-     "name": "PIHS Board Meeting 26 Nov 2026, 01 Agenda.pdf",
+     "name": "PIHS Board Meeting 26 Nov 2026, Agenda.pdf",
      "label": "Section paper (PDF)",
      "ext": "pdf",
-     "size": "334.2 KB",
-     "url": "files/board-agenda/PIHS Board Meeting 26 Nov 2026, 01 Agenda.pdf",
+     "size": "356.4 KB",
+     "url": "files/board-agenda/PIHS Board Meeting 26 Nov 2026, Agenda.pdf",
      "view": {
       "type": "pdf",
-      "url": "files/board-agenda/PIHS Board Meeting 26 Nov 2026, 01 Agenda.pdf",
+      "url": "files/board-agenda/PIHS Board Meeting 26 Nov 2026, Agenda.pdf",
       "pages": 1
      }
     }
@@ -1329,33 +1329,33 @@
    "order": 0
   },
   {
-   "id": "board-timeline",
-   "title": "2. Timeline of events",
+   "id": "board-background",
+   "title": "1. Opening and background",
    "party": "dao",
    "by": "DAO PropTech Consultants",
-   "kind": "Board meeting section",
+   "kind": "Agenda item 1",
    "date": "2026-11-26",
    "access": "board",
-   "summary": "From the lease in 2022 to the end of the medical college lease in 2058.",
+   "summary": "How we got here, from the lease in 2022 to the end of the medical college lease in 2058.",
    "topics": [
     "governance"
    ],
    "files": [
     {
-     "name": "PIHS Board Meeting 26 Nov 2026, 02 Timeline.pdf",
+     "name": "PIHS Board Meeting 26 Nov 2026, 01 Background.pdf",
      "label": "Section paper (PDF)",
      "ext": "pdf",
-     "size": "353.3 KB",
-     "url": "files/board-timeline/PIHS Board Meeting 26 Nov 2026, 02 Timeline.pdf",
+     "size": "351.8 KB",
+     "url": "files/board-background/PIHS Board Meeting 26 Nov 2026, 01 Background.pdf",
      "view": {
       "type": "pdf",
-      "url": "files/board-timeline/PIHS Board Meeting 26 Nov 2026, 02 Timeline.pdf",
+      "url": "files/board-background/PIHS Board Meeting 26 Nov 2026, 01 Background.pdf",
       "pages": 1
      }
     }
    ],
    "sections": [],
-   "thumb": "derived/board-timeline/thumb.webp",
+   "thumb": "derived/board-background/thumb.webp",
    "pages": 1,
    "sheets": 0,
    "collection": false,
@@ -1363,147 +1363,45 @@
    "order": 1
   },
   {
-   "id": "board-grievances",
-   "title": "3. Grievances",
+   "id": "board-review",
+   "title": "2. The year in review",
    "party": "dao",
    "by": "DAO PropTech Consultants",
-   "kind": "Board meeting section",
+   "kind": "Agenda item 2",
    "date": "2026-11-26",
    "access": "board",
-   "summary": "Raised by each side before the board.",
+   "summary": "The management team's report on the past year: what it inherited, what it did and where each workstream stands.",
    "topics": [
     "governance"
    ],
    "files": [
     {
-     "name": "PIHS Board Meeting 26 Nov 2026, 03 Grievances.pdf",
+     "name": "PIHS Board Meeting 26 Nov 2026, 02 Year in review.pdf",
      "label": "Section paper (PDF)",
      "ext": "pdf",
-     "size": "304.0 KB",
-     "url": "files/board-grievances/PIHS Board Meeting 26 Nov 2026, 03 Grievances.pdf",
+     "size": "498.8 KB",
+     "url": "files/board-review/PIHS Board Meeting 26 Nov 2026, 02 Year in review.pdf",
      "view": {
       "type": "pdf",
-      "url": "files/board-grievances/PIHS Board Meeting 26 Nov 2026, 03 Grievances.pdf",
-      "pages": 1
+      "url": "files/board-review/PIHS Board Meeting 26 Nov 2026, 02 Year in review.pdf",
+      "pages": 4
      }
     }
    ],
    "sections": [],
-   "thumb": "derived/board-grievances/thumb.webp",
-   "pages": 1,
+   "thumb": "derived/board-review/thumb.webp",
+   "pages": 4,
    "sheets": 0,
    "collection": false,
    "cat": "board",
    "order": 2
   },
   {
-   "id": "board-worked",
-   "title": "4. What worked",
-   "party": "dao",
-   "by": "DAO PropTech Consultants",
-   "kind": "Board meeting section",
-   "date": "2026-11-26",
-   "access": "board",
-   "summary": "Work delivered in the past year, with the management team's own account of each workstream.",
-   "topics": [
-    "governance"
-   ],
-   "files": [
-    {
-     "name": "PIHS Board Meeting 26 Nov 2026, 04 What worked.pdf",
-     "label": "Section paper (PDF)",
-     "ext": "pdf",
-     "size": "500.1 KB",
-     "url": "files/board-worked/PIHS Board Meeting 26 Nov 2026, 04 What worked.pdf",
-     "view": {
-      "type": "pdf",
-      "url": "files/board-worked/PIHS Board Meeting 26 Nov 2026, 04 What worked.pdf",
-      "pages": 4
-     }
-    }
-   ],
-   "sections": [],
-   "thumb": "derived/board-worked/thumb.webp",
-   "pages": 4,
-   "sheets": 0,
-   "collection": false,
-   "cat": "board",
-   "order": 3
-  },
-  {
-   "id": "board-notworked",
-   "title": "5. What did not work",
-   "party": "dao",
-   "by": "DAO PropTech Consultants",
-   "kind": "Board meeting section",
-   "date": "2026-11-26",
-   "access": "board",
-   "summary": "Results that fell short and the roadblocks behind them.",
-   "topics": [
-    "governance"
-   ],
-   "files": [
-    {
-     "name": "PIHS Board Meeting 26 Nov 2026, 05 What did not work.pdf",
-     "label": "Section paper (PDF)",
-     "ext": "pdf",
-     "size": "327.1 KB",
-     "url": "files/board-notworked/PIHS Board Meeting 26 Nov 2026, 05 What did not work.pdf",
-     "view": {
-      "type": "pdf",
-      "url": "files/board-notworked/PIHS Board Meeting 26 Nov 2026, 05 What did not work.pdf",
-      "pages": 1
-     }
-    }
-   ],
-   "sections": [],
-   "thumb": "derived/board-notworked/thumb.webp",
-   "pages": 1,
-   "sheets": 0,
-   "collection": false,
-   "cat": "board",
-   "order": 4
-  },
-  {
-   "id": "board-people",
-   "title": "6. People and payroll",
-   "party": "dao",
-   "by": "DAO PropTech Consultants",
-   "kind": "Board meeting section",
-   "date": "2026-11-26",
-   "access": "board",
-   "summary": "Who works where, what the payroll costs each month, and the posts still open.",
-   "topics": [
-    "governance"
-   ],
-   "files": [
-    {
-     "name": "PIHS Board Meeting 26 Nov 2026, 06 People and payroll.pdf",
-     "label": "Section paper (PDF)",
-     "ext": "pdf",
-     "size": "464.2 KB",
-     "url": "files/board-people/PIHS Board Meeting 26 Nov 2026, 06 People and payroll.pdf",
-     "view": {
-      "type": "pdf",
-      "url": "files/board-people/PIHS Board Meeting 26 Nov 2026, 06 People and payroll.pdf",
-      "pages": 3
-     }
-    }
-   ],
-   "sections": [],
-   "thumb": "derived/board-people/thumb.webp",
-   "pages": 3,
-   "sheets": 0,
-   "collection": false,
-   "cat": "board",
-   "order": 5
-  },
-  {
    "id": "board-accounts",
-   "title": "7. Financial accounts FY 2025-26",
+   "title": "3. Financial accounts FY 2025-26",
    "party": "dao",
    "by": "DAO PropTech Consultants",
-   "kind": "Board meeting section",
+   "kind": "Agenda item 3",
    "date": "2026-11-26",
    "access": "board",
    "summary": "The year to 30 June 2026, after the 22 adjustments approved on 11 November.",
@@ -1512,14 +1410,14 @@
    ],
    "files": [
     {
-     "name": "PIHS Board Meeting 26 Nov 2026, 07 Accounts FY 2025-26.pdf",
+     "name": "PIHS Board Meeting 26 Nov 2026, 03 Accounts FY 2025-26.pdf",
      "label": "Section paper (PDF)",
      "ext": "pdf",
-     "size": "360.6 KB",
-     "url": "files/board-accounts/PIHS Board Meeting 26 Nov 2026, 07 Accounts FY 2025-26.pdf",
+     "size": "356.6 KB",
+     "url": "files/board-accounts/PIHS Board Meeting 26 Nov 2026, 03 Accounts FY 2025-26.pdf",
      "view": {
       "type": "pdf",
-      "url": "files/board-accounts/PIHS Board Meeting 26 Nov 2026, 07 Accounts FY 2025-26.pdf",
+      "url": "files/board-accounts/PIHS Board Meeting 26 Nov 2026, 03 Accounts FY 2025-26.pdf",
       "pages": 1
      }
     }
@@ -1530,17 +1428,153 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
+   "order": 3
+  },
+  {
+   "id": "board-business",
+   "title": "4. Business review: what worked and what did not",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Agenda item 4",
+   "date": "2026-11-26",
+   "access": "board",
+   "summary": "A high-level view, area by area, drawn from the accounts, the budget and the year's reports.",
+   "topics": [
+    "governance"
+   ],
+   "files": [
+    {
+     "name": "PIHS Board Meeting 26 Nov 2026, 04 Business review.pdf",
+     "label": "Section paper (PDF)",
+     "ext": "pdf",
+     "size": "394.6 KB",
+     "url": "files/board-business/PIHS Board Meeting 26 Nov 2026, 04 Business review.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/board-business/PIHS Board Meeting 26 Nov 2026, 04 Business review.pdf",
+      "pages": 2
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/board-business/thumb.webp",
+   "pages": 2,
+   "sheets": 0,
+   "collection": false,
+   "cat": "board",
+   "order": 4
+  },
+  {
+   "id": "board-matters",
+   "title": "5. Matters raised by both sides",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Agenda item 5",
+   "date": "2026-11-26",
+   "access": "board",
+   "summary": "The grievances each side raised before the board, side by side.",
+   "topics": [
+    "governance"
+   ],
+   "files": [
+    {
+     "name": "PIHS Board Meeting 26 Nov 2026, 05 Matters raised.pdf",
+     "label": "Section paper (PDF)",
+     "ext": "pdf",
+     "size": "303.2 KB",
+     "url": "files/board-matters/PIHS Board Meeting 26 Nov 2026, 05 Matters raised.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/board-matters/PIHS Board Meeting 26 Nov 2026, 05 Matters raised.pdf",
+      "pages": 1
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/board-matters/thumb.webp",
+   "pages": 1,
+   "sheets": 0,
+   "collection": false,
+   "cat": "board",
+   "order": 5
+  },
+  {
+   "id": "board-people",
+   "title": "6. People and organisation",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Agenda item 6",
+   "date": "2026-11-26",
+   "access": "board",
+   "summary": "Who works where, what the payroll costs each month, and the posts still open.",
+   "topics": [
+    "governance"
+   ],
+   "files": [
+    {
+     "name": "PIHS Board Meeting 26 Nov 2026, 06 People.pdf",
+     "label": "Section paper (PDF)",
+     "ext": "pdf",
+     "size": "464.2 KB",
+     "url": "files/board-people/PIHS Board Meeting 26 Nov 2026, 06 People.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/board-people/PIHS Board Meeting 26 Nov 2026, 06 People.pdf",
+      "pages": 3
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/board-people/thumb.webp",
+   "pages": 3,
+   "sheets": 0,
+   "collection": false,
+   "cat": "board",
    "order": 6
   },
   {
-   "id": "board-budget",
-   "title": "8. Budget FY 2026-27",
+   "id": "board-rent",
+   "title": "7. Premises and rent",
    "party": "dao",
    "by": "DAO PropTech Consultants",
-   "kind": "Board meeting section",
+   "kind": "Agenda item 7",
    "date": "2026-11-26",
    "access": "board",
-   "summary": "The budget for this year, the first quarter against it, and the projection to FY 2028-29.",
+   "summary": "How the space is shared, what rent has been and what the leases set for the years ahead.",
+   "topics": [
+    "governance"
+   ],
+   "files": [
+    {
+     "name": "PIHS Board Meeting 26 Nov 2026, 07 Premises and rent.pdf",
+     "label": "Section paper (PDF)",
+     "ext": "pdf",
+     "size": "433.5 KB",
+     "url": "files/board-rent/PIHS Board Meeting 26 Nov 2026, 07 Premises and rent.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/board-rent/PIHS Board Meeting 26 Nov 2026, 07 Premises and rent.pdf",
+      "pages": 2
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/board-rent/thumb.webp",
+   "pages": 2,
+   "sheets": 0,
+   "collection": false,
+   "cat": "board",
+   "order": 7
+  },
+  {
+   "id": "board-budget",
+   "title": "8. Budget FY 2026-27 and the year ahead",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Agenda item 8",
+   "date": "2026-11-26",
+   "access": "board",
+   "summary": "This year's budget, the first quarter against it, and the projection to FY 2028-29.",
    "topics": [
     "governance"
    ],
@@ -1549,7 +1583,7 @@
      "name": "PIHS Board Meeting 26 Nov 2026, 08 Budget FY 2026-27.pdf",
      "label": "Section paper (PDF)",
      "ext": "pdf",
-     "size": "364.1 KB",
+     "size": "363.5 KB",
      "url": "files/board-budget/PIHS Board Meeting 26 Nov 2026, 08 Budget FY 2026-27.pdf",
      "view": {
       "type": "pdf",
@@ -1561,40 +1595,6 @@
    "sections": [],
    "thumb": "derived/board-budget/thumb.webp",
    "pages": 1,
-   "sheets": 0,
-   "collection": false,
-   "cat": "board",
-   "order": 7
-  },
-  {
-   "id": "board-rent",
-   "title": "9. Premises and rent",
-   "party": "dao",
-   "by": "DAO PropTech Consultants",
-   "kind": "Board meeting section",
-   "date": "2026-11-26",
-   "access": "board",
-   "summary": "How the space is shared, what rent has been and what the leases set for the years ahead.",
-   "topics": [
-    "governance"
-   ],
-   "files": [
-    {
-     "name": "PIHS Board Meeting 26 Nov 2026, 09 Premises and rent.pdf",
-     "label": "Section paper (PDF)",
-     "ext": "pdf",
-     "size": "435.8 KB",
-     "url": "files/board-rent/PIHS Board Meeting 26 Nov 2026, 09 Premises and rent.pdf",
-     "view": {
-      "type": "pdf",
-      "url": "files/board-rent/PIHS Board Meeting 26 Nov 2026, 09 Premises and rent.pdf",
-      "pages": 2
-     }
-    }
-   ],
-   "sections": [],
-   "thumb": "derived/board-rent/thumb.webp",
-   "pages": 2,
    "sheets": 0,
    "collection": false,
    "cat": "board",

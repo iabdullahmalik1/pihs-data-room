@@ -21,7 +21,7 @@ def handler(route):
 
 def jobs():
     board = json.loads((ROOT / 'data' / 'board.json').read_text())
-    out = [(f"board-{x['id']}", f"Board meeting, 26 Nov 2026. Section {i + 1}: {x['nav']}") for i, x in enumerate(board['sections'])]
+    out = [(f"board-{x['id']}", f"Board meeting, 26 Nov 2026. Agenda item {x['n']}: {x['nav']}" if x['n'] else 'Board meeting, 26 Nov 2026. Agenda') for x in board['sections']]
     out += [('notes-23nov', 'Meeting notes, 23 November 2026'), ('notes-24nov', 'Meeting notes, 24 November 2026')]
     return out
 
