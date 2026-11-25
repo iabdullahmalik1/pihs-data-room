@@ -191,7 +191,25 @@ M24 = {
     ],
 }
 
-MEETINGS = [M23, M24]
+# Written record: the management side's executive delivery brief to the Chairman, 21 October 2026.
+# Only points not already in the meeting registers are carried; no individual is named.
+M21 = {
+    "id": "exec-delivery-brief", "kind": "paper", "title": "Executive delivery and constraints, 21 October 2026",
+    "short": "Management paper, 21 Oct", "date": "2026-10-21", "venue": "", "format": "Written brief", "present": "", "purpose": "",
+    "matters": [], "proposals": [], "agreed": [], "confirm": [],
+    "grievances": [
+        {"by": "mt", "th": "gov", "doc": "exec-delivery-brief", "t": "The Board has approved none of the eight drafted policies, the SOP directory, the Code of Conduct, the organogram or the delegation of authority, so none of them can be enforced."},
+        {"by": "mt", "th": "fin", "doc": "exec-delivery-brief", "t": "Payments are made at the owners' direction without approval or documentation, and cash cheques and discretionary payments continue."},
+        {"by": "mt", "th": "gov", "doc": "exec-delivery-brief", "t": "Aid committee decisions are overridden by the owners, and concessions agreed outside the committee are not recorded."},
+        {"by": "mt", "th": "acad", "doc": "exec-delivery-brief", "t": "The examinations department works outside its manual: it collects exam fees directly, and the ghost-student and exam-cash audit has not been done."},
+        {"by": "mt", "th": "ppl", "doc": "exec-delivery-brief", "t": "Salary delays and legacy arrears drive staff away, and the institution's reputation makes good staff hard to hire and keep."},
+        {"by": "mt", "th": "ppl", "doc": "exec-delivery-brief", "t": "Finance and administration lack competent staff, and the administration manual is unsigned and not in use."},
+        {"by": "mt", "th": "adm", "doc": "exec-delivery-brief", "t": "The admissions department has not handed over the 2025-26 student files, and student master records are duplicated or incomplete."},
+        {"by": "mt", "th": "rent", "doc": "exec-delivery-brief", "t": "Utilities shared with other occupants of the building are not metered or allocated, and CCTV, electrical and solar repairs need capital."},
+    ],
+}
+
+MEETINGS = [M23, M24, M21]
 
 if __name__ == "__main__":
     out = pathlib.Path(__file__).resolve().parent.parent / "data" / "meetings.json"

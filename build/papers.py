@@ -134,7 +134,7 @@ notes24 = {
 grievances = {
     'id': 'grievances', 'n': 3, 'title': 'Grievance register', 'short': 'Grievances',
     'kind': 'Board paper', 'date': '2026-11-25',
-    'lede': 'Every grievance raised at the two meetings, grouped by subject and by the side that raised it. Each one points to the document that bears on it.',
+    'lede': 'Every grievance on record from the two meetings and the management side\'s written brief, grouped by subject and by the side that raised it. Each one points to the document that bears on it.',
     'sections': [
         {'h': 'By subject and side', 'blocks': [{'t': 'gmatrix'}]},
         {'h': 'The full register', 'blocks': [{'t': 'gregister'}]},
@@ -159,7 +159,11 @@ wellwrong = {
                  'A 220 kW solar plant brought electricity bills close to zero outside winter.',
                  'Institutional demand: 400 sponsored students, a 100-seat BSN contract about 80% agreed, and a partnership closed in the premium room.',
                  'Q1 FY 2026-27 fees collected of Rs 69.7M against a budget of Rs 62.2M.',
-                 'Timetables, LMS attendance and exam pre-registration controls were introduced.']},
+                 'Classes now run to an academic calendar and timetable, against fewer than 10% of classes held before, with LMS attendance, a 75% attendance rule for exams and a mock final in November 2026.',
+                 'Department heads are in post and work to written cross-department workflows; a Master SOP Directory, six policy suites and a Code of Conduct are drafted.',
+                 'A payroll register with attendance and leave deductions is in use, most faculty are paid through the bank, and punctuality has improved.',
+                 'The chart of accounts was rebuilt, FY 2025-26 bank accounts were reconciled, and fee receivables are well below last year.',
+                 'Staff communicate by official email, and GBSN, AHS and DPT academic activity runs on the LMS.']},
              'b': {'h': 'What went wrong', 'c': 'bad', 'items': [
                  'Admissions fell: Allied Health 18 of 100 seats, BSN 30 to 40 new students, Pharmacy 4 of 175.',
                  'Fee standardisation led to a strike, a road blockade and refunds; one BSN cohort alone cost about Rs 6.4 crore.',
@@ -172,7 +176,13 @@ wellwrong = {
                  'The organogram was not implemented; the management team has no mandate or contracts and says it was sidelined.',
                  'The share valuation was not shared, there are no KPIs, and no one owns last year\'s results.',
                  'The second medical college inspection had not been requested; faculty leave because of the road.',
-                 '400 sponsored students are fed and housed while no sponsor payment has arrived.']}},
+                 '400 sponsored students are fed and housed while no sponsor payment has arrived.',
+                 'Student attendance in classes is still 50% to 60%.',
+                 'None of the eight drafted policies, the SOP directory or the Code of Conduct has Board approval, so penalties cannot be enforced.',
+                 'Payments are made at the owners\' direction without approval, and aid committee decisions are overridden, leaving concessions unrecorded.',
+                 'The examinations department collects exam fees directly, and the ghost-student and exam-cash audit has not been done.',
+                 'Salaries for the last two months and legacy arrears are unpaid, which drives staff away.',
+                 'Student files and master records are incomplete, and there is no asset count showing what works on campus.']}},
         ]},
         {'h': 'Executive delivery and constraints', 'blocks': [Dv.block()]},
         {'h': 'Revenue across the year', 'blocks': [

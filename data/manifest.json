@@ -1,5 +1,5 @@
 {
- "built": "2026-11-25T19:08",
+ "built": "2026-11-25T19:14",
  "parties": {
   "pihs": {
    "name": "PIHS",
@@ -1077,7 +1077,7 @@
    "kind": "Board paper",
    "date": "2026-11-25",
    "access": "board",
-   "summary": "Every grievance raised at the two meetings, grouped by subject and by the side that raised it. Each one points to the document that bears on it.",
+   "summary": "Every grievance on record from the two meetings and the management side's written brief, grouped by subject and by the side that raised it. Each one points to the document that bears on it.",
    "topics": [
     "governance"
    ],
@@ -1086,18 +1086,18 @@
      "name": "PIHS Board Paper 3 Grievances.pdf",
      "label": "Board paper (PDF)",
      "ext": "pdf",
-     "size": "430.9 KB",
+     "size": "446.9 KB",
      "url": "files/grievances/PIHS Board Paper 3 Grievances.pdf",
      "view": {
       "type": "pdf",
       "url": "files/grievances/PIHS Board Paper 3 Grievances.pdf",
-      "pages": 4
+      "pages": 5
      }
     }
    ],
    "sections": [],
    "thumb": "derived/grievances/thumb.webp",
-   "pages": 4,
+   "pages": 5,
    "sheets": 0,
    "collection": false
   },
@@ -1118,18 +1118,18 @@
      "name": "PIHS Board Paper 4 Well and wrong.pdf",
      "label": "Board paper (PDF)",
      "ext": "pdf",
-     "size": "633.9 KB",
+     "size": "645.1 KB",
      "url": "files/wellwrong/PIHS Board Paper 4 Well and wrong.pdf",
      "view": {
       "type": "pdf",
       "url": "files/wellwrong/PIHS Board Paper 4 Well and wrong.pdf",
-      "pages": 8
+      "pages": 9
      }
     }
    ],
    "sections": [],
    "thumb": "derived/wellwrong/thumb.webp",
-   "pages": 8,
+   "pages": 9,
    "sheets": 0,
    "collection": false
   },

@@ -150,7 +150,7 @@ function live() {
 
 /* ------------------------------------------------------------------ hero index */
 function renderHero() {
-  const lead = { agenda: '6 + 6 items over two sittings', meetings: '23 Nov with the PIHS side; 24 Nov management side', grievances: `${S.meet.meetings.reduce((a, m) => a + m.grievances.length, 0)} grievances from three sides`, review: '10 things that worked, 12 that did not', organisation: '98 staff; 7 roles missing', finance: 'Rs 92.6M surplus, Rs 1.39M cash', forecasts: 'Three outcomes, two rent steps', keypoints: '10 findings with proposals', options: '7 options, 6 decision gates', documents: `${S.src.length} source documents and system links` };
+  const lead = { agenda: '6 + 6 items over two sittings', meetings: '23 Nov with the PIHS side; 24 Nov management side', grievances: `${S.meet.meetings.reduce((a, m) => a + m.grievances.length, 0)} grievances from three sides`, review: (w => `${w.a.items.length} things that worked, ${w.b.items.length} that did not`)(S.pById.wellwrong.sections[0].blocks[0]), organisation: '98 staff; 7 roles missing', finance: 'Rs 92.6M surplus, Rs 1.39M cash', forecasts: 'Three outcomes, two rent steps', keypoints: '10 findings with proposals', options: '7 options, 6 decision gates', documents: `${S.src.length} source documents and system links` };
   $('#hzindex').innerHTML = HZ.map((h, i) => `<a class="hzc" href="#${h.id}"><span class="hn">${i + 1}</span>${ic(h.icon)}<b>${esc(h.nav)}</b><span>${esc(lead[h.id] || '')}</span></a>`).join('');
 }
 
@@ -161,7 +161,7 @@ function renderHorizons() {
     const ps = h.papers.map(id => S.pById[id]);
     const p0 = ps[0];
     return `<section class="hz ${i % 2 ? 'alt' : ''}" id="${h.id}" aria-labelledby="${h.id}-h">
-      <div class="in wide"><header class="hzh"><span class="hzn">${i + 1}</span><p class="eb">${ic(h.icon)}${esc(h.nav)}</p><h2 class="h" id="${h.id}-h">${esc(h.h)}</h2><p class="lede">${esc(ps.length > 1 ? 'Two formal records. The meeting with the PIHS side on 23 November, and the management-side working session on 24 November, at which the PIHS side was not present.' : p0.lede)}</p>
+      <div class="in wide"><header class="hzh"><p class="hzk"><span class="hzn">${i + 1}</span><span class="hzl">${ic(h.icon)}${esc(h.nav)}</span></p><h2 class="h" id="${h.id}-h">${esc(h.h)}</h2><p class="lede">${esc(ps.length > 1 ? 'Two formal records. The meeting with the PIHS side on 23 November, and the management-side working session on 24 November, at which the PIHS side was not present.' : p0.lede)}</p>
       ${ps.length > 1 ? `<div class="seg" data-pick role="tablist" aria-label="Meeting">${ps.map((p, k) => `<button data-p="${p.id}" aria-pressed="${k === 0}">${esc(p.short)}</button>`).join('')}</div>` : ''}
       <div class="hza" data-acts></div></header><div class="hzb" data-body></div></div></section>`;
   }).join('');
@@ -222,7 +222,7 @@ function renderTimeline() {
   tl.onpointermove = e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 5) { moved = true; tl.classList.add('drag'); } tl.scrollLeft = sl - dx; };
   const end = () => { down = false; tl.classList.remove('drag'); }; tl.onpointerup = end; tl.onpointerleave = end;
   tl.onclick = e => { if (moved) { e.preventDefault(); moved = false; } };
-  requestAnimationFrame(() => { tl.scrollLeft = tl.scrollWidth; upd(); });
+  requestAnimationFrame(() => { tl.scrollLeft = 0; upd(); });
 }
 function renderChips() {
   const used = new Set(S.src.flatMap(d => d.topics));

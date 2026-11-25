@@ -164,7 +164,7 @@ const R = {
   },
   gregister(b, ctx) {
     return `<section class="blk greg" data-greg><div class="gfil"><div class="seg sm" data-f="by" role="group" aria-label="Side"><button data-v="" aria-pressed="true">All sides</button>${Object.entries(ctx.sides).map(([k, v]) => `<button data-v="${k}" aria-pressed="false"><i class="sd ${k}"></i>${esc(v)}</button>`).join('')}</div>
-      <div class="seg sm" data-f="m" role="group" aria-label="Meeting"><button data-v="" aria-pressed="true">Both meetings</button><button data-v="notes-23nov" aria-pressed="false">23 Nov</button><button data-v="notes-24nov" aria-pressed="false">24 Nov</button></div>
+      <div class="seg sm" data-f="m" role="group" aria-label="Source"><button data-v="" aria-pressed="true">All sources</button>${ctx.meetings.map(m => `<button data-v="${m.id}" aria-pressed="false">${esc(m.kind === 'paper' ? 'Brief, ' + dm(m.date) : dm(m.date))}</button>`).join('')}</div>
       <label class="gsel"><span>Subject</span><select data-f="th"><option value="">All subjects</option>${Object.entries(ctx.themes).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select></label></div>
       <div class="glist" data-glist>${gList(allGrievances(ctx), ctx)}</div></section>`;
   },
@@ -195,6 +195,8 @@ const R = {
   },
 };
 
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const dm = d => `${+d.slice(8, 10)} ${MON[+d.slice(5, 7) - 1]}`;
 function fmtMin(m) { return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; }
 let _ctx = null;
 function ctxTitle(id) { return (_ctx && (_ctx.paperTitle(id) || _ctx.docTitle(id))) || id; }
@@ -202,7 +204,7 @@ export function setCtx(c) { _ctx = c; }
 
 export function allGrievances(ctx) {
   const out = [];
-  ctx.meetings.forEach(m => m.grievances.forEach((g, i) => out.push({ ...g, m: m.id, ref: `${m.date.slice(8)} Nov G${String(i + 1).padStart(2, '0')}` })));
+  ctx.meetings.forEach(m => m.grievances.forEach((g, i) => out.push({ ...g, m: m.id, ref: `${dm(m.date)} G${String(i + 1).padStart(2, '0')}` })));
   return out;
 }
 export function gList(gs, ctx) {
