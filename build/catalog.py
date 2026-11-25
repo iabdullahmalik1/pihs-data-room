@@ -1,0 +1,372 @@
+"""The data room catalog. Edit this file to add or change a document, then run build/build.py.
+
+party   'pihs' = PIHS (the institute and its records)
+        'ft'   = Fawad and Talha (management side, N Capital)
+access  'board'      shown to everyone at the table
+        'restricted' personal or salary data; shown, marked restricted
+        'internal'   our side only; hidden in meeting mode
+date    the date the document speaks to (period end for statements, issue date otherwise)
+files   each file lives in files/<id>/<name>; xlsx open in the sheet viewer, pdf and docx in the
+        page viewer (docx is converted to PDF for viewing, the original stays downloadable)
+sections  page (1-based) or sheet name, a label, and topic keys
+"""
+
+TOPICS = [
+    ('revenue', 'Revenue and results', 'Income statements, revenue by month and semester, surplus'),
+    ('budget', 'Budget', 'Budgets, forecasts and variances'),
+    ('rent', 'Rent and premises', 'Rent charged and paid, arrears, premises use'),
+    ('owner', 'Owner accounts and loans', 'Drawings, director loan accounts, borrowings'),
+    ('cash', 'Cash and bank', 'Collections, payments, cash ledgers, bank flows'),
+    ('books', 'Books and journals', 'Journal entries, trial balance, adjustments'),
+    ('people', 'Payroll and people', 'Payroll, pending salaries, HR policy'),
+    ('students', 'Students, fees and refunds', 'Billing, receivables, refunds, scholarships, hostel'),
+    ('governance', 'Governance and proposals', 'Advisory proposals, board positions, meeting records'),
+    ('grievances', 'Grievances and positions', 'Issues raised by each side'),
+    ('corporate', 'Corporate and statutory', 'Incorporation, tax registration, affiliations, profile'),
+]
+
+PARTIES = {
+    'pihs': {'name': 'PIHS', 'long': 'Prime Institute of Health Sciences'},
+    'ft': {'name': 'Fawad & Talha', 'long': 'Management side and N Capital'},
+}
+
+FS_SECTIONS = lambda inc, pos: [
+    {'page': 1, 'label': 'Cover', 'topics': []},
+    {'page': 2, 'label': "Auditor's report", 'topics': ['corporate']},
+    {'page': pos, 'label': 'Statement of financial position', 'topics': ['owner']},
+    {'page': inc, 'label': 'Income statement', 'topics': ['revenue']},
+]
+
+DOCS = [
+    # ---------------------------------------------------------------- Fawad & Talha
+    {
+        'id': 'annual-accounts-fy26', 'party': 'ft', 'by': 'Finance Office (Fawad & Talha)',
+        'title': 'Annual accounts FY 2025-26',
+        'kind': 'Management accounts', 'date': '2026-11-11', 'period': 'Jul 2025 to Jun 2026', 'access': 'board',
+        'summary': 'Revenue Rs 263.8M, surplus Rs 92.6M and cash of Rs 1.39M at 30 June 2026, after the 22 adjusting entries approved on 11 Nov 2026.',
+        'topics': ['revenue', 'rent', 'owner', 'cash', 'students'],
+        'files': [
+            {'name': 'PIHS Annual Accounts FY2025-26.pdf', 'label': 'Report (PDF)'},
+            {'name': 'PIHS Annual Accounts FY2025-26.xlsx', 'label': 'Workbook'},
+            {'name': 'PIHS Annual Accounts FY2025-26.docx', 'label': 'Report (Word)'},
+        ],
+        'sections': [
+            {'page': 1, 'label': 'Summary', 'topics': ['revenue', 'governance']},
+            {'page': 2, 'label': 'Income statement', 'topics': ['revenue']},
+            {'page': 3, 'label': 'Surplus and prior-year items', 'topics': ['revenue']},
+            {'page': 4, 'label': 'Revenue by semester and month', 'topics': ['revenue', 'students']},
+            {'page': 5, 'label': 'Collections and expenses', 'topics': ['cash']},
+            {'page': 6, 'label': 'Monthly costs and payroll growth', 'topics': ['people', 'rent']},
+            {'page': 7, 'label': 'Balance sheet', 'topics': ['owner']},
+            {'page': 8, 'label': 'Liabilities: rent payable and creditors', 'topics': ['rent']},
+            {'page': 9, 'label': 'Cash flow statement', 'topics': ['cash']},
+            {'page': 10, 'label': 'Investing and financing flows', 'topics': ['cash', 'owner']},
+            {'page': 11, 'label': 'Use of funds', 'topics': ['owner', 'cash']},
+            {'page': 12, 'label': 'Monthly cash', 'topics': ['cash']},
+            {'page': 13, 'label': 'Drawings by director', 'topics': ['owner']},
+            {'page': 14, 'label': 'Loan account: Wajid Sb', 'topics': ['owner']},
+            {'page': 15, 'label': 'Loan accounts at 30 June 2026', 'topics': ['owner']},
+            {'page': 16, 'label': 'Receivables and student billing', 'topics': ['students']},
+            {'page': 17, 'label': 'Notes: borrowings, rent, prior-year items', 'topics': ['rent', 'owner']},
+            {'sheet': 'Monthly P&L', 'file': 1, 'label': 'Monthly P&L', 'topics': ['revenue']},
+            {'sheet': 'Adjusting Entries', 'file': 1, 'label': 'Board adjusting entries', 'topics': ['books', 'governance']},
+            {'sheet': 'Adjusted TB', 'file': 1, 'label': 'Adjusted trial balance', 'topics': ['books']},
+            {'sheet': 'Loans & Drawings', 'file': 1, 'label': 'Loans and drawings', 'topics': ['owner']},
+            {'sheet': 'Spring 2026 Billing', 'file': 1, 'label': 'Spring 2026 billing', 'topics': ['students']},
+            {'sheet': 'Receivables Ageing', 'file': 1, 'label': 'Receivables ageing', 'topics': ['students']},
+            {'sheet': 'Cash Ledger', 'file': 1, 'label': 'Cash ledger', 'topics': ['cash']},
+        ],
+    },
+    {
+        'id': 'wajid-statement-fy26', 'party': 'ft', 'by': 'Finance Office (Fawad & Talha)',
+        'title': 'Wajid Sb drawings and loan statement FY 2025-26',
+        'kind': 'Statement for verification', 'date': '2026-11-11', 'period': 'Jul 2025 to Jun 2026', 'access': 'restricted',
+        'summary': 'Line-by-line drawings (Rs 26.7M), the loan account (Rs 15.2M owed to him) and other entries naming him, sent for his verification.',
+        'topics': ['owner'],
+        'files': [{'name': 'PIHS Wajid Sb Drawings and Loan Statement FY2025-26.xlsx', 'label': 'Workbook'}],
+        'sections': [
+            {'sheet': 'Summary', 'label': 'Summary', 'topics': ['owner']},
+            {'sheet': 'Drawings', 'label': 'Drawings, line by line', 'topics': ['owner']},
+            {'sheet': 'Loan Account', 'label': 'Loan account', 'topics': ['owner']},
+            {'sheet': 'Other Entries', 'label': 'Other entries naming Wajid Sb', 'topics': ['owner']},
+        ],
+    },
+    {
+        'id': 'ncapital-performance-review', 'party': 'ft', 'by': 'N Capital',
+        'title': 'N Capital: institutional performance and opportunity review',
+        'kind': 'Advisory proposal, v0.1', 'date': '2026-11-19', 'period': '', 'access': 'board',
+        'summary': 'Executive review for PIHS: financial signals, operational maturity, risks, the future state and a proposed paid diagnostic engagement.',
+        'topics': ['governance'],
+        'files': [{'name': 'N Capital PIHS Institutional Performance Opportunity Review v0.1.pdf', 'label': 'Review (PDF)'}],
+        'sections': [
+            {'page': 2, 'label': 'Executive thesis', 'topics': ['governance']},
+            {'page': 3, 'label': 'Financial signals', 'topics': ['revenue']},
+            {'page': 4, 'label': 'Operational maturity', 'topics': ['governance']},
+            {'page': 5, 'label': 'Risk and opportunity', 'topics': ['governance']},
+            {'page': 6, 'label': 'The future state', 'topics': ['governance']},
+            {'page': 7, 'label': 'Proposed first engagement', 'topics': ['governance']},
+            {'page': 8, 'label': 'Decision requested', 'topics': ['governance']},
+        ],
+    },
+    {
+        'id': 'ncapital-advisory-strategy', 'party': 'ft', 'by': 'N Capital',
+        'title': 'N Capital: advisory strategy for PIHS',
+        'kind': 'Internal working paper, v0.1', 'date': '2026-11-19', 'period': '', 'access': 'internal',
+        'summary': 'Three approaches assessed, the engagement architecture and a 15-day diagnostic workplan. Marked not for circulation to Wajid Sb.',
+        'topics': ['governance'],
+        'files': [{'name': 'N Capital PIHS Advisory Strategy v0.1.pdf', 'label': 'Paper (PDF)'}],
+        'sections': [
+            {'page': 1, 'label': 'Institutional excellence', 'topics': ['governance']},
+            {'page': 2, 'label': 'Three approaches assessed', 'topics': ['governance']},
+            {'page': 3, 'label': 'Engagement architecture', 'topics': ['governance']},
+            {'page': 4, 'label': '15-day diagnostic workplan', 'topics': ['governance']},
+        ],
+    },
+    {
+        'id': 'je-tb-working-a3', 'party': 'ft', 'by': 'Finance Office (Fawad & Talha)',
+        'title': 'Journal entries and trial balance, classified working (A_3)',
+        'kind': 'Working file', 'date': '2026-10-28', 'period': 'Jul 2025 to Jun 2026', 'access': 'board',
+        'summary': 'The full FY26 journal (18,400 lines) with the classified trial balance, income statement and cash flows before the Board adjustments.',
+        'topics': ['books', 'revenue'],
+        'files': [{'name': 'PIHS Journal Entries TB Classified Working A_3.xlsx', 'label': 'Workbook'}],
+        'sections': [
+            {'sheet': 'TB', 'label': 'Trial balance', 'topics': ['books']},
+            {'sheet': 'Journal Entries', 'label': 'Journal entries', 'topics': ['books']},
+            {'sheet': 'Income Statement', 'label': 'Income statement (before adjustments)', 'topics': ['revenue']},
+            {'sheet': 'Cashflows', 'label': 'Cash flows', 'topics': ['cash']},
+        ],
+    },
+    {
+        'id': 'tb-dashboard-jul25-may26', 'party': 'ft', 'by': 'Finance Office (Fawad & Talha)',
+        'title': 'Trial balance dashboard, Jul 2025 to May 2026',
+        'kind': 'Working file', 'date': '2026-06-11', 'period': 'Jul 2025 to May 2026', 'access': 'board',
+        'summary': 'Eleven-month journal, trial balance, opening balances and review notes prepared ahead of the year-end close.',
+        'topics': ['books', 'revenue'],
+        'files': [{'name': 'PIHS Trial Balance Dashboard Jul25-May26.xlsx', 'label': 'Workbook'}],
+        'sections': [
+            {'sheet': 'Trial Balance', 'label': 'Trial balance', 'topics': ['books']},
+            {'sheet': 'Opening Balances', 'label': 'Opening balances', 'topics': ['books', 'owner']},
+            {'sheet': 'Dashboard', 'label': 'Dashboard', 'topics': ['revenue']},
+            {'sheet': 'Review Notes', 'label': 'Review notes', 'topics': ['books', 'governance']},
+        ],
+    },
+    {
+        'id': 'session-brief-24nov', 'party': 'ft', 'by': 'JD',
+        'title': 'Working session record, 24 Nov 2026',
+        'kind': 'Meeting record', 'date': '2026-11-24', 'period': '', 'access': 'internal',
+        'summary': 'Positions taken in the management-side session, findings from the accounts, scenarios, weighted priorities and the Thursday agenda.',
+        'topics': ['governance', 'grievances'],
+        'files': [{'name': 'PIHS Working Session 24Nov2026.pdf', 'label': 'Record (PDF)'}],
+        'sections': [
+            {'page': 1, 'label': 'Who said what', 'topics': ['grievances']},
+            {'page': 2, 'label': 'Findings, proposals and scenarios', 'topics': ['governance']},
+            {'page': 3, 'label': 'Priorities, agenda and data room', 'topics': ['governance', 'grievances']},
+        ],
+    },
+    {
+        'id': 'alternative-use-h15', 'party': 'ft', 'by': 'JD',
+        'title': 'Nayyer Complex H-15: alternative uses and market rent',
+        'kind': 'Premises analysis', 'date': '2026-06-23', 'period': '', 'access': 'internal',
+        'summary': 'Current yield of about Rs 16 per sq ft on 250,000 sq ft against market leases of Rs 100 to 250, with 15 alternative uses.',
+        'topics': ['rent'],
+        'files': [{'name': 'Nayyer Complex H-15 Alternative Uses.pdf', 'label': 'Analysis (PDF)'}],
+        'sections': [{'page': 1, 'label': 'Current yield against market', 'topics': ['rent']}],
+    },
+    # ---------------------------------------------------------------- PIHS
+    {
+        'id': 'fs-2026', 'party': 'pihs', 'by': 'Ijaz Ahmad & Co., Chartered Accountants',
+        'title': 'Financial statements, year ended 30 June 2026',
+        'kind': 'Audited statements', 'date': '2026-06-30', 'period': 'Jul 2025 to Jun 2026', 'access': 'board',
+        'summary': 'Revenue Rs 57.0M and net profit Rs 0.1M, with an auditor\'s report dated 7 Aug 2026. Scanned copy, text recognised for search.',
+        'topics': ['revenue', 'corporate'], 'ocr': True,
+        'files': [{'name': 'Financial Statements FY2026 PIHS.pdf', 'label': 'Statements (PDF)'}],
+        'sections': FS_SECTIONS(5, 4) + [{'page': 6, 'label': 'Statement of cash flows', 'topics': ['cash']}],
+    },
+    {
+        'id': 'fs-2025', 'party': 'pihs', 'by': 'Ijaz Ahmad & Co., Chartered Accountants',
+        'title': 'Financial statements, year ended 30 June 2025',
+        'kind': 'Audited statements', 'date': '2025-06-30', 'period': 'Jul 2024 to Jun 2025', 'access': 'board',
+        'summary': 'Revenue Rs 45.3M and net profit Rs 0.07M. Scanned copy, text recognised for search.',
+        'topics': ['revenue', 'corporate'], 'ocr': True,
+        'files': [{'name': 'Financial Statements FY2025 PIHS.pdf', 'label': 'Statements (PDF)'}],
+        'sections': FS_SECTIONS(5, 4),
+    },
+    {
+        'id': 'fs-2024', 'party': 'pihs', 'by': 'Abdul Basit & Co., Chartered Accountants',
+        'title': 'Financial statements, year ended 30 June 2024',
+        'kind': 'Audited statements', 'date': '2024-06-30', 'period': 'Jul 2023 to Jun 2024', 'access': 'board',
+        'summary': 'Revenue Rs 38.1M (Rs 38.0M in FY 2022-23) and net profit Rs 0.4M. Scanned copy, text recognised for search.',
+        'topics': ['revenue', 'corporate'], 'ocr': True,
+        'files': [{'name': 'Financial Statements FY2024 PIHS.pdf', 'label': 'Statements (PDF)'}],
+        'sections': FS_SECTIONS(5, 4) + [{'page': 6, 'label': 'Statement of changes in equity', 'topics': ['owner']}],
+    },
+    {
+        'id': 'payroll', 'party': 'pihs', 'by': 'PIHS Finance Office',
+        'title': 'Monthly payroll, Oct 2025 to Oct 2026',
+        'kind': 'Payroll registers, 13 months', 'date': '2026-10-31', 'period': 'Oct 2025 to Oct 2026', 'access': 'restricted',
+        'summary': 'Monthly salary registers with payment status, CEO-office salary sheets and IBAN lists. CNIC and account numbers are masked.',
+        'topics': ['people'],
+        'collection': 'payroll',
+        'files': [],  # filled from files/payroll/
+    },
+    {
+        'id': 'journals', 'party': 'pihs', 'by': 'PIHS Finance Office',
+        'title': 'Monthly journal entries, Oct 2025 to Jul 2026',
+        'kind': 'Journals, 9 months', 'date': '2026-07-31', 'period': 'Oct 2025 to Jul 2026', 'access': 'board',
+        'summary': 'Monthly journals with the chart of accounts, monthly report and bank sheets. June 2026 is not in the set.',
+        'topics': ['books', 'cash'],
+        'collection': 'journals',
+        'files': [],
+    },
+    {
+        'id': 'daily-cash', 'party': 'pihs', 'by': 'PIHS Finance Office',
+        'title': 'Daily cash and online payments',
+        'kind': 'Daily registers, 6 workbooks', 'date': '2026-10-31', 'period': 'Nov 2025 to Oct 2026', 'access': 'board',
+        'summary': 'Day-by-day cash and online payment registers, one sheet per working day.',
+        'topics': ['cash'],
+        'collection': 'daily-cash',
+        'files': [],
+    },
+    {
+        'id': 'refund-cases', 'party': 'pihs', 'by': 'PIHS Student Affairs',
+        'title': 'Student refund cases',
+        'kind': 'Case register', 'date': '2026-11-25', 'period': 'Apr 2025 to Nov 2026', 'access': 'restricted',
+        'summary': 'Every refund case with submission date, programme, batch, amounts and status. CNIC, phone and account numbers are masked.',
+        'topics': ['students'],
+        'files': [{'name': 'Refund Cases Final.xlsx', 'label': 'Register'}],
+        'sections': [{'sheet': 'Refund Cases', 'label': 'Refund cases', 'topics': ['students']}],
+    },
+    {
+        'id': 'pending-salaries', 'party': 'pihs', 'by': 'PIHS Finance Office',
+        'title': 'Pending salaries, Apr 2025 to Nov 2025',
+        'kind': 'Arrears schedule', 'date': '2026-11-10', 'period': 'Apr 2025 to Nov 2025', 'access': 'restricted',
+        'summary': 'Unpaid salary by employee and month for faculty and staff, April to November 2025.',
+        'topics': ['people'],
+        'files': [{'name': 'Active Pending Salaries Apr-25 to Nov-25.xlsx', 'label': 'Schedule'}],
+        'sections': [{'sheet': 'Pending Salaries', 'label': 'Pending salaries', 'topics': ['people']}],
+    },
+    {
+        'id': 'hostel-loan', 'party': 'pihs', 'by': 'PIHS Finance Office',
+        'title': 'Hostel loan ledger',
+        'kind': 'Ledger', 'date': '2026-05-08', 'period': 'Nov 2025 to May 2026', 'access': 'board',
+        'summary': 'Cash borrowed from and returned to the hostel account, with the uses of the reserve.',
+        'topics': ['cash', 'owner'],
+        'files': [{'name': 'PIHS Hostel Loan.xlsx', 'label': 'Ledger'}],
+        'sections': [{'sheet': 'PIHS HOSTEL LOAN', 'label': 'Hostel loan ledger', 'topics': ['cash']}],
+    },
+    {
+        'id': 'hr-policy-manual', 'party': 'pihs', 'by': 'PIHS Human Resources',
+        'title': 'HR policy manual, version 1.0',
+        'kind': 'Policy', 'date': '2026-07-01', 'period': '', 'access': 'board',
+        'summary': 'Recruitment, contracts, pay, leave, conduct and the delegation of HR powers.',
+        'topics': ['people', 'governance'],
+        'files': [{'name': 'PIHS HR Policy Manual.docx', 'label': 'Manual (Word)'}],
+        'sections': [],
+    },
+    {
+        'id': 'scholarship-policy', 'party': 'pihs', 'by': 'PIHS Administration',
+        'title': 'Scholarship and concession policy 2024-25',
+        'kind': 'Policy', 'date': '2024-07-29', 'period': '', 'access': 'board',
+        'summary': 'Merit, need and other concession categories with the conditions attached to each.',
+        'topics': ['students'],
+        'files': [{'name': 'PIHS Scholarship Policy 2024-25.docx', 'label': 'Policy (Word)'}],
+        'sections': [],
+    },
+    {
+        'id': 'hostel-reallocation', 'party': 'pihs', 'by': 'PIHS Administration',
+        'title': 'Notice: relocation to the new hostel',
+        'kind': 'Notice', 'date': '2025-07-23', 'period': '', 'access': 'board',
+        'summary': 'Hostel residents told to move to the new hostel inside the premises by 28 July 2025.',
+        'topics': ['students', 'rent'],
+        'files': [{'name': 'Reallocation of PIHS Hostel.docx', 'label': 'Notice (Word)'}],
+        'sections': [],
+    },
+    {
+        'id': 'company-profile', 'party': 'pihs', 'by': 'PIHS',
+        'title': 'Company profile',
+        'kind': 'Profile', 'date': '2026-08-09', 'period': '', 'access': 'board',
+        'summary': 'The institute, its structure, affiliations, campus, laboratories and support services, as filed with the PIMS tender.',
+        'topics': ['corporate'],
+        'files': [{'name': 'Company Profile PIHS.pdf', 'label': 'Profile (PDF)'}],
+        'sections': [
+            {'page': 2, 'label': 'About the institute', 'topics': ['corporate']},
+            {'page': 3, 'label': 'Organisational structure', 'topics': ['corporate', 'governance']},
+            {'page': 4, 'label': 'Affiliations', 'topics': ['corporate']},
+            {'page': 11, 'label': 'Campus', 'topics': ['rent']},
+        ],
+    },
+    {
+        'id': 'affiliations', 'party': 'pihs', 'by': 'PIHS',
+        'title': 'Affiliation credentials',
+        'kind': 'Certificates', 'date': '2026-08-09', 'period': '', 'access': 'board',
+        'summary': 'Affiliation and recognition letters for the institute\'s programmes. Scanned copy, text recognised for search.',
+        'topics': ['corporate'], 'ocr': True,
+        'files': [{'name': 'Affiliations Credentials PIHS.pdf', 'label': 'Credentials (PDF)'}],
+        'sections': [],
+    },
+    {
+        'id': 'fbr-registration', 'party': 'pihs', 'by': 'Federal Board of Revenue',
+        'title': 'FBR taxpayer registration certificate',
+        'kind': 'Certificate', 'date': '2019-06-25', 'period': '', 'access': 'board',
+        'summary': 'Income tax registration of Prime Institute of Health Sciences (Pvt.) Limited, registered 25 June 2019.',
+        'topics': ['corporate'], 'ocr': True,
+        'files': [{'name': 'Registration Certificate FBR PIHS.pdf', 'label': 'Certificate (PDF)'}],
+        'sections': [],
+    },
+    {
+        'id': 'secp-incorporation', 'party': 'pihs', 'by': 'SECP',
+        'title': 'SECP certificate of incorporation',
+        'kind': 'Certificate', 'date': '2016-12-22', 'period': '', 'access': 'board',
+        'summary': 'Incorporation of the company under the Companies Ordinance 1984, dated 22 December 2016.',
+        'topics': ['corporate'], 'ocr': True,
+        'files': [{'name': 'Incorporation Certificate SECP PIHS.pdf', 'label': 'Certificate (PDF)'}],
+        'sections': [],
+    },
+]
+
+# Revenue as reported, by financial year. Each figure links to the page it comes from.
+REVENUE = [
+    {'fy': 'FY 2022-23', 'value': 37997161, 'source': 'fs-2024', 'page': 5, 'basis': 'Audited (comparative)'},
+    {'fy': 'FY 2023-24', 'value': 38093603, 'source': 'fs-2024', 'page': 5, 'basis': 'Audited'},
+    {'fy': 'FY 2024-25', 'value': 45308683, 'source': 'fs-2025', 'page': 5, 'basis': 'Audited'},
+    {'fy': 'FY 2025-26', 'value': 57017860, 'source': 'fs-2026', 'page': 5, 'basis': 'Audited'},
+    {'fy': 'FY 2025-26', 'value': 263759000, 'source': 'annual-accounts-fy26', 'page': 2, 'basis': 'Management accounts'},
+]
+
+# one-time import of staged originals: destination (files/<id>/<name>) <- staged source
+IMPORT_ROOT = '/home/claude/dr_src'
+IMPORT = {
+    'annual-accounts-fy26/PIHS Annual Accounts FY2025-26.pdf': 'annual-accounts-fy26.pdf',
+    'annual-accounts-fy26/PIHS Annual Accounts FY2025-26.xlsx': 'annual-accounts-fy26.xlsx',
+    'annual-accounts-fy26/PIHS Annual Accounts FY2025-26.docx': 'annual-accounts-fy26.docx',
+    'wajid-statement-fy26/PIHS Wajid Sb Drawings and Loan Statement FY2025-26.xlsx': 'wajid-statement-fy26.xlsx',
+    'ncapital-performance-review/N Capital PIHS Institutional Performance Opportunity Review v0.1.pdf': 'ncapital-performance-review.pdf',
+    'ncapital-advisory-strategy/N Capital PIHS Advisory Strategy v0.1.pdf': 'ncapital-advisory-strategy.pdf',
+    'je-tb-working-a3/PIHS Journal Entries TB Classified Working A_3.xlsx': 'je-tb-working-a3.xlsx',
+    'tb-dashboard-jul25-may26/PIHS Trial Balance Dashboard Jul25-May26.xlsx': 'tb-dashboard-jul25-may26.xlsx',
+    'session-brief-24nov/PIHS Working Session 24Nov2026.pdf': 'session-brief-24nov.pdf',
+    'alternative-use-h15/Nayyer Complex H-15 Alternative Uses.pdf': 'alternative-use-h15.pdf',
+    'fs-2026/Financial Statements FY2026 PIHS.pdf': 'fs-2026.pdf',
+    'fs-2025/Financial Statements FY2025 PIHS.pdf': 'fs-2025.pdf',
+    'fs-2024/Financial Statements FY2024 PIHS.pdf': 'fs-2024.pdf',
+    'refund-cases/Refund Cases Final.xlsx': 'refund-cases.xlsx',
+    'pending-salaries/Active Pending Salaries Apr-25 to Nov-25.xlsx': 'pending-salaries-apr25-nov25.xlsx',
+    'hostel-loan/PIHS Hostel Loan.xlsx': 'hostel-loan.xlsx',
+    'hr-policy-manual/PIHS HR Policy Manual.docx': 'hr-policy-manual.docx',
+    'scholarship-policy/PIHS Scholarship Policy 2024-25.docx': 'scholarship-policy-2024-25.docx',
+    'hostel-reallocation/Reallocation of PIHS Hostel.docx': 'hostel-reallocation-2025.docx',
+    'company-profile/Company Profile PIHS.pdf': 'company-profile.pdf',
+    'affiliations/Affiliations Credentials PIHS.pdf': 'affiliations.pdf',
+    'fbr-registration/Registration Certificate FBR PIHS.pdf': 'fbr-registration.pdf',
+    'secp-incorporation/Incorporation Certificate SECP PIHS.pdf': 'secp-incorporation.pdf',
+}
+MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+for coll, folder, prefix in [('payroll', 'payroll', 'Payroll'), ('journals', 'je', 'Journal Entries'), ('daily-cash', 'cash', 'Daily Cash and Online Payments')]:
+    import os
+    for f in sorted(os.listdir(os.path.join(IMPORT_ROOT, folder))) if os.path.isdir(os.path.join(IMPORT_ROOT, folder)) else []:
+        stem = f[:-5]
+        if '-' in stem:
+            y, m = stem.split('-'); label = f'{MONTHS[int(m) - 1]} {y}'
+        else:
+            label = f'Nov to Dec {stem}'
+        IMPORT[f'{coll}/{stem} {prefix} {label}.xlsx'] = f'{folder}/{f}'
