@@ -1,13 +1,13 @@
 {
- "built": "2026-11-25T13:09",
+ "built": "2026-11-25T16:02",
  "parties": {
   "pihs": {
    "name": "PIHS",
    "long": "Prime Institute of Health Sciences"
   },
   "ft": {
-   "name": "Fawad & Talha",
-   "long": "Management side and N Capital"
+   "name": "Management side",
+   "long": "Management team, Finance Office and advisers"
   }
  },
  "topics": [
@@ -69,10 +69,287 @@
  ],
  "docs": [
   {
+   "id": "notes-23nov",
+   "title": "Meeting notes, 23 November 2026",
+   "party": "pihs",
+   "by": "DAO PropTech Consultants",
+   "kind": "Meeting notes",
+   "date": "2026-11-23",
+   "access": "board",
+   "summary": "Premises visit and discussion with the PIHS side: enrolment, why admissions fell, the medical college, rent, finance and governance, with the grievance register and actions agreed.",
+   "topics": [
+    "governance",
+    "grievances",
+    "rent",
+    "students"
+   ],
+   "files": [
+    {
+     "name": "PIHS Meeting Notes 23 Nov 2026.pdf",
+     "label": "Notes (PDF)",
+     "ext": "pdf",
+     "size": "408.3 KB",
+     "url": "files/notes-23nov/PIHS Meeting Notes 23 Nov 2026.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/notes-23nov/PIHS Meeting Notes 23 Nov 2026.pdf",
+      "pages": 4
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/notes-23nov/thumb.webp",
+   "pages": 4,
+   "sheets": 0,
+   "collection": false
+  },
+  {
+   "id": "notes-24nov",
+   "title": "Meeting notes, 24 November 2026",
+   "party": "ft",
+   "by": "DAO PropTech Consultants",
+   "kind": "Meeting notes",
+   "date": "2026-11-24",
+   "access": "board",
+   "summary": "Management working session: the FY 2025-26 accounts, rent, owner accounts, governance and authority, options presented, with the grievance register and actions agreed.",
+   "topics": [
+    "governance",
+    "grievances",
+    "rent",
+    "owner"
+   ],
+   "files": [
+    {
+     "name": "PIHS Meeting Notes 24 Nov 2026.pdf",
+     "label": "Notes (PDF)",
+     "ext": "pdf",
+     "size": "397.1 KB",
+     "url": "files/notes-24nov/PIHS Meeting Notes 24 Nov 2026.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/notes-24nov/PIHS Meeting Notes 24 Nov 2026.pdf",
+      "pages": 3
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/notes-24nov/thumb.webp",
+   "pages": 3,
+   "sheets": 0,
+   "collection": false
+  },
+  {
+   "id": "budget-fy27",
+   "title": "Budget FY 2026-27, projection to FY 2028-29 and Q1 variance",
+   "party": "ft",
+   "by": "Finance Office",
+   "kind": "Budget and variance",
+   "date": "2026-11-25",
+   "period": "Jul 2026 to Jun 2029",
+   "access": "board",
+   "summary": "Net revenue Rs 248.7M against operating costs of Rs 274.0M gives a deficit of Rs 25.3M, and Rs 69.5M of funding is needed after capex. Q1 cash results and a projection to FY 2028-29.",
+   "topics": [
+    "budget",
+    "revenue",
+    "rent",
+    "people"
+   ],
+   "files": [
+    {
+     "name": "PIHS Budget FY2026-27 Projection Q1 Variance (Final).xlsx",
+     "label": "Final workbook",
+     "ext": "xlsx",
+     "size": "223.6 KB",
+     "url": "files/budget-fy27/PIHS Budget FY2026-27 Projection Q1 Variance (Final).xlsx",
+     "view": {
+      "type": "sheet",
+      "sheets": [
+       {
+        "name": "Projection FY27-FY29",
+        "rows": 89,
+        "cols": 9,
+        "url": "derived/budget-fy27/f0/s17.json"
+       },
+       {
+        "name": "Assumptions",
+        "rows": 34,
+        "cols": 6,
+        "url": "derived/budget-fy27/f0/s18.json"
+       },
+       {
+        "name": "Cohort Model",
+        "rows": 48,
+        "cols": 21,
+        "url": "derived/budget-fy27/f0/s19.json"
+       },
+       {
+        "name": "Q1 Variance",
+        "rows": 46,
+        "cols": 10,
+        "url": "derived/budget-fy27/f0/s20.json"
+       },
+       {
+        "name": "Q1 Actuals",
+        "rows": 49,
+        "cols": 7,
+        "url": "derived/budget-fy27/f0/s21.json"
+       },
+       {
+        "name": "Sheet1",
+        "rows": 11,
+        "cols": 6,
+        "url": "derived/budget-fy27/f0/s23.json"
+       }
+      ]
+     }
+    },
+    {
+     "name": "PIHS Budget FY2026-27 Projection Q1 Variance (earlier version).xlsx",
+     "label": "Earlier version",
+     "ext": "xlsx",
+     "size": "222.8 KB",
+     "url": "files/budget-fy27/PIHS Budget FY2026-27 Projection Q1 Variance (earlier version).xlsx",
+     "view": {
+      "type": "sheet",
+      "sheets": [
+       {
+        "name": "Final budget with COA",
+        "rows": 212,
+        "cols": 16,
+        "url": "derived/budget-fy27/f1/s15.json"
+       },
+       {
+        "name": "Projection FY27-FY29",
+        "rows": 89,
+        "cols": 9,
+        "url": "derived/budget-fy27/f1/s17.json"
+       },
+       {
+        "name": "Assumptions",
+        "rows": 34,
+        "cols": 6,
+        "url": "derived/budget-fy27/f1/s18.json"
+       },
+       {
+        "name": "Cohort Model",
+        "rows": 48,
+        "cols": 21,
+        "url": "derived/budget-fy27/f1/s19.json"
+       },
+       {
+        "name": "Q1 Variance",
+        "rows": 42,
+        "cols": 10,
+        "url": "derived/budget-fy27/f1/s20.json"
+       },
+       {
+        "name": "Q1 Actuals",
+        "rows": 47,
+        "cols": 7,
+        "url": "derived/budget-fy27/f1/s21.json"
+       },
+       {
+        "name": "Q1 Map",
+        "rows": 86,
+        "cols": 6,
+        "url": "derived/budget-fy27/f1/s22.json"
+       }
+      ]
+     }
+    }
+   ],
+   "sections": [
+    {
+     "sheet": "Budget Review",
+     "label": "Budget review",
+     "topics": [
+      "budget"
+     ],
+     "file": 0
+    },
+    {
+     "sheet": "Projection FY27-FY29",
+     "label": "Projection FY27 to FY29",
+     "topics": [
+      "budget",
+      "revenue"
+     ],
+     "file": 0
+    },
+    {
+     "sheet": "Q1 Variance",
+     "label": "Q1 variance",
+     "topics": [
+      "budget",
+      "cash"
+     ],
+     "file": 0
+    },
+    {
+     "sheet": "Assumptions",
+     "label": "Assumptions",
+     "topics": [
+      "budget"
+     ],
+     "file": 0
+    },
+    {
+     "sheet": "Cohort Model",
+     "label": "Cohort model",
+     "topics": [
+      "students",
+      "revenue"
+     ],
+     "file": 0
+    }
+   ],
+   "thumb": "derived/budget-fy27/thumb.webp",
+   "pages": 0,
+   "sheets": 13,
+   "collection": false
+  },
+  {
+   "id": "funds-report-jul-oct26",
+   "title": "Funds report, July to October 2026",
+   "party": "ft",
+   "by": "Finance Office",
+   "kind": "Funds report",
+   "date": "2026-10-28",
+   "period": "1 Jul to 26 Oct 2026",
+   "access": "board",
+   "summary": "Rs 75.81M of fees reached PIHS and Rs 77.18M was paid out. Rent arrears grew by Rs 5.97M and Rs 18.69M went to the owner side.",
+   "topics": [
+    "cash",
+    "rent",
+    "owner",
+    "people"
+   ],
+   "files": [
+    {
+     "name": "PIHS Funds Report Jul to Oct 2026.docx",
+     "label": "Report",
+     "ext": "docx",
+     "size": "471.9 KB",
+     "url": "files/funds-report-jul-oct26/PIHS Funds Report Jul to Oct 2026.docx",
+     "view": {
+      "type": "pdf",
+      "url": "derived/funds-report-jul-oct26/PIHS Funds Report Jul to Oct 2026.pdf",
+      "pages": 22,
+      "converted": true
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/funds-report-jul-oct26/thumb.webp",
+   "pages": 22,
+   "sheets": 0,
+   "collection": false
+  },
+  {
    "id": "annual-accounts-fy26",
    "title": "Annual accounts FY 2025-26",
    "party": "ft",
-   "by": "Finance Office (Fawad & Talha)",
+   "by": "Finance Office",
    "kind": "Management accounts",
    "date": "2026-11-11",
    "period": "Jul 2025 to Jun 2026",
@@ -422,9 +699,9 @@
   },
   {
    "id": "wajid-statement-fy26",
-   "title": "Wajid Sb drawings and loan statement FY 2025-26",
+   "title": "Owner drawings and loan account statement FY 2025-26",
    "party": "ft",
-   "by": "Finance Office (Fawad & Talha)",
+   "by": "Finance Office",
    "kind": "Statement for verification",
    "date": "2026-11-11",
    "period": "Jul 2025 to Jun 2026",
@@ -600,367 +877,6 @@
    "collection": false
   },
   {
-   "id": "ncapital-advisory-strategy",
-   "title": "N Capital: advisory strategy for PIHS",
-   "party": "ft",
-   "by": "N Capital",
-   "kind": "Internal working paper, v0.1",
-   "date": "2026-11-19",
-   "access": "internal",
-   "summary": "Three approaches assessed, the engagement architecture and a 15-day diagnostic workplan. Marked not for circulation to Wajid Sb.",
-   "topics": [
-    "governance"
-   ],
-   "files": [
-    {
-     "name": "N Capital PIHS Advisory Strategy v0.1.pdf",
-     "label": "Paper (PDF)",
-     "ext": "pdf",
-     "size": "124.5 KB",
-     "url": "files/ncapital-advisory-strategy/N Capital PIHS Advisory Strategy v0.1.pdf",
-     "view": {
-      "type": "pdf",
-      "url": "files/ncapital-advisory-strategy/N Capital PIHS Advisory Strategy v0.1.pdf",
-      "pages": 4
-     }
-    }
-   ],
-   "sections": [
-    {
-     "page": 1,
-     "label": "Institutional excellence",
-     "topics": [
-      "governance"
-     ],
-     "file": 0
-    },
-    {
-     "page": 2,
-     "label": "Three approaches assessed",
-     "topics": [
-      "governance"
-     ],
-     "file": 0
-    },
-    {
-     "page": 3,
-     "label": "Engagement architecture",
-     "topics": [
-      "governance"
-     ],
-     "file": 0
-    },
-    {
-     "page": 4,
-     "label": "15-day diagnostic workplan",
-     "topics": [
-      "governance"
-     ],
-     "file": 0
-    }
-   ],
-   "thumb": "derived/ncapital-advisory-strategy/thumb.webp",
-   "pages": 4,
-   "sheets": 0,
-   "collection": false
-  },
-  {
-   "id": "je-tb-working-a3",
-   "title": "Journal entries and trial balance, classified working (A_3)",
-   "party": "ft",
-   "by": "Finance Office (Fawad & Talha)",
-   "kind": "Working file",
-   "date": "2026-10-28",
-   "period": "Jul 2025 to Jun 2026",
-   "access": "board",
-   "summary": "The full FY26 journal (18,400 lines) with the classified trial balance, income statement and cash flows before the Board adjustments.",
-   "topics": [
-    "books",
-    "revenue"
-   ],
-   "files": [
-    {
-     "name": "PIHS Journal Entries TB Classified Working A_3.xlsx",
-     "label": "Workbook",
-     "ext": "xlsx",
-     "size": "1.4 MB",
-     "url": "files/je-tb-working-a3/PIHS Journal Entries TB Classified Working A_3.xlsx",
-     "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "TB",
-        "rows": 201,
-        "cols": 43,
-        "url": "derived/je-tb-working-a3/f0/s0.json"
-       },
-       {
-        "name": "Journal Entries",
-        "rows": 18454,
-        "cols": 14,
-        "url": "derived/je-tb-working-a3/f0/s1.json"
-       },
-       {
-        "name": "Sheet3",
-        "rows": 4,
-        "cols": 2,
-        "url": "derived/je-tb-working-a3/f0/s2.json"
-       },
-       {
-        "name": "Income Statement",
-        "rows": 23,
-        "cols": 10,
-        "url": "derived/je-tb-working-a3/f0/s3.json"
-       },
-       {
-        "name": "Cashflows",
-        "rows": 26,
-        "cols": 3,
-        "url": "derived/je-tb-working-a3/f0/s4.json"
-       }
-      ]
-     }
-    }
-   ],
-   "sections": [
-    {
-     "sheet": "TB",
-     "label": "Trial balance",
-     "topics": [
-      "books"
-     ],
-     "file": 0
-    },
-    {
-     "sheet": "Journal Entries",
-     "label": "Journal entries",
-     "topics": [
-      "books"
-     ],
-     "file": 0
-    },
-    {
-     "sheet": "Income Statement",
-     "label": "Income statement (before adjustments)",
-     "topics": [
-      "revenue"
-     ],
-     "file": 0
-    },
-    {
-     "sheet": "Cashflows",
-     "label": "Cash flows",
-     "topics": [
-      "cash"
-     ],
-     "file": 0
-    }
-   ],
-   "thumb": "derived/je-tb-working-a3/thumb.webp",
-   "pages": 0,
-   "sheets": 5,
-   "collection": false
-  },
-  {
-   "id": "tb-dashboard-jul25-may26",
-   "title": "Trial balance dashboard, Jul 2025 to May 2026",
-   "party": "ft",
-   "by": "Finance Office (Fawad & Talha)",
-   "kind": "Working file",
-   "date": "2026-06-11",
-   "period": "Jul 2025 to May 2026",
-   "access": "board",
-   "summary": "Eleven-month journal, trial balance, opening balances and review notes prepared ahead of the year-end close.",
-   "topics": [
-    "books",
-    "revenue"
-   ],
-   "files": [
-    {
-     "name": "PIHS Trial Balance Dashboard Jul25-May26.xlsx",
-     "label": "Workbook",
-     "ext": "xlsx",
-     "size": "2.0 MB",
-     "url": "files/tb-dashboard-jul25-may26/PIHS Trial Balance Dashboard Jul25-May26.xlsx",
-     "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "Journal Entries",
-        "rows": 17201,
-        "cols": 16,
-        "url": "derived/tb-dashboard-jul25-may26/f0/s0.json"
-       },
-       {
-        "name": "Trial Balance",
-        "rows": 175,
-        "cols": 30,
-        "url": "derived/tb-dashboard-jul25-may26/f0/s1.json"
-       },
-       {
-        "name": "Opening Balances",
-        "rows": 43,
-        "cols": 7,
-        "url": "derived/tb-dashboard-jul25-may26/f0/s2.json"
-       },
-       {
-        "name": "Dashboard",
-        "rows": 41,
-        "cols": 21,
-        "url": "derived/tb-dashboard-jul25-may26/f0/s3.json"
-       },
-       {
-        "name": "Review Notes",
-        "rows": 17,
-        "cols": 3,
-        "url": "derived/tb-dashboard-jul25-may26/f0/s4.json"
-       }
-      ]
-     }
-    }
-   ],
-   "sections": [
-    {
-     "sheet": "Trial Balance",
-     "label": "Trial balance",
-     "topics": [
-      "books"
-     ],
-     "file": 0
-    },
-    {
-     "sheet": "Opening Balances",
-     "label": "Opening balances",
-     "topics": [
-      "books",
-      "owner"
-     ],
-     "file": 0
-    },
-    {
-     "sheet": "Dashboard",
-     "label": "Dashboard",
-     "topics": [
-      "revenue"
-     ],
-     "file": 0
-    },
-    {
-     "sheet": "Review Notes",
-     "label": "Review notes",
-     "topics": [
-      "books",
-      "governance"
-     ],
-     "file": 0
-    }
-   ],
-   "thumb": "derived/tb-dashboard-jul25-may26/thumb.webp",
-   "pages": 0,
-   "sheets": 5,
-   "collection": false
-  },
-  {
-   "id": "session-brief-24nov",
-   "title": "Working session record, 24 Nov 2026",
-   "party": "ft",
-   "by": "JD",
-   "kind": "Meeting record",
-   "date": "2026-11-24",
-   "access": "internal",
-   "summary": "Positions taken in the management-side session, findings from the accounts, scenarios, weighted priorities and the Thursday agenda.",
-   "topics": [
-    "governance",
-    "grievances"
-   ],
-   "files": [
-    {
-     "name": "PIHS Working Session 24Nov2026.pdf",
-     "label": "Record (PDF)",
-     "ext": "pdf",
-     "size": "334.5 KB",
-     "url": "files/session-brief-24nov/PIHS Working Session 24Nov2026.pdf",
-     "view": {
-      "type": "pdf",
-      "url": "files/session-brief-24nov/PIHS Working Session 24Nov2026.pdf",
-      "pages": 3
-     }
-    }
-   ],
-   "sections": [
-    {
-     "page": 1,
-     "label": "Who said what",
-     "topics": [
-      "grievances"
-     ],
-     "file": 0
-    },
-    {
-     "page": 2,
-     "label": "Findings, proposals and scenarios",
-     "topics": [
-      "governance"
-     ],
-     "file": 0
-    },
-    {
-     "page": 3,
-     "label": "Priorities, agenda and data room",
-     "topics": [
-      "governance",
-      "grievances"
-     ],
-     "file": 0
-    }
-   ],
-   "thumb": "derived/session-brief-24nov/thumb.webp",
-   "pages": 3,
-   "sheets": 0,
-   "collection": false
-  },
-  {
-   "id": "alternative-use-h15",
-   "title": "Nayyer Complex H-15: alternative uses and market rent",
-   "party": "ft",
-   "by": "JD",
-   "kind": "Premises analysis",
-   "date": "2026-06-23",
-   "access": "internal",
-   "summary": "Current yield of about Rs 16 per sq ft on 250,000 sq ft against market leases of Rs 100 to 250, with 15 alternative uses.",
-   "topics": [
-    "rent"
-   ],
-   "files": [
-    {
-     "name": "Nayyer Complex H-15 Alternative Uses.pdf",
-     "label": "Analysis (PDF)",
-     "ext": "pdf",
-     "size": "114.6 KB",
-     "url": "files/alternative-use-h15/Nayyer Complex H-15 Alternative Uses.pdf",
-     "view": {
-      "type": "pdf",
-      "url": "files/alternative-use-h15/Nayyer Complex H-15 Alternative Uses.pdf",
-      "pages": 4
-     }
-    }
-   ],
-   "sections": [
-    {
-     "page": 1,
-     "label": "Current yield against market",
-     "topics": [
-      "rent"
-     ],
-     "file": 0
-    }
-   ],
-   "thumb": "derived/alternative-use-h15/thumb.webp",
-   "pages": 4,
-   "sheets": 0,
-   "collection": false
-  },
-  {
    "id": "fs-2026",
    "title": "Financial statements, year ended 30 June 2026",
    "party": "pihs",
@@ -1101,1986 +1017,6 @@
    "collection": false
   },
   {
-   "id": "fs-2024",
-   "title": "Financial statements, year ended 30 June 2024",
-   "party": "pihs",
-   "by": "Abdul Basit & Co., Chartered Accountants",
-   "kind": "Audited statements",
-   "date": "2024-06-30",
-   "period": "Jul 2023 to Jun 2024",
-   "access": "board",
-   "summary": "Revenue Rs 38.1M (Rs 38.0M in FY 2022-23) and net profit Rs 0.4M. Scanned copy, text recognised for search.",
-   "topics": [
-    "revenue",
-    "corporate"
-   ],
-   "files": [
-    {
-     "name": "Financial Statements FY2024 PIHS.pdf",
-     "label": "Statements (PDF)",
-     "ext": "pdf",
-     "size": "1.2 MB",
-     "url": "files/fs-2024/Financial Statements FY2024 PIHS.pdf",
-     "view": {
-      "type": "pdf",
-      "url": "derived/fs-2024/searchable.pdf",
-      "pages": 15,
-      "ocr": true
-     }
-    }
-   ],
-   "sections": [
-    {
-     "page": 1,
-     "label": "Cover",
-     "topics": [],
-     "file": 0
-    },
-    {
-     "page": 2,
-     "label": "Auditor's report",
-     "topics": [
-      "corporate"
-     ],
-     "file": 0
-    },
-    {
-     "page": 4,
-     "label": "Statement of financial position",
-     "topics": [
-      "owner"
-     ],
-     "file": 0
-    },
-    {
-     "page": 5,
-     "label": "Income statement",
-     "topics": [
-      "revenue"
-     ],
-     "file": 0
-    },
-    {
-     "page": 6,
-     "label": "Statement of changes in equity",
-     "topics": [
-      "owner"
-     ],
-     "file": 0
-    }
-   ],
-   "thumb": "derived/fs-2024/thumb.webp",
-   "pages": 15,
-   "sheets": 0,
-   "collection": false
-  },
-  {
-   "id": "payroll",
-   "title": "Monthly payroll, Oct 2025 to Oct 2026",
-   "party": "pihs",
-   "by": "PIHS Finance Office",
-   "kind": "Payroll registers, 13 months",
-   "date": "2026-10-31",
-   "period": "Oct 2025 to Oct 2026",
-   "access": "restricted",
-   "summary": "Monthly salary registers with payment status, CEO-office salary sheets and IBAN lists. CNIC and account numbers are masked.",
-   "topics": [
-    "people"
-   ],
-   "files": [
-    {
-     "name": "2025-10 Payroll Oct 2025.xlsx",
-     "label": "Oct 2025",
-     "ext": "xlsx",
-     "size": "139.3 KB",
-     "url": "files/payroll/2025-10 Payroll Oct 2025.xlsx",
-     "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "Oct-2025",
-        "rows": 125,
-        "cols": 44,
-        "url": "derived/payroll/f0/s0.json"
-       },
-       {
-        "name": "Oct-Status",
-        "rows": 91,
-        "cols": 8,
-        "url": "derived/payroll/f0/s1.json"
-       }
-      ]
-     }
-    },
-    {
-     "name": "2025-11 Payroll Nov 2025.xlsx",
-     "label": "Nov 2025",
-     "ext": "xlsx",
-     "size": "184.1 KB",
-     "url": "files/payroll/2025-11 Payroll Nov 2025.xlsx",
-     "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "Nov-2025",
-        "rows": 130,
-        "cols": 36,
-        "url": "derived/payroll/f1/s0.json"
-       },
-       {
-        "name": "Nov-Status",
-        "rows": 14,
-        "cols": 8,
-        "url": "derived/payroll/f1/s1.json"
-       }
-      ]
-     }
-    },
-    {
-     "name": "2025-12 Payroll Dec 2025.xlsx",
-     "label": "Dec 2025",
-     "ext": "xlsx",
-     "size": "199.9 KB",
-     "url": "files/payroll/2025-12 Payroll Dec 2025.xlsx",
-     "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "Dec-2025",
-        "rows": 135,
-        "cols": 37,
-        "url": "derived/payroll/f2/s0.json"
-       },
-       {
-        "name": "Dec-Status",
-        "rows": 108,
-        "cols": 6,
-        "url": "derived/payroll/f2/s1.json"
-       }
-      ]
-     }
-    },
-    {
-     "name": "2026-01 Payroll Jan 2026.xlsx",
-     "label": "Jan 2026",
-     "ext": "xlsx",
-     "size": "193.8 KB",
-     "url": "files/payroll/2026-01 Payroll Jan 2026.xlsx",
-     "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "Jan-2026",
-        "rows": 123,
-        "cols": 37,
-        "url": "derived/payroll/f3/s0.json"
-       },
-       {
-        "name": "Jan-Status",
-        "rows": 134,
-        "cols": 6,
-        "url": "derived/payroll/f3/s1.json"
-       }
-      ]
-     }
-    },
-    {
-     "name": "2026-02 Payroll Feb 2026.xlsx",
-     "label": "Feb 2026",
-     "ext": "xlsx",
-     "size": "195.1 KB",
-     "url": "files/payroll/2026-02 Payroll Feb 2026.xlsx",
-     "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "Feb-2026",
-        "rows": 133,
-        "cols": 36,
-        "url": "derived/payroll/f4/s0.json"
-       },
-       {
-        "name": "Salary",
-        "rows": 13,
-        "cols": 15,
-        "url": "derived/payroll/f4/s1.json"
-       },
-       {
-        "name": "Feb-Status",
-        "rows": 187,
-        "cols": 7,
-        "url": "derived/payroll/f4/s2.json"
-       }
-      ]
-     }
-    },
-    {
-     "name": "2026-03 Payroll Mar 2026.xlsx",
-     "label": "Mar 2026",
-     "ext": "xlsx",
-     "size": "209.5 KB",
-     "url": "files/payroll/2026-03 Payroll Mar 2026.xlsx",
-     "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "Mar-2026",
-        "rows": 133,
-        "cols": 36,
-        "url": "derived/payroll/f5/s0.json"
-       },
-       {
-        "name": "Mar-Status",
-        "rows": 95,
-        "cols": 15,
-        "url": "derived/payroll/f5/s3.json"
-       }
-      ]
-     }
-    },
-    {
-     "name": "2026-04 Payroll Apr 2026.xlsx",
-     "label": "Apr 2026",
-     "ext": "xlsx",
-     "size": "386.1 KB",
-     "url": "files/payroll/2026-04 Payroll Apr 2026.xlsx",
-     "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "April-2026",
-        "rows": 133,
-        "cols": 38,
-        "url": "derived/payroll/f6/s0.json"
-       },
-       {
-        "name": "April-Status",
-        "rows": 225,
-        "cols": 8,
-        "url": "derived/payroll/f6/s4.json"
-       }
-      ]
-     }
-    },
-    {
-     "name": "2026-05 Payroll May 2026.xlsx",
-     "label": "May 2026",
-     "ext": "xlsx",
-     "size": "382.0 KB",
-     "url": "files/payroll/2026-05 Payroll May 2026.xlsx",
-     "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "May-2026",
-        "rows": 134,
-        "cols": 39,
-        "url": "derived/payroll/f7/s0.json"
-       },
-       {
-        "name": "Fawad Salary",
-        "rows": 14,
-        "cols": 22,
-        "url": "derived/payroll/f7/s2.json"
-       },
-       {
-        "name": "Talha Salary",
-        "rows": 33,
-        "cols": 9,
-        "url": "derived/payroll/f7/s3.json"
-       },
-       {
-        "name": "May-Status",
-        "rows": 2,
-        "cols": 7,
-        "url": "derived/payroll/f7/s4.json"
-       },
-       {
-        "name": "Sheet1",
-        "rows": 96,
-        "cols": 36,
-        "url": "derived/payroll/f7/s5.json"
-       }
-      ]
-     }
-    },
-    {
-     "name": "2026-06 Payroll Jun 2026.xlsx",
-     "label": "Jun 2026",
-     "ext": "xlsx",
-     "size": "396.0 KB",
-     "url": "files/payroll/2026-06 Payroll Jun 2026.xlsx",
-     "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "June-2026",
-        "rows": 137,
-        "cols": 39,
-        "url": "derived/payroll/f8/s0.json"
-       },
-       {
-        "name": "Rao Sarwar Khan",
-        "rows": 24,
-        "cols": 12,
-        "url": "derived/payroll/f8/s1.json"
-       },
-       {
-        "name": "Fawad Salary",
-        "rows": 14,
-        "cols": 22,
-        "url": "derived/payroll/f8/s3.json"
-       },
-       {
-        "name": "Talha Salary",
-        "rows": 38,
-        "cols": 9,
-        "url": "derived/payroll/f8/s4.json"
-       },
-       {
-        "name": "May-Status",
-        "rows": 2,
-        "cols": 7,
-        "url": "derived/payroll/f8/s5.json"
-       }
-      ]
-     }
-    },
-    {
-     "name": "2026-07 Payroll Jul 2026.xlsx",
-     "label": "Jul 2026",
-     "ext": "xlsx",
-     "size": "407.9 KB",
-     "url": "files/payroll/2026-07 Payroll Jul 2026.xlsx",
-     "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "July-2026",
-        "rows": 141,
-        "cols": 39,
-        "url": "derived/payroll/f9/s0.json"
-       },
-       {
-        "name": "Paid-Status",
-        "rows": 70,
-        "cols": 8,
-        "url": "derived/payroll/f9/s2.json"
-       },
-       {
-        "name": "Fawad Salary",
-        "rows": 37,
-        "cols": 17,
-        "url": "derived/payroll/f9/s3.json"
-       },
-       {
-        "name": "Talha Salary",
-        "rows": 38,
-        "cols": 9,
-        "url": "derived/payroll/f9/s4.json"
-       }
-      ]
-     }
-    },
-    {
-     "name": "2026-08 Payroll Aug 2026.xlsx",
-     "label": "Aug 2026",
-     "ext": "xlsx",
-     "size": "415.5 KB",
-     "url": "files/payroll/2026-08 Payroll Aug 2026.xlsx",
-     "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "August-2026",
-        "rows": 138,
-        "cols": 42,
-        "url": "derived/payroll/f10/s0.json"
-       },
-       {
-        "name": "Paid-Status",
-        "rows": 70,
-        "cols": 8,
-        "url": "derived/payroll/f10/s2.json"
-       },
-       {
-        "name": "Fawad Salary",
-        "rows": 93,
-        "cols": 16,
-        "url": "derived/payroll/f10/s3.json"
-       },
-       {
-        "name": "Talha Salary",
-        "rows": 51,
-        "cols": 11,
-        "url": "derived/payroll/f10/s4.json"
-       },
-       {
-        "name": "Fawad Anjum",
-        "rows": 17,
-        "cols": 5,
-        "url": "derived/payroll/f10/s5.json"
-       }
-      ]
-     }
-    },
-    {
-     "name": "2026-09 Payroll Sep 2026.xlsx",
-     "label": "Sep 2026",
-     "ext": "xlsx",
-     "size": "441.6 KB",
-     "url": "files/payroll/2026-09 Payroll Sep 2026.xlsx",
-     "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "Sep-2026",
-        "rows": 154,
-        "cols": 44,
-        "url": "derived/payroll/f11/s0.json"
-       },
-       {
-        "name": "IBAN List",
-        "rows": 78,
-        "cols": 9,
-        "url": "derived/payroll/f11/s1.json"
-       },
-       {
-        "name": "Paid-Status",
-        "rows": 101,
-        "cols": 43,
-        "url": "derived/payroll/f11/s3.json"
-       },
-       {
-        "name": "Fawad Salary",
-        "rows": 92,
-        "cols": 16,
-        "url": "derived/payroll/f11/s4.json"
-       },
-       {
-        "name": "Talha Salary",
-        "rows": 51,
-        "cols": 11,
-        "url": "derived/payroll/f11/s5.json"
-       },
-       {
-        "name": "Fawad Anjum",
-        "rows": 30,
-        "cols": 5,
-        "url": "derived/payroll/f11/s6.json"
-       }
-      ]
-     }
-    },
-    {
-     "name": "2026-10 Payroll Oct 2026.xlsx",
-     "label": "Oct 2026",
-     "ext": "xlsx",
-     "size": "404.3 KB",
-     "url": "files/payroll/2026-10 Payroll Oct 2026.xlsx",
-     "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "Oct-2026",
-        "rows": 135,
-        "cols": 40,
-        "url": "derived/payroll/f12/s0.json"
-       },
-       {
-        "name": "IBAN List",
-        "rows": 78,
-        "cols": 9,
-        "url": "derived/payroll/f12/s1.json"
-       },
-       {
-        "name": "Paid-Status",
-        "rows": 13,
-        "cols": 9,
-        "url": "derived/payroll/f12/s3.json"
-       },
-       {
-        "name": "Fawad Salary",
-        "rows": 93,
-        "cols": 16,
-        "url": "derived/payroll/f12/s4.json"
-       },
-       {
-        "name": "Fawad Anjum",
-        "rows": 23,
-        "cols": 5,
-        "url": "derived/payroll/f12/s5.json"
-       },
-       {
-        "name": "Talha Salary",
-        "rows": 51,
-        "cols": 11,
-        "url": "derived/payroll/f12/s6.json"
-       }
-      ]
-     }
-    }
-   ],
-   "sections": [],
-   "thumb": "derived/payroll/thumb.webp",
-   "pages": 0,
-   "sheets": 46,
-   "collection": true
-  },
-  {
-   "id": "journals",
-   "title": "Monthly journal entries, Oct 2025 to Jul 2026",
-   "party": "pihs",
-   "by": "PIHS Finance Office",
-   "kind": "Journals, 9 months",
-   "date": "2026-07-31",
-   "period": "Oct 2025 to Jul 2026",
-   "access": "board",
-   "summary": "Monthly journals with the chart of accounts, monthly report and bank sheets. June 2026 is not in the set.",
-   "topics": [
-    "books",
-    "cash"
-   ],
-   "files": [
-    {
-     "name": "2025-10 Journal Entries Oct 2025.xlsx",
-     "label": "Oct 2025",
-     "ext": "xlsx",
-     "size": "120.2 KB",
-     "url": "files/journals/2025-10 Journal Entries Oct 2025.xlsx",
-     "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "COA",
-        "rows": 151,
-        "cols": 4,
-        "url": "derived/journals/f0/s0.json"
-       },
-       {
-        "name": "Journal Entries (Oct-2025)",
-        "rows": 1360,
-        "cols": 13,
-        "url": "derived/journals/f0/s1.json"
-       },
-       {
-        "name": "Report (Oct-2025)",
-        "rows": 52,
-        "cols": 12,
-        "url": "derived/journals/f0/s2.json"
-       },
-       {
-        "name": "Rafiq Data",
-        "rows": 14,
-        "cols": 4,
-        "url": "derived/journals/f0/s3.json"
-       }
-      ]
-     }
-    },
-    {
-     "name": "2025-11 Journal Entries Nov 2025.xlsx",
-     "label": "Nov 2025",
-     "ext": "xlsx",
-     "size": "147.5 KB",
-     "url": "files/journals/2025-11 Journal Entries Nov 2025.xlsx",
-     "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "COA",
-        "rows": 151,
-        "cols": 4,
-        "url": "derived/journals/f1/s0.json"
-       },
-       {
-        "name": "Journal Entries (Nov-2025)",
-        "rows": 1425,
-        "cols": 13,
-        "url": "derived/journals/f1/s1.json"
-       },
-       {
-        "name": "Bank",
-        "rows": 18,
-        "cols": 9,
-        "url": "derived/journals/f1/s2.json"
-       },
-       {
-        "name": "Report (Nov-2025)",
-        "rows": 49,
-        "cols": 12,
-        "url": "derived/journals/f1/s3.json"
-       },
-       {
-        "name": "Rafiq Data",
-        "rows": 10,
-        "cols": 4,
-        "url": "derived/journals/f1/s4.json"
-       }
-      ]
-     }
-    },
-    {
-     "name": "2025-12 Journal Entries Dec 2025.xlsx",
-     "label": "Dec 2025",
-     "ext": "xlsx",
-     "size": "160.5 KB",
-     "url": "files/journals/2025-12 Journal Entries Dec 2025.xlsx",
-     "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "COA",
-        "rows": 151,
-        "cols": 4,
-        "url": "derived/journals/f2/s0.json"
-       },
-       {
-        "name": "Journal Entries (Dec-2025)",
-        "rows": 1659,
-        "cols": 13,
-        "url": "derived/journals/f2/s1.json"
-       },
-       {
-        "name": "Report (Dec-2025)",
-        "rows": 45,
-        "cols": 12,
-        "url": "derived/journals/f2/s2.json"
-       },
-       {
-        "name": "Bank",
-        "rows": 15,
-        "cols": 9,
-        "url": "derived/journals/f2/s3.json"
-       },
-       {
-        "name": "Rafiq Data",
-        "rows": 21,
-        "cols": 4,
-        "url": "derived/journals/f2/s4.json"
-       }
-      ]
-     }
-    },
-    {
-     "name": "2026-01 Journal Entries Jan 2026.xlsx",
-     "label": "Jan 2026",
-     "ext": "xlsx",
-     "size": "151.5 KB",
-     "url": "files/journals/2026-01 Journal Entries Jan 2026.xlsx",
-     "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "COA",
-        "rows": 199,
-        "cols": 4,
-        "url": "derived/journals/f3/s0.json"
-       },
-       {
-        "name": "Journal Entries (Jan-2026)",
-        "rows": 1365,
-        "cols": 13,
-        "url": "derived/journals/f3/s1.json"
-       },
-       {
-        "name": "Report (Jan-2026)",
-        "rows": 67,
-        "cols": 12,
-        "url": "derived/journals/f3/s2.json"
-       },
-       {
-        "name": "Bank",
-        "rows": 5,
-        "cols": 9,
-        "url": "derived/journals/f3/s3.json"
-       }
-      ]
-     }
-    },
-    {
-     "name": "2026-02 Journal Entries Feb 2026.xlsx",
-     "label": "Feb 2026",
-     "ext": "xlsx",
-     "size": "162.0 KB",
-     "url": "files/journals/2026-02 Journal Entries Feb 2026.xlsx",
-     "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "COA",
-        "rows": 199,
-        "cols": 4,
-        "url": "derived/journals/f4/s0.json"
-       },
-       {
-        "name": "Journal Entries (Feb-2026)",
-        "rows": 1823,
-        "cols": 13,
-        "url": "derived/journals/f4/s1.json"
-       },
-       {
-        "name": "Report (Feb-2026)",
-        "rows": 70,
-        "cols": 13,
-        "url": "derived/journals/f4/s2.json"
-       },
-       {
-        "name": "Bank",
-        "rows": 5,
-        "cols": 9,
-        "url": "derived/journals/f4/s3.json"
-       }
-      ]
-     }
-    },
-    {
-     "name": "2026-03 Journal Entries Mar 2026.xlsx",
-     "label": "Mar 2026",
-     "ext": "xlsx",
-     "size": "95.0 KB",
-     "url": "files/journals/2026-03 Journal Entries Mar 2026.xlsx",
-     "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "COA",
-        "rows": 199,
-        "cols": 4,
-        "url": "derived/journals/f5/s0.json"
-       },
-       {
-        "name": "Journal Entries (Mar-2026)",
-        "rows": 938,
-        "cols": 13,
-        "url": "derived/journals/f5/s1.json"
-       },
-       {
-        "name": "Report (Mar-2026)",
-        "rows": 70,
-        "cols": 13,
-        "url": "derived/journals/f5/s2.json"
-       },
-       {
-        "name": "Bank",
-        "rows": 5,
-        "cols": 9,
-        "url": "derived/journals/f5/s3.json"
-       }
-      ]
-     }
-    },
-    {
-     "name": "2026-04 Journal Entries Apr 2026.xlsx",
-     "label": "Apr 2026",
-     "ext": "xlsx",
-     "size": "156.5 KB",
-     "url": "files/journals/2026-04 Journal Entries Apr 2026.xlsx",
-     "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "COA",
-        "rows": 199,
-        "cols": 4,
-        "url": "derived/journals/f6/s0.json"
-       },
-       {
-        "name": "Journal Entries (Apr-2026)",
-        "rows": 1747,
-        "cols": 13,
-        "url": "derived/journals/f6/s1.json"
-       },
-       {
-        "name": "Report (Apr-2026)",
-        "rows": 70,
-        "cols": 13,
-        "url": "derived/journals/f6/s2.json"
-       },
-       {
-        "name": "Bank",
-        "rows": 5,
-        "cols": 9,
-        "url": "derived/journals/f6/s3.json"
-       },
-       {
-        "name": "Sheet6",
-        "rows": 19,
-        "cols": 10,
-        "url": "derived/journals/f6/s4.json"
-       }
-      ]
-     }
-    },
-    {
-     "name": "2026-05 Journal Entries May 2026.xlsx",
-     "label": "May 2026",
-     "ext": "xlsx",
-     "size": "110.0 KB",
-     "url": "files/journals/2026-05 Journal Entries May 2026.xlsx",
-     "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "COA",
-        "rows": 199,
-        "cols": 4,
-        "url": "derived/journals/f7/s0.json"
-       },
-       {
-        "name": "Journal Entries (May-2026)",
-        "rows": 1067,
-        "cols": 13,
-        "url": "derived/journals/f7/s1.json"
-       },
-       {
-        "name": "Report (May-2026)",
-        "rows": 62,
-        "cols": 7,
-        "url": "derived/journals/f7/s2.json"
-       },
-       {
-        "name": "Bank",
-        "rows": 5,
-        "cols": 9,
-        "url": "derived/journals/f7/s3.json"
-       }
-      ]
-     }
-    },
-    {
-     "name": "2026-07 Journal Entries Jul 2026.xlsx",
-     "label": "Jul 2026",
-     "ext": "xlsx",
-     "size": "122.8 KB",
-     "url": "files/journals/2026-07 Journal Entries Jul 2026.xlsx",
-     "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "Sheet1",
-        "rows": 1980,
-        "cols": 10,
-        "url": "derived/journals/f8/s0.json"
-       }
-      ]
-     }
-    }
-   ],
-   "sections": [],
-   "thumb": "derived/journals/thumb.webp",
-   "pages": 0,
-   "sheets": 36,
-   "collection": true
-  },
-  {
-   "id": "daily-cash",
-   "title": "Daily cash and online payments",
-   "party": "pihs",
-   "by": "PIHS Finance Office",
-   "kind": "Daily registers, 6 workbooks",
-   "date": "2026-10-31",
-   "period": "Nov 2025 to Oct 2026",
-   "access": "board",
-   "summary": "Day-by-day cash and online payment registers, one sheet per working day.",
-   "topics": [
-    "cash"
-   ],
-   "files": [
-    {
-     "name": "2025 Daily Cash and Online Payments Nov to Dec 2025.xlsx",
-     "label": "Nov to Dec 2025",
-     "ext": "xlsx",
-     "size": "1.6 MB",
-     "url": "files/daily-cash/2025 Daily Cash and Online Payments Nov to Dec 2025.xlsx",
-     "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "04-Nov-2025",
-        "rows": 70,
-        "cols": 12,
-        "url": "derived/daily-cash/f0/s0.json"
-       },
-       {
-        "name": "05-Nov-2025",
-        "rows": 71,
-        "cols": 13,
-        "url": "derived/daily-cash/f0/s1.json"
-       },
-       {
-        "name": "06-Nov-2025",
-        "rows": 73,
-        "cols": 12,
-        "url": "derived/daily-cash/f0/s2.json"
-       },
-       {
-        "name": "07-Nov-2025",
-        "rows": 73,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s3.json"
-       },
-       {
-        "name": "08-Nov-2025",
-        "rows": 90,
-        "cols": 12,
-        "url": "derived/daily-cash/f0/s4.json"
-       },
-       {
-        "name": "10-Nov-2025",
-        "rows": 56,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s5.json"
-       },
-       {
-        "name": "11-Nov-2025",
-        "rows": 56,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s6.json"
-       },
-       {
-        "name": "12-Nov-2025",
-        "rows": 56,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s7.json"
-       },
-       {
-        "name": "13-Nov-2025",
-        "rows": 56,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s8.json"
-       },
-       {
-        "name": "14-Nov-2025",
-        "rows": 59,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s9.json"
-       },
-       {
-        "name": "17-Nov-2025",
-        "rows": 59,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s10.json"
-       },
-       {
-        "name": "18-Nov-2025",
-        "rows": 59,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s11.json"
-       },
-       {
-        "name": "19-Nov-2025",
-        "rows": 59,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s12.json"
-       },
-       {
-        "name": "20-Nov-2025",
-        "rows": 68,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s13.json"
-       },
-       {
-        "name": "21-Nov-2025",
-        "rows": 60,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s14.json"
-       },
-       {
-        "name": "22-Nov-2025",
-        "rows": 60,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s15.json"
-       },
-       {
-        "name": "23-Nov-2025",
-        "rows": 60,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s16.json"
-       },
-       {
-        "name": "24-Nov-2025",
-        "rows": 68,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s17.json"
-       },
-       {
-        "name": "25-Nov-2025",
-        "rows": 78,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s18.json"
-       },
-       {
-        "name": "26-Nov-2025",
-        "rows": 78,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s19.json"
-       },
-       {
-        "name": "27-Nov-2025",
-        "rows": 78,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s20.json"
-       },
-       {
-        "name": "28-Nov-2025",
-        "rows": 78,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s21.json"
-       },
-       {
-        "name": "29-Nov-2025",
-        "rows": 78,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s22.json"
-       },
-       {
-        "name": "01-Dec-2025",
-        "rows": 78,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s23.json"
-       },
-       {
-        "name": "02-Dec-2025",
-        "rows": 78,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s24.json"
-       },
-       {
-        "name": "03-Dec-2025",
-        "rows": 78,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s25.json"
-       },
-       {
-        "name": "04-Dec-2025",
-        "rows": 67,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s26.json"
-       },
-       {
-        "name": "05-Dec-2025",
-        "rows": 83,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s27.json"
-       },
-       {
-        "name": "08-Dec-2025",
-        "rows": 64,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s28.json"
-       },
-       {
-        "name": "09-Dec-2025",
-        "rows": 83,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s29.json"
-       },
-       {
-        "name": "10-Dec-2025",
-        "rows": 83,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s30.json"
-       },
-       {
-        "name": "11-Dec-2025",
-        "rows": 91,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s31.json"
-       },
-       {
-        "name": "12-Dec-2025",
-        "rows": 58,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s32.json"
-       },
-       {
-        "name": "13-Dec-2025",
-        "rows": 65,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s33.json"
-       },
-       {
-        "name": "15-Dec-2025",
-        "rows": 65,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s34.json"
-       },
-       {
-        "name": "16-Dec-2025",
-        "rows": 77,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s35.json"
-       },
-       {
-        "name": "17-Dec-2025",
-        "rows": 84,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s36.json"
-       },
-       {
-        "name": "18-Dec-2025",
-        "rows": 84,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s37.json"
-       },
-       {
-        "name": "19-Dec-2025",
-        "rows": 78,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s38.json"
-       },
-       {
-        "name": "22-Dec-2025",
-        "rows": 78,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s39.json"
-       },
-       {
-        "name": "23-Dec-2025",
-        "rows": 78,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s40.json"
-       },
-       {
-        "name": "24-Dec-2025",
-        "rows": 78,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s41.json"
-       },
-       {
-        "name": "26-Dec-2025",
-        "rows": 78,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s42.json"
-       },
-       {
-        "name": "29-Dec-2025",
-        "rows": 78,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s43.json"
-       },
-       {
-        "name": "30-Dec-2025",
-        "rows": 78,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s44.json"
-       },
-       {
-        "name": "31-Dec-2025",
-        "rows": 66,
-        "cols": 18,
-        "url": "derived/daily-cash/f0/s45.json"
-       }
-      ]
-     }
-    },
-    {
-     "name": "2026-01 Daily Cash and Online Payments Jan 2026.xlsx",
-     "label": "Jan 2026",
-     "ext": "xlsx",
-     "size": "1.1 MB",
-     "url": "files/daily-cash/2026-01 Daily Cash and Online Payments Jan 2026.xlsx",
-     "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "1-Jan-2026",
-        "rows": 66,
-        "cols": 18,
-        "url": "derived/daily-cash/f1/s1.json"
-       },
-       {
-        "name": "2-Jan-2026",
-        "rows": 68,
-        "cols": 18,
-        "url": "derived/daily-cash/f1/s2.json"
-       },
-       {
-        "name": "05-Jan-2026",
-        "rows": 68,
-        "cols": 18,
-        "url": "derived/daily-cash/f1/s3.json"
-       },
-       {
-        "name": "06-Jan-2026",
-        "rows": 68,
-        "cols": 18,
-        "url": "derived/daily-cash/f1/s4.json"
-       },
-       {
-        "name": "7-Jan-2026",
-        "rows": 68,
-        "cols": 18,
-        "url": "derived/daily-cash/f1/s5.json"
-       },
-       {
-        "name": "8-Jan-2026",
-        "rows": 68,
-        "cols": 18,
-        "url": "derived/daily-cash/f1/s6.json"
-       },
-       {
-        "name": "9-Jan-2026",
-        "rows": 73,
-        "cols": 18,
-        "url": "derived/daily-cash/f1/s7.json"
-       },
-       {
-        "name": "10-Jan-2026",
-        "rows": 73,
-        "cols": 18,
-        "url": "derived/daily-cash/f1/s8.json"
-       },
-       {
-        "name": "11-Jan-2026",
-        "rows": 73,
-        "cols": 18,
-        "url": "derived/daily-cash/f1/s9.json"
-       },
-       {
-        "name": "12-Jan-2026",
-        "rows": 72,
-        "cols": 18,
-        "url": "derived/daily-cash/f1/s10.json"
-       },
-       {
-        "name": "13-Jan-2026",
-        "rows": 72,
-        "cols": 18,
-        "url": "derived/daily-cash/f1/s11.json"
-       },
-       {
-        "name": "14-Jan-2026",
-        "rows": 72,
-        "cols": 18,
-        "url": "derived/daily-cash/f1/s12.json"
-       },
-       {
-        "name": "15-Jan-2026",
-        "rows": 72,
-        "cols": 18,
-        "url": "derived/daily-cash/f1/s13.json"
-       },
-       {
-        "name": "16-Jan-2026",
-        "rows": 72,
-        "cols": 18,
-        "url": "derived/daily-cash/f1/s14.json"
-       },
-       {
-        "name": "19-Jan-2026",
-        "rows": 82,
-        "cols": 18,
-        "url": "derived/daily-cash/f1/s15.json"
-       },
-       {
-        "name": "20-Jan-2026",
-        "rows": 82,
-        "cols": 18,
-        "url": "derived/daily-cash/f1/s16.json"
-       },
-       {
-        "name": "21-Jan-2026",
-        "rows": 62,
-        "cols": 18,
-        "url": "derived/daily-cash/f1/s17.json"
-       },
-       {
-        "name": "22-Jan-2026",
-        "rows": 88,
-        "cols": 18,
-        "url": "derived/daily-cash/f1/s18.json"
-       },
-       {
-        "name": "23-Jan-2026",
-        "rows": 70,
-        "cols": 18,
-        "url": "derived/daily-cash/f1/s19.json"
-       },
-       {
-        "name": "26-Jan-2026",
-        "rows": 70,
-        "cols": 18,
-        "url": "derived/daily-cash/f1/s20.json"
-       },
-       {
-        "name": "27-Jan-2026",
-        "rows": 49,
-        "cols": 18,
-        "url": "derived/daily-cash/f1/s21.json"
-       },
-       {
-        "name": "28-Jan-2026",
-        "rows": 49,
-        "cols": 18,
-        "url": "derived/daily-cash/f1/s22.json"
-       },
-       {
-        "name": "29-Jan-2026",
-        "rows": 49,
-        "cols": 18,
-        "url": "derived/daily-cash/f1/s23.json"
-       },
-       {
-        "name": "30-Jan-2026",
-        "rows": 60,
-        "cols": 18,
-        "url": "derived/daily-cash/f1/s24.json"
-       }
-      ]
-     }
-    },
-    {
-     "name": "2026-02 Daily Cash and Online Payments Feb 2026.xlsx",
-     "label": "Feb 2026",
-     "ext": "xlsx",
-     "size": "451.5 KB",
-     "url": "files/daily-cash/2026-02 Daily Cash and Online Payments Feb 2026.xlsx",
-     "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "2-Feb-2026",
-        "rows": 58,
-        "cols": 18,
-        "url": "derived/daily-cash/f2/s1.json"
-       },
-       {
-        "name": "3-Feb-2026",
-        "rows": 58,
-        "cols": 18,
-        "url": "derived/daily-cash/f2/s2.json"
-       },
-       {
-        "name": "4-Feb-2026",
-        "rows": 67,
-        "cols": 18,
-        "url": "derived/daily-cash/f2/s3.json"
-       },
-       {
-        "name": "6-Feb-2026",
-        "rows": 75,
-        "cols": 18,
-        "url": "derived/daily-cash/f2/s4.json"
-       },
-       {
-        "name": "7-Feb-2026",
-        "rows": 74,
-        "cols": 18,
-        "url": "derived/daily-cash/f2/s5.json"
-       },
-       {
-        "name": "9-Feb-2026",
-        "rows": 71,
-        "cols": 18,
-        "url": "derived/daily-cash/f2/s6.json"
-       },
-       {
-        "name": "10-Feb-2026",
-        "rows": 125,
-        "cols": 18,
-        "url": "derived/daily-cash/f2/s7.json"
-       },
-       {
-        "name": "11-Feb-2026",
-        "rows": 95,
-        "cols": 18,
-        "url": "derived/daily-cash/f2/s8.json"
-       },
-       {
-        "name": "12-Feb-2026",
-        "rows": 65,
-        "cols": 18,
-        "url": "derived/daily-cash/f2/s9.json"
-       },
-       {
-        "name": "13-Feb-2026",
-        "rows": 109,
-        "cols": 18,
-        "url": "derived/daily-cash/f2/s10.json"
-       },
-       {
-        "name": "16-Feb-2026",
-        "rows": 77,
-        "cols": 18,
-        "url": "derived/daily-cash/f2/s11.json"
-       },
-       {
-        "name": "17-Feb-2026",
-        "rows": 77,
-        "cols": 18,
-        "url": "derived/daily-cash/f2/s12.json"
-       },
-       {
-        "name": "18-Feb-2026",
-        "rows": 111,
-        "cols": 18,
-        "url": "derived/daily-cash/f2/s13.json"
-       },
-       {
-        "name": "19-Feb-2026",
-        "rows": 70,
-        "cols": 18,
-        "url": "derived/daily-cash/f2/s14.json"
-       },
-       {
-        "name": "20-Feb-2026",
-        "rows": 71,
-        "cols": 18,
-        "url": "derived/daily-cash/f2/s15.json"
-       },
-       {
-        "name": "23-Feb-2026",
-        "rows": 78,
-        "cols": 18,
-        "url": "derived/daily-cash/f2/s16.json"
-       },
-       {
-        "name": "24-Feb-2026",
-        "rows": 75,
-        "cols": 18,
-        "url": "derived/daily-cash/f2/s17.json"
-       },
-       {
-        "name": "25-Feb-2026",
-        "rows": 92,
-        "cols": 18,
-        "url": "derived/daily-cash/f2/s18.json"
-       },
-       {
-        "name": "26-Feb-2026",
-        "rows": 92,
-        "cols": 18,
-        "url": "derived/daily-cash/f2/s19.json"
-       },
-       {
-        "name": "27-Feb-2026",
-        "rows": 92,
-        "cols": 18,
-        "url": "derived/daily-cash/f2/s20.json"
-       }
-      ]
-     }
-    },
-    {
-     "name": "2026-05 Daily Cash and Online Payments May 2026.xlsx",
-     "label": "May 2026",
-     "ext": "xlsx",
-     "size": "416.7 KB",
-     "url": "files/daily-cash/2026-05 Daily Cash and Online Payments May 2026.xlsx",
-     "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "1-May-2026",
-        "rows": 92,
-        "cols": 18,
-        "url": "derived/daily-cash/f3/s0.json"
-       },
-       {
-        "name": "4-May-2026",
-        "rows": 92,
-        "cols": 18,
-        "url": "derived/daily-cash/f3/s1.json"
-       },
-       {
-        "name": "5-May-2026",
-        "rows": 86,
-        "cols": 18,
-        "url": "derived/daily-cash/f3/s2.json"
-       },
-       {
-        "name": "6-May-2026",
-        "rows": 86,
-        "cols": 18,
-        "url": "derived/daily-cash/f3/s3.json"
-       },
-       {
-        "name": "7-May-2026",
-        "rows": 86,
-        "cols": 18,
-        "url": "derived/daily-cash/f3/s4.json"
-       },
-       {
-        "name": "8-May-2026",
-        "rows": 86,
-        "cols": 18,
-        "url": "derived/daily-cash/f3/s5.json"
-       },
-       {
-        "name": "11-May-2026",
-        "rows": 86,
-        "cols": 18,
-        "url": "derived/daily-cash/f3/s6.json"
-       },
-       {
-        "name": "12-May-2026",
-        "rows": 89,
-        "cols": 18,
-        "url": "derived/daily-cash/f3/s7.json"
-       },
-       {
-        "name": "13-May-2026",
-        "rows": 86,
-        "cols": 18,
-        "url": "derived/daily-cash/f3/s8.json"
-       },
-       {
-        "name": "14-May-2026",
-        "rows": 86,
-        "cols": 18,
-        "url": "derived/daily-cash/f3/s9.json"
-       },
-       {
-        "name": "15-May-2026",
-        "rows": 95,
-        "cols": 18,
-        "url": "derived/daily-cash/f3/s10.json"
-       },
-       {
-        "name": "18-May-2026",
-        "rows": 94,
-        "cols": 18,
-        "url": "derived/daily-cash/f3/s11.json"
-       },
-       {
-        "name": "19-May-2026",
-        "rows": 95,
-        "cols": 18,
-        "url": "derived/daily-cash/f3/s12.json"
-       },
-       {
-        "name": "20-May-2026",
-        "rows": 95,
-        "cols": 18,
-        "url": "derived/daily-cash/f3/s13.json"
-       },
-       {
-        "name": "21-May-2026",
-        "rows": 95,
-        "cols": 18,
-        "url": "derived/daily-cash/f3/s14.json"
-       },
-       {
-        "name": "22-May-2026",
-        "rows": 95,
-        "cols": 18,
-        "url": "derived/daily-cash/f3/s15.json"
-       },
-       {
-        "name": "25-May-2026",
-        "rows": 95,
-        "cols": 18,
-        "url": "derived/daily-cash/f3/s16.json"
-       }
-      ]
-     }
-    },
-    {
-     "name": "2026-07 Daily Cash and Online Payments Jul 2026.xlsx",
-     "label": "Jul 2026",
-     "ext": "xlsx",
-     "size": "594.1 KB",
-     "url": "files/daily-cash/2026-07 Daily Cash and Online Payments Jul 2026.xlsx",
-     "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "1-July-2026",
-        "rows": 81,
-        "cols": 18,
-        "url": "derived/daily-cash/f4/s0.json"
-       },
-       {
-        "name": "2-July-2026",
-        "rows": 81,
-        "cols": 18,
-        "url": "derived/daily-cash/f4/s1.json"
-       },
-       {
-        "name": "3-July-2026",
-        "rows": 93,
-        "cols": 18,
-        "url": "derived/daily-cash/f4/s2.json"
-       },
-       {
-        "name": "6-July-2026",
-        "rows": 84,
-        "cols": 18,
-        "url": "derived/daily-cash/f4/s3.json"
-       },
-       {
-        "name": "7-July-2026",
-        "rows": 81,
-        "cols": 18,
-        "url": "derived/daily-cash/f4/s4.json"
-       },
-       {
-        "name": "8-July-2026",
-        "rows": 82,
-        "cols": 18,
-        "url": "derived/daily-cash/f4/s5.json"
-       },
-       {
-        "name": "9-July-2026",
-        "rows": 84,
-        "cols": 18,
-        "url": "derived/daily-cash/f4/s6.json"
-       },
-       {
-        "name": "10-July-2026",
-        "rows": 85,
-        "cols": 18,
-        "url": "derived/daily-cash/f4/s7.json"
-       },
-       {
-        "name": "13-July-2026",
-        "rows": 97,
-        "cols": 18,
-        "url": "derived/daily-cash/f4/s8.json"
-       },
-       {
-        "name": "14-July-2026",
-        "rows": 110,
-        "cols": 18,
-        "url": "derived/daily-cash/f4/s9.json"
-       },
-       {
-        "name": "15-July-2026",
-        "rows": 82,
-        "cols": 18,
-        "url": "derived/daily-cash/f4/s10.json"
-       },
-       {
-        "name": "16-July-2026",
-        "rows": 92,
-        "cols": 18,
-        "url": "derived/daily-cash/f4/s11.json"
-       },
-       {
-        "name": "17-July-2026",
-        "rows": 93,
-        "cols": 18,
-        "url": "derived/daily-cash/f4/s12.json"
-       },
-       {
-        "name": "20-July-2026",
-        "rows": 79,
-        "cols": 18,
-        "url": "derived/daily-cash/f4/s13.json"
-       },
-       {
-        "name": "21-July-2026",
-        "rows": 81,
-        "cols": 18,
-        "url": "derived/daily-cash/f4/s14.json"
-       },
-       {
-        "name": "22-July-2026",
-        "rows": 81,
-        "cols": 18,
-        "url": "derived/daily-cash/f4/s15.json"
-       },
-       {
-        "name": "23-July-2026",
-        "rows": 81,
-        "cols": 18,
-        "url": "derived/daily-cash/f4/s16.json"
-       },
-       {
-        "name": "24-July-2026",
-        "rows": 87,
-        "cols": 18,
-        "url": "derived/daily-cash/f4/s17.json"
-       },
-       {
-        "name": "27-July-2026",
-        "rows": 76,
-        "cols": 18,
-        "url": "derived/daily-cash/f4/s18.json"
-       },
-       {
-        "name": "28-July-2026",
-        "rows": 77,
-        "cols": 18,
-        "url": "derived/daily-cash/f4/s19.json"
-       },
-       {
-        "name": "29-July-2026",
-        "rows": 77,
-        "cols": 18,
-        "url": "derived/daily-cash/f4/s20.json"
-       },
-       {
-        "name": "30-July-2026",
-        "rows": 77,
-        "cols": 18,
-        "url": "derived/daily-cash/f4/s21.json"
-       },
-       {
-        "name": "31-July-2026",
-        "rows": 76,
-        "cols": 18,
-        "url": "derived/daily-cash/f4/s22.json"
-       }
-      ]
-     }
-    },
-    {
-     "name": "2026-10 Daily Cash and Online Payments Oct 2026.xlsx",
-     "label": "Oct 2026",
-     "ext": "xlsx",
-     "size": "445.0 KB",
-     "url": "files/daily-cash/2026-10 Daily Cash and Online Payments Oct 2026.xlsx",
-     "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "01-Oct-2026",
-        "rows": 93,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s0.json"
-       },
-       {
-        "name": "2-Oct-2026",
-        "rows": 98,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s1.json"
-       },
-       {
-        "name": "5-Oct-2026",
-        "rows": 98,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s2.json"
-       },
-       {
-        "name": "6-Oct-2026",
-        "rows": 98,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s3.json"
-       },
-       {
-        "name": "7-Oct-2026",
-        "rows": 98,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s4.json"
-       },
-       {
-        "name": "8-Oct-2026",
-        "rows": 98,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s5.json"
-       },
-       {
-        "name": "9-Oct-2026",
-        "rows": 98,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s6.json"
-       },
-       {
-        "name": "12-Oct-2026",
-        "rows": 98,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s7.json"
-       },
-       {
-        "name": "13-Oct-2026",
-        "rows": 98,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s8.json"
-       },
-       {
-        "name": "14-Oct-2026",
-        "rows": 98,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s9.json"
-       },
-       {
-        "name": "15-Oct-2026",
-        "rows": 98,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s10.json"
-       },
-       {
-        "name": "16-Oct-2026",
-        "rows": 98,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s11.json"
-       },
-       {
-        "name": "19-Oct-2026",
-        "rows": 100,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s12.json"
-       },
-       {
-        "name": "20-Oct-2026",
-        "rows": 101,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s13.json"
-       },
-       {
-        "name": "21-Oct-2026",
-        "rows": 102,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s14.json"
-       },
-       {
-        "name": "22-Oct-2026",
-        "rows": 104,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s15.json"
-       },
-       {
-        "name": "23-Oct-2026",
-        "rows": 104,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s16.json"
-       },
-       {
-        "name": "26-Oct-2026",
-        "rows": 104,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s17.json"
-       },
-       {
-        "name": "27-Oct-2026",
-        "rows": 104,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s18.json"
-       },
-       {
-        "name": "28-Oct-2026",
-        "rows": 104,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s19.json"
-       },
-       {
-        "name": "29-Oct-2026",
-        "rows": 104,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s20.json"
-       },
-       {
-        "name": "30-Oct-2026",
-        "rows": 104,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s21.json"
-       },
-       {
-        "name": "2-Nov-2026",
-        "rows": 104,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s22.json"
-       },
-       {
-        "name": "3-Nov-2026",
-        "rows": 131,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s23.json"
-       },
-       {
-        "name": "4-Nov-2026",
-        "rows": 113,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s24.json"
-       },
-       {
-        "name": "5-Nov-2026",
-        "rows": 130,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s25.json"
-       },
-       {
-        "name": "06-Nov-2026",
-        "rows": 130,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s26.json"
-       },
-       {
-        "name": "10-Nov-2026",
-        "rows": 162,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s27.json"
-       },
-       {
-        "name": "11-Nov-2026",
-        "rows": 123,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s28.json"
-       },
-       {
-        "name": "12-Nov-2026",
-        "rows": 91,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s29.json"
-       },
-       {
-        "name": "13-Nov-2026",
-        "rows": 97,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s30.json"
-       },
-       {
-        "name": "14-Nov-2026",
-        "rows": 97,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s31.json"
-       },
-       {
-        "name": "16-Nov-2026",
-        "rows": 97,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s32.json"
-       },
-       {
-        "name": "17-Nov-2026",
-        "rows": 97,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s33.json"
-       },
-       {
-        "name": "18-Nov-2026",
-        "rows": 97,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s34.json"
-       },
-       {
-        "name": "19-Nov-2026",
-        "rows": 113,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s35.json"
-       },
-       {
-        "name": "20-Nov-2026",
-        "rows": 113,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s36.json"
-       },
-       {
-        "name": "23-Nov-2026",
-        "rows": 114,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s37.json"
-       },
-       {
-        "name": "24-Nov-2026",
-        "rows": 114,
-        "cols": 13,
-        "url": "derived/daily-cash/f5/s38.json"
-       }
-      ]
-     }
-    }
-   ],
-   "sections": [],
-   "thumb": "derived/daily-cash/thumb.webp",
-   "pages": 0,
-   "sheets": 169,
-   "collection": true
-  },
-  {
    "id": "refund-cases",
    "title": "Student refund cases",
    "party": "pihs",
@@ -3098,7 +1034,7 @@
      "name": "Refund Cases Final.xlsx",
      "label": "Register",
      "ext": "xlsx",
-     "size": "76.3 KB",
+     "size": "76.8 KB",
      "url": "files/refund-cases/Refund Cases Final.xlsx",
      "view": {
       "type": "sheet",
@@ -3180,321 +1116,6 @@
    "thumb": "derived/pending-salaries/thumb.webp",
    "pages": 0,
    "sheets": 2,
-   "collection": false
-  },
-  {
-   "id": "hostel-loan",
-   "title": "Hostel loan ledger",
-   "party": "pihs",
-   "by": "PIHS Finance Office",
-   "kind": "Ledger",
-   "date": "2026-05-08",
-   "period": "Nov 2025 to May 2026",
-   "access": "board",
-   "summary": "Cash borrowed from and returned to the hostel account, with the uses of the reserve.",
-   "topics": [
-    "cash",
-    "owner"
-   ],
-   "files": [
-    {
-     "name": "PIHS Hostel Loan.xlsx",
-     "label": "Ledger",
-     "ext": "xlsx",
-     "size": "15.7 KB",
-     "url": "files/hostel-loan/PIHS Hostel Loan.xlsx",
-     "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "PIHS HOSTEL LOAN",
-        "rows": 33,
-        "cols": 13,
-        "url": "derived/hostel-loan/f0/s0.json"
-       }
-      ]
-     }
-    }
-   ],
-   "sections": [
-    {
-     "sheet": "PIHS HOSTEL LOAN",
-     "label": "Hostel loan ledger",
-     "topics": [
-      "cash"
-     ],
-     "file": 0
-    }
-   ],
-   "thumb": "derived/hostel-loan/thumb.webp",
-   "pages": 0,
-   "sheets": 1,
-   "collection": false
-  },
-  {
-   "id": "hr-policy-manual",
-   "title": "HR policy manual, version 1.0",
-   "party": "pihs",
-   "by": "PIHS Human Resources",
-   "kind": "Policy",
-   "date": "2026-07-01",
-   "access": "board",
-   "summary": "Recruitment, contracts, pay, leave, conduct and the delegation of HR powers.",
-   "topics": [
-    "people",
-    "governance"
-   ],
-   "files": [
-    {
-     "name": "PIHS HR Policy Manual.docx",
-     "label": "Manual (Word)",
-     "ext": "docx",
-     "size": "269.2 KB",
-     "url": "files/hr-policy-manual/PIHS HR Policy Manual.docx",
-     "view": {
-      "type": "pdf",
-      "url": "derived/hr-policy-manual/PIHS HR Policy Manual.pdf",
-      "pages": 59,
-      "converted": true
-     }
-    }
-   ],
-   "sections": [],
-   "thumb": "derived/hr-policy-manual/thumb.webp",
-   "pages": 59,
-   "sheets": 0,
-   "collection": false
-  },
-  {
-   "id": "scholarship-policy",
-   "title": "Scholarship and concession policy 2024-25",
-   "party": "pihs",
-   "by": "PIHS Administration",
-   "kind": "Policy",
-   "date": "2024-07-29",
-   "access": "board",
-   "summary": "Merit, need and other concession categories with the conditions attached to each.",
-   "topics": [
-    "students"
-   ],
-   "files": [
-    {
-     "name": "PIHS Scholarship Policy 2024-25.docx",
-     "label": "Policy (Word)",
-     "ext": "docx",
-     "size": "65.2 KB",
-     "url": "files/scholarship-policy/PIHS Scholarship Policy 2024-25.docx",
-     "view": {
-      "type": "pdf",
-      "url": "derived/scholarship-policy/PIHS Scholarship Policy 2024-25.pdf",
-      "pages": 2,
-      "converted": true
-     }
-    }
-   ],
-   "sections": [],
-   "thumb": "derived/scholarship-policy/thumb.webp",
-   "pages": 2,
-   "sheets": 0,
-   "collection": false
-  },
-  {
-   "id": "hostel-reallocation",
-   "title": "Notice: relocation to the new hostel",
-   "party": "pihs",
-   "by": "PIHS Administration",
-   "kind": "Notice",
-   "date": "2025-07-23",
-   "access": "board",
-   "summary": "Hostel residents told to move to the new hostel inside the premises by 28 July 2025.",
-   "topics": [
-    "students",
-    "rent"
-   ],
-   "files": [
-    {
-     "name": "Reallocation of PIHS Hostel.docx",
-     "label": "Notice (Word)",
-     "ext": "docx",
-     "size": "61.5 KB",
-     "url": "files/hostel-reallocation/Reallocation of PIHS Hostel.docx",
-     "view": {
-      "type": "pdf",
-      "url": "derived/hostel-reallocation/Reallocation of PIHS Hostel.pdf",
-      "pages": 1,
-      "converted": true
-     }
-    }
-   ],
-   "sections": [],
-   "thumb": "derived/hostel-reallocation/thumb.webp",
-   "pages": 1,
-   "sheets": 0,
-   "collection": false
-  },
-  {
-   "id": "company-profile",
-   "title": "Company profile",
-   "party": "pihs",
-   "by": "PIHS",
-   "kind": "Profile",
-   "date": "2026-08-09",
-   "access": "board",
-   "summary": "The institute, its structure, affiliations, campus, laboratories and support services, as filed with the PIMS tender.",
-   "topics": [
-    "corporate"
-   ],
-   "files": [
-    {
-     "name": "Company Profile PIHS.pdf",
-     "label": "Profile (PDF)",
-     "ext": "pdf",
-     "size": "2.6 MB",
-     "url": "files/company-profile/Company Profile PIHS.pdf",
-     "view": {
-      "type": "pdf",
-      "url": "files/company-profile/Company Profile PIHS.pdf",
-      "pages": 19
-     }
-    }
-   ],
-   "sections": [
-    {
-     "page": 2,
-     "label": "About the institute",
-     "topics": [
-      "corporate"
-     ],
-     "file": 0
-    },
-    {
-     "page": 3,
-     "label": "Organisational structure",
-     "topics": [
-      "corporate",
-      "governance"
-     ],
-     "file": 0
-    },
-    {
-     "page": 4,
-     "label": "Affiliations",
-     "topics": [
-      "corporate"
-     ],
-     "file": 0
-    },
-    {
-     "page": 11,
-     "label": "Campus",
-     "topics": [
-      "rent"
-     ],
-     "file": 0
-    }
-   ],
-   "thumb": "derived/company-profile/thumb.webp",
-   "pages": 19,
-   "sheets": 0,
-   "collection": false
-  },
-  {
-   "id": "affiliations",
-   "title": "Affiliation credentials",
-   "party": "pihs",
-   "by": "PIHS",
-   "kind": "Certificates",
-   "date": "2026-08-09",
-   "access": "board",
-   "summary": "Affiliation and recognition letters for the institute's programmes. Scanned copy, text recognised for search.",
-   "topics": [
-    "corporate"
-   ],
-   "files": [
-    {
-     "name": "Affiliations Credentials PIHS.pdf",
-     "label": "Credentials (PDF)",
-     "ext": "pdf",
-     "size": "717.1 KB",
-     "url": "files/affiliations/Affiliations Credentials PIHS.pdf",
-     "view": {
-      "type": "pdf",
-      "url": "derived/affiliations/searchable.pdf",
-      "pages": 6,
-      "ocr": true
-     }
-    }
-   ],
-   "sections": [],
-   "thumb": "derived/affiliations/thumb.webp",
-   "pages": 6,
-   "sheets": 0,
-   "collection": false
-  },
-  {
-   "id": "fbr-registration",
-   "title": "FBR taxpayer registration certificate",
-   "party": "pihs",
-   "by": "Federal Board of Revenue",
-   "kind": "Certificate",
-   "date": "2019-06-25",
-   "access": "board",
-   "summary": "Income tax registration of Prime Institute of Health Sciences (Pvt.) Limited, registered 25 June 2019.",
-   "topics": [
-    "corporate"
-   ],
-   "files": [
-    {
-     "name": "Registration Certificate FBR PIHS.pdf",
-     "label": "Certificate (PDF)",
-     "ext": "pdf",
-     "size": "547.2 KB",
-     "url": "files/fbr-registration/Registration Certificate FBR PIHS.pdf",
-     "view": {
-      "type": "pdf",
-      "url": "derived/fbr-registration/searchable.pdf",
-      "pages": 2,
-      "ocr": true
-     }
-    }
-   ],
-   "sections": [],
-   "thumb": "derived/fbr-registration/thumb.webp",
-   "pages": 2,
-   "sheets": 0,
-   "collection": false
-  },
-  {
-   "id": "secp-incorporation",
-   "title": "SECP certificate of incorporation",
-   "party": "pihs",
-   "by": "SECP",
-   "kind": "Certificate",
-   "date": "2016-12-22",
-   "access": "board",
-   "summary": "Incorporation of the company under the Companies Ordinance 1984, dated 22 December 2016.",
-   "topics": [
-    "corporate"
-   ],
-   "files": [
-    {
-     "name": "Incorporation Certificate SECP PIHS.pdf",
-     "label": "Certificate (PDF)",
-     "ext": "pdf",
-     "size": "467.8 KB",
-     "url": "files/secp-incorporation/Incorporation Certificate SECP PIHS.pdf",
-     "view": {
-      "type": "pdf",
-      "url": "derived/secp-incorporation/searchable.pdf",
-      "pages": 1,
-      "ocr": true
-     }
-    }
-   ],
-   "sections": [],
-   "thumb": "derived/secp-incorporation/thumb.webp",
-   "pages": 1,
-   "sheets": 0,
    "collection": false
   }
  ],

@@ -6,29 +6,21 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ''}</svg>`;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MONTHS_L = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const d8 = iso => { const [y, m, d] = iso.split('-').map(Number); return { y, m, d }; };
 const fmtDate = iso => { const { y, m, d } = d8(iso); return `${d} ${MONTHS[m - 1]} ${y}`; };
-const fmtMonth = iso => { const { y, m } = d8(iso); return `${MONTHS[m - 1]} ${y}`; };
 const nf = new Intl.NumberFormat('en-US');
-const rsM = v => `Rs ${(v / 1e6).toFixed(1)}M`;
 const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TOPIC_ICON = { revenue: 'trending-up', budget: 'calculator', rent: 'building-2', owner: 'wallet', cash: 'banknote', books: 'book-open', people: 'users', students: 'graduation-cap', governance: 'scale', grievances: 'message-square-warning', corporate: 'shield-check' };
-const TOPIC_EMPTY = {
-  budget: ['No budget has been filed yet', 'The two-year budget asked of the Finance Office has not been submitted. It will appear here once added to the room.'],
-  grievances: ['Grievance lists are due before the board meeting', 'Each side lists its grievances in writing before Thursday. The positions recorded so far are below.'],
-};
+const KIND_ICON = d => d.kind === 'Meeting notes' ? 'presentation' : d.files[0]?.view?.type === 'sheet' ? 'file-spreadsheet' : 'file-text';
+const SIDE_NAME = { pihs: 'PIHS', ft: 'Management side' };
 let toastT;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); }
+const visible = () => true;
 
 /* ------------------------------------------------------------------ state */
-const S = {
-  m: null, docs: [], byId: {}, search: null, searchP: null,
-  view: 'timeline', party: null, topic: null,
-  meeting: store.get('pihs-meeting', true),
-};
-const visible = d => !(S.meeting && d.access === 'internal');
-const docsFor = () => S.docs.filter(d => visible(d) && (!S.party || d.party === S.party));
+const S = { m: null, docs: [], byId: {}, search: null, searchP: null, side: '', topic: '', q: '', gm: '', meet: null, vis: {} };
 
 /* ------------------------------------------------------------------ boot */
 async function boot() {
@@ -36,20 +28,20 @@ async function boot() {
   const t0 = performance.now();
   bar.style.width = '35%';
   try {
-    const r = await fetch('data/manifest.json', { cache: 'no-cache' });
-    S.m = await r.json();
+    const [m, mt, vs] = await Promise.all(['data/manifest.json', 'data/meetings.json', 'data/visuals.json'].map(u => fetch(u, { cache: 'no-cache' }).then(r => r.json())));
+    S.m = m; S.meet = mt; S.vis = vs;
   } catch (e) {
     $('#loader .t').textContent = 'The room could not load. Check the connection and reload the page.';
     return;
   }
   bar.style.width = '80%';
-  S.docs = S.m.docs.slice().sort((a, b) => b.date.localeCompare(a.date));
+  S.docs = S.m.docs.slice().sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
   S.docs.forEach(d => (S.byId[d.id] = d));
-  renderChrome();
+  chrome();
+  renderAll();
   route();
-  const wait = Math.max(0, (reduced ? 0 : 1250) - (performance.now() - t0));
+  const wait = Math.max(0, (reduced ? 0 : 1100) - (performance.now() - t0));
   setTimeout(() => { bar.style.width = '100%'; setTimeout(() => $('#loader').classList.add('done'), 180); }, wait);
-  // warm the search index once the page is idle
   setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(() => loadSearch()) : loadSearch()), 1500);
 }
 
@@ -61,14 +53,62 @@ function loadSearch() {
   return S.searchP;
 }
 
-/* ------------------------------------------------------------------ chrome */
-function renderChrome() {
-  const mm = $('#mm');
-  const paint = () => { $('#searchbtn span').textContent = `Search ${S.docs.filter(visible).length} documents`; mm.setAttribute('aria-checked', String(S.meeting)); mm.title = S.meeting ? 'Meeting mode is on: internal documents are hidden' : 'Meeting mode is off: internal documents are shown'; };
+/* ------------------------------------------------------------------ chrome: nav, theme, living background, 3D marks */
+function chrome() {
+  const nav = $('#nav');
+  const onScroll = () => nav.classList.toggle('s', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('#nl a').forEach(a => a.classList.toggle('on', a.dataset.sec === e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+  ['top', 'timeline', 'documents', 'meetings', 'grievances'].forEach(id => io.observe(document.getElementById(id)));
+  // theme
+  const tb = $('#theme');
+  const cur = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const paint = () => { const dark = cur() === 'dark'; tb.innerHTML = ic(dark ? 'sun' : 'moon'); tb.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme'); };
+  tb.onclick = () => { const n = cur() === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = n; store.set('pihs-theme', n); paint(); };
   paint();
-  mm.onclick = () => { S.meeting = !S.meeting; store.set('pihs-meeting', S.meeting); paint(); renderMain(); toast(S.meeting ? 'Meeting mode on. Internal documents are hidden.' : 'Meeting mode off. Internal documents are shown.'); };
-  $('#searchbtn').onclick = openPalette;
-  $('#searchbtn span').textContent = `Search ${S.docs.filter(visible).length} documents`;
+  [$('#searchbtn'), $('#herosearch'), $('#footsearch')].forEach(b => b.onclick = () => openPalette());
+  $('#built').textContent = `Room updated ${fmtDate(S.m.built.slice(0, 10))}. ${S.docs.length} documents.`;
+  // coin rim layers
+  const ci = $('.coin-in');
+  for (let z = -6; z <= 6; z += 1) { const r = document.createElement('div'); r.className = 'rim'; r.style.transform = `translateZ(${z}px)`; ci.insertBefore(r, ci.firstChild); }
+  // tilt the cube toward the pointer
+  const cube = $('.cube-in');
+  if (!reduced) $('#top').addEventListener('pointermove', e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    cube.style.transform = `rotateY(${-24 + x * 30}deg) rotateX(${14 - y * 20}deg)`;
+  });
+  live();
+}
+
+function live() {
+  const cv = $('#live'), ctx = cv.getContext('2d');
+  let W, H, P = [], on = true, raf;
+  const col = () => { const cs = getComputedStyle(document.documentElement); return [cs.getPropertyValue('--pihs').trim(), cs.getPropertyValue('--mt').trim()]; };
+  const size = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(90, W * H / 16000));
+    P = Array.from({ length: n }, (_, i) => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .18, vy: (Math.random() - .5) * .18, a: .12 + Math.random() * .4, k: i % 2 }));
+  };
+  const draw = () => {
+    const [c0, c1] = col();
+    ctx.clearRect(0, 0, W, H);
+    for (const p of P) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+    }
+    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
+      const a = P[i], b = P[j], dx = a.x - b.x, dy = a.y - b.y, d = dx * dx + dy * dy;
+      if (d < 120 * 120) { ctx.globalAlpha = (1 - Math.sqrt(d) / 120) * .12; ctx.strokeStyle = a.k ? c1 : c0; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+    }
+    for (const p of P) { ctx.globalAlpha = p.a; ctx.fillStyle = p.k ? c1 : c0; ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, 7); ctx.fill(); }
+    ctx.globalAlpha = 1;
+    if (on && !reduced) raf = requestAnimationFrame(draw);
+  };
+  size(); draw();
+  new ResizeObserver(() => { size(); if (reduced) draw(); }).observe(cv);
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; cancelAnimationFrame(raf); if (on && !reduced) draw(); }).observe(cv);
 }
 
 /* ------------------------------------------------------------------ routing */
@@ -84,205 +124,305 @@ function go(hash, replace = false) {
   route();
 }
 window.addEventListener('popstate', route);
+window.addEventListener('hashchange', () => { if (!/^#\//.test(location.hash) && location.hash.length > 1) { closeViewer(true); closeDoc(true); } });
 
 function route() {
   const { parts, q } = parseHash();
   if (parts[0] === 'd' && parts[1] && S.byId[parts[1]]) {
-    if (!$('#main').childElementCount) renderMain();
+    if (!$('#dp').classList.contains('on') || S.dpId !== parts[1]) openDoc(parts[1], true);
     openViewer(parts[1], { f: +q.f || 0, p: +q.p || 0, s: q.s || '', q: q.q || '' });
     return;
   }
   closeViewer(true);
-  if (parts[0] === 'topic' && parts[1]) { S.view = 'topics'; S.topic = parts[1]; }
-  else if (['timeline', 'parties', 'topics'].includes(parts[0])) { S.view = parts[0]; S.topic = null; }
-  else { S.view = 'timeline'; S.topic = null; }
-  renderMain();
+  if (parts[0] === 'v' && parts[1] && S.byId[parts[1]]) { openDoc(parts[1], false, q.tab); return; }
+  closeDoc(true);
+  const sec = location.hash.length > 1 && !location.hash.startsWith('#/') && document.getElementById(location.hash.slice(1));
+  if (sec) requestAnimationFrame(() => sec.scrollIntoView({ behavior: 'instant' }));
 }
 
-/* ------------------------------------------------------------------ main views */
-function renderMain() {
-  const docs = docsFor();
-  const all = S.docs.filter(visible);
-  const pages = all.reduce((a, d) => a + (d.pages || 0), 0);
-  const sheets = all.reduce((a, d) => a + (d.sheets || 0), 0);
-  const files = all.reduce((a, d) => a + d.files.length, 0);
-  const dates = all.map(d => d.date).sort();
-  $('#hero').innerHTML = `
-    <div class="live" aria-hidden="true"><i></i><i></i></div>
-    <div class="wrap">
-      <h1>PIHS data room</h1>
-      <p class="lede">Accounts, statements, records and proposals from both parties, in date order. Open any document to read, search, zoom or download it.</p>
-      <div class="stats num">
-        <span><b>${all.length}</b>documents</span>
-        <span><b>${files}</b>files</span>
-        <span><b>${nf.format(pages)}</b>pages</span>
-        <span><b>${nf.format(sheets)}</b>sheets</span>
-        <span><b>${fmtMonth(dates[0])}</b>to ${fmtMonth(dates[dates.length - 1])}</span>
-      </div>
-      <div class="controls">
-        <div class="seg" role="tablist" aria-label="View">
-          ${[['timeline', 'Timeline', 'calendar-days'], ['parties', 'Parties', 'users'], ['topics', 'Topics', 'layout-grid']].map(([k, l, i]) =>
-            `<button role="tab" data-view="${k}" aria-selected="${S.view === k}">${ic(i, 's')}${l}</button>`).join('')}
-        </div>
-        ${S.view !== 'topics' ? `<div class="chips" role="group" aria-label="Party">
-          <button class="chip" data-party="" aria-pressed="${!S.party}">All</button>
-          <button class="chip" data-party="pihs" aria-pressed="${S.party === 'pihs'}"><i class="dot pihs"></i>PIHS</button>
-          <button class="chip" data-party="ft" aria-pressed="${S.party === 'ft'}"><i class="dot ft"></i>Fawad &amp; Talha</button>
-        </div>` : ''}
-      </div>
-    </div>`;
-  $$('#hero [data-view]').forEach(b => b.onclick = () => go('#/' + b.dataset.view));
-  $$('#hero [data-party]').forEach(b => b.onclick = () => { S.party = b.dataset.party || null; renderMain(); });
-  // keyboard for the segmented control
-  $('#hero .seg').addEventListener('keydown', e => {
-    if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
-    const bs = $$('#hero .seg button'); const i = bs.findIndex(b => b.getAttribute('aria-selected') === 'true');
-    const n = bs[(i + (e.key === 'ArrowRight' ? 1 : bs.length - 1)) % bs.length]; n.click(); setTimeout(() => $(`#hero [data-view="${n.dataset.view}"]`)?.focus());
+/* ------------------------------------------------------------------ page sections */
+const sideOk = d => !S.side || d.party === S.side;
+function renderAll() {
+  $$('.sidepick').forEach(g => {
+    $$('button', g).forEach(b => b.onclick = () => { S.side = b.dataset.side; paintSide(); renderTimeline(); renderDocs(); });
   });
+  paintSide();
+  renderTimeline(); renderChips(); renderDocs(); renderMeetings(); renderGrievances();
+  let t; $('#dq').addEventListener('input', e => { clearTimeout(t); t = setTimeout(() => { S.q = e.target.value.trim(); renderDocs(); }, 140); });
+  $$('#gseg button').forEach(b => b.onclick = () => { S.gm = b.dataset.m; $$('#gseg button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderGrievances(); });
+}
+function paintSide() { $$('.sidepick button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.side === S.side))); }
 
-  const main = $('#main');
-  if (S.view === 'parties') main.innerHTML = viewParties(docs);
-  else if (S.view === 'topics') main.innerHTML = S.topic ? viewTopic(S.topic) : viewTopics();
-  else main.innerHTML = viewRevenue() + viewTimeline(docs);
-  main.insertAdjacentHTML('beforeend', `<div class="wrap foot"><span>Built ${esc(S.m.built.replace('T', ' at '))}</span><span>Personal identifiers in spreadsheets are masked</span><span>Scanned documents carry recognised text for search</span></div>`);
-  bindCards(main);
-  $$('[data-topic]', main).forEach(b => b.onclick = () => go('#/topic/' + b.dataset.topic));
-  $$('[data-back]', main).forEach(b => b.onclick = () => go('#/topics'));
-  $$('[data-open]', main).forEach(b => b.onclick = () => go(b.dataset.open));
+const EVENTS = [
+  { date: '2026-11-26', t: 'Board sitting', s: 'First sitting: work delivered, accounts and budget, rent, grievances from both sides.' },
+  { date: '2026-11-28', t: 'Board sitting', s: 'Second sitting: options for the road ahead and decisions with owners and dates.' },
+];
+function renderTimeline() {
+  const docs = S.docs.filter(sideOk);
+  const items = [...docs.map(d => ({ d, date: d.date })), ...EVENTS.map(e => ({ e, date: e.date }))].sort((a, b) => a.date.localeCompare(b.date) || (a.e ? 1 : -1));
+  let lastMo = '';
+  const tl = $('#tl');
+  tl.innerHTML = items.map((it, i) => {
+    const { y, m, d } = d8(it.date);
+    const mo = `${y}-${m}`; const newMo = mo !== lastMo; lastMo = mo;
+    const label = `<span class="mo">${newMo ? `<b>${MONTHS[m - 1]} ${y}</b> ` : ''}${d} ${MONTHS[m - 1]}</span>`;
+    if (it.e) {
+      return `<div class="tcol ev${i === 0 ? ' start' : ''}" style="--c:var(--gold)"><div class="slot up"></div><div class="axis d"><span class="stk"></span><span class="dot"></span>${label}</div>
+        <div class="slot dn"><div class="tcard"><span class="k">${ic('gavel')}Scheduled</span><b>${esc(it.e.t)}</b><span class="s">${esc(it.e.s)}</span></div></div></div>`;
+    }
+    const dd = it.d, up = dd.party === 'pihs';
+    const card = `<a class="tcard" href="#/v/${dd.id}"><span class="k">${ic(KIND_ICON(dd))}${esc(dd.kind)}</span><b>${esc(dd.title)}</b><span class="s">${esc(dd.summary)}</span><span class="w">${esc(SIDE_NAME[dd.party])}</span></a>`;
+    return `<div class="tcol${i === 0 ? ' start' : ''}" style="--c:var(--${up ? 'pihs' : 'mt'})"><div class="slot up">${up ? card : ''}</div><div class="axis ${up ? 'u' : 'd'}"><span class="stk"></span><span class="dot"></span>${label}</div><div class="slot dn">${up ? '' : card}</div></div>`;
+  }).join('');
+  const prev = $('#tlprev'), next = $('#tlnext');
+  prev.innerHTML = ic('chevron-left'); next.innerHTML = ic('chevron-right');
+  const upd = () => { prev.disabled = tl.scrollLeft < 8; next.disabled = tl.scrollLeft + tl.clientWidth > tl.scrollWidth - 8; };
+  prev.onclick = () => tl.scrollBy({ left: -tl.clientWidth * .8, behavior: 'smooth' });
+  next.onclick = () => tl.scrollBy({ left: tl.clientWidth * .8, behavior: 'smooth' });
+  tl.onscroll = upd;
+  tl.onkeydown = e => { if (e.key === 'ArrowRight') tl.scrollBy({ left: 260, behavior: 'smooth' }); if (e.key === 'ArrowLeft') tl.scrollBy({ left: -260, behavior: 'smooth' }); };
+  // drag to scroll on pointer devices
+  let sx = 0, sl = 0, down = false, moved = false;
+  tl.onpointerdown = e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = tl.scrollLeft; };
+  tl.onpointermove = e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 5) { moved = true; tl.classList.add('drag'); } tl.scrollLeft = sl - dx; };
+  const end = () => { down = false; tl.classList.remove('drag'); };
+  tl.onpointerup = end; tl.onpointerleave = end;
+  tl.onclick = e => { if (moved) { e.preventDefault(); moved = false; } };
+  requestAnimationFrame(() => { tl.scrollLeft = tl.scrollWidth; upd(); });
 }
 
-function bindCards(root) {
-  $$('.card[data-id]', root).forEach(c => c.onclick = () => go(`#/d/${c.dataset.id}`));
+function renderChips() {
+  const used = new Set(S.docs.flatMap(d => d.topics));
+  const tops = S.m.topics.filter(t => used.has(t.key) && !["corporate", "books"].includes(t.key));
+  $('#chips').innerHTML = `<button class="chip" data-t="" aria-pressed="true">All topics</button>` + tops.map(t => `<button class="chip" data-t="${t.key}" aria-pressed="false">${ic(TOPIC_ICON[t.key])}${esc(t.label)}</button>`).join('');
+  $$('#chips .chip').forEach(b => b.onclick = () => { S.topic = b.dataset.t; $$('#chips .chip').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderDocs(); });
 }
 
-function tags(d) {
-  const t = [`<span class="tag ${d.party}">${esc(S.m.parties[d.party].name)}</span>`];
-  if (d.access === 'restricted') t.push(`<span class="tag restricted">${ic('lock')}Restricted</span>`);
-  if (d.access === 'internal') t.push(`<span class="tag internal">${ic('eye-off')}Internal</span>`);
-  if (d.files.some(f => f.view?.ocr)) t.push(`<span class="tag">${ic('scan-text')}Text recognised</span>`);
-  if (d.collection) t.push(`<span class="tag">${d.files.length} files</span>`);
-  return t.join('');
+async function renderDocs() {
+  const q = S.q.toLowerCase(), terms = q.split(/\s+/).filter(Boolean);
+  let docs = S.docs.filter(sideOk).filter(d => !S.topic || d.topics.includes(S.topic)).slice().reverse();
+  let hits = {};
+  if (terms.length) {
+    const idx = await loadSearch();
+    if (S.q.toLowerCase() !== q) return;
+    idx.forEach(r => { if (terms.every(t => r.lx.includes(t))) hits[r.d] = (hits[r.d] || 0) + 1; });
+    docs = docs.filter(d => terms.every(t => `${d.title} ${d.kind} ${d.summary} ${d.by}`.toLowerCase().includes(t)) || hits[d.id]);
+  }
+  $('#dgrid').innerHTML = docs.map(d => {
+    const c = d.party === 'pihs' ? 'pihs' : 'mt';
+    const h = hits[d.id];
+    return `<a class="dcard" href="#/v/${d.id}${terms.length ? `?tab=search&q=${encodeURIComponent(S.q)}` : ''}" style="--c:var(--${c})">
+      <div class="th">${d.thumb ? `<img src="${d.thumb}" alt="" loading="lazy">` : ''}<span class="pill ${d.party} sdp">${esc(SIDE_NAME[d.party])}</span></div>
+      <div class="bd"><span class="k">${esc(d.kind)}, ${fmtDate(d.date)}</span><b>${esc(d.title)}</b><p>${esc(d.summary)}</p>${h ? `<span class="hits">Found on ${h} page${h === 1 ? '' : 's'} or sheet${h === 1 ? '' : 's'}</span>` : ''}</div></a>`;
+  }).join('');
+  $('#dnote').textContent = docs.length ? `${docs.length} of ${S.docs.length} documents shown.` : `No document matches “${S.q}”. Clear the filter or try another word.`;
 }
+
+function renderMeetings() {
+  $('#mgrid').innerHTML = S.meet.meetings.map(m => {
+    const d = S.byId[m.id]; const c = d.party === 'pihs' ? 'pihs' : 'mt';
+    return `<article class="mcard" style="--c:var(--${c})"><div class="top"><span class="dt">${esc(longDate(m.date))}</span><span class="pill ${d.party}">${esc(SIDE_NAME[d.party])}</span></div>
+      <h3>${esc(m.short)}</h3><p>${esc(m.purpose)}</p>
+      <ol>${m.matters.map((x, i) => `<li><span>${i + 1}</span>${esc(x.h)}</li>`).join('')}</ol>
+      <div class="cta"><a class="btn sm" href="#/v/${m.id}">${ic('presentation')}Read the notes</a><a class="btn sm g" href="#/d/${m.id}">${ic('file-text')}Open the PDF</a></div></article>`;
+  }).join('');
+}
+const longDate = iso => { const { y, m, d } = d8(iso); const wd = new Date(y, m - 1, d).toLocaleDateString('en-GB', { weekday: 'long' }); return `${wd} ${d} ${MONTHS_L[m - 1]} ${y}`; };
+
+function allGrievances() {
+  const out = [];
+  S.meet.meetings.forEach(m => m.grievances.forEach((g, i) => out.push({ ...g, m: m.id, date: m.date, ref: `${m.date.slice(8)} Nov G${String(i + 1).padStart(2, '0')}` })));
+  return out;
+}
+function renderGrievances() {
+  const gs = allGrievances().filter(g => !S.gm || g.m === S.gm);
+  const cols = [['pihs', 'PIHS side', 'Raised at the meeting on the premises'], ['sh', 'Shareholder side', 'Raised at both meetings'], ['mt', 'Management team', 'Raised at the working session']];
+  $('#gcols').innerHTML = cols.map(([k, name, desc]) => {
+    const list = gs.filter(g => g.by === k);
+    return `<div class="gcol ${k}"><h3><i class="sd ${k}"></i>${name}<span class="n">${list.length}</span></h3><p class="desc">${desc}</p>
+      ${list.length ? list.map(g => `<div class="gi"><span class="ref">${esc(g.ref)}</span><p>${esc(g.t)}</p><div class="meta"><a href="#/v/${g.m}">Notes, ${esc(fmtDate(g.date))}</a>${g.doc ? `<span aria-hidden="true">·</span><a href="#/v/${g.doc}">${ic('file-text')}${esc(S.byId[g.doc]?.title || '')}</a>` : ''}</div></div>`).join('') : `<div class="empty">None recorded at this meeting.</div>`}</div>`;
+  }).join('');
+}
+
+/* ------------------------------------------------------------------ document page */
+const CAT = ['var(--c)', 'color-mix(in srgb,var(--c) 72%,var(--bg))', 'color-mix(in srgb,var(--c) 52%,var(--bg))', 'var(--gold)', 'color-mix(in srgb,var(--gold) 60%,var(--bg))', 'color-mix(in srgb,var(--ink) 35%,var(--bg))', 'color-mix(in srgb,var(--ink) 20%,var(--bg))'];
+let DEC = 1;
+const decOf = vs => Math.min(2, Math.max(...vs.map(v => (String(v).split('.')[1] || '').length)));
+const fmtV = v => v.toFixed(DEC);
+
+function openDoc(id, under = false, tab) {
+  const d = S.byId[id]; const dp = $('#dp');
+  S.dpId = id;
+  const side = d.party === 'pihs' ? 'pihs' : 'ft';
+  if (!dp.classList.contains('on')) { dp.hidden = false; requestAnimationFrame(() => dp.classList.add('on')); S.dpReturn = document.activeElement; }
+  document.body.style.overflow = 'hidden';
+  dp.className = `dp on ${side}`;
+  dp.style.setProperty('--c', `var(--${side === 'pihs' ? 'pihs' : 'mt'})`);
+  const { q } = parseHash();
+  const t = tab || (q.q ? 'search' : 'visual');
+  const kindOpen = d.files[0]?.view?.type === 'sheet' ? 'workbook' : 'document';
+  dp.innerHTML = `<div class="dpbar"><button class="tb" id="dpback" aria-label="Back to the room">${ic('arrow-left')}</button><span class="t">${esc(d.title)}</span>
+      <a class="btn" href="#/d/${d.id}" style="background:var(--c)">${ic('file-search')}<span class="lbl">Open the original</span></a></div>
+    <header class="dphead"><div class="meta"><span class="pill ${d.party}">${esc(SIDE_NAME[d.party])}</span><span>${esc(d.kind)}</span><span aria-hidden="true">·</span><span>${fmtDate(d.date)}</span>${d.period ? `<span aria-hidden="true">·</span><span>${esc(d.period)}</span>` : ''}</div>
+      <h1>${esc(d.title)}</h1><p class="lede">${esc(d.summary)}</p>
+      <p class="lede" style="font-size:15px;margin-top:8px;color:var(--ink3)">From ${esc(d.by)}. ${esc(extent(d))}.</p>
+      <div class="seg dptabs" role="tablist" aria-label="View">
+        <button role="tab" data-tab="visual" aria-pressed="${t === 'visual'}">${ic('bar-chart')}Visual</button>
+        <button role="tab" data-tab="structure" aria-pressed="${t === 'structure'}">${ic('layers')}Structure</button>
+        <button role="tab" data-tab="search" aria-pressed="${t === 'search'}">${ic('search')}Search</button>
+      </div></header>
+    <div class="dpbody" id="dpbody"></div>`;
+  $('#dpback').onclick = () => closeDoc();
+  dp.onscroll = () => dp.classList.toggle('scrolled', dp.scrollTop > 160);
+  $$('.dptabs button', dp).forEach(b => b.onclick = () => { $$('.dptabs button', dp).forEach(x => x.setAttribute('aria-pressed', String(x === b))); paintTab(d, b.dataset.tab); history.replaceState(null, '', `#/v/${d.id}${b.dataset.tab === 'visual' ? '' : '?tab=' + b.dataset.tab}`); });
+  paintTab(d, t, q.q);
+  if (!under) { dp.scrollTop = 0; dp.tabIndex = -1; dp.focus({ preventScroll: true }); }
+}
+function closeDoc(instant) {
+  const dp = $('#dp');
+  if (!dp.classList.contains('on')) return;
+  dp.classList.remove('on'); S.dpId = null;
+  document.body.style.overflow = '';
+  setTimeout(() => { if (!dp.classList.contains('on')) { dp.hidden = true; dp.innerHTML = ''; } }, instant ? 0 : 260);
+  if (location.hash.startsWith('#/v/') || location.hash.startsWith('#/d/')) history.pushState(null, '', '#/');
+  S.dpReturn?.focus?.({ preventScroll: true });
+}
+
+function paintTab(d, tab, q) {
+  const body = $('#dpbody');
+  if (tab === 'structure') return paintStructure(d, body);
+  if (tab === 'search') return paintSearch(d, body, q);
+  const blocks = S.vis[d.id] || [];
+  body.innerHTML = blocks.map((b, i) => block(d, b, i)).join('') || `<div class="blk"><p>This document has no visual summary yet. Open the original to read it.</p></div>`;
+  $$('[data-go]', body).forEach(a => a.onclick = () => goRef(d, JSON.parse(a.dataset.go)));
+}
+
+function goLink(b) {
+  if (!b.find && !b.ref) return '';
+  return `<button class="go" data-go='${esc(JSON.stringify(b.ref || { find: b.find }))}'>Open in the document${ic('chevron-right', 's')}</button>`;
+}
+async function goRef(d, ref) {
+  if (ref.p) return go(`#/d/${d.id}?f=0&p=${ref.p}`);
+  if (ref.s) { const f = d.sections.find(s => s.sheet === ref.s)?.file || 0; return go(`#/d/${d.id}?f=${f}&s=${encodeURIComponent(ref.s)}`); }
+  if (ref.find) {
+    const idx = await loadSearch(); const t = ref.find.toLowerCase();
+    const r = idx.find(x => x.d === d.id && x.f === 0 && x.lx.includes(t)) || idx.find(x => x.d === d.id && x.lx.includes(t));
+    if (r) return go(`#/d/${d.id}?f=${r.f}` + (r.p ? `&p=${r.p}` : `&s=${encodeURIComponent(r.s)}`) + `&q=${encodeURIComponent(ref.find.split(/\s+/).slice(0, 3).join(' '))}`);
+  }
+  go(`#/d/${d.id}`);
+}
+
+function block(d, b, i) {
+  const vals = [...(b.items || []).map(x => x.v).filter(v => typeof v === 'number'), ...(b.series || []).flatMap(x => x.v), ...(b.in || []).map(x => x.v), ...(b.out || []).map(x => x.v)];
+  DEC = vals.length ? decOf(vals) : 1;
+  const head = t => `<div class="bh"><h3>${esc(t)}</h3>${goLink(b)}</div>`;
+  switch (b.t) {
+    case 'kpis': return `<section class="blk"><div class="kpis">${b.items.map(k => `<div class="kpi ${k.c || ''}"><b>${esc(k.v)}</b><span>${esc(k.l)}</span></div>`).join('')}</div>${goLink(b) ? `<div class="kfoot">${goLink(b)}</div>` : ''}</section>`;
+    case 'bars': {
+      const mx = Math.max(...b.items.map(x => x.v));
+      return `<section class="blk">${head(b.title)}<div class="hbars">${b.items.map(x => `<div class="hb ${x.c || ''}"><span class="l">${esc(x.l)}</span><span class="tr"><i style="--w:${(x.v / mx * 100).toFixed(1)}%"></i></span><span class="v">${fmtV(x.v)}</span></div>`).join('')}</div>${b.note ? `<p class="note">${esc(b.note)}</p>` : ''}</section>`;
+    }
+    case 'stack': {
+      const tot = b.items.reduce((a, x) => a + x.v, 0);
+      return `<section class="blk">${head(b.title)}<div class="stackbar">${b.items.map((x, k) => `<i style="width:${(x.v / tot * 100).toFixed(2)}%;background:${CAT[k % CAT.length]};animation-delay:${k * 60}ms" title="${esc(x.l)}"></i>`).join('')}</div>
+        <div class="leg">${b.items.map((x, k) => `<div><i style="background:${CAT[k % CAT.length]}"></i><span>${esc(x.l)}</span><b>${b.unit ? x.v : fmtV(x.v)}<em>${Math.round(x.v / tot * 100)}%</em></b></div>`).join('')}</div>${b.note ? `<p class="note">${esc(b.note)}</p>` : ''}</section>`;
+    }
+    case 'groups': return `<section class="blk">${head(b.title)}${groupChart(b)}<div class="gleg">${b.series.map(s => `<span><i style="background:var(--${s.c})"></i>${esc(s.n)}</span>`).join('')}</div>
+      ${b.foot ? `<table class="gfoot"><tbody>${b.foot.map(([l, vs]) => `<tr><td>${esc(l)}</td>${vs.map(v => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : ''}</section>`;
+    case 'flow2': {
+      const mx = Math.max(...b.in.map(x => x.v), ...b.out.map(x => x.v));
+      const col = (t, xs, c) => `<div><h4>${t}</h4><div class="hbars">${xs.map(x => `<div class="hb ${c}"><span class="l">${esc(x.l)}</span><span class="tr"><i style="--w:${(x.v / mx * 100).toFixed(1)}%"></i></span><span class="v">${fmtV(x.v)}</span></div>`).join('')}</div></div>`;
+      return `<section class="blk">${head(b.title)}<div class="flow2">${col('Came in', b.in, '')}${col('Went out', b.out, '')}</div>${b.note ? `<p class="note">${esc(b.note)}</p>` : ''}</section>`;
+    }
+    case 'table': return `<section class="blk">${head(b.title)}<div class="tscroll"><table class="vt"><thead><tr>${b.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td class="${/^[\d.()%]+$/.test(c) ? 'n' : ''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`;
+    case 'points': return `<section class="blk">${head(b.title)}<ul class="pts">${b.items.map(p => `<li>${ic('circle-check')}<span>${esc(p)}</span></li>`).join('')}</ul></section>`;
+    case 'phases': return `<section class="blk">${head(b.title)}<div class="phases">${b.items.map((p, k) => `<div class="ph"><span class="n">${k + 1}</span><b>${esc(p.l)}</b><em>${esc(p.d)}</em><p>${esc(p.x)}</p></div>`).join('')}</div></section>`;
+    case 'meeting': return meetingBlocks(b.id);
+  }
+  return '';
+}
+
+function groupChart(b) {
+  const W = 720, H = 260, padL = 8, padB = 28, padT = 22;
+  const mx = Math.max(...b.series.flatMap(s => s.v)) * 1.08;
+  const gw = (W - padL) / b.cats.length, bw = Math.min(64, (gw * .62) / b.series.length);
+  let s = `<svg class="gchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(b.title)}">`;
+  [0, .25, .5, .75, 1].forEach(f => { const y = padT + (H - padT - padB) * (1 - f); s += `<line class="gl" x1="0" x2="${W}" y1="${y}" y2="${y}"/>`; });
+  b.cats.forEach((c, i) => {
+    const cx = padL + gw * i + gw / 2, x0 = cx - (bw * b.series.length + 6 * (b.series.length - 1)) / 2;
+    b.series.forEach((se, k) => {
+      const v = se.v[i], h = (H - padT - padB) * v / mx, x = x0 + k * (bw + 6), y = H - padB - h;
+      s += `<rect x="${x}" y="${y}" width="${bw}" height="${Math.max(h, 1)}" rx="6" fill="var(--${se.c})" style="animation-delay:${(i * 2 + k) * 70}ms"><title>${esc(se.n)}, ${esc(c)}: ${v}</title></rect>`;
+      s += `<text class="val" x="${x + bw / 2}" y="${y - 6}" text-anchor="middle">${fmtV(v)}</text>`;
+    });
+    s += `<text x="${cx}" y="${H - 8}" text-anchor="middle">${esc(c)}</text>`;
+  });
+  return s + '</svg>';
+}
+
+function meetingBlocks(id) {
+  const m = S.meet.meetings.find(x => x.id === id); const sides = S.meet.sides;
+  const meta = `<section class="blk"><dl class="metagrid"><dt>Date</dt><dd>${esc(longDate(m.date))}</dd><dt>Venue</dt><dd>${esc(m.venue)}</dd><dt>Format</dt><dd>${esc(m.format)}</dd><dt>Present</dt><dd>${esc(m.present)}</dd><dt>Purpose</dt><dd>${esc(m.purpose)}</dd></dl></section>`;
+  const mats = `<section class="blk"><div class="bh"><h3>Matters discussed</h3><button class="go" data-go='{"p":1}'>Open the PDF${ic('chevron-right', 's')}</button></div><div class="mt-mat">${m.matters.map((x, k) => `<details${k === 0 ? ' open' : ''}><summary><span>${k + 1}</span>${esc(x.h)}${ic('chevron-down')}</summary>
+      <ol>${x.p.map((p, j) => `<li><i>${k + 1}.${j + 1}</i><span>${esc(p)}</span></li>`).join('')}</ol>${x.doc ? `<div class="ev"><a class="pill plain" href="#/v/${x.doc}">${ic('file-text')}Evidence: ${esc(S.byId[x.doc]?.title || '')}</a></div>` : ''}</details>`).join('')}</div></section>`;
+  const gr = `<section class="blk"><div class="bh"><h3>Grievance register</h3></div><div class="tscroll"><table class="vt"><thead><tr><th>Ref</th><th>Grievance</th><th>Raised by</th><th>Document</th></tr></thead><tbody>
+    ${m.grievances.map((g, k) => `<tr><td class="n">G${String(k + 1).padStart(2, '0')}</td><td>${esc(g.t)}</td><td><span class="pill ${g.by}">${esc(sides[g.by])}</span></td><td>${g.doc ? `<a href="#/v/${g.doc}" style="color:var(--pihs);font-weight:600">${esc(S.byId[g.doc]?.title || '')}</a>` : 'Raised in discussion'}</td></tr>`).join('')}</tbody></table></div></section>`;
+  const ac = `<section class="blk"><div class="bh"><h3>Actions agreed</h3></div><div class="tscroll"><table class="vt"><thead><tr><th>Ref</th><th>Action</th><th>Owner</th><th>By</th></tr></thead><tbody>
+    ${m.agreed.map((a, k) => `<tr><td class="n">A${String(k + 1).padStart(2, '0')}</td><td>${esc(a.t)}</td><td>${esc(a.own)}</td><td>${esc(a.when)}</td></tr>`).join('')}</tbody></table></div></section>`;
+  const cf = `<section class="blk alt"><div class="bh"><h3>To be confirmed</h3></div><ul class="pts">${m.confirm.map(c => `<li>${ic('info')}<span>${esc(c)}</span></li>`).join('')}</ul></section>`;
+  return meta + mats + gr + ac + cf;
+}
+
+function paintStructure(d, body) {
+  const files = `<section class="blk"><div class="bh"><h3>Files</h3></div><div class="files2">${d.files.map((f, i) => `<a href="${encodeURI(f.url)}" download="${esc(f.name)}">${ic(f.ext === 'xlsx' ? 'file-spreadsheet' : 'file-text')}<span>${esc(f.label)}<br><em>${esc(f.name)}</em></span><em>${esc(f.ext.toUpperCase())}, ${esc(f.size)} ${ic('download')}</em></a>`).join('')}</div></section>`;
+  const secs = d.sections.length ? `<section class="blk"><div class="bh"><h3>Sections</h3></div><div class="slist">${d.sections.map(s => `<button data-h="${sectionHref(d, s)}">${ic(s.sheet ? 'sheet' : 'list')}<span>${esc(s.label)}</span><em>${s.sheet ? 'Sheet' : 'Page ' + s.page}</em></button>`).join('')}</div></section>` : '';
+  const sheets = d.files.flatMap((f, fi) => f.view?.type === 'sheet' ? f.view.sheets.map(s => ({ fi, s, lab: f.label })) : []);
+  const sh = sheets.length ? `<section class="blk"><div class="bh"><h3>Sheets</h3></div><div class="slist">${sheets.map(({ fi, s, lab }) => `<button data-h="#/d/${d.id}?f=${fi}&s=${encodeURIComponent(s.name)}">${ic('sheet')}<span>${esc(s.name)}</span><em>${d.files.length > 1 ? esc(lab) + ', ' : ''}${s.rows} rows</em></button>`).join('')}</div></section>` : '';
+  const pdfF = d.files.findIndex(f => f.view?.type === 'pdf' && !(d.files.some(x => x.ext === 'pdf') && f.view.converted));
+  const pages = pdfF >= 0 ? `<section class="blk"><div class="bh"><h3>Pages</h3></div><div class="struct" id="pgs">${Array.from({ length: d.files[pdfF].view.pages }, (_, i) => `<button class="pg" data-h="#/d/${d.id}?f=${pdfF}&p=${i + 1}"><span class="pv" data-p="${i + 1}"></span><span>Page ${i + 1}</span></button>`).join('')}</div></section>` : '';
+  body.innerHTML = files + secs + sh + pages;
+  $$('[data-h]', body).forEach(b => b.onclick = () => go(b.dataset.h));
+  if (pdfF >= 0) renderPageThumbs(d.files[pdfF].view.url);
+}
+async function renderPageThumbs(url) {
+  const { lib } = await pdfjs();
+  const doc = await lib.getDocument({ url, cMapUrl: 'vendor/pdfjs/cmaps/', cMapPacked: true, standardFontDataUrl: 'vendor/pdfjs/standard_fonts/' }).promise;
+  const io = new IntersectionObserver(es => es.forEach(async e => {
+    if (!e.isIntersecting) return; io.unobserve(e.target);
+    const pg = await doc.getPage(+e.target.dataset.p); const vp = pg.getViewport({ scale: 1 });
+    const sc = 300 / vp.width, v2 = pg.getViewport({ scale: sc });
+    const cv = document.createElement('canvas'); cv.width = v2.width; cv.height = v2.height;
+    await pg.render({ canvasContext: cv.getContext('2d'), viewport: v2 }).promise;
+    e.target.appendChild(cv);
+  }), { root: $('#dp'), rootMargin: '300px' });
+  $$('#pgs .pv').forEach(x => io.observe(x));
+}
+
+function paintSearch(d, body, q0) {
+  body.innerHTML = `<label class="dsr">${ic('search')}<input type="search" id="dsq" placeholder="Search inside ${esc(d.title)}" value="${esc(q0 || '')}" aria-label="Search inside this document" enterkeyhint="search"></label><div class="blk"><div class="dsres" id="dsres"></div></div>`;
+  const inp = $('#dsq'); let t;
+  const run = async () => {
+    const q = inp.value.trim(), terms = q.toLowerCase().split(/\s+/).filter(Boolean), res = $('#dsres');
+    if (!terms.length) { res.innerHTML = `<div class="empty">Type a word or figure to find every page and sheet that holds it.</div>`; return; }
+    const idx = await loadSearch();
+    const hits = idx.filter(r => r.d === d.id && terms.every(x => r.lx.includes(x)));
+    res.innerHTML = hits.length ? hits.slice(0, 60).map(r => {
+      const href = `#/d/${d.id}?f=${r.f}` + (r.p ? `&p=${r.p}` : `&s=${encodeURIComponent(r.s)}`) + `&q=${encodeURIComponent(q)}`;
+      return `<button data-h="${esc(href)}"><span class="w">${r.p ? `Page ${r.p}` : esc(r.s)}${d.files.length > 1 ? `<br><small style="color:var(--ink3);font-weight:500">${esc(d.files[r.f]?.label || '')}</small>` : ''}</span><span class="x">${snippet(r.x, terms)}</span></button>`;
+    }).join('') : `<div class="empty">No page or sheet in this document contains “${esc(q)}”.</div>`;
+    $$('[data-h]', res).forEach(b => b.onclick = () => go(b.dataset.h));
+  };
+  inp.addEventListener('input', () => { clearTimeout(t); t = setTimeout(run, 140); });
+  run(); setTimeout(() => inp.focus({ preventScroll: true }), 50);
+}
+
 function extOf(d) { const e = d.files[0]?.ext || ''; return e === 'xlsx' ? 'XLSX' : e === 'docx' ? 'DOCX' : 'PDF'; }
 function extent(d) { const a = []; if (d.pages) a.push(`${d.pages} pages`); if (d.sheets) a.push(`${d.sheets} sheet${d.sheets > 1 ? 's' : ''}`); return a.join(', '); }
-function card(d) {
-  const sheet = d.files[0]?.view?.type === 'sheet';
-  return `<button class="card" data-id="${d.id}" aria-label="Open ${esc(d.title)}">
-    <span class="th ${sheet ? 'sheet' : ''}" style="background-image:url('${d.thumb || ''}')">${d.collection ? '<span class="stack"></span>' : ''}<span class="ft">${extOf(d)}</span></span>
-    <span class="bd">
-      <h3>${esc(d.title)}</h3>
-      <span class="meta"><span>${esc(d.kind)}</span><i class="sep"></i><span class="num">${fmtDate(d.date)}</span>${extent(d) ? `<i class="sep"></i><span class="num">${extent(d)}</span>` : ''}</span>
-      <p>${esc(d.summary)}</p>
-      <span class="tags">${tags(d)}</span>
-    </span>
-  </button>`;
-}
-
-function viewRevenue() {
-  if (S.party === 'ft' && !S.m.revenue.some(r => S.byId[r.source]?.party === 'ft')) return '';
-  const rows = S.m.revenue.filter(r => S.byId[r.source] && visible(S.byId[r.source]));
-  if (!rows.length) return '';
-  const max = Math.max(...rows.map(r => r.value));
-  return `<section class="wrap sec" aria-labelledby="rev-h">
-    <div class="sec-h"><h2 id="rev-h">Revenue by year, as reported</h2><p>Select a bar to open the page it comes from</p></div>
-    <div class="rev">
-      <div class="rev-grid">${rows.map((r, i) => {
-        const mg = S.byId[r.source].party === 'ft';
-        return `<button class="rev-col ${mg ? 'mgmt' : ''}" data-open="#/d/${r.source}?p=${r.page}" aria-label="${r.fy}, ${r.basis}, ${rsM(r.value)}. Open source page ${r.page}">
-          <span class="barw"><span class="v num">${rsM(r.value)}</span><span class="b" style="--h:${Math.max(2, r.value / max * 100).toFixed(1)}%;animation-delay:${i * 70}ms"></span></span>
-          <span class="l">${r.fy}<small>${r.basis}</small></span></button>`;
-      }).join('')}</div>
-      <div class="rev-note"><span><i class="sw" style="background:var(--pihs)"></i>Audited statements filed by PIHS</span><span><i class="sw" style="background:var(--ft)"></i>Management accounts prepared by the Finance Office</span></div>
-    </div>
-  </section>`;
-}
-
-function viewTimeline(docs) {
-  if (!docs.length) return `<div class="wrap sec"><div class="empty-state"><h3>No documents match</h3><p>Choose All to see every document in the room.</p></div></div>`;
-  const byYear = {};
-  docs.forEach(d => { const y = d.date.slice(0, 4); (byYear[y] ||= {}); (byYear[y][d.date] ||= []).push(d); });
-  const cnt = p => docs.filter(d => d.party === p).length;
-  let h = `<section class="wrap sec" aria-labelledby="tl-h"><div class="sec-h"><h2 id="tl-h">Timeline</h2><p>Newest first. PIHS in violet, Fawad &amp; Talha in teal</p></div>
-    <div class="tl"><div class="tl-spine"></div>
-    <div class="tl-head"><div><i class="dot pihs"></i>PIHS <span class="n">${cnt('pihs')}</span></div><div></div><div><i class="dot ft"></i>Fawad &amp; Talha <span class="n">${cnt('ft')}</span></div></div>`;
-  Object.keys(byYear).sort().reverse().forEach(y => {
-    h += `<div class="tl-year"><span>${y}</span></div>`;
-    Object.keys(byYear[y]).sort().reverse().forEach(date => {
-      const ds = byYear[y][date];
-      const L = ds.filter(d => d.party === 'pihs'), R = ds.filter(d => d.party === 'ft');
-      const cls = L.length && R.length ? 'both' : L.length ? 'pihs' : 'ft';
-      const { d, m } = d8(date);
-      h += `<div class="tl-row ${cls}">
-        <div class="lane">${L.map(card).join('')}</div>
-        <div class="tl-when"><b class="num">${d} ${MONTHS[m - 1]}</b><i></i></div>
-        <div class="lane">${R.map(card).join('')}</div></div>`;
-    });
-  });
-  return h + '</div></section>';
-}
-
-function viewParties(docs) {
-  const col = p => {
-    const ds = docs.filter(d => d.party === p);
-    const groups = {};
-    ds.forEach(d => (groups[groupOf(d)] ||= []).push(d));
-    const order = ['Accounts and statements', 'Records and registers', 'Proposals and meetings', 'Policies and notices', 'Corporate and statutory', 'Premises'];
-    const P = S.m.parties[p];
-    return `<div><div class="party-h" style="--c:var(--${p})"><span class="av">${p === 'pihs' ? 'PI' : 'FT'}</span><div><h2>${esc(P.name)}</h2><p>${esc(P.long)} · ${ds.length} documents</p></div></div>
-      ${order.filter(g => groups[g]).map(g => `<div class="grp">${g}</div><div class="list">${groups[g].map(card).join('')}</div>`).join('')}
-      ${!ds.length ? `<div class="empty-state"><p>No documents for this party in the current view.</p></div>` : ''}</div>`;
-  };
-  const ps = S.party ? [S.party] : ['pihs', 'ft'];
-  return `<section class="wrap sec"><div class="parties" style="${ps.length === 1 ? 'grid-template-columns:1fr' : ''}">${ps.map(col).join('')}</div></section>`;
-}
-function groupOf(d) {
-  const k = d.kind.toLowerCase(); const t = d.topics;
-  if (/statement|accounts|working file/.test(k)) return 'Accounts and statements';
-  if (/register|journal|ledger|schedule|payroll/.test(k)) return 'Records and registers';
-  if (/proposal|paper|meeting/.test(k)) return 'Proposals and meetings';
-  if (/policy|notice/.test(k)) return 'Policies and notices';
-  if (/premises/.test(k)) return 'Premises';
-  if (t.includes('corporate')) return 'Corporate and statutory';
-  return 'Records and registers';
-}
-
-function topicEntries(key) {
-  const out = [];
-  S.docs.filter(visible).forEach(d => {
-    const secs = d.sections.filter(s => s.topics.includes(key));
-    secs.forEach(s => out.push({ d, s }));
-    if (!secs.length && d.topics.includes(key)) out.push({ d, s: null });
-  });
-  return out.sort((a, b) => b.d.date.localeCompare(a.d.date));
-}
-function viewTopics() {
-  return `<section class="wrap sec"><div class="sec-h"><h2>Topics</h2><p>Jump straight to the pages and sheets on one subject</p></div><div class="topics">${S.m.topics.map(t => {
-    const n = topicEntries(t.key).length;
-    return `<button class="topic ${n ? '' : 'empty'}" data-topic="${t.key}"><span class="ico">${ic(TOPIC_ICON[t.key] || 'folder-archive')}</span><h3>${esc(t.label)}</h3><p>${esc(t.desc)}</p><span class="cnt num">${n ? `${n} section${n > 1 ? 's' : ''}` : 'Nothing filed yet'}</span></button>`;
-  }).join('')}</div></section>`;
-}
-function locLabel(d, s) {
-  if (!s) return extent(d);
-  if (s.sheet) return `Sheet: ${s.sheet}`;
-  return `Page ${s.page}`;
-}
+function locLabel(d, s) { if (!s) return extent(d); if (s.sheet) return `Sheet: ${s.sheet}`; return `Page ${s.page}`; }
 function sectionHref(d, s) {
   if (!s) return `#/d/${d.id}`;
   const f = s.file || 0;
   return s.sheet ? `#/d/${d.id}?f=${f}&s=${encodeURIComponent(s.sheet)}` : `#/d/${d.id}?f=${f}&p=${s.page}`;
-}
-function viewTopic(key) {
-  const t = S.m.topics.find(x => x.key === key) || { label: key, desc: '' };
-  const rows = topicEntries(key);
-  const empty = TOPIC_EMPTY[key];
-  return `<section class="wrap sec">
-    <div class="tp-head"><button class="back" data-back>${ic('chevron-left')}Topics</button></div>
-    <div class="sec-h"><h2>${esc(t.label)}</h2><p>${rows.length} section${rows.length === 1 ? '' : 's'}</p></div>
-    ${empty && (!rows.length || key === 'grievances') ? `<div class="empty-state" style="margin-bottom:14px"><span class="ico">${ic(TOPIC_ICON[key], 'l')}</span><h3>${empty[0]}</h3><p>${empty[1]}</p></div>` : ''}
-    ${rows.length ? `<div class="sections">${rows.map(({ d, s }) => `<button class="srow" data-open="${sectionHref(d, s)}">
-      <span><span class="a">${esc(s ? s.label : d.title)}</span><span class="b">${s ? esc(d.title) + ' · ' : ''}<span class="num">${fmtDate(d.date)}</span> <span class="tag ${d.party}">${esc(S.m.parties[d.party].name)}</span>${d.access !== 'board' ? `<span class="tag ${d.access}">${d.access === 'internal' ? 'Internal' : 'Restricted'}</span>` : ''}</span></span>
-      <span class="loc">${esc(locLabel(d, s))}${ic('chevron-right', 's')}</span></button>`).join('')}</div>` : ''}
-  </section>`;
 }
 
 /* ------------------------------------------------------------------ search palette */
@@ -300,7 +440,7 @@ function closePalette() {
   const scrim = $('#scrim'), pal = $('#pal');
   scrim.classList.remove('on'); pal.classList.remove('on');
   setTimeout(() => { scrim.hidden = pal.hidden = true; }, 200);
-  if (!$('#vw').classList.contains('on')) document.body.style.overflow = '';
+  if (!$('#vw').classList.contains('on') && !$('#dp').classList.contains('on')) document.body.style.overflow = '';
 }
 function snippet(text, terms) {
   const lx = text.toLowerCase();
@@ -318,13 +458,13 @@ async function runSearch() {
   palHits = []; palSel = 0;
   if (!terms.length) {
     const recent = S.docs.filter(visible).slice(0, 6);
-    palHits = recent.map(d => ({ href: `#/d/${d.id}` }));
+    palHits = recent.map(d => ({ href: `#/v/${d.id}` }));
     res.innerHTML = `<div class="pal-g">Recent documents</div>` + recent.map((d, i) => hitDoc(d, [], i)).join('');
     paintSel(); return;
   }
   const docHits = S.docs.filter(visible).filter(d => { const hay = `${d.title} ${d.kind} ${d.summary} ${d.by} ${d.period} ${fmtDate(d.date)}`.toLowerCase(); return terms.every(t => hay.includes(t)); });
   let html = '';
-  docHits.slice(0, 6).forEach(d => { palHits.push({ href: `#/d/${d.id}` }); html += (palHits.length === 1 ? '<div class="pal-g">Documents</div>' : '') + hitDoc(d, terms, palHits.length - 1); });
+  docHits.slice(0, 6).forEach(d => { palHits.push({ href: `#/v/${d.id}` }); html += (palHits.length === 1 ? '<div class="pal-g">Documents</div>' : '') + hitDoc(d, terms, palHits.length - 1); });
   // section titles
   const secHits = [];
   S.docs.filter(visible).forEach(d => d.sections.forEach(s => { if (terms.every(t => s.label.toLowerCase().includes(t))) secHits.push({ d, s }); }));
@@ -351,7 +491,7 @@ async function runSearch() {
     const href = `#/d/${d.id}?f=${r.f}` + (r.p ? `&p=${r.p}` : `&s=${encodeURIComponent(r.s)}`) + `&q=${encodeURIComponent(q)}`;
     palHits.push({ href });
     const ocr = d.files[r.f]?.view?.ocr;
-    ih += `<button class="hit" data-i="${palHits.length - 1}"><span class="hi ${d.party}">${ic(r.p ? 'file-text' : 'sheet')}</span><span><span class="t">${esc(d.title)}${d.collection ? ` · ${esc(d.files[r.f]?.label || '')}` : ''}</span><span class="s">${snippet(r.x, terms)}</span></span><span class="w">${r.p ? `Page ${r.p}` : esc(r.s)}${ocr ? ' · OCR' : ''}<br><span class="num">${n > 98 ? '99+' : n} match${n === 1 ? '' : 'es'}</span></span></button>`;
+    ih += `<button class="hit" data-i="${palHits.length - 1}"><span class="hi ${d.party}">${ic(r.p ? 'file-text' : 'sheet')}</span><span><span class="t">${esc(d.title)}${d.files.length > 1 ? ` · ${esc(d.files[r.f]?.label || '')}` : ''}</span><span class="s">${snippet(r.x, terms)}</span></span><span class="w">${r.p ? `Page ${r.p}` : esc(r.s)}${ocr ? ' · OCR' : ''}<br><span class="num">${n > 98 ? '99+' : n} match${n === 1 ? '' : 'es'}</span></span></button>`;
   });
   const inEl = $('#pal-inside');
   if (inEl) inEl.insertAdjacentHTML('afterend', ih || `<div class="pal-empty">No page or sheet contains “${esc(q)}”.</div>`);
@@ -382,7 +522,8 @@ document.addEventListener('keydown', e => {
     openPalette();
   }
   if (e.key === 'Escape' && !$('#pal').hidden) closePalette();
-  else if (e.key === 'Escape' && $('#vw').classList.contains('on') && !typing) go('#/' + (S.view === 'timeline' ? '' : S.view));
+  else if (e.key === 'Escape' && $('#vw').classList.contains('on') && !typing) go(`#/v/${V.doc?.id || ''}`);
+  else if (e.key === 'Escape' && $('#dp').classList.contains('on') && !typing) closeDoc();
 });
 
 /* ------------------------------------------------------------------ viewer shell */
@@ -396,7 +537,7 @@ function openViewer(id, opt) {
     vw.innerHTML = `<div class="vw-bar"><button class="ib" id="vclose" aria-label="Close">${ic('chevron-left', 'l')}</button><div class="vw-title"><b>Internal document</b><span>Hidden while meeting mode is on</span></div></div>
       <div class="vw-body"><aside class="side"></aside><div class="stage"><div class="vload" style="pointer-events:auto;color:var(--ink)"><div class="empty-state" style="max-width:420px"><span class="ico">${ic('eye-off', 'l')}</span><h3 style="color:var(--ink)">${esc(d.title)} is internal</h3><p>Meeting mode hides internal documents so they do not appear on a shared screen.</p><p style="margin-top:16px"><button class="btn" id="vunlock">Turn off meeting mode and open</button></p></div></div></div></div>`;
     $('#vclose').onclick = () => go('#/');
-    $('#vunlock').onclick = () => { S.meeting = false; store.set('pihs-meeting', false); renderChrome(); renderMain(); vw.className = 'vw'; route(); };
+    
     V.doc = null; return;
   }
   const same = V.doc === d && V.f === opt.f && vw.classList.contains('on');
@@ -436,7 +577,7 @@ function openViewer(id, opt) {
       <aside class="side" id="vside-panel" aria-label="Contents"></aside>
       <div class="stage" id="stage"></div>
     </div>`;
-  $('#vclose').onclick = () => go('#/' + (S.topic ? 'topic/' + S.topic : S.view === 'timeline' ? '' : S.view));
+  $('#vclose').onclick = () => go(`#/v/${d.id}`);
   $('#vside').onclick = () => { if (matchMedia('(min-width: 1024px)').matches) vw.classList.toggle('noside'); else { vw.classList.remove('noside'); vw.classList.toggle('sideopen'); } };
   $('#vfindbtn').onclick = () => { vw.classList.toggle('findopen'); if (vw.classList.contains('findopen')) $('#vfind input').focus(); };
   $('#vfs').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else vw.requestFullscreen?.().catch(() => toast('Full screen is not available in this browser.')); };

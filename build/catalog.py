@@ -1,7 +1,7 @@
 """The data room catalog. Edit this file to add or change a document, then run build/build.py.
 
-party   'pihs' = PIHS (the institute and its records)
-        'ft'   = Fawad and Talha (management side, N Capital)
+party   'pihs' = PIHS (the institute and its records, and the meeting with the PIHS side)
+        'ft'   = Management side (management team, Finance Office, advisers)
 access  'board'      shown to everyone at the table
         'restricted' personal or salary data; shown, marked restricted
         'internal'   our side only; hidden in meeting mode
@@ -27,7 +27,7 @@ TOPICS = [
 
 PARTIES = {
     'pihs': {'name': 'PIHS', 'long': 'Prime Institute of Health Sciences'},
-    'ft': {'name': 'Fawad & Talha', 'long': 'Management side and N Capital'},
+    'ft': {'name': 'Management side', 'long': 'Management team, Finance Office and advisers'},
 }
 
 FS_SECTIONS = lambda inc, pos: [
@@ -40,7 +40,7 @@ FS_SECTIONS = lambda inc, pos: [
 DOCS = [
     # ---------------------------------------------------------------- Fawad & Talha
     {
-        'id': 'annual-accounts-fy26', 'party': 'ft', 'by': 'Finance Office (Fawad & Talha)',
+        'id': 'annual-accounts-fy26', 'party': 'ft', 'by': 'Finance Office',
         'title': 'Annual accounts FY 2025-26',
         'kind': 'Management accounts', 'date': '2026-11-11', 'period': 'Jul 2025 to Jun 2026', 'access': 'board',
         'summary': 'Revenue Rs 263.8M, surplus Rs 92.6M and cash of Rs 1.39M at 30 June 2026, after the 22 adjusting entries approved on 11 Nov 2026.',
@@ -78,8 +78,8 @@ DOCS = [
         ],
     },
     {
-        'id': 'wajid-statement-fy26', 'party': 'ft', 'by': 'Finance Office (Fawad & Talha)',
-        'title': 'Wajid Sb drawings and loan statement FY 2025-26',
+        'id': 'wajid-statement-fy26', 'party': 'ft', 'by': 'Finance Office',
+        'title': 'Owner drawings and loan account statement FY 2025-26',
         'kind': 'Statement for verification', 'date': '2026-11-11', 'period': 'Jul 2025 to Jun 2026', 'access': 'restricted',
         'summary': 'Line-by-line drawings (Rs 26.7M), the loan account (Rs 15.2M owed to him) and other entries naming him, sent for his verification.',
         'topics': ['owner'],
@@ -123,7 +123,7 @@ DOCS = [
         ],
     },
     {
-        'id': 'je-tb-working-a3', 'party': 'ft', 'by': 'Finance Office (Fawad & Talha)',
+        'id': 'je-tb-working-a3', 'party': 'ft', 'by': 'Finance Office',
         'title': 'Journal entries and trial balance, classified working (A_3)',
         'kind': 'Working file', 'date': '2026-10-28', 'period': 'Jul 2025 to Jun 2026', 'access': 'board',
         'summary': 'The full FY26 journal (18,400 lines) with the classified trial balance, income statement and cash flows before the Board adjustments.',
@@ -137,7 +137,7 @@ DOCS = [
         ],
     },
     {
-        'id': 'tb-dashboard-jul25-may26', 'party': 'ft', 'by': 'Finance Office (Fawad & Talha)',
+        'id': 'tb-dashboard-jul25-may26', 'party': 'ft', 'by': 'Finance Office',
         'title': 'Trial balance dashboard, Jul 2025 to May 2026',
         'kind': 'Working file', 'date': '2026-06-11', 'period': 'Jul 2025 to May 2026', 'access': 'board',
         'summary': 'Eleven-month journal, trial balance, opening balances and review notes prepared ahead of the year-end close.',
@@ -336,6 +336,11 @@ REVENUE = [
 # one-time import of staged originals: destination (files/<id>/<name>) <- staged source
 IMPORT_ROOT = '/home/claude/dr_src'
 IMPORT = {
+    'budget-fy27/PIHS Budget FY2026-27 Projection Q1 Variance (Final).xlsx': 'budget-fy27-final.xlsx',
+    'budget-fy27/PIHS Budget FY2026-27 Projection Q1 Variance (earlier version).xlsx': 'budget-fy27-v1.xlsx',
+    'funds-report-jul-oct26/PIHS Funds Report Jul to Oct 2026.docx': 'funds-report-jul-oct26.docx',
+    'notes-23nov/PIHS Meeting Notes 23 Nov 2026.pdf': 'notes-23nov.pdf',
+    'notes-24nov/PIHS Meeting Notes 24 Nov 2026.pdf': 'notes-24nov.pdf',
     'annual-accounts-fy26/PIHS Annual Accounts FY2025-26.pdf': 'annual-accounts-fy26.pdf',
     'annual-accounts-fy26/PIHS Annual Accounts FY2025-26.xlsx': 'annual-accounts-fy26.xlsx',
     'annual-accounts-fy26/PIHS Annual Accounts FY2025-26.docx': 'annual-accounts-fy26.docx',
@@ -370,3 +375,59 @@ for coll, folder, prefix in [('payroll', 'payroll', 'Payroll'), ('journals', 'je
         else:
             label = f'Nov to Dec {stem}'
         IMPORT[f'{coll}/{stem} {prefix} {label}.xlsx'] = f'{folder}/{f}'
+
+
+# ---------------------------------------------------------------- meeting set (Nov 2026 board sittings)
+NEW_DOCS = [
+    {
+        'id': 'notes-23nov', 'party': 'pihs', 'by': 'DAO PropTech Consultants',
+        'title': 'Meeting notes, 23 November 2026',
+        'kind': 'Meeting notes', 'date': '2026-11-23', 'period': '', 'access': 'board',
+        'summary': 'Premises visit and discussion with the PIHS side: enrolment, why admissions fell, the medical college, rent, finance and governance, with the grievance register and actions agreed.',
+        'topics': ['governance', 'grievances', 'rent', 'students'],
+        'files': [{'name': 'PIHS Meeting Notes 23 Nov 2026.pdf', 'label': 'Notes (PDF)'}],
+        'sections': [],
+    },
+    {
+        'id': 'notes-24nov', 'party': 'ft', 'by': 'DAO PropTech Consultants',
+        'title': 'Meeting notes, 24 November 2026',
+        'kind': 'Meeting notes', 'date': '2026-11-24', 'period': '', 'access': 'board',
+        'summary': 'Management working session: the FY 2025-26 accounts, rent, owner accounts, governance and authority, options presented, with the grievance register and actions agreed.',
+        'topics': ['governance', 'grievances', 'rent', 'owner'],
+        'files': [{'name': 'PIHS Meeting Notes 24 Nov 2026.pdf', 'label': 'Notes (PDF)'}],
+        'sections': [],
+    },
+    {
+        'id': 'budget-fy27', 'party': 'ft', 'by': 'Finance Office',
+        'title': 'Budget FY 2026-27, projection to FY 2028-29 and Q1 variance',
+        'kind': 'Budget and variance', 'date': '2026-11-25', 'period': 'Jul 2026 to Jun 2029', 'access': 'board',
+        'summary': 'Net revenue Rs 248.7M against operating costs of Rs 274.0M gives a deficit of Rs 25.3M, and Rs 69.5M of funding is needed after capex. Q1 cash results and a projection to FY 2028-29.',
+        'topics': ['budget', 'revenue', 'rent', 'people'],
+        'files': [
+            {'name': 'PIHS Budget FY2026-27 Projection Q1 Variance (Final).xlsx', 'label': 'Final workbook'},
+            {'name': 'PIHS Budget FY2026-27 Projection Q1 Variance (earlier version).xlsx', 'label': 'Earlier version'},
+        ],
+        'sections': [
+            {'sheet': 'Budget Review', 'label': 'Budget review', 'topics': ['budget']},
+            {'sheet': 'Projection FY27-FY29', 'label': 'Projection FY27 to FY29', 'topics': ['budget', 'revenue']},
+            {'sheet': 'Q1 Variance', 'label': 'Q1 variance', 'topics': ['budget', 'cash']},
+            {'sheet': 'Assumptions', 'label': 'Assumptions', 'topics': ['budget']},
+            {'sheet': 'Cohort Model', 'label': 'Cohort model', 'topics': ['students', 'revenue']},
+        ],
+    },
+    {
+        'id': 'funds-report-jul-oct26', 'party': 'ft', 'by': 'Finance Office',
+        'title': 'Funds report, July to October 2026',
+        'kind': 'Funds report', 'date': '2026-10-28', 'period': '1 Jul to 26 Oct 2026', 'access': 'board',
+        'summary': 'Rs 75.81M of fees reached PIHS and Rs 77.18M was paid out. Rent arrears grew by Rs 5.97M and Rs 18.69M went to the owner side.',
+        'topics': ['cash', 'rent', 'owner', 'people'],
+        'files': [{'name': 'PIHS Funds Report Jul to Oct 2026.docx', 'label': 'Report'}],
+        'sections': [],
+    },
+]
+MEETING_SET = ['notes-23nov', 'notes-24nov', 'budget-fy27', 'funds-report-jul-oct26', 'annual-accounts-fy26',
+               'wajid-statement-fy26', 'ncapital-performance-review', 'fs-2026', 'fs-2025',
+               'refund-cases', 'pending-salaries']
+_by = {d['id']: d for d in DOCS + NEW_DOCS}
+DOCS = [_by[i] for i in MEETING_SET]
+IMPORT = {k: v for k, v in IMPORT.items() if k.split('/')[0] in MEETING_SET}

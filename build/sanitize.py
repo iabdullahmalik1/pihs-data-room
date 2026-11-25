@@ -29,35 +29,38 @@ def mask_xml(xml):
     return re.sub(r'(<t(?:\s[^>]*)?>)([^<]*)(</t>)', lambda m: m.group(1) + mask_text(m.group(2)) + m.group(3), xml)
 
 
+NUMCELL = re.compile(r'<c ((?:(?!\bt=)[^>])*?)>\s*<v>([0-9.Ee+]+)</v>\s*</c>')
+
+
+def mask_numbers(xml):
+    # whole numbers of 1,000,000,000 or more held as plain values (no formula, no type) are identifiers:
+    # rewrite them as masked inline text, leaving every other cell, formula and cached value untouched
+    n = 0
+    def rep(m):
+        nonlocal n
+        try:
+            v = float(m.group(2))
+        except ValueError:
+            return m.group(0)
+        if abs(v) >= 1e9 and v.is_integer():
+            n += 1
+            return f'<c {m.group(1)} t="inlineStr"><is><t>{"*" * 6 + str(int(v))[-4:]}</t></is></c>'
+        return m.group(0)
+    return NUMCELL.sub(rep, xml), n
+
+
 def sanitize(src, dst):
+    hit = False
     tmp = dst[:-5] + '.tmp.xlsx'
     with zipfile.ZipFile(src) as zi, zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED) as zo:
         for item in zi.infolist():
             data = zi.read(item.filename)
             if item.filename == 'xl/sharedStrings.xml' or re.match(r'xl/worksheets/sheet\d+\.xml', item.filename):
-                data = mask_xml(data.decode('utf-8')).encode('utf-8')
+                x = mask_xml(data.decode('utf-8'))
+                if item.filename.startswith('xl/worksheets/'):
+                    x, n = mask_numbers(x); hit = hit or n > 0
+                data = x.encode('utf-8')
             zo.writestr(item, data)
-    # numeric identifiers
-    import openpyxl
-    wb = openpyxl.load_workbook(tmp, read_only=True)
-    hit = False
-    for ws in wb.worksheets:
-        for row in ws.iter_rows(values_only=True):
-            for v in row:
-                if isinstance(v, (int, float)) and not isinstance(v, bool) and abs(v) >= 1e9 and float(v).is_integer():
-                    hit = True; break
-            if hit: break
-        if hit: break
-    wb.close()
-    if hit:
-        wb = openpyxl.load_workbook(tmp)
-        for ws in wb.worksheets:
-            for row in ws.iter_rows():
-                for c in row:
-                    v = c.value
-                    if isinstance(v, (int, float)) and not isinstance(v, bool) and abs(v) >= 1e9 and float(v).is_integer():
-                        c.value = '*' * 6 + str(int(v))[-4:]
-        wb.save(tmp)
     shutil.move(tmp, dst)
     return hit
 
