@@ -130,45 +130,13 @@ V['ncapital-performance-review'] = [
         'The adviser is also the landlord, so its own paper requires disclosure, Board approval and recusal.'], 'find': 'Financial capacity must translate'},
 ]
 
-AUD = {'cats': ['FY 2022-23', 'FY 2023-24', 'FY 2024-25', 'FY 2025-26'], 'v': [38.0, 38.1, 45.3, 57.0]}
-V['fs-2026'] = [
-    {'t': 'kpis', 'items': [
-        {'v': 'Rs 57.0M', 'l': 'Audited revenue, FY 2025-26'}, {'v': 'Rs 98K', 'l': 'Net profit'},
-        {'v': 'Rs 263.8M', 'l': 'Management accounts revenue, same year', 'c': 'red'}], 'ref': {'p': 5}},
-    {'t': 'bars', 'title': 'Revenue reported in audited statements, Rs M', 'items': [
-        {'l': c, 'v': v} for c, v in zip(AUD['cats'], AUD['v'])] + [{'l': 'FY 2025-26, management accounts', 'v': 263.8, 'c': 'red'}],
-     'note': 'The two sets of figures for FY 2025-26 differ by about Rs 206.8M and need to be reconciled.', 'ref': {'p': 5}},
-    {'t': 'points', 'title': 'Structure of the statements', 'items': [
-        'Audited by Ijaz Ahmad & Co., Chartered Accountants; report dated 7 August 2026.',
-        'Statement of financial position, income statement and statement of cash flows.'], 'ref': {'p': 2}},
-]
-V['fs-2025'] = [
-    {'t': 'kpis', 'items': [{'v': 'Rs 45.3M', 'l': 'Audited revenue, FY 2024-25'}, {'v': 'Rs 38.1M', 'l': 'Prior year'}], 'ref': {'p': 5}},
-    {'t': 'bars', 'title': 'Revenue reported in audited statements, Rs M', 'items': [
-        {'l': c, 'v': v} for c, v in zip(AUD['cats'][:3], AUD['v'][:3])], 'ref': {'p': 5}},
-    {'t': 'points', 'title': 'Structure of the statements', 'items': [
-        'Audited by Ijaz Ahmad & Co., Chartered Accountants.',
-        'Statement of financial position, income statement and notes.'], 'ref': {'p': 2}},
-]
-
-V['refund-cases'] = [
-    {'t': 'kpis', 'items': [{'v': '29', 'l': 'Refund cases on the register'}, {'v': '10', 'l': 'Still pending', 'c': 'red'},
-                            {'v': 'Rs 0.63M', 'l': 'Refundable on pending cases'}], 'ref': {'s': 'Refund Cases'}},
-    {'t': 'stack', 'title': 'Cases by programme', 'unit': 'cases', 'items': [
-        {'l': 'Pharmacy and Pharm-D', 'v': 15}, {'l': 'BSN, GBSN and Post-RN', 'v': 11}, {'l': 'DPT', 'v': 1}, {'l': 'AHS', 'v': 1}, {'l': 'Not stated', 'v': 1}],
-     'ref': {'s': 'Refund Cases'}},
-    {'t': 'bars', 'title': 'Refundable amounts, Rs M', 'items': [
-        {'l': 'Closed cases (19)', 'v': 0.82}, {'l': 'Pending cases (10)', 'v': 0.63, 'c': 'red'}],
-     'note': 'Students on the register paid about Rs 2.75M in total; Rs 1.44M is refundable.', 'ref': {'s': 'Refund Cases'}},
-]
-
-V['pending-salaries'] = [
-    {'t': 'kpis', 'items': [{'v': 'Rs 1.49M', 'l': 'Salary arrears on the schedule'}, {'v': '30', 'l': 'Faculty members with arrears'}],
-     'ref': {'s': 'Pending Salaries'}},
-    {'t': 'bars', 'title': 'Arrears by month of salary, Rs M', 'items': [
-        {'l': 'Apr 2025', 'v': 0.146}, {'l': 'May 2025', 'v': 0.041}, {'l': 'Jul 2025', 'v': 0.149}, {'l': 'Aug 2025', 'v': 0.223},
-        {'l': 'Sep 2025', 'v': 0.735, 'c': 'red'}, {'l': 'Oct 2025', 'v': 0.007}, {'l': 'Nov 2025', 'v': 0.187}, {'l': 'Dec 2025', 'v': 0.173}],
-     'ref': {'s': 'Pending Salaries'}},
+V['je-tb-working-a3'] = [
+    {'t': 'callout', 'c': 'warn', 'x': 'Superseded by the FY 2025-26 annual accounts of 11 November 2026, which apply the 22 Board-approved adjustments. Kept as the working file behind them.'},
+    {'t': 'groups', 'title': 'Working file against the final accounts, Rs M', 'cats': ['Revenue', 'Rent', 'Surplus'],
+     'series': [{'n': 'Working file A_3', 'c': 'mute', 'v': [203.3, 24.0, 61.4]}, {'n': 'Final accounts', 'c': 'mt', 'v': [263.8, 50.45, 92.6]}]},
+    {'t': 'points', 'title': 'What the workbook holds', 'items': [
+        'The full FY 2025-26 journal of about 18,400 lines.',
+        'The classified trial balance, income statement and cash flows before the Board adjustments.'], 'find': 'Trial'},
 ]
 
 if __name__ == '__main__':

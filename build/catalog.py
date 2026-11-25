@@ -28,6 +28,7 @@ TOPICS = [
 PARTIES = {
     'pihs': {'name': 'PIHS', 'long': 'Prime Institute of Health Sciences'},
     'ft': {'name': 'Management side', 'long': 'Management team, Finance Office and advisers'},
+    'dao': {'name': 'Board papers', 'long': 'Prepared by DAO PropTech Consultants'},
 }
 
 FS_SECTIONS = lambda inc, pos: [
@@ -425,9 +426,21 @@ NEW_DOCS = [
         'sections': [],
     },
 ]
+# Board papers rendered from data/papers.json by build/print_papers.py
+import json as _json, pathlib as _pl
+_PP = _json.loads((_pl.Path(__file__).resolve().parent.parent / 'data' / 'papers.json').read_text())['papers']
+for _p in _PP:
+    if _p['id'].startswith('notes-'):
+        continue
+    _fn = f"PIHS Board Paper {_p['n']} {_p['short']}.pdf"
+    NEW_DOCS.append({'id': _p['id'], 'party': 'dao', 'by': 'DAO PropTech Consultants', 'title': _p['title'], 'kind': 'Board paper',
+                     'date': _p['date'], 'period': '', 'access': 'board', 'summary': _p['lede'],
+                     'topics': ['governance'], 'files': [{'name': _fn, 'label': 'Board paper (PDF)'}], 'sections': []})
+    IMPORT[f"{_p['id']}/{_fn}"] = f"{_p['id']}.pdf"
+_by = {d['id']: d for d in DOCS + NEW_DOCS}
+# Only documents shared in chat for these sittings, the meeting notes and the board papers
 MEETING_SET = ['notes-23nov', 'notes-24nov', 'budget-fy27', 'funds-report-jul-oct26', 'annual-accounts-fy26',
-               'wajid-statement-fy26', 'ncapital-performance-review', 'fs-2026', 'fs-2025',
-               'refund-cases', 'pending-salaries']
+               'wajid-statement-fy26', 'ncapital-performance-review', 'je-tb-working-a3'] + [p['id'] for p in _PP if not p['id'].startswith('notes-')]
 _by = {d['id']: d for d in DOCS + NEW_DOCS}
 DOCS = [_by[i] for i in MEETING_SET]
 IMPORT = {k: v for k, v in IMPORT.items() if k.split('/')[0] in MEETING_SET}

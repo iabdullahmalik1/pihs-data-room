@@ -1,0 +1,8 @@
+{"links": [
+ {"t": "PIHS website", "d": "Public site, pihs.edu.pk", "u": "https://pihs.edu.pk", "i": "globe"},
+ {"t": "Online admission registration", "d": "Applicant registration on the PIHS site", "u": "https://pihs.edu.pk/campaign-registration", "i": "clipboard-list"},
+ {"t": "ERP", "d": "Fee challans, students, finance", "u": null, "i": "monitor"},
+ {"t": "Student portal", "d": "Students' results, fees and records", "u": null, "i": "graduation-cap"},
+ {"t": "LMS", "d": "Timetables, attendance and course material", "u": null, "i": "book-open"},
+ {"t": "Admissions CRM", "d": "Leads and five-step follow-up", "u": null, "i": "users"}
+]}

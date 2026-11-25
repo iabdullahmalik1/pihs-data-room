@@ -1,5 +1,5 @@
 {
- "built": "2026-11-25T16:02",
+ "built": "2026-11-25T17:56",
  "parties": {
   "pihs": {
    "name": "PIHS",
@@ -8,6 +8,10 @@
   "ft": {
    "name": "Management side",
    "long": "Management team, Finance Office and advisers"
+  },
+  "dao": {
+   "name": "Board papers",
+   "long": "Prepared by DAO PropTech Consultants"
   }
  },
  "topics": [
@@ -88,18 +92,18 @@
      "name": "PIHS Meeting Notes 23 Nov 2026.pdf",
      "label": "Notes (PDF)",
      "ext": "pdf",
-     "size": "408.3 KB",
+     "size": "552.5 KB",
      "url": "files/notes-23nov/PIHS Meeting Notes 23 Nov 2026.pdf",
      "view": {
       "type": "pdf",
       "url": "files/notes-23nov/PIHS Meeting Notes 23 Nov 2026.pdf",
-      "pages": 4
+      "pages": 11
      }
     }
    ],
    "sections": [],
    "thumb": "derived/notes-23nov/thumb.webp",
-   "pages": 4,
+   "pages": 11,
    "sheets": 0,
    "collection": false
   },
@@ -123,18 +127,18 @@
      "name": "PIHS Meeting Notes 24 Nov 2026.pdf",
      "label": "Notes (PDF)",
      "ext": "pdf",
-     "size": "397.1 KB",
+     "size": "473.4 KB",
      "url": "files/notes-24nov/PIHS Meeting Notes 24 Nov 2026.pdf",
      "view": {
       "type": "pdf",
       "url": "files/notes-24nov/PIHS Meeting Notes 24 Nov 2026.pdf",
-      "pages": 3
+      "pages": 7
      }
     }
    ],
    "sections": [],
    "thumb": "derived/notes-24nov/thumb.webp",
-   "pages": 3,
+   "pages": 7,
    "sheets": 0,
    "collection": false
   },
@@ -877,245 +881,356 @@
    "collection": false
   },
   {
-   "id": "fs-2026",
-   "title": "Financial statements, year ended 30 June 2026",
-   "party": "pihs",
-   "by": "Ijaz Ahmad & Co., Chartered Accountants",
-   "kind": "Audited statements",
-   "date": "2026-06-30",
+   "id": "je-tb-working-a3",
+   "title": "Journal entries and trial balance, classified working (A_3)",
+   "party": "ft",
+   "by": "Finance Office",
+   "kind": "Working file",
+   "date": "2026-10-28",
    "period": "Jul 2025 to Jun 2026",
    "access": "board",
-   "summary": "Revenue Rs 57.0M and net profit Rs 0.1M, with an auditor's report dated 7 Aug 2026. Scanned copy, text recognised for search.",
+   "summary": "The full FY26 journal (18,400 lines) with the classified trial balance, income statement and cash flows before the Board adjustments.",
    "topics": [
-    "revenue",
-    "corporate"
+    "books",
+    "revenue"
    ],
    "files": [
     {
-     "name": "Financial Statements FY2026 PIHS.pdf",
-     "label": "Statements (PDF)",
-     "ext": "pdf",
-     "size": "1.2 MB",
-     "url": "files/fs-2026/Financial Statements FY2026 PIHS.pdf",
+     "name": "PIHS Journal Entries TB Classified Working A_3.xlsx",
+     "label": "Workbook",
+     "ext": "xlsx",
+     "size": "1.3 MB",
+     "url": "files/je-tb-working-a3/PIHS Journal Entries TB Classified Working A_3.xlsx",
      "view": {
-      "type": "pdf",
-      "url": "derived/fs-2026/searchable.pdf",
-      "pages": 15,
-      "ocr": true
+      "type": "sheet",
+      "sheets": [
+       {
+        "name": "TB",
+        "rows": 202,
+        "cols": 43,
+        "url": "derived/je-tb-working-a3/f0/s0.json"
+       },
+       {
+        "name": "Journal Entries",
+        "rows": 18455,
+        "cols": 14,
+        "url": "derived/je-tb-working-a3/f0/s1.json"
+       },
+       {
+        "name": "Sheet3",
+        "rows": 4,
+        "cols": 2,
+        "url": "derived/je-tb-working-a3/f0/s2.json"
+       },
+       {
+        "name": "Income Statement",
+        "rows": 23,
+        "cols": 10,
+        "url": "derived/je-tb-working-a3/f0/s3.json"
+       },
+       {
+        "name": "Cashflows",
+        "rows": 28,
+        "cols": 5,
+        "url": "derived/je-tb-working-a3/f0/s4.json"
+       }
+      ]
      }
     }
    ],
    "sections": [
     {
-     "page": 1,
-     "label": "Cover",
-     "topics": [],
-     "file": 0
-    },
-    {
-     "page": 2,
-     "label": "Auditor's report",
+     "sheet": "TB",
+     "label": "Trial balance",
      "topics": [
-      "corporate"
+      "books"
      ],
      "file": 0
     },
     {
-     "page": 4,
-     "label": "Statement of financial position",
+     "sheet": "Journal Entries",
+     "label": "Journal entries",
      "topics": [
-      "owner"
+      "books"
      ],
      "file": 0
     },
     {
-     "page": 5,
-     "label": "Income statement",
+     "sheet": "Income Statement",
+     "label": "Income statement (before adjustments)",
      "topics": [
       "revenue"
      ],
      "file": 0
     },
     {
-     "page": 6,
-     "label": "Statement of cash flows",
+     "sheet": "Cashflows",
+     "label": "Cash flows",
      "topics": [
       "cash"
      ],
      "file": 0
     }
    ],
-   "thumb": "derived/fs-2026/thumb.webp",
-   "pages": 15,
-   "sheets": 0,
+   "thumb": "derived/je-tb-working-a3/thumb.webp",
+   "pages": 0,
+   "sheets": 5,
    "collection": false
   },
   {
-   "id": "fs-2025",
-   "title": "Financial statements, year ended 30 June 2025",
-   "party": "pihs",
-   "by": "Ijaz Ahmad & Co., Chartered Accountants",
-   "kind": "Audited statements",
-   "date": "2025-06-30",
-   "period": "Jul 2024 to Jun 2025",
+   "id": "agenda",
+   "title": "Agenda for the board sittings",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Board paper",
+   "date": "2026-11-25",
    "access": "board",
-   "summary": "Revenue Rs 45.3M and net profit Rs 0.07M. Scanned copy, text recognised for search.",
+   "summary": "First draft for the two sittings. The first sitting establishes the facts; the second decides the way forward.",
    "topics": [
-    "revenue",
-    "corporate"
+    "governance"
    ],
    "files": [
     {
-     "name": "Financial Statements FY2025 PIHS.pdf",
-     "label": "Statements (PDF)",
+     "name": "PIHS Board Paper 1 Agenda.pdf",
+     "label": "Board paper (PDF)",
      "ext": "pdf",
-     "size": "1.2 MB",
-     "url": "files/fs-2025/Financial Statements FY2025 PIHS.pdf",
+     "size": "416.2 KB",
+     "url": "files/agenda/PIHS Board Paper 1 Agenda.pdf",
      "view": {
       "type": "pdf",
-      "url": "derived/fs-2025/searchable.pdf",
-      "pages": 15,
-      "ocr": true
+      "url": "files/agenda/PIHS Board Paper 1 Agenda.pdf",
+      "pages": 3
      }
     }
    ],
-   "sections": [
-    {
-     "page": 1,
-     "label": "Cover",
-     "topics": [],
-     "file": 0
-    },
-    {
-     "page": 2,
-     "label": "Auditor's report",
-     "topics": [
-      "corporate"
-     ],
-     "file": 0
-    },
-    {
-     "page": 4,
-     "label": "Statement of financial position",
-     "topics": [
-      "owner"
-     ],
-     "file": 0
-    },
-    {
-     "page": 5,
-     "label": "Income statement",
-     "topics": [
-      "revenue"
-     ],
-     "file": 0
-    }
-   ],
-   "thumb": "derived/fs-2025/thumb.webp",
-   "pages": 15,
+   "sections": [],
+   "thumb": "derived/agenda/thumb.webp",
+   "pages": 3,
    "sheets": 0,
    "collection": false
   },
   {
-   "id": "refund-cases",
-   "title": "Student refund cases",
-   "party": "pihs",
-   "by": "PIHS Student Affairs",
-   "kind": "Case register",
+   "id": "grievances",
+   "title": "Grievance register",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Board paper",
    "date": "2026-11-25",
-   "period": "Apr 2025 to Nov 2026",
-   "access": "restricted",
-   "summary": "Every refund case with submission date, programme, batch, amounts and status. CNIC, phone and account numbers are masked.",
+   "access": "board",
+   "summary": "Every grievance raised at the two meetings, grouped by subject and by the side that raised it. Each one points to the document that bears on it.",
    "topics": [
-    "students"
+    "governance"
    ],
    "files": [
     {
-     "name": "Refund Cases Final.xlsx",
-     "label": "Register",
-     "ext": "xlsx",
-     "size": "76.8 KB",
-     "url": "files/refund-cases/Refund Cases Final.xlsx",
+     "name": "PIHS Board Paper 3 Grievances.pdf",
+     "label": "Board paper (PDF)",
+     "ext": "pdf",
+     "size": "430.9 KB",
+     "url": "files/grievances/PIHS Board Paper 3 Grievances.pdf",
      "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "Refund Cases",
-        "rows": 999,
-        "cols": 20,
-        "url": "derived/refund-cases/f0/s0.json"
-       }
-      ]
+      "type": "pdf",
+      "url": "files/grievances/PIHS Board Paper 3 Grievances.pdf",
+      "pages": 4
      }
     }
    ],
-   "sections": [
-    {
-     "sheet": "Refund Cases",
-     "label": "Refund cases",
-     "topics": [
-      "students"
-     ],
-     "file": 0
-    }
-   ],
-   "thumb": "derived/refund-cases/thumb.webp",
-   "pages": 0,
-   "sheets": 1,
+   "sections": [],
+   "thumb": "derived/grievances/thumb.webp",
+   "pages": 4,
+   "sheets": 0,
    "collection": false
   },
   {
-   "id": "pending-salaries",
-   "title": "Pending salaries, Apr 2025 to Nov 2025",
-   "party": "pihs",
-   "by": "PIHS Finance Office",
-   "kind": "Arrears schedule",
-   "date": "2026-11-10",
-   "period": "Apr 2025 to Nov 2025",
-   "access": "restricted",
-   "summary": "Unpaid salary by employee and month for faculty and staff, April to November 2025.",
+   "id": "wellwrong",
+   "title": "What went well and what went wrong",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Board paper",
+   "date": "2026-11-25",
+   "access": "board",
+   "summary": "An account of the period from mid 2025 to November 2026, drawn from the accounts, the budget workbook, the funds report and both meetings.",
    "topics": [
-    "people"
+    "governance"
    ],
    "files": [
     {
-     "name": "Active Pending Salaries Apr-25 to Nov-25.xlsx",
-     "label": "Schedule",
-     "ext": "xlsx",
-     "size": "27.2 KB",
-     "url": "files/pending-salaries/Active Pending Salaries Apr-25 to Nov-25.xlsx",
+     "name": "PIHS Board Paper 4 Well and wrong.pdf",
+     "label": "Board paper (PDF)",
+     "ext": "pdf",
+     "size": "370.0 KB",
+     "url": "files/wellwrong/PIHS Board Paper 4 Well and wrong.pdf",
      "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "Pending Salaries",
-        "rows": 70,
-        "cols": 21,
-        "url": "derived/pending-salaries/f0/s0.json"
-       },
-       {
-        "name": "Ms.Mussarat Jamshed",
-        "rows": 74,
-        "cols": 6,
-        "url": "derived/pending-salaries/f0/s1.json"
-       }
-      ]
+      "type": "pdf",
+      "url": "files/wellwrong/PIHS Board Paper 4 Well and wrong.pdf",
+      "pages": 3
      }
     }
    ],
-   "sections": [
+   "sections": [],
+   "thumb": "derived/wellwrong/thumb.webp",
+   "pages": 3,
+   "sheets": 0,
+   "collection": false
+  },
+  {
+   "id": "org",
+   "title": "Organisation chart, missing resources and payroll",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Board paper",
+   "date": "2026-11-25",
+   "access": "board",
+   "summary": "How the institution is organised today, where roles are missing or only partly filled, and what the payroll carries.",
+   "topics": [
+    "governance"
+   ],
+   "files": [
     {
-     "sheet": "Pending Salaries",
-     "label": "Pending salaries",
-     "topics": [
-      "people"
-     ],
-     "file": 0
+     "name": "PIHS Board Paper 5 Organisation.pdf",
+     "label": "Board paper (PDF)",
+     "ext": "pdf",
+     "size": "528.1 KB",
+     "url": "files/org/PIHS Board Paper 5 Organisation.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/org/PIHS Board Paper 5 Organisation.pdf",
+      "pages": 4
+     }
     }
    ],
-   "thumb": "derived/pending-salaries/thumb.webp",
-   "pages": 0,
-   "sheets": 2,
+   "sections": [],
+   "thumb": "derived/org/thumb.webp",
+   "pages": 4,
+   "sheets": 0,
+   "collection": false
+  },
+  {
+   "id": "financial",
+   "title": "Financial analysis and valuation",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Board paper",
+   "date": "2026-11-25",
+   "access": "board",
+   "summary": "Revenue, costs and cash against industry benchmarks; what is missing from the numbers; and what the institution is worth on its current structure and on an improved one.",
+   "topics": [
+    "governance"
+   ],
+   "files": [
+    {
+     "name": "PIHS Board Paper 6 Financial analysis.pdf",
+     "label": "Board paper (PDF)",
+     "ext": "pdf",
+     "size": "544.3 KB",
+     "url": "files/financial/PIHS Board Paper 6 Financial analysis.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/financial/PIHS Board Paper 6 Financial analysis.pdf",
+      "pages": 7
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/financial/thumb.webp",
+   "pages": 7,
+   "sheets": 0,
+   "collection": false
+  },
+  {
+   "id": "forecasts",
+   "title": "Forecasts: FY 2026-27 with increased rent and FY 2027-28 with full rent",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Board paper",
+   "date": "2026-11-25",
+   "access": "board",
+   "summary": "Three outcomes for intake and collections, each carrying the rent step the shareholder side has set out.",
+   "topics": [
+    "governance"
+   ],
+   "files": [
+    {
+     "name": "PIHS Board Paper 7 Forecasts.pdf",
+     "label": "Board paper (PDF)",
+     "ext": "pdf",
+     "size": "435.2 KB",
+     "url": "files/forecasts/PIHS Board Paper 7 Forecasts.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/forecasts/PIHS Board Paper 7 Forecasts.pdf",
+      "pages": 4
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/forecasts/thumb.webp",
+   "pages": 4,
+   "sheets": 0,
+   "collection": false
+  },
+  {
+   "id": "keypoints",
+   "title": "Key financial points and proposals",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Board paper",
+   "date": "2026-11-25",
+   "access": "board",
+   "summary": "What the documents show that the board needs to act on, each with the proposal that answers it.",
+   "topics": [
+    "governance"
+   ],
+   "files": [
+    {
+     "name": "PIHS Board Paper 8 Key points.pdf",
+     "label": "Board paper (PDF)",
+     "ext": "pdf",
+     "size": "377.4 KB",
+     "url": "files/keypoints/PIHS Board Paper 8 Key points.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/keypoints/PIHS Board Paper 8 Key points.pdf",
+      "pages": 2
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/keypoints/thumb.webp",
+   "pages": 2,
+   "sheets": 0,
+   "collection": false
+  },
+  {
+   "id": "options",
+   "title": "Proposals, options and decision gates",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Board paper",
+   "date": "2026-11-25",
+   "access": "board",
+   "summary": "The options put forward by each side, assessed on the same terms, and the gates that decide whether to move from one stage to the next.",
+   "topics": [
+    "governance"
+   ],
+   "files": [
+    {
+     "name": "PIHS Board Paper 9 Options and gates.pdf",
+     "label": "Board paper (PDF)",
+     "ext": "pdf",
+     "size": "443.2 KB",
+     "url": "files/options/PIHS Board Paper 9 Options and gates.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/options/PIHS Board Paper 9 Options and gates.pdf",
+      "pages": 4
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/options/thumb.webp",
+   "pages": 4,
+   "sheets": 0,
    "collection": false
   }
  ],

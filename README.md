@@ -1,23 +1,33 @@
-# PIHS data room
+# PIHS Board Room
 
-Static data room for the PIHS board sittings of 26 and 28 November 2026. Prepared by DAO PropTech Consultants.
+Static board room for the PIHS sittings of 26 and 28 November 2026. Prepared by DAO PropTech Consultants.
 
-## What it shows
-- Hero with the PIHS and DAO PropTech Consultants marks, and a side filter (both sides, PIHS, management side).
-- Horizontal timeline: PIHS documents above the line, management side below, the two board sittings at the end.
-- Documents: every document as a card, filtered by side, topic or text (titles and full text).
-- Meetings: formal notes of 23 Nov (with the PIHS side) and 24 Nov (management working session).
-- Grievances: every grievance from both meetings, grouped by the side that raised it, linked to evidence.
-- Document page (`#/v/<id>`): a visual summary, the document's structure (files, sections, sheets, pages) and search inside it.
-- Original viewer (`#/d/<id>`): PDF and sheet viewers with find, zoom and download.
+## Structure
+Each part of the room is its own horizon, in this order:
+1. Agenda (first draft, two sittings, pre-reads and missing documents)
+2. Meetings: notes of 23 Nov (discussion with the PIHS side) and 24 Nov (management side only)
+3. Grievances: matrix by subject and side, and a filterable register; no next steps
+4. What went well and what went wrong
+5. Organisation chart, missing resources and payroll
+6. Financial analysis: benchmarks, spends, revenue and costs, gaps, levers and private valuation
+7. Forecasts: FY 2026-27 with increased rent and FY 2027-28 with full rent, in Conservative, Base and Target scenarios
+8. Key financial points, each with a proposal
+9. Proposals, options and decision gates
+10. Documents: timeline and cards for the documents supplied in chat only, plus links to systems (website, admissions, ERP, student portal, LMS, CRM)
+
+Each paper also prints as an A4 PDF (`index.html?print=<id>`) and is listed as a board paper.
 
 ## Build
-1. `python3 build/meetings.py` writes `data/meetings.json` (notes content).
-2. `python3 build/notes_pdf.py` renders the two notes as A4 board papers into the import folder.
-3. `python3 build/visuals.py` writes `data/visuals.json` (visual summary per document).
-4. `python3 build/build.py` imports files (spreadsheets are sanitised), converts, OCRs and writes `data/manifest.json` and `data/search.json`.
+1. `python3 -I build/meetings.py` writes `data/meetings.json`.
+2. `python3 -I build/papers.py` writes `data/papers.json` from `build/model.py`.
+3. `python3 -I build/visuals.py` writes `data/visuals.json`.
+4. `python3 -I build/print_papers.py` prints each paper to PDF for import.
+5. `python3 -I build/build.py` imports, sanitises, OCRs and writes `data/manifest.json` and `data/search.json`.
 
-To add a document: add it to `NEW_DOCS` and `MEETING_SET` in `build/catalog.py`, add its visual in `build/visuals.py`, rebuild.
+Delete `files/<id>` and `derived/<id>` before rebuilding a changed document.
+
+## Links
+System links live in `data/links.json`. ERP, student portal, LMS and admissions CRM are placeholders until their addresses are supplied.
 
 ## Privacy
-Spreadsheets have IBAN, CNIC, phone and account numbers masked to the last four. Employment contracts, CVs, admission letters, incorporation and tax certificates are not in the room. GitHub Pages on a private repository is still public to anyone with the link.
+Notes attribute by side and role only. Spreadsheets have IBAN, CNIC, phone and account numbers masked to the last four. Employment contracts, CVs, admission letters and documents taken from Drive are not in the room. GitHub Pages on a private repository is still public to anyone with the link.

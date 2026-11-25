@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PIHS Data Room, board sittings November 2026</title>
+<title>PIHS Board Room, November 2026</title>
 <meta name="description" content="PIHS data room for the board sittings of November 2026: meeting notes, accounts, budget and records from both sides, each with a visual summary and full-text search.">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -22,36 +22,32 @@
 <script>try{const t=localStorage.getItem('pihs-theme');if(t)document.documentElement.dataset.theme=JSON.parse(t)}catch{}</script>
 </head>
 <body>
-<a class="skip" href="#documents">Skip to documents</a>
+<a class="skip" href="#agenda">Skip to the agenda</a>
 
 <div id="loader" role="status" aria-live="polite">
   <div class="ld">
     <div class="ld-logos"><img src="assets/brand/pihs-seal-96.png" alt="" width="56" height="56"><span class="ld-x"></span><img src="assets/brand/dao-mark.png" alt="" width="52" height="54"></div>
-    <div class="t">Opening the PIHS data room</div>
+    <div class="t">Opening the PIHS board room</div>
     <div class="bar"><i></i></div>
   </div>
 </div>
 
 <nav class="nav" id="nav" aria-label="Main">
-  <a class="brand" href="#/" aria-label="PIHS data room, top of page"><img src="assets/brand/pihs-seal-96.png" alt="" width="26" height="26"><span>PIHS Data Room</span></a>
-  <div class="nl" id="nl">
-    <a href="#timeline" data-sec="timeline">Timeline</a>
-    <a href="#documents" data-sec="documents">Documents</a>
-    <a href="#meetings" data-sec="meetings">Meetings</a>
-    <a href="#grievances" data-sec="grievances">Grievances</a>
-  </div>
+  <a class="brand" href="#top" aria-label="PIHS board room, top of page"><img src="assets/brand/pihs-seal-96.png" alt="" width="26" height="26"><span>PIHS Board Room</span></a>
+  <div class="nl" id="nl"></div>
   <button class="tb sb" id="searchbtn" aria-label="Search all documents" title="Search (Ctrl K)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search</span><kbd>⌘K</kbd></button>
   <button class="tb" id="theme" aria-label="Switch to dark theme"></button>
+  <button class="tb menu" id="menubtn" aria-label="Contents" aria-expanded="false" aria-controls="toc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/></svg></button>
 </nav>
+<div class="toc" id="toc" hidden></div>
 
 <main id="main" tabindex="-1">
   <section class="ch hero" id="top">
     <canvas id="live" aria-hidden="true"></canvas>
-    <div class="in">
+    <div class="in wide">
       <div class="logos3d" aria-hidden="true">
         <div class="coin" id="coin"><div class="coin-in">
           <div class="face front"><img src="assets/brand/pihs-seal.webp" alt="" width="512" height="512"></div>
-          <div class="edge"></div>
           <div class="face back"><img src="assets/brand/pihs-seal.webp" alt="" width="512" height="512"></div>
         </div></div>
         <span class="join"></span>
@@ -60,70 +56,41 @@
         </div></div>
       </div>
       <p class="eb">PIHS board sittings, 26 and 28 November 2026</p>
-      <h1>Every document for the board, from both sides.</h1>
-      <p class="lede">Read each document as a visual summary, open the original at the right page, or search every page and sheet in the room.</p>
+      <h1>From the agenda to the way forward.</h1>
+      <p class="lede">Nine board papers built from the documents and both meetings, each read as a picture first, with every source document one tap away.</p>
       <div class="cta">
-        <a class="btn" href="#timeline"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>Open the timeline</a>
-        <button class="btn g" id="herosearch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Search documents</button>
+        <a class="btn" href="#agenda"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Start with the agenda</a>
+        <button class="btn g" id="herosearch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Search everything</button>
       </div>
+      <nav class="hzindex" id="hzindex" aria-label="Board pack contents"></nav>
+    </div>
+  </section>
+
+  <div id="horizons"></div>
+
+  <section class="hz" id="documents" aria-labelledby="documents-h">
+    <div class="in wide">
+      <header class="hzh"><span class="hzn">10</span><p class="eb">Documents</p>
+        <h2 class="h" id="documents-h">The source documents and the institution's systems.</h2>
+        <p class="lede">Only the documents shared for these sittings. PIHS documents sit above the line and the management side's below it.</p></header>
       <div class="seg sidepick" role="group" aria-label="Show documents from">
         <button data-side="" aria-pressed="true">Both sides</button>
         <button data-side="pihs" aria-pressed="false"><i class="sd pihs"></i>PIHS</button>
         <button data-side="ft" aria-pressed="false"><i class="sd ft"></i>Management side</button>
       </div>
-    </div>
-  </section>
-
-  <section class="ch alt" id="timeline">
-    <div class="in wide">
-      <p class="eb">Timeline</p>
-      <h2 class="h">What each side has put on the table, in date order.</h2>
-      <p class="lede">PIHS documents sit above the line and the management side's below it. Select any document to see its summary.</p>
       <div class="tlwrap">
         <button class="tlnav prev" id="tlprev" aria-label="Scroll timeline back"></button>
         <div class="tl" id="tl" tabindex="0" aria-label="Document timeline"></div>
         <button class="tlnav next" id="tlnext" aria-label="Scroll timeline forward"></button>
       </div>
-    </div>
-  </section>
-
-  <section class="ch" id="documents">
-    <div class="in wide">
-      <p class="eb">Documents</p>
-      <h2 class="h">Each document, read as a picture first.</h2>
       <div class="dtools">
         <label class="dsearch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="dq" type="search" placeholder="Filter by title, or search inside every page" autocomplete="off" aria-label="Filter documents"></label>
-        <div class="seg sidepick sm" role="group" aria-label="Show documents from">
-          <button data-side="" aria-pressed="true">Both</button>
-          <button data-side="pihs" aria-pressed="false">PIHS</button>
-          <button data-side="ft" aria-pressed="false">Management</button>
-        </div>
       </div>
       <div class="chips" id="chips" role="group" aria-label="Topic"></div>
       <div class="dgrid" id="dgrid"></div>
       <p class="dnote" id="dnote" aria-live="polite"></p>
-    </div>
-  </section>
-
-  <section class="ch alt" id="meetings">
-    <div class="in wide">
-      <p class="eb">Meetings</p>
-      <h2 class="h">Two meetings, one record each.</h2>
-      <p class="lede">Formal notes of the discussion with the PIHS side and of the management working session. Points are recorded by subject and by side.</p>
-      <div class="mgrid" id="mgrid"></div>
-    </div>
-  </section>
-
-  <section class="ch" id="grievances">
-    <div class="in wide">
-      <p class="eb">Grievances</p>
-      <h2 class="h">Every grievance raised, by the side that raised it.</h2>
-      <div class="seg" id="gseg" role="group" aria-label="Meeting">
-        <button data-m="" aria-pressed="true">Both meetings</button>
-        <button data-m="notes-23nov" aria-pressed="false">23 Nov</button>
-        <button data-m="notes-24nov" aria-pressed="false">24 Nov</button>
-      </div>
-      <div class="gcols" id="gcols"></div>
+      <h3 class="subh">Systems</h3>
+      <div class="links" id="links"></div>
     </div>
   </section>
 

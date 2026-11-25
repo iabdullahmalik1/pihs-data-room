@@ -4,15 +4,24 @@
   "sh": "Shareholder side",
   "mt": "Management team"
  },
+ "themes": {
+  "gov": "Governance and authority",
+  "fin": "Finance and cash",
+  "rent": "Rent and premises",
+  "adm": "Admissions and marketing",
+  "ppl": "People and organisation",
+  "acad": "Academic and regulatory",
+  "strat": "Market and strategy"
+ },
  "meetings": [
   {
    "id": "notes-23nov",
-   "title": "Meeting notes: premises visit and discussion, 23 November 2026",
-   "short": "Premises visit and discussion",
+   "title": "Meeting notes: discussion with the PIHS side, 23 November 2026",
+   "short": "Discussion with the PIHS side",
    "date": "2026-11-23",
-   "venue": "PIHS campus, Islamabad",
+   "venue": "PIHS campus, H-15 Islamabad",
    "format": "Hospital round, walkthrough of the building, solar plant and hostel, then a discussion in the main office",
-   "present": "Representatives of the PIHS side and of the shareholder side. Hospital clinical staff joined the site round. A tax consultant was introduced.",
+   "present": "PIHS side: the chief executive and the head of student affairs and admissions. Shareholder side: two members. Hospital clinical staff joined the site round, and a tax consultant was introduced.",
    "purpose": "To review where the institution stands after the 2026 admissions cycle, hear each side's concerns, and agree how the board sittings will run.",
    "matters": [
     {
@@ -20,8 +29,8 @@
      "doc": null,
      "p": [
       "Allied Health Sciences has 18 of 100 seats filled. About 45 applicants are waiting for a second university entry test that was not held.",
-      "Nursing (BSN) has 200 seats per intake. The new intake admitted 30 to 40 students, leaving 160 seats vacant, of which 100 are offered to an institutional contract. The existing cohort holds 120 of 200 students after refunds.",
-      "Pharmacy has 4 students remaining of 175 admitted across three batches. Refund calls still arrive daily and a list is kept.",
+      "Nursing (BSN) has 200 seats per intake. The new intake admitted 30 to 40 students, leaving about 160 seats vacant, of which 100 are offered to an institutional contract. The existing cohort holds 120 of 200 students after refunds.",
+      "Pharmacy has 4 students remaining of 175 admitted across three batches. Refund calls still arrive daily.",
       "About 400 students are enrolled on the sponsored two-year FSc Medical Technology programme, including food and lodging. A first MBBS intake of 100 is planned for January 2027, subject to the NOC.",
       "The institution has about 1,600 core students and about 400 sponsored students. The hostel houses about 800 residents."
      ]
@@ -32,15 +41,16 @@
      "p": [
       "No marketing ran in the peak admissions window. The earlier marketing set-up was released in mid 2025 and the replacement was delayed.",
       "The affiliated university admits only students who pass its own entry test. The pass rate was 10% to 20%, and the second test was not held.",
-      "Fees that had been agreed cohort by cohort were standardised. Students read this as a large increase, went on strike and blocked the road, and the district administration became involved. Refunds followed in Pharmacy and BSN.",
+      "Fees agreed cohort by cohort were standardised. Students read this as a large increase, went on strike and blocked the road, and the district administration became involved. Refunds followed in Pharmacy and BSN. The estimated BSN loss on the affected cohort alone is Rs 6.4 crore.",
       "Departing students posted about the institution on social media, which reduced direct admissions.",
-      "The nursing market is saturated. About five years ago Pakistan had 40 to 50 nursing colleges and Islamabad had one; there are now more than 1,200 and 36 respectively. Rivals charge Rs 30,000 to Rs 1 lakh a semester against about Rs 1.5 lakh at PIHS. The location also deters students and staff."
+      "The nursing market is saturated. About five years ago Pakistan had 40 to 50 nursing colleges and Islamabad had one; there are now more than 1,200 and 36. Rivals charge Rs 30,000 to Rs 1 lakh a semester against about Rs 1.5 lakh at PIHS."
      ]
     },
     {
      "h": "Marketing and admissions",
      "doc": null,
      "p": [
+      "The earlier set-up cost about Rs 55,000 a month in outsourced graphics and social media, and produced 150 to 170 leads a day, followed up twice from an Excel sheet.",
       "An external agency was engaged, ran for one to two months with an approach unsuited to an education institution, and was released.",
       "Content is now produced and posted by one outsourced person. There is no dedicated marketing team.",
       "IT built an in-house admissions CRM that replaced the Excel tracker. Each lead receives five follow-up attempts, logged by call, WhatsApp and email.",
@@ -51,7 +61,7 @@
      "h": "Medical college and hospital",
      "doc": null,
      "p": [
-      "The hospital is functional, with 24/7 emergency, OT, NICU and ICU and about 350 staff.",
+      "The hospital is functional, with 24/7 emergency, OT, NICU and ICU and about 350 staff. It is a separate share-based project on the same premises.",
       "The first inspection found two deficiencies: hospital clinical functionality and faculty numbers. The second inspection had not been requested at the time of the meeting.",
       "The targets are an NOC by end December 2026 and a first MBBS batch of 100 in January 2027."
      ]
@@ -68,21 +78,21 @@
      "h": "Premises and rent",
      "doc": "annual-accounts-fy26",
      "p": [
-      "Four years of the lease were completed in April 2026. The PIHS side said the institution has about one year to settle a 5 to 10 year plan for the premises.",
-      "The rate discussed was about Rs 27 per sq ft a month against a nearby market rate of Rs 30 to 35. A monthly figure of about Rs 70 lakh was cited; the accounts carry Rs 4.0M to Rs 4.4M a month, and the difference is to be confirmed.",
+      "Four years of the lease were completed in April 2026. The PIHS side said the institution has about one year to settle a 5 to 10 year plan for the premises, and cannot meet its commitments to the landlord otherwise.",
+      "The rate discussed was about Rs 27 per sq ft a month against a nearby market rate of Rs 30 to 35. A monthly figure of about Rs 70 lakh was cited for the premises; the PIHS accounts carry Rs 4.0M to Rs 4.4M a month.",
       "Rent has been paid irregularly, at times up to six months late. A discount was given earlier.",
-      "The shareholder side's benchmark is rent at about 10% of revenue, with 20% as the upper limit, and it can carry four to six months of shortfall but not an open-ended one."
+      "The shareholder side's benchmark is rent at about 10% of revenue, with 20% as the upper limit. It can carry four to six months of shortfall but not an open-ended one, and below about Rs 70 to 100 per sq ft of earnings it is better off leasing the space directly."
      ]
     },
     {
      "h": "Finance, reporting and governance",
      "doc": "budget-fy27",
      "p": [
-      "Financial management was identified as the main problem. Financial reporting has not been delivered.",
+      "Financial management was identified by the PIHS side as the main problem. Financial reporting has not been delivered.",
       "A two-year budget was requested around May 2026 and had not been delivered at the time of the meeting. The PIHS side undertook to explain the position at the next sitting.",
-      "A share valuation promised four years ago has not been shared.",
-      "An organogram was drawn but not implemented. In August 2026 roles and contracts were requested for every staff member. Proposed senior salaries were capped below the amount proposed.",
-      "A written report of what the management team achieved in the past year was requested."
+      "A share valuation promised four years ago has not been shared. With no current or expected profit, the shareholder side regards the share as carrying no value, which leaves the rent and the relationship.",
+      "An organogram was drawn but not implemented. In August 2026 roles and contracts were requested for every staff member. Proposed senior salaries of Rs 5 lakh were capped at Rs 2 to 2.5 lakh.",
+      "The PIHS side's own diagnosis: the people are capable, but the volume is too small for the structure."
      ]
     },
     {
@@ -96,73 +106,165 @@
    "grievances": [
     {
      "by": "pihs",
-     "t": "The nursing market is saturated and fees have compressed.",
+     "th": "strat",
+     "t": "The nursing market is saturated: one college in Islamabad five years ago, 36 now, with rivals charging Rs 30,000 to Rs 1 lakh a semester.",
      "doc": null
     },
     {
      "by": "pihs",
-     "t": "About one year remains to settle a 5 to 10 year plan for the premises.",
+     "th": "rent",
+     "t": "About one year remains to settle a 5 to 10 year plan for the premises; without it the institution cannot meet its commitments to the landlord.",
      "doc": null
     },
     {
      "by": "pihs",
-     "t": "Student volume is too small for the cost base.",
+     "th": "strat",
+     "t": "Student volume is too small for the cost and staff structure.",
      "doc": "annual-accounts-fy26"
     },
     {
      "by": "pihs",
-     "t": "The faculty gap and road access put the medical college NOC at risk.",
+     "th": "ppl",
+     "t": "New faculty and staff leave within a week because of the road, which delays closing the faculty gap.",
      "doc": null
     },
     {
      "by": "pihs",
-     "t": "The remote location deters accreditation teams, faculty and staff.",
+     "th": "acad",
+     "t": "Accreditation and inspection teams complain about the location and the journey.",
      "doc": null
     },
     {
      "by": "pihs",
+     "th": "acad",
+     "t": "The affiliated university passed only 10% to 20% of applicants and did not hold the second entry test.",
+     "doc": null
+    },
+    {
+     "by": "pihs",
+     "th": "fin",
      "t": "The finance function is weak and the operation runs on ad hoc arrangements.",
      "doc": "funds-report-jul-oct26"
     },
     {
      "by": "pihs",
-     "t": "Fee standardisation was imposed against the PIHS side's view and led to refunds.",
-     "doc": "refund-cases"
+     "th": "adm",
+     "t": "Fee standardisation was imposed against the PIHS side's view and led to the strike and refunds.",
+     "doc": null
+    },
+    {
+     "by": "pihs",
+     "th": "ppl",
+     "t": "Proposed senior salaries of Rs 5 lakh each were out of proportion to the institution's means.",
+     "doc": null
     },
     {
      "by": "sh",
-     "t": "Rent is paid irregularly and late.",
+     "th": "rent",
+     "t": "Rent is paid irregularly, at times up to six months late, after an earlier discount.",
      "doc": "annual-accounts-fy26"
     },
     {
      "by": "sh",
-     "t": "The sponsored batch runs at a loss.",
+     "th": "rent",
+     "t": "The rate of about Rs 27 per sq ft is below the nearby market rate of Rs 30 to 35.",
      "doc": null
     },
     {
      "by": "sh",
-     "t": "No owner has been named for last year's failures, and there are no KPIs.",
+     "th": "fin",
+     "t": "The sponsored batch runs at a loss, and charity is affordable only once salaries, rent and utilities are covered.",
      "doc": null
     },
     {
      "by": "sh",
-     "t": "The budget, financial reporting and the share valuation are outstanding.",
+     "th": "gov",
+     "t": "No one owns last year's failures, and there are no KPIs.",
+     "doc": null
+    },
+    {
+     "by": "sh",
+     "th": "fin",
+     "t": "The two-year budget and financial reporting were not delivered.",
      "doc": "budget-fy27"
     },
     {
      "by": "sh",
-     "t": "The premium space earns no revenue.",
+     "th": "gov",
+     "t": "The share valuation promised four years ago has not been shared.",
      "doc": null
     },
     {
      "by": "sh",
-     "t": "There has been no diversification despite 800 resident students.",
+     "th": "adm",
+     "t": "No marketing ran in the peak season, and no one was accountable for it.",
      "doc": null
     },
     {
      "by": "sh",
+     "th": "ppl",
+     "t": "The organogram was drawn but never implemented.",
+     "doc": null
+    },
+    {
+     "by": "sh",
+     "th": "strat",
+     "t": "The premium space, the most expensive room on campus, earns no revenue.",
+     "doc": null
+    },
+    {
+     "by": "sh",
+     "th": "strat",
+     "t": "There has been no diversification despite 800 resident students and the campus facilities.",
+     "doc": null
+    },
+    {
+     "by": "sh",
+     "th": "gov",
      "t": "Decisions rest with one person, with no second line of management.",
      "doc": "ncapital-performance-review"
+    }
+   ],
+   "proposals": [
+    {
+     "by": "pihs",
+     "t": "Survey the market and add programmes that have demand."
+    },
+    {
+     "by": "pihs",
+     "t": "Fill vacant seats through institutional contracts, starting with the 100-seat BSN contract."
+    },
+    {
+     "by": "pihs",
+     "t": "Settle a 5 to 10 year plan for the premises within the year."
+    },
+    {
+     "by": "pihs",
+     "t": "Keep the premium room for closing institutional partnerships."
+    },
+    {
+     "by": "sh",
+     "t": "Hold rent to 10% of revenue as a target and 20% as a ceiling, with rent paid on time."
+    },
+    {
+     "by": "sh",
+     "t": "Hold management to account against KPIs from next year."
+    },
+    {
+     "by": "sh",
+     "t": "Use the resident students and campus for remote work, BPO or medical billing through a licensed partner."
+    },
+    {
+     "by": "sh",
+     "t": "Add premium home nursing, nursing placements and international tie-ups."
+    },
+    {
+     "by": "sh",
+     "t": "Put the highest-use activity in the premium room."
+    },
+    {
+     "by": "sh",
+     "t": "If the institution cannot carry the rent, lease the space directly, for example as a hostel."
     }
    ],
    "agreed": [
@@ -187,11 +289,6 @@
      "when": "26 Nov"
     },
     {
-     "t": "Meet the management lead on the points raised.",
-     "own": "PIHS side",
-     "when": "Before 26 Nov"
-    },
-    {
      "t": "Share content channels and contacts for the market survey of new programmes.",
      "own": "PIHS side",
      "when": "This week"
@@ -203,7 +300,7 @@
     }
    ],
    "confirm": [
-    "Monthly rent: Rs 70 lakh as cited against Rs 4.0M to Rs 4.4M in the accounts, and whether the larger figure includes medical college and hospital space.",
+    "Monthly rent: Rs 70 lakh as cited against Rs 4.0M to Rs 4.4M in the accounts, and whether the larger figure covers the medical college and hospital space.",
     "The date of the second medical college inspection.",
     "When the first sponsor tranche will arrive."
    ]
@@ -215,14 +312,14 @@
    "date": "2026-11-24",
    "venue": "Bahria Town, Rawalpindi",
    "format": "Working session, about 70 minutes across four recordings",
-   "present": "Six participants from the shareholder side and the management team.",
-   "purpose": "To review the FY 2025-26 accounts and the record of 23 November, set out the management team's position, and prepare the agenda for the board sittings.",
+   "present": "Management side only: six participants from the shareholder side and the management team. The PIHS side was not present.",
+   "purpose": "To review the FY 2025-26 accounts and the discussion of 23 November, set out the management team's position and proposals, and prepare the agenda for the board sittings.",
    "matters": [
     {
      "h": "FY 2025-26 accounts",
      "doc": "annual-accounts-fy26",
      "p": [
-      "The management accounts, with 22 Board adjustments approved on 11 November 2026, show revenue of Rs 263.8M, operating costs of Rs 170.4M and a surplus of Rs 92.6M.",
+      "The management accounts, with 22 Board adjustments approved on 11 November 2026, show revenue of Rs 263.8M, operating costs of Rs 170.4M and a surplus of Rs 92.6M. The team described this as about Rs 9 crore of profit booked on an accrual basis.",
       "The year closed with Rs 1.39M in hand because Rs 133.7M went to lenders, owners and related parties.",
       "Monthly revenue fell from Rs 22M to Rs 33M in Fall 2025 to about Rs 15.1M from April 2026."
      ]
@@ -231,9 +328,9 @@
      "h": "Rent",
      "doc": "funds-report-jul-oct26",
      "p": [
-      "Rent charged in FY 2025-26 was Rs 50.45M against Rs 40.7M paid, leaving Rs 19.5M owed at 30 June 2026. Almost all rent was paid in cash.",
+      "Rent charged in FY 2025-26 was Rs 50.45M against Rs 40.7M paid, leaving Rs 19.5M owed at 30 June 2026.",
       "From July to October 2026, Rs 17.6M fell due against Rs 11.63M paid, so arrears grew by about Rs 5.97M.",
-      "Rate positions: Rs 35 per sq ft from the shareholder side and Rs 27 from the PIHS side. A market reference of about Rs 100 per sq ft on a short term was reported and is to be verified."
+      "Rate positions: Rs 35 per sq ft from the shareholder side and Rs 27 from the PIHS side. A market reference of Rs 100 per sq ft on a six-month term was reported and is to be verified."
      ]
     },
     {
@@ -241,17 +338,16 @@
      "doc": "wajid-statement-fy26",
      "p": [
       "Owner drawings were Rs 42.0M in FY 2025-26. The principal owner drew Rs 26.7M against Rs 15.2M shown as owed to him on loan account, a net Rs 11.45M taken out. His statement has been prepared for line-by-line verification.",
-      "Rs 56.7M of debit balances on loan accounts are not yet verified. A bank facility of Rs 21.2M used for two vehicles awaits a Board decision on whose liability it is.",
-      "From July to October 2026, Rs 18.69M (23.5% of fees collected) went to the owner's side through related institutions, drawings and fees kept directly."
+      "From July to October 2026, Rs 18.69M (23.5% of fees collected) went to the owner side through related institutions, drawings and fees kept directly."
      ]
     },
     {
      "h": "Governance and authority",
      "doc": "ncapital-performance-review",
      "p": [
-      "The management team said reforms cannot hold while its decisions can be overruled, and that it had been sidelined for about two months.",
-      "It proposed a governance role at board level, a written charter limiting executive authority, a mandate of 12 to 18 months, a finance manager, and outsourced marketing.",
-      "The shareholder side asked for the session with the PIHS side to start from the two-year budget and its variances, and for a written account of what the team delivered."
+      "The management team said it had worked as management voluntarily, without a mandate, and that responsibility and blame for decisions it did not take had landed on it.",
+      "It said reforms cannot hold while its decisions can be overruled, and that it had been sidelined for about two months since the admissions meeting.",
+      "It described how the institution runs: relationships with staff, investors, partners and regulators are handled by one person, informally."
      ]
     },
     {
@@ -259,74 +355,152 @@
      "doc": null,
      "p": [
       "The accounting set-up needs at least three more months.",
-      "A budget was prepared but not taken forward.",
+      "A two-year budget was prepared but not taken forward.",
       "About 50 scholarship applications are pending. A procedure and a tracking measure were built, with reviews at 10 days, 90 days and six months.",
-      "About 400 sponsored students were taken in and no payment had arrived. Salaries for the quarter come first."
+      "About 400 sponsored students were taken in with food and lodging, and no payment had arrived. Salaries for the quarter come first."
      ]
     },
     {
-     "h": "Options presented",
+     "h": "Proposals and options presented",
      "doc": null,
      "p": [
-      "Three options were presented. Two are built on a board seat for the shareholder side with the management team running operations. The third settles past matters, including unpaid profits on existing equity. The final wording is to be confirmed."
+      "Option one: the shareholder side takes a board seat and the management team runs operations, with a monthly amount and the rent covered by the institution.",
+      "Option two: a variant of the first, with the board meetings run by the management team and the shareholder side sitting above them.",
+      "Option three: settle past matters, including unpaid profits on existing equity and the share position. The final wording of all three is to be confirmed.",
+      "The shareholder side asked for a working model that every party can accept, rather than one that serves one side, and said time would be given if the institution commits to the direction agreed."
      ]
     }
    ],
    "grievances": [
     {
      "by": "mt",
-     "t": "Management decisions are overruled or vetoed.",
+     "th": "gov",
+     "t": "Management decisions are overruled or vetoed, so reforms do not hold.",
      "doc": null
     },
     {
      "by": "mt",
-     "t": "The team has been sidelined for about two months.",
+     "th": "gov",
+     "t": "The team has been sidelined for about two months since the admissions meeting.",
      "doc": null
     },
     {
      "by": "mt",
-     "t": "Key appointments were made without the team.",
+     "th": "gov",
+     "t": "The team worked without a mandate, contract or authority, and carried the blame for decisions it did not take.",
      "doc": null
     },
     {
      "by": "mt",
-     "t": "The prepared budget was not taken forward.",
+     "th": "fin",
+     "t": "The prepared two-year budget was not taken forward.",
      "doc": "budget-fy27"
     },
     {
      "by": "mt",
-     "t": "There is no written mandate, contract or authority for the team.",
+     "th": "ppl",
+     "t": "Key appointments and board positions were decided without the team.",
      "doc": null
     },
     {
      "by": "mt",
-     "t": "It is unclear how much of the year's profit was taken out.",
-     "doc": "wajid-statement-fy26"
+     "th": "ppl",
+     "t": "The team is treated as employees rather than as the management it was asked to be.",
+     "doc": null
     },
     {
      "by": "mt",
-     "t": "Billing for one international student group is unresolved.",
+     "th": "acad",
+     "t": "The scholarship procedure and tracking measure the team built were disrupted.",
+     "doc": null
+    },
+    {
+     "by": "mt",
+     "th": "fin",
+     "t": "It is unclear how much of the year's booked profit was taken out.",
+     "doc": "wajid-statement-fy26"
+    },
+    {
+     "by": "sh",
+     "th": "gov",
+     "t": "In four years the shareholder side has received no profit and no share transfer.",
      "doc": null
     },
     {
      "by": "sh",
+     "th": "fin",
      "t": "The accounts show a surplus of Rs 92.6M but cash of Rs 1.39M at year end.",
      "doc": "annual-accounts-fy26"
     },
     {
      "by": "sh",
+     "th": "rent",
      "t": "Rent is below the market rate and arrears are rising.",
      "doc": "funds-report-jul-oct26"
     },
     {
      "by": "sh",
-     "t": "The share value has not been established.",
+     "th": "fin",
+     "t": "Most payments are made in cash, against the Accounts Manual.",
+     "doc": "funds-report-jul-oct26"
+    },
+    {
+     "by": "sh",
+     "th": "adm",
+     "t": "No one owns marketing; it is not the management lead's job and it has no resource.",
      "doc": null
     },
     {
      "by": "sh",
-     "t": "Most payments are made in cash, against the Accounts Manual.",
-     "doc": "funds-report-jul-oct26"
+     "th": "gov",
+     "t": "Relationships with regulators, investors and partners run informally through one person.",
+     "doc": null
+    }
+   ],
+   "proposals": [
+    {
+     "by": "mt",
+     "t": "A governance role at board level for the management side, above day-to-day management."
+    },
+    {
+     "by": "mt",
+     "t": "A written charter that limits executive authority and sets decision rights."
+    },
+    {
+     "by": "mt",
+     "t": "A mandate of 12 to 18 months for the management team."
+    },
+    {
+     "by": "mt",
+     "t": "A finance manager, and outsourced marketing with a named owner."
+    },
+    {
+     "by": "mt",
+     "t": "Partners for finance, marketing, content and AI brought in to the institution."
+    },
+    {
+     "by": "mt",
+     "t": "Four months to put the financial arrangements right."
+    },
+    {
+     "by": "sh",
+     "t": "Start the board sitting from the two-year budget and its variances."
+    },
+    {
+     "by": "sh",
+     "t": "Each lead presents work done for 15 minutes, with evidence."
+    },
+    {
+     "by": "sh",
+     "t": "Rules for running together: money arrives on time and executive authority is limited."
+    },
+    {
+     "by": "sh",
+     "t": "Rent at Rs 35 per sq ft, from the first year."
+    },
+    {
+     "by": "sh",
+     "t": "A working model that every party can accept, with time given if the direction is committed."
     }
    ],
    "agreed": [
@@ -354,18 +528,12 @@
      "t": "Share pre-reads: budgets, the deal and rent agreements, and decisions to date.",
      "own": "Both sides",
      "when": "Before 26 Nov"
-    },
-    {
-     "t": "Submit grievances in writing before the sitting.",
-     "own": "Both sides",
-     "when": "Before 26 Nov"
     }
    ],
    "confirm": [
-    "The wording of the three options and the figures referenced in them.",
+    "The wording of the three options and the amounts referenced in them.",
     "The market rent reference: source, area and term.",
-    "Who holds the Rs 21.2M bank facility, and the opening balances at 1 July 2025.",
-    "Revenue: the audited statements filed show Rs 57.0M for FY 2025-26 against Rs 263.8M in the management accounts."
+    "Who holds the Rs 21.2M bank facility, and the opening balances at 1 July 2025."
    ]
   }
  ]
