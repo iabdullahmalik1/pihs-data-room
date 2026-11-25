@@ -440,21 +440,65 @@ NEW_DOCS = [
         ],
     },
 ]
-# Board papers rendered from data/papers.json by build/print_papers.py
+# ---------------------------------------------------------------- supplied 25 Nov 2026
+NEW_DOCS += [
+    {
+        'id': 'payroll-oct26', 'party': 'pihs', 'by': 'PIHS Finance Office', 'cat': 'people',
+        'title': 'Payroll, October 2026', 'kind': 'Payroll', 'date': '2026-10-31', 'period': 'October 2026', 'access': 'restricted',
+        'summary': '104 entries. Excluding the five executive board posts not paid through payroll at present, 99 staff with Rs 4.73M of basic salary a month. Identity and account numbers are masked.',
+        'topics': ['people'], 'files': [{'name': 'PIHS Payroll Oct 2026.xlsx', 'label': 'Payroll workbook'}], 'sections': [],
+    },
+    {
+        'id': 'hr-vacancies-nov26', 'party': 'pihs', 'by': 'PIHS Human Resources', 'cat': 'people',
+        'title': 'Staff requirement and open posts', 'kind': 'HR vacancy lists', 'date': '2026-11-25', 'period': '', 'access': 'board',
+        'summary': 'Required, actual and open posts for the administration and academic departments. Seven administration and 24 academic posts are open; the HR Manager and Finance Manager posts are also being filled.',
+        'topics': ['people'], 'files': [{'name': 'PIHS Staff Requirement Nov 2026.pdf', 'label': 'Vacancy lists (PDF)'}],
+        'sections': [{'page': 1, 'label': 'Administration staff requirement', 'topics': ['people']}, {'page': 2, 'label': 'Academic staff requirement', 'topics': ['people']}],
+    },
+    {
+        'id': 'hr-inductions', 'party': 'pihs', 'by': 'PIHS Human Resources', 'cat': 'people',
+        'title': 'New inductions summary', 'kind': 'HR report', 'date': '2026-11-25', 'period': '', 'access': 'board',
+        'summary': '65 new inductions recorded: 33 in the faculty block and 32 in administration. The summary page of the HR turnover report.',
+        'topics': ['people'], 'files': [{'name': 'PIHS New Inductions Summary.pdf', 'label': 'Summary (PDF)'}], 'sections': [],
+    },
+    {
+        'id': 'affidavit-feb2026', 'party': 'pihs', 'by': 'Chairman, PIHS (notarised)', 'cat': 'premises', 'ocr': True,
+        'title': 'Affidavit on the lease, shareholding and holding structure', 'kind': 'Affidavit', 'date': '2026-02-02', 'period': '', 'access': 'board',
+        'summary': 'Nayyer Complex (22 kanals 9 marlas) belongs to its owners. The 250,000 sq ft lease is split into 125,000 sq ft for PIHS and 125,000 sq ft for the medical college, with 8% a year. The rental discount from April 2023 to December 2027 is settled through a 17.5% shareholding in PIHS, with a buy-out option of Rs 200M. Identity numbers are masked.',
+        'topics': ['rent'], 'files': [{'name': 'PIHS Affidavit 2 Feb 2026.pdf', 'label': 'Affidavit (scan)'}],
+        'sections': [{'page': 1, 'label': 'Ownership and the lease split', 'topics': ['rent']}, {'page': 2, 'label': 'Rent increase, holding structure and shareholding', 'topics': ['rent']}, {'page': 3, 'label': 'First refusal, buy-out and consent', 'topics': ['rent']}],
+    },
+    {
+        'id': 'lease-pmdc-2026', 'party': 'pihs', 'by': 'Nayyer Complex owners and PM&DC', 'cat': 'premises', 'ocr': True,
+        'title': 'Lease agreement, medical college', 'kind': 'Lease agreement', 'date': '2026-02-04', 'period': 'Jan 2026 to Dec 2058', 'access': 'board',
+        'summary': '125,000 sq ft (Block 5-A, Block 5-B and half of Block 3) leased to Prime Medical and Dental College for 33 years. Rent Rs 2.6M a month in 2026, Rs 3.0M in 2027, Rs 4.25M in 2028, then 8% a year. Rs 1 crore deposit and a five-year lock-in. Identity numbers are masked.',
+        'topics': ['rent'], 'files': [{'name': 'PIHS Lease Agreement PMDC 4 Feb 2026.pdf', 'label': 'Lease (scan)'}],
+        'sections': [{'page': 1, 'label': 'Parties and premises', 'topics': ['rent']}, {'page': 2, 'label': 'Term, use and rent', 'topics': ['rent']}, {'page': 3, 'label': 'Taxes, deposit, lock-in and termination', 'topics': ['rent']}, {'page': 4, 'label': 'Signatures', 'topics': []}],
+    },
+]
+IMPORT.update({
+    'payroll-oct26/PIHS Payroll Oct 2026.xlsx': 'payroll-oct26.xlsx',
+    'hr-vacancies-nov26/PIHS Staff Requirement Nov 2026.pdf': 'hr-vacancies-nov26.pdf',
+    'hr-inductions/PIHS New Inductions Summary.pdf': 'hr-inductions.pdf',
+    'affidavit-feb2026/PIHS Affidavit 2 Feb 2026.pdf': 'affidavit-feb2026.pdf',
+    'lease-pmdc-2026/PIHS Lease Agreement PMDC 4 Feb 2026.pdf': 'lease-pmdc-2026.pdf',
+})
+# Board meeting section papers, printed from data/board.json by build/print_papers.py
 import json as _json, pathlib as _pl
-_PP = _json.loads((_pl.Path(__file__).resolve().parent.parent / 'data' / 'papers.json').read_text())['papers']
-for _p in _PP:
-    if _p['id'].startswith('notes-'):
-        continue
-    _fn = f"PIHS Board Paper {_p['n']} {_p['short']}.pdf"
-    NEW_DOCS.append({'id': _p['id'], 'party': 'dao', 'by': 'DAO PropTech Consultants', 'title': _p['title'], 'kind': 'Board paper',
-                     'date': _p['date'], 'period': '', 'access': 'board', 'summary': _p['lede'],
-                     'topics': ['governance'], 'files': [{'name': _fn, 'label': 'Board paper (PDF)'}], 'sections': []})
-    IMPORT[f"{_p['id']}/{_fn}"] = f"{_p['id']}.pdf"
+_B = _json.loads((_pl.Path(__file__).resolve().parent.parent / 'data' / 'board.json').read_text())
+for _i, _s in enumerate(_B['sections']):
+    _id = f"board-{_s['id']}"; _fn = f"PIHS Board Meeting 26 Nov 2026, {_i + 1:02d} {_s['nav']}.pdf"
+    NEW_DOCS.append({'id': _id, 'party': 'dao', 'by': 'DAO PropTech Consultants', 'cat': 'board', 'title': f"{_i + 1}. {_s['title']}", 'kind': 'Board meeting section',
+                     'date': '2026-11-26', 'period': '', 'access': 'board', 'summary': _s['lede'], 'topics': ['governance'],
+                     'files': [{'name': _fn, 'label': 'Section paper (PDF)'}], 'sections': [], 'order': _i})
+    IMPORT[f"{_id}/{_fn}"] = f"{_id}.pdf"
+CAT = {'notes-23nov': 'meetings', 'notes-24nov': 'meetings', 'budget-fy27': 'budget', 'funds-report-jul-oct26': 'finance', 'annual-accounts-fy26': 'finance',
+       'wajid-statement-fy26': 'finance', 'je-tb-working-a3': 'finance', 'exec-delivery-brief': 'reports', 'ncapital-performance-review': 'reports'}
 _by = {d['id']: d for d in DOCS + NEW_DOCS}
-# Only documents shared in chat for these sittings, the meeting notes and the board papers
-MEETING_SET = ['notes-23nov', 'notes-24nov', 'budget-fy27', 'funds-report-jul-oct26', 'annual-accounts-fy26',
-               'wajid-statement-fy26', 'exec-delivery-brief', 'ncapital-performance-review', 'je-tb-working-a3'] + [p['id'] for p in _PP if not p['id'].startswith('notes-')]
-_by = {d['id']: d for d in DOCS + NEW_DOCS}
-DOCS = [_by[i] for i in MEETING_SET]
-IMPORT = {k: v for k, v in IMPORT.items() if k.split('/')[0] in MEETING_SET}
+for _k, _v in CAT.items():
+    _by[_k]['cat'] = _v
+# Documents supplied in chat, the meeting notes and the board meeting section papers. Drive documents and the N Capital
+# advisory strategy (marked not for circulation to the PIHS side) stay out.
+ROOM_SET = list(CAT) + ['payroll-oct26', 'hr-vacancies-nov26', 'hr-inductions', 'affidavit-feb2026', 'lease-pmdc-2026'] + [f"board-{s['id']}" for s in _B['sections']]
+DOCS = [_by[i] for i in ROOM_SET]
+IMPORT = {k: v for k, v in IMPORT.items() if k.split('/')[0] in ROOM_SET}

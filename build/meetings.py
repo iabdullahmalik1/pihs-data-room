@@ -191,25 +191,36 @@ M24 = {
     ],
 }
 
-# Written record: the management side's executive delivery brief to the Chairman, 21 October 2026.
-# Only points not already in the meeting registers are carried; no individual is named.
-M21 = {
-    "id": "exec-delivery-brief", "kind": "paper", "title": "Executive delivery and constraints, 21 October 2026",
-    "short": "Management paper, 21 Oct", "date": "2026-10-21", "venue": "", "format": "Written brief", "present": "", "purpose": "",
-    "matters": [], "proposals": [], "agreed": [], "confirm": [],
-    "grievances": [
-        {"by": "mt", "th": "gov", "doc": "exec-delivery-brief", "t": "The Board has approved none of the eight drafted policies, the SOP directory, the Code of Conduct, the organogram or the delegation of authority, so none of them can be enforced."},
-        {"by": "mt", "th": "fin", "doc": "exec-delivery-brief", "t": "Payments are made at the owners' direction without approval or documentation, and cash cheques and discretionary payments continue."},
-        {"by": "mt", "th": "gov", "doc": "exec-delivery-brief", "t": "Aid committee decisions are overridden by the owners, and concessions agreed outside the committee are not recorded."},
-        {"by": "mt", "th": "acad", "doc": "exec-delivery-brief", "t": "The examinations department works outside its manual: it collects exam fees directly, and the ghost-student and exam-cash audit has not been done."},
-        {"by": "mt", "th": "ppl", "doc": "exec-delivery-brief", "t": "Salary delays and legacy arrears drive staff away, and the institution's reputation makes good staff hard to hire and keep."},
-        {"by": "mt", "th": "ppl", "doc": "exec-delivery-brief", "t": "Finance and administration lack competent staff, and the administration manual is unsigned and not in use."},
-        {"by": "mt", "th": "adm", "doc": "exec-delivery-brief", "t": "The admissions department has not handed over the 2025-26 student files, and student master records are duplicated or incomplete."},
-        {"by": "mt", "th": "rent", "doc": "exec-delivery-brief", "t": "Utilities shared with other occupants of the building are not metered or allocated, and CCTV, electrical and solar repairs need capital."},
-    ],
-}
+# ---------------------------------------------------------------- revision of 26 Nov 2026
+# Held back for this meeting, on the management side's notes: the options presented, the point that the team is
+# treated as employees, and points likely to turn the sitting into a dispute (owner accounts, share valuation,
+# authority of individuals, rate positions now settled by the lease documents).
+def _drop(lst, *frags):
+    return [x for x in lst if not any(f in (x if isinstance(x, str) else x.get('t', x.get('h', ''))) for f in frags)]
 
-MEETINGS = [M23, M24, M21]
+for _m in (M23, M24):
+    for _x in _m['matters']:
+        _x['p'] = _drop(_x['p'], 'share valuation', 'Rate positions', 'went to lenders, owners')
+M23['matters'] = [x for x in M23['matters'] if x['p']]
+for _x in M23['matters']:
+    if _x['h'] == 'Premises and rent':
+        _x['p'] = [t.replace('The rate discussed was about Rs 27 per sq ft a month against a nearby market rate of Rs 30 to 35. ', '') for t in _x['p']]
+M23['proposals'] = _drop(M23['proposals'], 'lease the space directly')
+M23['grievances'] = _drop(M23['grievances'], 'senior salaries', 'share valuation', 'one person', 'Rs 27 per sq ft')
+M23['confirm'] = ['Monthly rent: since confirmed by the affidavit and lease of February 2026 as Rs 4.4M for PIHS and Rs 2.6M for the medical college, Rs 7.0M in total.' if c.startswith('Monthly rent') else c for c in M23['confirm']]
+M24['matters'] = [x for x in M24['matters'] if x['h'] not in ('Owner accounts and related parties', 'Governance and authority', 'Proposals and options presented')]
+for _x in M24['matters']:
+    if _x['h'] == 'FY 2025-26 accounts':
+        _x['p'] = [t if 'Rs 1.39M' not in t else 'The year closed with Rs 1.39M in hand.' for t in _x['p']] + (['The year closed with Rs 1.39M in hand.'] if not any('1.39M' in t for t in _x['p']) else [])
+    if _x['h'] == 'Work in progress':
+        _x['p'] = _drop(_x['p'], 'Salaries for the quarter')
+M24['proposals'] = []
+M24['grievances'] = [g for g in M24['grievances'] if any(k in g['t'] for k in ('two-year budget', 'cash at year end', 'Rs 1.39M', 'Most payments', 'No one owns marketing'))]
+M24['agreed'] = [dict(a, t='Circulate the agenda with grievances from both sides.') if a['t'].startswith('Circulate the agenda') else a for a in M24['agreed']]
+M24['confirm'] = _drop(M24['confirm'], 'three options', 'market rent reference')
+M24['purpose'] = 'To review the FY 2025-26 accounts and the discussion of 23 November, and prepare the agenda for the board sitting.'
+
+MEETINGS = [M23, M24]
 
 if __name__ == "__main__":
     out = pathlib.Path(__file__).resolve().parent.parent / "data" / "meetings.json"

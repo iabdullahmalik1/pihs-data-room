@@ -3,6 +3,7 @@
 Masks, keeping the last four characters so entries can still be matched:
   - IBANs (PK + 22 characters)
   - CNIC numbers (12345-1234567-1, or 13 bare digits)
+  - mobile and wallet numbers (0300-1234567, +92 300 1234567)
   - any other run of 10 or more digits (bank accounts, phone numbers)
 String cells are masked inside the workbook XML, so formatting and charts survive.
 Numeric cells of 1,000,000,000 or more that are whole numbers are identifiers, not amounts,
@@ -15,11 +16,13 @@ import re, sys, zipfile, shutil, tempfile, os
 IBAN = re.compile(r'PK\d{2}\s?[A-Z]{4}(?:\s?\d){16}')
 CNIC = re.compile(r'\b\d{5}-\d{7}-\d\b')
 LONG = re.compile(r'(?<![\d.,])\d{10,}(?![\d.,]\d)')
+PHONE = re.compile(r'(?<![\d.])(?:\+92[\s-]?|0)3\d{2}[\s-]?\d{7}(?![\d.])')
 
 
 def mask_text(s):
     s = IBAN.sub(lambda m: 'PK** **** ****' + re.sub(r'\s', '', m.group())[-4:], s)
     s = CNIC.sub(lambda m: '*****-*******-' + m.group()[-1], s)
+    s = PHONE.sub(lambda m: '****-***' + m.group()[-4:], s)
     s = LONG.sub(lambda m: '*' * 6 + m.group()[-4:], s)
     return s
 

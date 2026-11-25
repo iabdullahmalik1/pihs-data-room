@@ -1,5 +1,5 @@
 {
- "built": "2026-11-25T19:14",
+ "built": "2026-11-26T03:16",
  "parties": {
   "pihs": {
    "name": "PIHS",
@@ -92,20 +92,21 @@
      "name": "PIHS Meeting Notes 23 Nov 2026.pdf",
      "label": "Notes (PDF)",
      "ext": "pdf",
-     "size": "552.5 KB",
+     "size": "365.9 KB",
      "url": "files/notes-23nov/PIHS Meeting Notes 23 Nov 2026.pdf",
      "view": {
       "type": "pdf",
       "url": "files/notes-23nov/PIHS Meeting Notes 23 Nov 2026.pdf",
-      "pages": 11
+      "pages": 4
      }
     }
    ],
    "sections": [],
    "thumb": "derived/notes-23nov/thumb.webp",
-   "pages": 11,
+   "pages": 4,
    "sheets": 0,
-   "collection": false
+   "collection": false,
+   "cat": "meetings"
   },
   {
    "id": "notes-24nov",
@@ -127,20 +128,21 @@
      "name": "PIHS Meeting Notes 24 Nov 2026.pdf",
      "label": "Notes (PDF)",
      "ext": "pdf",
-     "size": "473.4 KB",
+     "size": "334.1 KB",
      "url": "files/notes-24nov/PIHS Meeting Notes 24 Nov 2026.pdf",
      "view": {
       "type": "pdf",
       "url": "files/notes-24nov/PIHS Meeting Notes 24 Nov 2026.pdf",
-      "pages": 7
+      "pages": 2
      }
     }
    ],
    "sections": [],
    "thumb": "derived/notes-24nov/thumb.webp",
-   "pages": 7,
+   "pages": 2,
    "sheets": 0,
-   "collection": false
+   "collection": false,
+   "cat": "meetings"
   },
   {
    "id": "budget-fy27",
@@ -310,7 +312,8 @@
    "thumb": "derived/budget-fy27/thumb.webp",
    "pages": 0,
    "sheets": 13,
-   "collection": false
+   "collection": false,
+   "cat": "budget"
   },
   {
    "id": "funds-report-jul-oct26",
@@ -347,7 +350,8 @@
    "thumb": "derived/funds-report-jul-oct26/thumb.webp",
    "pages": 22,
    "sheets": 0,
-   "collection": false
+   "collection": false,
+   "cat": "finance"
   },
   {
    "id": "annual-accounts-fy26",
@@ -699,7 +703,8 @@
    "thumb": "derived/annual-accounts-fy26/thumb.webp",
    "pages": 17,
    "sheets": 15,
-   "collection": false
+   "collection": false,
+   "cat": "finance"
   },
   {
    "id": "wajid-statement-fy26",
@@ -789,156 +794,8 @@
    "thumb": "derived/wajid-statement-fy26/thumb.webp",
    "pages": 0,
    "sheets": 4,
-   "collection": false
-  },
-  {
-   "id": "exec-delivery-brief",
-   "title": "Executive delivery and constraints: Chairman briefing",
-   "party": "ft",
-   "by": "Management team",
-   "kind": "Management working paper",
-   "date": "2026-10-21",
-   "access": "board",
-   "summary": "Eleven workstreams, each with the inherited problem, the work undertaken, the current position and the roadblocks. One is almost resolved, six are partially resolved, one is implemented without effect, two are in progress and one is not verified.",
-   "topics": [
-    "governance",
-    "people",
-    "students"
-   ],
-   "files": [
-    {
-     "name": "PIHS Chairman Executive Delivery Brief.pdf",
-     "label": "Brief (PDF)",
-     "ext": "pdf",
-     "size": "256.9 KB",
-     "url": "files/exec-delivery-brief/PIHS Chairman Executive Delivery Brief.pdf",
-     "view": {
-      "type": "pdf",
-      "url": "files/exec-delivery-brief/PIHS Chairman Executive Delivery Brief.pdf",
-      "pages": 3
-     }
-    }
-   ],
-   "sections": [
-    {
-     "page": 1,
-     "label": "Governance, academics, exams, ERP and LMS",
-     "topics": [
-      "governance"
-     ],
-     "file": 0
-    },
-    {
-     "page": 2,
-     "label": "Finance and internal controls, administration",
-     "topics": [
-      "governance"
-     ],
-     "file": 0
-    },
-    {
-     "page": 3,
-     "label": "Student affairs, conduct, HR, document control, infrastructure",
-     "topics": [
-      "people",
-      "students"
-     ],
-     "file": 0
-    }
-   ],
-   "thumb": "derived/exec-delivery-brief/thumb.webp",
-   "pages": 3,
-   "sheets": 0,
-   "collection": false
-  },
-  {
-   "id": "ncapital-performance-review",
-   "title": "N Capital: institutional performance and opportunity review",
-   "party": "ft",
-   "by": "N Capital",
-   "kind": "Advisory proposal, v0.1",
-   "date": "2026-11-19",
-   "access": "board",
-   "summary": "Executive review for PIHS: financial signals, operational maturity, risks, the future state and a proposed paid diagnostic engagement.",
-   "topics": [
-    "governance"
-   ],
-   "files": [
-    {
-     "name": "N Capital PIHS Institutional Performance Opportunity Review v0.1.pdf",
-     "label": "Review (PDF)",
-     "ext": "pdf",
-     "size": "155.4 KB",
-     "url": "files/ncapital-performance-review/N Capital PIHS Institutional Performance Opportunity Review v0.1.pdf",
-     "view": {
-      "type": "pdf",
-      "url": "files/ncapital-performance-review/N Capital PIHS Institutional Performance Opportunity Review v0.1.pdf",
-      "pages": 8
-     }
-    }
-   ],
-   "sections": [
-    {
-     "page": 2,
-     "label": "Executive thesis",
-     "topics": [
-      "governance"
-     ],
-     "file": 0
-    },
-    {
-     "page": 3,
-     "label": "Financial signals",
-     "topics": [
-      "revenue"
-     ],
-     "file": 0
-    },
-    {
-     "page": 4,
-     "label": "Operational maturity",
-     "topics": [
-      "governance"
-     ],
-     "file": 0
-    },
-    {
-     "page": 5,
-     "label": "Risk and opportunity",
-     "topics": [
-      "governance"
-     ],
-     "file": 0
-    },
-    {
-     "page": 6,
-     "label": "The future state",
-     "topics": [
-      "governance"
-     ],
-     "file": 0
-    },
-    {
-     "page": 7,
-     "label": "Proposed first engagement",
-     "topics": [
-      "governance"
-     ],
-     "file": 0
-    },
-    {
-     "page": 8,
-     "label": "Decision requested",
-     "topics": [
-      "governance"
-     ],
-     "file": 0
-    }
-   ],
-   "thumb": "derived/ncapital-performance-review/thumb.webp",
-   "pages": 8,
-   "sheets": 0,
-   "collection": false
+   "collection": false,
+   "cat": "finance"
   },
   {
    "id": "je-tb-working-a3",
@@ -1035,263 +892,713 @@
    "thumb": "derived/je-tb-working-a3/thumb.webp",
    "pages": 0,
    "sheets": 5,
-   "collection": false
+   "collection": false,
+   "cat": "finance"
   },
   {
-   "id": "agenda",
-   "title": "Agenda for the board sittings",
-   "party": "dao",
-   "by": "DAO PropTech Consultants",
-   "kind": "Board paper",
-   "date": "2026-11-25",
+   "id": "exec-delivery-brief",
+   "title": "Executive delivery and constraints: Chairman briefing",
+   "party": "ft",
+   "by": "Management team",
+   "kind": "Management working paper",
+   "date": "2026-10-21",
    "access": "board",
-   "summary": "First draft for the two sittings. The first sitting establishes the facts; the second decides the way forward.",
+   "summary": "Eleven workstreams, each with the inherited problem, the work undertaken, the current position and the roadblocks. One is almost resolved, six are partially resolved, one is implemented without effect, two are in progress and one is not verified.",
+   "topics": [
+    "governance",
+    "people",
+    "students"
+   ],
+   "files": [
+    {
+     "name": "PIHS Chairman Executive Delivery Brief.pdf",
+     "label": "Brief (PDF)",
+     "ext": "pdf",
+     "size": "256.9 KB",
+     "url": "files/exec-delivery-brief/PIHS Chairman Executive Delivery Brief.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/exec-delivery-brief/PIHS Chairman Executive Delivery Brief.pdf",
+      "pages": 3
+     }
+    }
+   ],
+   "sections": [
+    {
+     "page": 1,
+     "label": "Governance, academics, exams, ERP and LMS",
+     "topics": [
+      "governance"
+     ],
+     "file": 0
+    },
+    {
+     "page": 2,
+     "label": "Finance and internal controls, administration",
+     "topics": [
+      "governance"
+     ],
+     "file": 0
+    },
+    {
+     "page": 3,
+     "label": "Student affairs, conduct, HR, document control, infrastructure",
+     "topics": [
+      "people",
+      "students"
+     ],
+     "file": 0
+    }
+   ],
+   "thumb": "derived/exec-delivery-brief/thumb.webp",
+   "pages": 3,
+   "sheets": 0,
+   "collection": false,
+   "cat": "reports"
+  },
+  {
+   "id": "ncapital-performance-review",
+   "title": "N Capital: institutional performance and opportunity review",
+   "party": "ft",
+   "by": "N Capital",
+   "kind": "Advisory proposal, v0.1",
+   "date": "2026-11-19",
+   "access": "board",
+   "summary": "Executive review for PIHS: financial signals, operational maturity, risks, the future state and a proposed paid diagnostic engagement.",
    "topics": [
     "governance"
    ],
    "files": [
     {
-     "name": "PIHS Board Paper 1 Agenda.pdf",
-     "label": "Board paper (PDF)",
+     "name": "N Capital PIHS Institutional Performance Opportunity Review v0.1.pdf",
+     "label": "Review (PDF)",
      "ext": "pdf",
-     "size": "418.0 KB",
-     "url": "files/agenda/PIHS Board Paper 1 Agenda.pdf",
+     "size": "155.4 KB",
+     "url": "files/ncapital-performance-review/N Capital PIHS Institutional Performance Opportunity Review v0.1.pdf",
      "view": {
       "type": "pdf",
-      "url": "files/agenda/PIHS Board Paper 1 Agenda.pdf",
+      "url": "files/ncapital-performance-review/N Capital PIHS Institutional Performance Opportunity Review v0.1.pdf",
+      "pages": 8
+     }
+    }
+   ],
+   "sections": [
+    {
+     "page": 2,
+     "label": "Executive thesis",
+     "topics": [
+      "governance"
+     ],
+     "file": 0
+    },
+    {
+     "page": 3,
+     "label": "Financial signals",
+     "topics": [
+      "revenue"
+     ],
+     "file": 0
+    },
+    {
+     "page": 4,
+     "label": "Operational maturity",
+     "topics": [
+      "governance"
+     ],
+     "file": 0
+    },
+    {
+     "page": 5,
+     "label": "Risk and opportunity",
+     "topics": [
+      "governance"
+     ],
+     "file": 0
+    },
+    {
+     "page": 6,
+     "label": "The future state",
+     "topics": [
+      "governance"
+     ],
+     "file": 0
+    },
+    {
+     "page": 7,
+     "label": "Proposed first engagement",
+     "topics": [
+      "governance"
+     ],
+     "file": 0
+    },
+    {
+     "page": 8,
+     "label": "Decision requested",
+     "topics": [
+      "governance"
+     ],
+     "file": 0
+    }
+   ],
+   "thumb": "derived/ncapital-performance-review/thumb.webp",
+   "pages": 8,
+   "sheets": 0,
+   "collection": false,
+   "cat": "reports"
+  },
+  {
+   "id": "payroll-oct26",
+   "title": "Payroll, October 2026",
+   "party": "pihs",
+   "by": "PIHS Finance Office",
+   "kind": "Payroll",
+   "date": "2026-10-31",
+   "period": "October 2026",
+   "access": "restricted",
+   "summary": "104 entries. Excluding the five executive board posts not paid through payroll at present, 99 staff with Rs 4.73M of basic salary a month. Identity and account numbers are masked.",
+   "topics": [
+    "people"
+   ],
+   "files": [
+    {
+     "name": "PIHS Payroll Oct 2026.xlsx",
+     "label": "Payroll workbook",
+     "ext": "xlsx",
+     "size": "153.3 KB",
+     "url": "files/payroll-oct26/PIHS Payroll Oct 2026.xlsx",
+     "view": {
+      "type": "sheet",
+      "sheets": [
+       {
+        "name": "Oct-2026",
+        "rows": 135,
+        "cols": 41,
+        "url": "derived/payroll-oct26/f0/s0.json"
+       }
+      ]
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/payroll-oct26/thumb.webp",
+   "pages": 0,
+   "sheets": 1,
+   "collection": false,
+   "cat": "people"
+  },
+  {
+   "id": "hr-vacancies-nov26",
+   "title": "Staff requirement and open posts",
+   "party": "pihs",
+   "by": "PIHS Human Resources",
+   "kind": "HR vacancy lists",
+   "date": "2026-11-25",
+   "access": "board",
+   "summary": "Required, actual and open posts for the administration and academic departments. Seven administration and 24 academic posts are open; the HR Manager and Finance Manager posts are also being filled.",
+   "topics": [
+    "people"
+   ],
+   "files": [
+    {
+     "name": "PIHS Staff Requirement Nov 2026.pdf",
+     "label": "Vacancy lists (PDF)",
+     "ext": "pdf",
+     "size": "182.9 KB",
+     "url": "files/hr-vacancies-nov26/PIHS Staff Requirement Nov 2026.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/hr-vacancies-nov26/PIHS Staff Requirement Nov 2026.pdf",
+      "pages": 2
+     }
+    }
+   ],
+   "sections": [
+    {
+     "page": 1,
+     "label": "Administration staff requirement",
+     "topics": [
+      "people"
+     ],
+     "file": 0
+    },
+    {
+     "page": 2,
+     "label": "Academic staff requirement",
+     "topics": [
+      "people"
+     ],
+     "file": 0
+    }
+   ],
+   "thumb": "derived/hr-vacancies-nov26/thumb.webp",
+   "pages": 2,
+   "sheets": 0,
+   "collection": false,
+   "cat": "people"
+  },
+  {
+   "id": "hr-inductions",
+   "title": "New inductions summary",
+   "party": "pihs",
+   "by": "PIHS Human Resources",
+   "kind": "HR report",
+   "date": "2026-11-25",
+   "access": "board",
+   "summary": "65 new inductions recorded: 33 in the faculty block and 32 in administration. The summary page of the HR turnover report.",
+   "topics": [
+    "people"
+   ],
+   "files": [
+    {
+     "name": "PIHS New Inductions Summary.pdf",
+     "label": "Summary (PDF)",
+     "ext": "pdf",
+     "size": "238.5 KB",
+     "url": "files/hr-inductions/PIHS New Inductions Summary.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/hr-inductions/PIHS New Inductions Summary.pdf",
+      "pages": 1
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/hr-inductions/thumb.webp",
+   "pages": 1,
+   "sheets": 0,
+   "collection": false,
+   "cat": "people"
+  },
+  {
+   "id": "affidavit-feb2026",
+   "title": "Affidavit on the lease, shareholding and holding structure",
+   "party": "pihs",
+   "by": "Chairman, PIHS (notarised)",
+   "kind": "Affidavit",
+   "date": "2026-02-02",
+   "access": "board",
+   "summary": "Nayyer Complex (22 kanals 9 marlas) belongs to its owners. The 250,000 sq ft lease is split into 125,000 sq ft for PIHS and 125,000 sq ft for the medical college, with 8% a year. The rental discount from April 2023 to December 2027 is settled through a 17.5% shareholding in PIHS, with a buy-out option of Rs 200M. Identity numbers are masked.",
+   "topics": [
+    "rent"
+   ],
+   "files": [
+    {
+     "name": "PIHS Affidavit 2 Feb 2026.pdf",
+     "label": "Affidavit (scan)",
+     "ext": "pdf",
+     "size": "1.5 MB",
+     "url": "files/affidavit-feb2026/PIHS Affidavit 2 Feb 2026.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "derived/affidavit-feb2026/searchable.pdf",
+      "pages": 3,
+      "ocr": true
+     }
+    }
+   ],
+   "sections": [
+    {
+     "page": 1,
+     "label": "Ownership and the lease split",
+     "topics": [
+      "rent"
+     ],
+     "file": 0
+    },
+    {
+     "page": 2,
+     "label": "Rent increase, holding structure and shareholding",
+     "topics": [
+      "rent"
+     ],
+     "file": 0
+    },
+    {
+     "page": 3,
+     "label": "First refusal, buy-out and consent",
+     "topics": [
+      "rent"
+     ],
+     "file": 0
+    }
+   ],
+   "thumb": "derived/affidavit-feb2026/thumb.webp",
+   "pages": 3,
+   "sheets": 0,
+   "collection": false,
+   "cat": "premises"
+  },
+  {
+   "id": "lease-pmdc-2026",
+   "title": "Lease agreement, medical college",
+   "party": "pihs",
+   "by": "Nayyer Complex owners and PM&DC",
+   "kind": "Lease agreement",
+   "date": "2026-02-04",
+   "period": "Jan 2026 to Dec 2058",
+   "access": "board",
+   "summary": "125,000 sq ft (Block 5-A, Block 5-B and half of Block 3) leased to Prime Medical and Dental College for 33 years. Rent Rs 2.6M a month in 2026, Rs 3.0M in 2027, Rs 4.25M in 2028, then 8% a year. Rs 1 crore deposit and a five-year lock-in. Identity numbers are masked.",
+   "topics": [
+    "rent"
+   ],
+   "files": [
+    {
+     "name": "PIHS Lease Agreement PMDC 4 Feb 2026.pdf",
+     "label": "Lease (scan)",
+     "ext": "pdf",
+     "size": "1.8 MB",
+     "url": "files/lease-pmdc-2026/PIHS Lease Agreement PMDC 4 Feb 2026.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "derived/lease-pmdc-2026/searchable.pdf",
+      "pages": 4,
+      "ocr": true
+     }
+    }
+   ],
+   "sections": [
+    {
+     "page": 1,
+     "label": "Parties and premises",
+     "topics": [
+      "rent"
+     ],
+     "file": 0
+    },
+    {
+     "page": 2,
+     "label": "Term, use and rent",
+     "topics": [
+      "rent"
+     ],
+     "file": 0
+    },
+    {
+     "page": 3,
+     "label": "Taxes, deposit, lock-in and termination",
+     "topics": [
+      "rent"
+     ],
+     "file": 0
+    },
+    {
+     "page": 4,
+     "label": "Signatures",
+     "topics": [],
+     "file": 0
+    }
+   ],
+   "thumb": "derived/lease-pmdc-2026/thumb.webp",
+   "pages": 4,
+   "sheets": 0,
+   "collection": false,
+   "cat": "premises"
+  },
+  {
+   "id": "board-agenda",
+   "title": "1. Agenda",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Board meeting section",
+   "date": "2026-11-26",
+   "access": "board",
+   "summary": "Nine items, under three hours. Each item opens its section and documents.",
+   "topics": [
+    "governance"
+   ],
+   "files": [
+    {
+     "name": "PIHS Board Meeting 26 Nov 2026, 01 Agenda.pdf",
+     "label": "Section paper (PDF)",
+     "ext": "pdf",
+     "size": "334.2 KB",
+     "url": "files/board-agenda/PIHS Board Meeting 26 Nov 2026, 01 Agenda.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/board-agenda/PIHS Board Meeting 26 Nov 2026, 01 Agenda.pdf",
+      "pages": 1
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/board-agenda/thumb.webp",
+   "pages": 1,
+   "sheets": 0,
+   "collection": false,
+   "cat": "board",
+   "order": 0
+  },
+  {
+   "id": "board-timeline",
+   "title": "2. Timeline of events",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Board meeting section",
+   "date": "2026-11-26",
+   "access": "board",
+   "summary": "From the lease in 2022 to the end of the medical college lease in 2058.",
+   "topics": [
+    "governance"
+   ],
+   "files": [
+    {
+     "name": "PIHS Board Meeting 26 Nov 2026, 02 Timeline.pdf",
+     "label": "Section paper (PDF)",
+     "ext": "pdf",
+     "size": "353.3 KB",
+     "url": "files/board-timeline/PIHS Board Meeting 26 Nov 2026, 02 Timeline.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/board-timeline/PIHS Board Meeting 26 Nov 2026, 02 Timeline.pdf",
+      "pages": 1
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/board-timeline/thumb.webp",
+   "pages": 1,
+   "sheets": 0,
+   "collection": false,
+   "cat": "board",
+   "order": 1
+  },
+  {
+   "id": "board-grievances",
+   "title": "3. Grievances",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Board meeting section",
+   "date": "2026-11-26",
+   "access": "board",
+   "summary": "Raised by each side before the board.",
+   "topics": [
+    "governance"
+   ],
+   "files": [
+    {
+     "name": "PIHS Board Meeting 26 Nov 2026, 03 Grievances.pdf",
+     "label": "Section paper (PDF)",
+     "ext": "pdf",
+     "size": "304.0 KB",
+     "url": "files/board-grievances/PIHS Board Meeting 26 Nov 2026, 03 Grievances.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/board-grievances/PIHS Board Meeting 26 Nov 2026, 03 Grievances.pdf",
+      "pages": 1
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/board-grievances/thumb.webp",
+   "pages": 1,
+   "sheets": 0,
+   "collection": false,
+   "cat": "board",
+   "order": 2
+  },
+  {
+   "id": "board-worked",
+   "title": "4. What worked",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Board meeting section",
+   "date": "2026-11-26",
+   "access": "board",
+   "summary": "Work delivered in the past year, with the management team's own account of each workstream.",
+   "topics": [
+    "governance"
+   ],
+   "files": [
+    {
+     "name": "PIHS Board Meeting 26 Nov 2026, 04 What worked.pdf",
+     "label": "Section paper (PDF)",
+     "ext": "pdf",
+     "size": "500.1 KB",
+     "url": "files/board-worked/PIHS Board Meeting 26 Nov 2026, 04 What worked.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/board-worked/PIHS Board Meeting 26 Nov 2026, 04 What worked.pdf",
+      "pages": 4
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/board-worked/thumb.webp",
+   "pages": 4,
+   "sheets": 0,
+   "collection": false,
+   "cat": "board",
+   "order": 3
+  },
+  {
+   "id": "board-notworked",
+   "title": "5. What did not work",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Board meeting section",
+   "date": "2026-11-26",
+   "access": "board",
+   "summary": "Results that fell short and the roadblocks behind them.",
+   "topics": [
+    "governance"
+   ],
+   "files": [
+    {
+     "name": "PIHS Board Meeting 26 Nov 2026, 05 What did not work.pdf",
+     "label": "Section paper (PDF)",
+     "ext": "pdf",
+     "size": "327.1 KB",
+     "url": "files/board-notworked/PIHS Board Meeting 26 Nov 2026, 05 What did not work.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/board-notworked/PIHS Board Meeting 26 Nov 2026, 05 What did not work.pdf",
+      "pages": 1
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/board-notworked/thumb.webp",
+   "pages": 1,
+   "sheets": 0,
+   "collection": false,
+   "cat": "board",
+   "order": 4
+  },
+  {
+   "id": "board-people",
+   "title": "6. People and payroll",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Board meeting section",
+   "date": "2026-11-26",
+   "access": "board",
+   "summary": "Who works where, what the payroll costs each month, and the posts still open.",
+   "topics": [
+    "governance"
+   ],
+   "files": [
+    {
+     "name": "PIHS Board Meeting 26 Nov 2026, 06 People and payroll.pdf",
+     "label": "Section paper (PDF)",
+     "ext": "pdf",
+     "size": "464.2 KB",
+     "url": "files/board-people/PIHS Board Meeting 26 Nov 2026, 06 People and payroll.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/board-people/PIHS Board Meeting 26 Nov 2026, 06 People and payroll.pdf",
       "pages": 3
      }
     }
    ],
    "sections": [],
-   "thumb": "derived/agenda/thumb.webp",
+   "thumb": "derived/board-people/thumb.webp",
    "pages": 3,
    "sheets": 0,
-   "collection": false
+   "collection": false,
+   "cat": "board",
+   "order": 5
   },
   {
-   "id": "grievances",
-   "title": "Grievance register",
+   "id": "board-accounts",
+   "title": "7. Financial accounts FY 2025-26",
    "party": "dao",
    "by": "DAO PropTech Consultants",
-   "kind": "Board paper",
-   "date": "2026-11-25",
+   "kind": "Board meeting section",
+   "date": "2026-11-26",
    "access": "board",
-   "summary": "Every grievance on record from the two meetings and the management side's written brief, grouped by subject and by the side that raised it. Each one points to the document that bears on it.",
+   "summary": "The year to 30 June 2026, after the 22 adjustments approved on 11 November.",
    "topics": [
     "governance"
    ],
    "files": [
     {
-     "name": "PIHS Board Paper 3 Grievances.pdf",
-     "label": "Board paper (PDF)",
+     "name": "PIHS Board Meeting 26 Nov 2026, 07 Accounts FY 2025-26.pdf",
+     "label": "Section paper (PDF)",
      "ext": "pdf",
-     "size": "446.9 KB",
-     "url": "files/grievances/PIHS Board Paper 3 Grievances.pdf",
+     "size": "360.6 KB",
+     "url": "files/board-accounts/PIHS Board Meeting 26 Nov 2026, 07 Accounts FY 2025-26.pdf",
      "view": {
       "type": "pdf",
-      "url": "files/grievances/PIHS Board Paper 3 Grievances.pdf",
-      "pages": 5
+      "url": "files/board-accounts/PIHS Board Meeting 26 Nov 2026, 07 Accounts FY 2025-26.pdf",
+      "pages": 1
      }
     }
    ],
    "sections": [],
-   "thumb": "derived/grievances/thumb.webp",
-   "pages": 5,
+   "thumb": "derived/board-accounts/thumb.webp",
+   "pages": 1,
    "sheets": 0,
-   "collection": false
+   "collection": false,
+   "cat": "board",
+   "order": 6
   },
   {
-   "id": "wellwrong",
-   "title": "What went well and what went wrong",
+   "id": "board-budget",
+   "title": "8. Budget FY 2026-27",
    "party": "dao",
    "by": "DAO PropTech Consultants",
-   "kind": "Board paper",
-   "date": "2026-11-25",
+   "kind": "Board meeting section",
+   "date": "2026-11-26",
    "access": "board",
-   "summary": "An account of the period from mid 2025 to November 2026, drawn from the accounts, the budget workbook, the funds report, both meetings and the management's executive delivery brief of 21 October 2026.",
+   "summary": "The budget for this year, the first quarter against it, and the projection to FY 2028-29.",
    "topics": [
     "governance"
    ],
    "files": [
     {
-     "name": "PIHS Board Paper 4 Well and wrong.pdf",
-     "label": "Board paper (PDF)",
+     "name": "PIHS Board Meeting 26 Nov 2026, 08 Budget FY 2026-27.pdf",
+     "label": "Section paper (PDF)",
      "ext": "pdf",
-     "size": "645.1 KB",
-     "url": "files/wellwrong/PIHS Board Paper 4 Well and wrong.pdf",
+     "size": "364.1 KB",
+     "url": "files/board-budget/PIHS Board Meeting 26 Nov 2026, 08 Budget FY 2026-27.pdf",
      "view": {
       "type": "pdf",
-      "url": "files/wellwrong/PIHS Board Paper 4 Well and wrong.pdf",
-      "pages": 9
+      "url": "files/board-budget/PIHS Board Meeting 26 Nov 2026, 08 Budget FY 2026-27.pdf",
+      "pages": 1
      }
     }
    ],
    "sections": [],
-   "thumb": "derived/wellwrong/thumb.webp",
-   "pages": 9,
+   "thumb": "derived/board-budget/thumb.webp",
+   "pages": 1,
    "sheets": 0,
-   "collection": false
+   "collection": false,
+   "cat": "board",
+   "order": 7
   },
   {
-   "id": "org",
-   "title": "Organisation chart, missing resources and payroll",
+   "id": "board-rent",
+   "title": "9. Premises and rent",
    "party": "dao",
    "by": "DAO PropTech Consultants",
-   "kind": "Board paper",
-   "date": "2026-11-25",
+   "kind": "Board meeting section",
+   "date": "2026-11-26",
    "access": "board",
-   "summary": "How the institution is organised today, where roles are missing or only partly filled, and what the payroll carries.",
+   "summary": "How the space is shared, what rent has been and what the leases set for the years ahead.",
    "topics": [
     "governance"
    ],
    "files": [
     {
-     "name": "PIHS Board Paper 5 Organisation.pdf",
-     "label": "Board paper (PDF)",
+     "name": "PIHS Board Meeting 26 Nov 2026, 09 Premises and rent.pdf",
+     "label": "Section paper (PDF)",
      "ext": "pdf",
-     "size": "528.1 KB",
-     "url": "files/org/PIHS Board Paper 5 Organisation.pdf",
+     "size": "435.8 KB",
+     "url": "files/board-rent/PIHS Board Meeting 26 Nov 2026, 09 Premises and rent.pdf",
      "view": {
       "type": "pdf",
-      "url": "files/org/PIHS Board Paper 5 Organisation.pdf",
-      "pages": 4
-     }
-    }
-   ],
-   "sections": [],
-   "thumb": "derived/org/thumb.webp",
-   "pages": 4,
-   "sheets": 0,
-   "collection": false
-  },
-  {
-   "id": "financial",
-   "title": "Financial analysis and valuation",
-   "party": "dao",
-   "by": "DAO PropTech Consultants",
-   "kind": "Board paper",
-   "date": "2026-11-25",
-   "access": "board",
-   "summary": "Revenue, costs and cash against industry benchmarks; what is missing from the numbers; and what the institution is worth on its current structure and on an improved one.",
-   "topics": [
-    "governance"
-   ],
-   "files": [
-    {
-     "name": "PIHS Board Paper 6 Financial analysis.pdf",
-     "label": "Board paper (PDF)",
-     "ext": "pdf",
-     "size": "544.3 KB",
-     "url": "files/financial/PIHS Board Paper 6 Financial analysis.pdf",
-     "view": {
-      "type": "pdf",
-      "url": "files/financial/PIHS Board Paper 6 Financial analysis.pdf",
-      "pages": 7
-     }
-    }
-   ],
-   "sections": [],
-   "thumb": "derived/financial/thumb.webp",
-   "pages": 7,
-   "sheets": 0,
-   "collection": false
-  },
-  {
-   "id": "forecasts",
-   "title": "Forecasts: FY 2026-27 with increased rent and FY 2027-28 with full rent",
-   "party": "dao",
-   "by": "DAO PropTech Consultants",
-   "kind": "Board paper",
-   "date": "2026-11-25",
-   "access": "board",
-   "summary": "Three outcomes for intake and collections, each carrying the rent step the shareholder side has set out.",
-   "topics": [
-    "governance"
-   ],
-   "files": [
-    {
-     "name": "PIHS Board Paper 7 Forecasts.pdf",
-     "label": "Board paper (PDF)",
-     "ext": "pdf",
-     "size": "435.2 KB",
-     "url": "files/forecasts/PIHS Board Paper 7 Forecasts.pdf",
-     "view": {
-      "type": "pdf",
-      "url": "files/forecasts/PIHS Board Paper 7 Forecasts.pdf",
-      "pages": 4
-     }
-    }
-   ],
-   "sections": [],
-   "thumb": "derived/forecasts/thumb.webp",
-   "pages": 4,
-   "sheets": 0,
-   "collection": false
-  },
-  {
-   "id": "keypoints",
-   "title": "Key financial points and proposals",
-   "party": "dao",
-   "by": "DAO PropTech Consultants",
-   "kind": "Board paper",
-   "date": "2026-11-25",
-   "access": "board",
-   "summary": "What the documents show that the board needs to act on, each with the proposal that answers it.",
-   "topics": [
-    "governance"
-   ],
-   "files": [
-    {
-     "name": "PIHS Board Paper 8 Key points.pdf",
-     "label": "Board paper (PDF)",
-     "ext": "pdf",
-     "size": "377.4 KB",
-     "url": "files/keypoints/PIHS Board Paper 8 Key points.pdf",
-     "view": {
-      "type": "pdf",
-      "url": "files/keypoints/PIHS Board Paper 8 Key points.pdf",
+      "url": "files/board-rent/PIHS Board Meeting 26 Nov 2026, 09 Premises and rent.pdf",
       "pages": 2
      }
     }
    ],
    "sections": [],
-   "thumb": "derived/keypoints/thumb.webp",
+   "thumb": "derived/board-rent/thumb.webp",
    "pages": 2,
    "sheets": 0,
-   "collection": false
-  },
-  {
-   "id": "options",
-   "title": "Proposals, options and decision gates",
-   "party": "dao",
-   "by": "DAO PropTech Consultants",
-   "kind": "Board paper",
-   "date": "2026-11-25",
-   "access": "board",
-   "summary": "The options put forward by each side, assessed on the same terms, and the gates that decide whether to move from one stage to the next.",
-   "topics": [
-    "governance"
-   ],
-   "files": [
-    {
-     "name": "PIHS Board Paper 9 Options and gates.pdf",
-     "label": "Board paper (PDF)",
-     "ext": "pdf",
-     "size": "443.2 KB",
-     "url": "files/options/PIHS Board Paper 9 Options and gates.pdf",
-     "view": {
-      "type": "pdf",
-      "url": "files/options/PIHS Board Paper 9 Options and gates.pdf",
-      "pages": 4
-     }
-    }
-   ],
-   "sections": [],
-   "thumb": "derived/options/thumb.webp",
-   "pages": 4,
-   "sheets": 0,
-   "collection": false
+   "collection": false,
+   "cat": "board",
+   "order": 8
   }
  ],
  "revenue": [

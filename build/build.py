@@ -301,7 +301,7 @@ for doc in C.DOCS:
         'id': did, 'title': doc['title'], 'party': doc['party'], 'by': doc['by'], 'kind': doc['kind'],
         'date': doc['date'], 'period': doc.get('period', ''), 'access': doc['access'], 'summary': doc['summary'],
         'topics': doc['topics'], 'files': out_files, 'sections': secs, 'thumb': doc.get('thumb'),
-        'pages': pages, 'sheets': sheets, 'collection': bool(doc.get('collection')),
+        'pages': pages, 'sheets': sheets, 'collection': bool(doc.get('collection')), 'cat': doc.get('cat'), 'order': doc.get('order'),
     }.items() if v not in (None, '')})
     print(f'{did}: {len(out_files)} files, {pages} pages, {sheets} sheets')
 

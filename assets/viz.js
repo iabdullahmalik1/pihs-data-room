@@ -1,0 +1,200 @@
+/* PIHS data room: renderers for the board sections and the meeting notes. Plain functions that return HTML. */
+import { ICONS } from './icons.js';
+
+export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS['circle'] || ''}</svg>`;
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+export const fmtDate = iso => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MON[m - 1]} ${y}`; };
+const n1 = v => (Math.round(v * 10) / 10).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const n2 = v => v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const nf = v => v.toLocaleString('en-US');
+const rsM = v => `Rs ${n1(v)}M`;
+const neg = v => v < 0 ? `(${n1(-v)})` : n1(v);
+
+let C = null;   // context: docTitle(id), print, go(hash)
+export function setCtx(c) { C = c; }
+const docLink = id => C && C.docTitle(id) ? `<a class="src" href="#/v/${id}">${ic('file-text', 's')}${esc(C.docTitle(id))}</a>` : '';
+const card = (h, body, { cls = '', doc = '', sub = '' } = {}) => _card(h, body, { cls: cls + (_W ? ' ' + _W : ''), doc, sub });
+let _W = '';
+const _card = (h, body, { cls = '', doc = '', sub = '' } = {}) =>
+  `<section class="card ${cls}">${h ? `<header class="ch"><h3>${esc(h)}</h3>${sub ? `<span class="chs">${esc(sub)}</span>` : ''}</header>` : ''}${body}${doc ? `<footer class="cf">${docLink(doc)}</footer>` : ''}</section>`;
+
+/* ------------------------------------------------------------------ blocks */
+const R = {
+  kpis(b) {
+    return `<section class="kpis">${b.items.map(k => `<div class="kpi ${k.tone || ''}"><b class="num">${esc(k.v)}</b><span>${esc(k.l)}</span></div>`).join('')}</section>${b.note ? `<p class="fine">${esc(b.note)}</p>` : ''}`;
+  },
+  note(b) { return `<div class="callout ${b.tone || ''}">${ic(b.tone === 'warn' ? 'triangle-alert' : 'info')}<p>${esc(b.x)}</p></div>`; },
+
+  ilist(b) {
+    return card(null, `<ul class="ilist two ${b.tone}">${b.items.map(([i, t]) => `<li><span class="ii">${ic(i)}</span><span>${esc(t)}</span></li>`).join('')}</ul>`, { cls: 'flush' });
+  },
+  glist(b) {
+    return card(null, `<header class="gh ${b.side}"><i class="dot"></i><h3>${esc(b.h)}</h3><span class="cnt">${b.items.length}</span></header><ul class="ilist">${b.items.map(([i, t]) => `<li><span class="ii">${ic(i)}</span><span>${esc(t)}</span></li>`).join('')}</ul>`, { cls: 'flush half' });
+  },
+
+  /* charts */
+  line(b) {
+    const half = b.w === 'half', W = half ? 500 : 980, H = half ? 250 : 230, L = 34, Rr = 10, T = 22, B = 26, v = b.v, mx = Math.ceil(Math.max(...v) / 10) * 10;
+    const x = i => L + i * (W - L - Rr) / (v.length - 1), y = val => T + (H - T - B) * (1 - val / mx);
+    const pts = v.map((val, i) => `${x(i).toFixed(1)},${y(val).toFixed(1)}`).join(' ');
+    const area = `${L},${H - B} ${pts} ${x(v.length - 1)},${H - B}`;
+    const grid = [0, mx / 2, mx].map(g => `<line x1="${L}" x2="${W - Rr}" y1="${y(g)}" y2="${y(g)}" class="gl"/><text x="${L - 6}" y="${y(g) + 4}" class="ax" text-anchor="end">${g}</text>`).join('');
+    const ix = [0, v.indexOf(Math.max(...v)), v.length - 1];
+    const lab = [...new Set(ix)].map(i => `<circle cx="${x(i)}" cy="${y(v[i])}" r="4.5" class="pt"/><text x="${x(i)}" y="${y(v[i]) - 10}" class="vl" text-anchor="${i === 0 ? 'start' : i === v.length - 1 ? 'end' : 'middle'}">${n1(v[i])}</text>`).join('');
+    const cats = b.cats.map((c, i) => `<text x="${x(i)}" y="${H - 6}" class="ax" text-anchor="middle">${c}</text>`).join('');
+    return card(b.h, `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(b.h)}"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--pihs)" stop-opacity=".22"/><stop offset="1" stop-color="var(--pihs)" stop-opacity="0"/></linearGradient></defs>${grid}<polygon points="${area}" fill="url(#ag)"/><polyline points="${pts}" class="ln"/>${lab}${cats}</svg></div>`, { sub: b.unit, doc: b.doc });
+  },
+  cols(b) {
+    const W = 440, H = 210, T = 26, B = 30, v = b.v, pos = Math.max(0, ...v), ng = Math.max(0, ...v.map(x => -x)), span = pos + ng || 1;
+    const z = T + (H - T - B) * pos / span, sc = (H - T - B) / span, bw = Math.min(110, W / v.length * .5);
+    const bars = v.map((x, i) => { const cx = (i + .5) * W / v.length, h = Math.abs(x) * sc, y = x >= 0 ? z - h : z;
+      return `<rect x="${cx - bw / 2}" y="${y}" width="${bw}" height="${Math.max(h, 2)}" rx="8" class="${x < 0 ? 'bneg' : 'bpos'}"/><text x="${cx}" y="${x >= 0 ? y - 8 : h > 30 ? y + h - 10 : y + h + 16}" class="vl ${x < 0 && h > 30 ? 'inv' : ''}" text-anchor="middle">${neg(x)}</text><text x="${cx}" y="${H - 6}" class="ax" text-anchor="middle">${esc(b.cats[i])}</text>`; }).join('');
+    return card(b.h, `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(b.h)}"><line x1="0" x2="${W}" y1="${z}" y2="${z}" class="zl"/>${bars}</svg></div>`, { sub: b.unit });
+  },
+  hbars(b) {
+    const mx = Math.max(...b.items.map(x => x[1]));
+    return card(b.h, `<div class="hb">${b.items.map(([l, v]) => `<div class="hr"><span class="hl">${esc(l)}</span><span class="ht"><i style="width:${(v / mx * 100).toFixed(1)}%"></i></span><em class="num">${n1(v)}</em></div>`).join('')}</div>`, { sub: b.unit });
+  },
+  split(b) {
+    const tot = b.items.reduce((a, x) => a + x[1], 0), pal = ['var(--pihs)', 'var(--pmc)', 'var(--gold)', 'var(--c4)', 'var(--c5)', 'var(--c6)'];
+    return card(b.h, `<div class="stk">${b.items.map(([l, v], i) => `<i style="flex:${v};background:${pal[i]}" title="${esc(l)}"></i>`).join('')}</div>
+      <ul class="leg">${b.items.map(([l, v], i) => `<li><i style="background:${pal[i]}"></i><span>${esc(l)}${b.sub ? `<small>${esc(b.sub[i])}</small>` : ''}</span><em class="num">${n1(v)}</em><small class="num">${Math.round(v / tot * 100)}%</small></li>`).join('')}</ul>`, { sub: `${b.unit}, total ${n1(tot)}` });
+  },
+  pairs(b) {
+    const mx = Math.max(...b.items.flatMap(x => [x.b, x.a]));
+    return card(b.h, `<div class="pairs">${b.items.map(x => `<div class="pr"><span class="pl">${esc(x.l)}</span>
+        <span class="pb"><i class="b" style="width:${(x.b / mx * 100).toFixed(1)}%"></i><em class="num">${n1(x.b)}</em></span>
+        <span class="pb"><i class="a" style="width:${(x.a / mx * 100).toFixed(1)}%"></i><em class="num">${n1(x.a)}</em></span></div>`).join('')}</div>
+      <ul class="leg row"><li><i class="b"></i>Budget</li><li><i class="a"></i>Actual</li></ul>${b.note ? `<p class="fine">${esc(b.note)}</p>` : ''}`, { sub: b.unit });
+  },
+  bands(b) {
+    const mx = Math.max(...b.items.map(x => x[1]));
+    return card(b.h, `<div class="hb">${b.items.map(([l, v]) => `<div class="hr"><span class="hl">${esc(l)}</span><span class="ht"><i style="width:${(v / mx * 100).toFixed(1)}%"></i></span><em class="num">${v}</em></div>`).join('')}</div>`, { sub: 'Staff', cls: 'half' });
+  },
+  induct(b) {
+    const all = Object.values(b.groups).flat(), mx = Math.max(...all.map(x => x[1])), tot = all.reduce((a, x) => a + x[1], 0);
+    return card(b.h, Object.entries(b.groups).map(([g, items]) => `<h4 class="gk">${esc(g)}<span class="num">${items.reduce((a, x) => a + x[1], 0)}</span></h4><div class="hb sm">${items.map(([l, v]) => `<div class="hr"><span class="hl">${esc(l)}</span><span class="ht"><i style="width:${(v / mx * 100).toFixed(1)}%"></i></span><em class="num">${v}</em></div>`).join('')}</div>`).join(''), { sub: `${tot} people`, cls: 'half' });
+  },
+  paybars(b) {
+    const all = Object.values(b.groups).flat(), mx = Math.max(...all.map(x => x[2]));
+    return card(b.h, Object.entries(b.groups).map(([g, items]) => `<h4 class="gk">${esc(g)}<span class="num">Rs ${n2(items.reduce((a, x) => a + x[2], 0) / 1e6)}M, ${items.reduce((a, x) => a + x[1], 0)} staff</span></h4><div class="hb sm">${items.map(([l, s, v]) => `<div class="hr"><span class="hl">${esc(l)}<small>${s} staff</small></span><span class="ht"><i style="width:${(v / mx * 100).toFixed(1)}%"></i></span><em class="num">${n2(v / 1e6)}</em></div>`).join('')}</div>`).join(''), { sub: 'Rs M a month', cls: 'half' });
+  },
+  vacancies(b) {
+    return card(b.h, `<div class="vac">${Object.entries(b.groups).map(([g, depts]) => `<div class="vg"><h4 class="gk">${esc(g)}<span class="num">${depts.reduce((a, [, r]) => a + r.reduce((x, [, n]) => x + n, 0), 0)} open</span></h4>${depts.map(([d, roles]) => `<div class="vd"><b>${esc(d)}</b><div class="vr">${roles.map(([r, n]) => `<span class="chip">${esc(r)}${n > 1 ? `<em class="num">${n}</em>` : ''}</span>`).join('')}</div></div>`).join('')}</div>`).join('')}</div>${b.note ? `<p class="fine">${esc(b.note)}</p>` : ''}`, { cls: 'half' });
+  },
+  org(b) {
+    const o = b.org, node = (x, k) => `<div class="on ${x.s ? '' : 'none'}"><span class="onn">${esc(x.n)}</span><span class="ons"><em class="num">${x.s}</em>${x.o ? `<i class="open num">${x.o} open</i>` : ''}</span></div>`;
+    const blk = bl => { const ns = b.nodes[bl.k]; const st = ns.reduce((a, x) => a + x.s, 0), op = ns.reduce((a, x) => a + x.o, 0);
+      return `<div class="ob"><div class="obh">${ic(bl.i)}<div><b>${esc(bl.t)}</b><span>${esc(bl.s)}</span></div><span class="obc num">${st} staff${op ? `, ${op} open` : ''}</span></div><div class="ol">${ns.map(node).join('')}</div></div>`; };
+    return card('Organisation', `<div class="org"><div class="otop">${ic('landmark')}<div><b>${esc(o.top.t)}</b><span>${esc(o.top.s)}</span></div></div><div class="oline"></div>
+      <div class="oexec">${o.exec.map(([t, s]) => `<div class="ox"><b>${esc(t)}</b><span>${esc(s)}</span></div>`).join('')}</div><div class="oline"></div>
+      <div class="obs">${o.blocks.map(blk).join('')}</div></div><p class="fine">Staff numbers from the October 2026 payroll. Open posts from the HR vacancy lists.</p>`, { cls: 'full' });
+  },
+
+  tabs(b, data) {
+    if (C?.print) return b.items.map(t => renderBlocks(t.blocks, data)).join('');
+    const id = 'tb' + Math.random().toString(36).slice(2, 7);
+    return `<section class="card tabcard" data-tabs><div class="seg" role="tablist">${b.items.map((t, i) => `<button role="tab" aria-pressed="${i === 0}" data-t="${i}">${ic(t.i, 's')}${esc(t.l)}</button>`).join('')}</div>
+      ${b.items.map((t, i) => `<div class="tpanel" data-p="${i}" ${i ? 'hidden' : ''}>${renderBlocks(t.blocks, data)}</div>`).join('')}</section>`;
+  },
+
+  /* premises and rent */
+  space(b) {
+    const k = v => `${nf(v)} sq ft`;
+    return card('How the space is shared', `<div class="space">
+      <div class="sp-row"><span class="sp-y">2022 to 2025</span><div class="sp-bar one"><div class="seg pihs" style="flex:1"><b>PIHS</b><span>${k(b.total)}, one lease</span><small>Medical college set up inside, rent-free to Dec 2025</small></div></div></div>
+      <div class="sp-row"><span class="sp-y">From 2026</span><div class="sp-bar"><div class="seg pihs" style="flex:${b.pihs}"><b>PIHS</b><span>${k(b.pihs)}</span></div><div class="seg pmc" style="flex:${b.pmc}"><b>Medical college</b><span>${k(b.pmc)}</span></div></div></div>
+      <ul class="sp-facts"><li>${ic('map')}<span><b>${esc(b.land)}</b> of land at Nayyer Complex, owned by the Nayyer Complex owners</span></li><li>${ic('layers')}<span><b>${k(b.total)}</b> of covered area; corridors, parking and lifts are shared</span></li><li>${ic('building-2')}<span>PIHS is the holding company; the medical college runs all academic activity</span></li></ul></div>`, { cls: 'full', doc: 'affidavit-feb2026' });
+  },
+  rentyears(b) {
+    const mx = Math.max(...b.rows.map(r => r.tot)) * 1.12;
+    const bars = b.rows.map(r => `<div class="ry"><div class="ryt"><em class="num">${n2(r.tot)}</em><div class="rys" style="--h:${(r.tot / mx * 100).toFixed(1)}%">
+        ${r.pmc ? `<i class="pmc ${r.est_m ? 'est' : ''}" style="flex:${r.pmc}"></i>` : ''}<i class="pihs ${r.est_p ? 'est' : ''}" style="flex:${r.pihs}"></i></div></div><span class="num">${r.y}</span></div>`).join('');
+    return card(b.h, `<div class="rys-wrap"><div class="disc" style="--a:0;--b:${3 / b.rows.length}"><span>Discount period to Dec 2027</span></div><div class="ryg">${bars}</div></div>
+      <ul class="leg row"><li><i style="background:var(--pihs)"></i>PIHS</li><li><i style="background:var(--pmc)"></i>Medical college</li><li><i class="est"></i>Set by the 8% clause</li></ul>
+      <p class="fine">Rs M a month. PIHS: Rs 4.0M to Dec 2025 and Rs 4.4M from Jan 2026, then 8% a year under the affidavit. Medical college: Rs 2.6M, 3.0M and 4.25M under the lease, then 8% a year. The budget assumes 10% a year for PIHS.</p>`, { cls: 'full' });
+  },
+  psf(b) {
+    const mx = 50, rows = b.rows;
+    const band = [Math.min(...b.market.filter(m => m.v < 60).map(m => m.v)), Math.max(...b.market.filter(m => m.v < 60).map(m => m.v))];
+    return card(b.h, `<div class="psf"><div class="psg"><div class="psb" style="bottom:${26 + 160 * band[0] / mx}px;height:${160 * (band[1] - band[0]) / mx}px"></div>${rows.map(r => `<div class="pc"><div class="pct"><div class="pcb ${r.y >= 2027 ? 'est' : ''}" style="--h:${(r.psf / mx * 100).toFixed(1)}%"><em class="num">${Math.round(r.psf)}</em></div></div><span class="num">${r.y}</span></div>`).join('')}</div></div>
+      <ul class="leg row"><li><i style="background:var(--pihs)"></i>Actual</li><li><i class="est"></i>Set by the leases</li><li><i style="background:color-mix(in srgb,var(--pmc) 25%,transparent);box-shadow:inset 0 0 0 1px var(--pmc)"></i>Large buildings nearby, Rs ${Math.round(band[0])} to ${Math.round(band[1])}</li></ul><ul class="mkt">${b.market.map(m => `<li><a href="${esc(m.u)}" target="_blank" rel="noopener"><span>${esc(m.l)}<small>${esc(m.a)}</small></span><em class="num">Rs ${Math.round(m.v)}</em></a></li>`).join('')}</ul>
+      <p class="fine">Whole building, Rs per sq ft a month. Asking rents from listings on zameen.com, November 2026. In 2026 PIHS pays about Rs 35 and the medical college about Rs 21.</p>`, { cls: 'half' });
+  },
+  terms(b) { return card(b.h, `<div class="terms">${b.items.map(([i, v, l]) => `<div class="tm">${ic(i)}<b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>`, { cls: 'half', doc: 'lease-pmdc-2026' }); },
+  paid(b) {
+    const mx = Math.max(...b.items.map(x => x.due));
+    return card(b.h, `<div class="paid">${b.items.map(x => `<div class="pd"><span class="pl">${esc(x.l)}</span><div class="pdt" style="--w:${(x.due / mx * 100).toFixed(1)}%"><i class="pdp" style="width:${(x.paid / x.due * 100).toFixed(1)}%"></i></div><span class="pdv num"><b>${n1(x.paid)}</b> paid of ${n1(x.due)}</span></div>`).join('')}</div>${b.note ? `<p class="fine">${esc(b.note)}</p>` : ''}`, { cls: 'half', sub: b.unit, doc: 'funds-report-jul-oct26' });
+  },
+  share(b) {
+    const mx = 30;
+    return card(b.h, `<div class="shr">${b.items.map(([l, v]) => `<div class="shrow"><span class="hl">${esc(l)}</span><span class="sht"><i class="shb" style="left:${b.band[0] / mx * 100}%;width:${(b.band[1] - b.band[0]) / mx * 100}%"></i><i class="shv ${v > b.band[1] ? 'over' : ''}" style="width:${v / mx * 100}%"></i></span><em class="num">${n1(v)}%</em></div>`).join('')}
+      <div class="sha"><span>0%</span><span>10%</span><span>20%</span><span>30%</span></div></div><ul class="leg row"><li><i style="background:color-mix(in srgb,var(--good) 35%,transparent)"></i>10% to 20%, the range discussed on 23 Nov</li></ul>`, { cls: 'half' });
+  },
+
+  /* agenda and timeline */
+  agenda(b, data) {
+    return agendaTable(data);
+  },
+  timeline(b, data) {
+    const groups = [['Lease and set-up, 2022 to 2025', e => e.d < '2026'], ['2026', e => e.d >= '2026' && e.d < '2027'], ['Ahead, 2027 to 2058', e => e.d >= '2027']];
+    return groups.map(([h, f]) => { const ev = data.events.filter(f);
+      return card(h, `<div class="tgrid">${ev.map(e => `<div class="tcard ${e.k} ${e.now ? 'now' : ''} ${e.d > '2026-11-26' ? 'fut' : ''}"><span class="td num">${esc(fmtDate(e.d))}</span><b>${esc(e.t)}</b><span>${esc(e.s)}</span>${e.doc && C?.docTitle(e.doc) ? `<a class="src" href="#/v/${e.doc}" title="${esc(C.docTitle(e.doc))}">${ic('file-text', 's')}Document</a>` : ''}</div>`).join('')}</div>`, { sub: `${ev.length} events` }); }).join('');
+  },
+
+  /* management brief, verbatim */
+  delivery(b) {
+    const ST = b.status, order = ['almost', 'impl', 'partial', 'prog', 'nv'], cnt = k => b.rows.filter(r => r.s === k).length;
+    const chip = k => `<span class="dvs ${ST[k][1]}">${esc(ST[k][0])}</span>`;
+    const col = (h, xs, cls) => `<div class="dvc ${cls}"><h5>${esc(h)}</h5>${xs.length > 1 ? `<ul>${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p>${esc(xs[0])}</p>`}</div>`;
+    const rows = b.rows.map((r, k) => `<details class="dvr ${ST[r.s][1]}" data-s="${r.s}"${C?.print ? ' open' : ''}><summary><span class="dvi">${ic(r.i)}</span><span class="dvw"><b>${esc(r.w)}</b>${chip(r.s)}</span>${ic('chevron-down', 'chev')}</summary>
+      <div class="dvg">${col(b.head.cols[0], r.p, 'p')}${col(b.head.cols[1], r.d, 'd')}${col(b.head.cols[2], r.c, 'c')}${col(b.head.cols[3], r.r, 'r')}</div></details>`).join('');
+    return card('Executive delivery and constraints', `<p class="dvm">${esc(b.head.foot)}</p>
+      <div class="dvbar">${order.filter(cnt).map(k => `<i class="${ST[k][1]}" style="flex:${cnt(k)}"></i>`).join('')}</div>
+      <div class="dvleg">${order.filter(cnt).map(k => `<button type="button" data-dvf="${k}" aria-pressed="false"><i class="${ST[k][1]}"></i><span>${esc(ST[k][0])}</span><b class="num">${cnt(k)}</b></button>`).join('')}</div>
+      <div class="dvrows">${rows}</div><p class="fine">Management side paper, as written. Open a workstream to read it.</p>`, { cls: 'full dv', doc: b.doc, sub: `${b.rows.length} workstreams` });
+  },
+
+  /* meeting notes (print) */
+  meeting(b, data) {
+    const m = data.meetings.find(x => x.id === b.id), sides = data.sides;
+    const meta = `<dl class="meta"><dt>Date</dt><dd>${esc(fmtDate(m.date))}</dd><dt>Venue</dt><dd>${esc(m.venue)}</dd><dt>Present</dt><dd>${esc(m.present)}</dd><dt>Purpose</dt><dd>${esc(m.purpose)}</dd><dt>Record</dt><dd>Points are recorded by subject and by side. No statement is attributed to an individual.</dd></dl>`;
+    const mats = m.matters.map((x, k) => `<div class="mm"><h4><span>${k + 1}</span>${esc(x.h)}</h4><ol>${x.p.map((p, j) => `<li><i>${k + 1}.${j + 1}</i><span>${esc(p)}</span></li>`).join('')}</ol></div>`).join('');
+    const bySide = (list, f) => ['pihs', 'sh', 'mt'].filter(s => list.some(x => x.by === s)).map(s => `<div class="mg ${s}"><h5><i class="dot"></i>${esc(sides[s])}</h5><ul>${list.filter(x => x.by === s).map(x => `<li>${esc(f(x))}</li>`).join('')}</ul></div>`).join('');
+    return card(null, meta, { cls: 'flush' }) + card('Matters discussed', `<div class="mms">${mats}</div>`, { cls: 'full' })
+      + (m.grievances.length ? card('Grievances raised', `<div class="mgs">${bySide(m.grievances, x => x.t)}</div>`, { cls: 'full' }) : '')
+      + (m.proposals.length ? card('Proposals put forward', `<div class="mgs">${bySide(m.proposals, x => x.t)}</div>`, { cls: 'full' }) : '')
+      + card('Agreed', `<table class="tbl"><thead><tr><th>Item</th><th>Owner</th><th>By</th></tr></thead><tbody>${m.agreed.map(a => `<tr><td>${esc(a.t)}</td><td>${esc(a.own)}</td><td>${esc(a.when)}</td></tr>`).join('')}</tbody></table>`, { cls: 'full' })
+      + (m.confirm.length ? card('To confirm', `<ul class="ilist">${m.confirm.map(c => `<li><span class="ii">${ic('info')}</span><span>${esc(c)}</span></li>`).join('')}</ul>`, { cls: 'full flush' }) : '');
+  },
+};
+
+export function agendaTable(data, { compact = false } = {}) {
+  const secs = Object.fromEntries(data.sections.map(s => [s.id, s]));
+  const rows = data.agenda.map((a, k) => {
+    const s = a.s && secs[a.s];
+    const docs = a.docs.filter(d => C?.docTitle(d)).map(d => `<a class="dchip" href="#/v/${d}">${ic('file-text', 's')}<span>${esc(C.docTitle(d))}</span></a>`).join('');
+    return `<tr><td class="an num">${k + 1}</td><td class="at"><b>${esc(a.t)}</b><span class="ab">${esc(a.by)}</span></td>
+      <td class="as">${s ? `<a class="schip" href="#/board/${s.id}" data-sec="${s.id}">${ic(s.i, 's')}<span>${esc(s.nav)}</span></a>` : ''}</td><td class="ad">${docs}</td></tr>`;
+  }).join('');
+  return `<div class="agenda ${compact ? 'compact' : ''}"><table class="atbl"><thead><tr><th>#</th><th>Item</th><th>Section</th><th>Documents</th></tr></thead><tbody>${rows}</tbody></table>
+    <p class="atot">${ic('clock', 's')}<span>${data.agenda.length} items, to finish in under three hours</span></p></div>`;
+}
+
+export function renderBlocks(blocks, data) {
+  return blocks.map(b => { const prev = _W; _W = b.w || ''; const h = R[b.t] ? R[b.t](b, data) : ''; _W = prev; return h; }).join('');
+}
+
+export function wire(root) {
+  root.querySelectorAll('[data-tabs]').forEach(tb => { const bs = [...tb.querySelectorAll('[data-t]')], ps = [...tb.querySelectorAll(':scope > .tpanel')];
+    bs.forEach(btn => btn.onclick = () => { bs.forEach(x => x.setAttribute('aria-pressed', String(x === btn))); ps.forEach(p => p.hidden = p.dataset.p !== btn.dataset.t); }); });
+  root.querySelectorAll('.dv').forEach(dv => {
+    const rows = [...dv.querySelectorAll('.dvr')]; let f = '';
+    dv.querySelectorAll('[data-dvf]').forEach(btn => btn.onclick = () => {
+      f = f === btn.dataset.dvf ? '' : btn.dataset.dvf;
+      dv.querySelectorAll('[data-dvf]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.dvf === f)));
+      rows.forEach(r => { r.hidden = !!f && r.dataset.s !== f; if (f && !r.hidden) r.open = rows.filter(x => x.dataset.s === f).length === 1; });
+    });
+  });
+}

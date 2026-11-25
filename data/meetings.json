@@ -79,7 +79,7 @@
      "doc": "annual-accounts-fy26",
      "p": [
       "Four years of the lease were completed in April 2026. The PIHS side said the institution has about one year to settle a 5 to 10 year plan for the premises, and cannot meet its commitments to the landlord otherwise.",
-      "The rate discussed was about Rs 27 per sq ft a month against a nearby market rate of Rs 30 to 35. A monthly figure of about Rs 70 lakh was cited for the premises; the PIHS accounts carry Rs 4.0M to Rs 4.4M a month.",
+      "A monthly figure of about Rs 70 lakh was cited for the premises; the PIHS accounts carry Rs 4.0M to Rs 4.4M a month.",
       "Rent has been paid irregularly, at times up to six months late. A discount was given earlier.",
       "The shareholder side's benchmark is rent at about 10% of revenue, with 20% as the upper limit. It can carry four to six months of shortfall but not an open-ended one, and below about Rs 70 to 100 per sq ft of earnings it is better off leasing the space directly."
      ]
@@ -90,7 +90,6 @@
      "p": [
       "Financial management was identified by the PIHS side as the main problem. Financial reporting has not been delivered.",
       "A two-year budget was requested around May 2026 and had not been delivered at the time of the meeting. The PIHS side undertook to explain the position at the next sitting.",
-      "A share valuation promised four years ago has not been shared. With no current or expected profit, the shareholder side regards the share as carrying no value, which leaves the rent and the relationship.",
       "An organogram was drawn but not implemented. In August 2026 roles and contracts were requested for every staff member. Proposed senior salaries of Rs 5 lakh were capped at Rs 2 to 2.5 lakh.",
       "The PIHS side's own diagnosis: the people are capable, but the volume is too small for the structure."
      ]
@@ -153,22 +152,10 @@
      "doc": null
     },
     {
-     "by": "pihs",
-     "th": "ppl",
-     "t": "Proposed senior salaries of Rs 5 lakh each were out of proportion to the institution's means.",
-     "doc": null
-    },
-    {
      "by": "sh",
      "th": "rent",
      "t": "Rent is paid irregularly, at times up to six months late, after an earlier discount.",
      "doc": "annual-accounts-fy26"
-    },
-    {
-     "by": "sh",
-     "th": "rent",
-     "t": "The rate of about Rs 27 per sq ft is below the nearby market rate of Rs 30 to 35.",
-     "doc": null
     },
     {
      "by": "sh",
@@ -187,12 +174,6 @@
      "th": "fin",
      "t": "The two-year budget and financial reporting were not delivered.",
      "doc": "budget-fy27"
-    },
-    {
-     "by": "sh",
-     "th": "gov",
-     "t": "The share valuation promised four years ago has not been shared.",
-     "doc": null
     },
     {
      "by": "sh",
@@ -217,12 +198,6 @@
      "th": "strat",
      "t": "There has been no diversification despite 800 resident students and the campus facilities.",
      "doc": null
-    },
-    {
-     "by": "sh",
-     "th": "gov",
-     "t": "Decisions rest with one person, with no second line of management.",
-     "doc": "ncapital-performance-review"
     }
    ],
    "proposals": [
@@ -261,10 +236,6 @@
     {
      "by": "sh",
      "t": "Put the highest-use activity in the premium room."
-    },
-    {
-     "by": "sh",
-     "t": "If the institution cannot carry the rent, lease the space directly, for example as a hostel."
     }
    ],
    "agreed": [
@@ -300,7 +271,7 @@
     }
    ],
    "confirm": [
-    "Monthly rent: Rs 70 lakh as cited against Rs 4.0M to Rs 4.4M in the accounts, and whether the larger figure covers the medical college and hospital space.",
+    "Monthly rent: since confirmed by the affidavit and lease of February 2026 as Rs 4.4M for PIHS and Rs 2.6M for the medical college, Rs 7.0M in total.",
     "The date of the second medical college inspection.",
     "When the first sponsor tranche will arrive."
    ]
@@ -313,15 +284,15 @@
    "venue": "Bahria Town, Rawalpindi",
    "format": "Working session, about 70 minutes across four recordings",
    "present": "Management side only: six participants from the shareholder side and the management team. The PIHS side was not present.",
-   "purpose": "To review the FY 2025-26 accounts and the discussion of 23 November, set out the management team's position and proposals, and prepare the agenda for the board sittings.",
+   "purpose": "To review the FY 2025-26 accounts and the discussion of 23 November, and prepare the agenda for the board sitting.",
    "matters": [
     {
      "h": "FY 2025-26 accounts",
      "doc": "annual-accounts-fy26",
      "p": [
       "The management accounts, with 22 Board adjustments approved on 11 November 2026, show revenue of Rs 263.8M, operating costs of Rs 170.4M and a surplus of Rs 92.6M. The team described this as about Rs 9 crore of profit booked on an accrual basis.",
-      "The year closed with Rs 1.39M in hand because Rs 133.7M went to lenders, owners and related parties.",
-      "Monthly revenue fell from Rs 22M to Rs 33M in Fall 2025 to about Rs 15.1M from April 2026."
+      "Monthly revenue fell from Rs 22M to Rs 33M in Fall 2025 to about Rs 15.1M from April 2026.",
+      "The year closed with Rs 1.39M in hand."
      ]
     },
     {
@@ -329,25 +300,7 @@
      "doc": "funds-report-jul-oct26",
      "p": [
       "Rent charged in FY 2025-26 was Rs 50.45M against Rs 40.7M paid, leaving Rs 19.5M owed at 30 June 2026.",
-      "From July to October 2026, Rs 17.6M fell due against Rs 11.63M paid, so arrears grew by about Rs 5.97M.",
-      "Rate positions: Rs 35 per sq ft from the shareholder side and Rs 27 from the PIHS side. A market reference of Rs 100 per sq ft on a six-month term was reported and is to be verified."
-     ]
-    },
-    {
-     "h": "Owner accounts and related parties",
-     "doc": "wajid-statement-fy26",
-     "p": [
-      "Owner drawings were Rs 42.0M in FY 2025-26. The principal owner drew Rs 26.7M against Rs 15.2M shown as owed to him on loan account, a net Rs 11.45M taken out. His statement has been prepared for line-by-line verification.",
-      "From July to October 2026, Rs 18.69M (23.5% of fees collected) went to the owner side through related institutions, drawings and fees kept directly."
-     ]
-    },
-    {
-     "h": "Governance and authority",
-     "doc": "ncapital-performance-review",
-     "p": [
-      "The management team said it had worked as management voluntarily, without a mandate, and that responsibility and blame for decisions it did not take had landed on it.",
-      "It said reforms cannot hold while its decisions can be overruled, and that it had been sidelined for about two months since the admissions meeting.",
-      "It described how the institution runs: relationships with staff, investors, partners and regulators are handled by one person, informally."
+      "From July to October 2026, Rs 17.6M fell due against Rs 11.63M paid, so arrears grew by about Rs 5.97M."
      ]
     },
     {
@@ -356,40 +309,11 @@
      "p": [
       "The accounting set-up needs at least three more months.",
       "A two-year budget was prepared but not taken forward.",
-      "About 50 scholarship applications are pending. A procedure and a tracking measure were built, with reviews at 10 days, 90 days and six months.",
-      "About 400 sponsored students were taken in with food and lodging, and no payment had arrived. Salaries for the quarter come first."
-     ]
-    },
-    {
-     "h": "Proposals and options presented",
-     "doc": null,
-     "p": [
-      "Option one: the shareholder side takes a board seat and the management team runs operations, with a monthly amount and the rent covered by the institution.",
-      "Option two: a variant of the first, with the board meetings run by the management team and the shareholder side sitting above them.",
-      "Option three: settle past matters, including unpaid profits on existing equity and the share position. The final wording of all three is to be confirmed.",
-      "The shareholder side asked for a working model that every party can accept, rather than one that serves one side, and said time would be given if the institution commits to the direction agreed."
+      "About 50 scholarship applications are pending. A procedure and a tracking measure were built, with reviews at 10 days, 90 days and six months."
      ]
     }
    ],
    "grievances": [
-    {
-     "by": "mt",
-     "th": "gov",
-     "t": "Management decisions are overruled or vetoed, so reforms do not hold.",
-     "doc": null
-    },
-    {
-     "by": "mt",
-     "th": "gov",
-     "t": "The team has been sidelined for about two months since the admissions meeting.",
-     "doc": null
-    },
-    {
-     "by": "mt",
-     "th": "gov",
-     "t": "The team worked without a mandate, contract or authority, and carried the blame for decisions it did not take.",
-     "doc": null
-    },
     {
      "by": "mt",
      "th": "fin",
@@ -397,46 +321,10 @@
      "doc": "budget-fy27"
     },
     {
-     "by": "mt",
-     "th": "ppl",
-     "t": "Key appointments and board positions were decided without the team.",
-     "doc": null
-    },
-    {
-     "by": "mt",
-     "th": "ppl",
-     "t": "The team is treated as employees rather than as the management it was asked to be.",
-     "doc": null
-    },
-    {
-     "by": "mt",
-     "th": "acad",
-     "t": "The scholarship procedure and tracking measure the team built were disrupted.",
-     "doc": null
-    },
-    {
-     "by": "mt",
-     "th": "fin",
-     "t": "It is unclear how much of the year's booked profit was taken out.",
-     "doc": "wajid-statement-fy26"
-    },
-    {
-     "by": "sh",
-     "th": "gov",
-     "t": "In four years the shareholder side has received no profit and no share transfer.",
-     "doc": null
-    },
-    {
      "by": "sh",
      "th": "fin",
      "t": "The accounts show a surplus of Rs 92.6M but cash of Rs 1.39M at year end.",
      "doc": "annual-accounts-fy26"
-    },
-    {
-     "by": "sh",
-     "th": "rent",
-     "t": "Rent is below the market rate and arrears are rising.",
-     "doc": "funds-report-jul-oct26"
     },
     {
      "by": "sh",
@@ -449,63 +337,12 @@
      "th": "adm",
      "t": "No one owns marketing; it is not the management lead's job and it has no resource.",
      "doc": null
-    },
-    {
-     "by": "sh",
-     "th": "gov",
-     "t": "Relationships with regulators, investors and partners run informally through one person.",
-     "doc": null
     }
    ],
-   "proposals": [
-    {
-     "by": "mt",
-     "t": "A governance role at board level for the management side, above day-to-day management."
-    },
-    {
-     "by": "mt",
-     "t": "A written charter that limits executive authority and sets decision rights."
-    },
-    {
-     "by": "mt",
-     "t": "A mandate of 12 to 18 months for the management team."
-    },
-    {
-     "by": "mt",
-     "t": "A finance manager, and outsourced marketing with a named owner."
-    },
-    {
-     "by": "mt",
-     "t": "Partners for finance, marketing, content and AI brought in to the institution."
-    },
-    {
-     "by": "mt",
-     "t": "Four months to put the financial arrangements right."
-    },
-    {
-     "by": "sh",
-     "t": "Start the board sitting from the two-year budget and its variances."
-    },
-    {
-     "by": "sh",
-     "t": "Each lead presents work done for 15 minutes, with evidence."
-    },
-    {
-     "by": "sh",
-     "t": "Rules for running together: money arrives on time and executive authority is limited."
-    },
-    {
-     "by": "sh",
-     "t": "Rent at Rs 35 per sq ft, from the first year."
-    },
-    {
-     "by": "sh",
-     "t": "A working model that every party can accept, with time given if the direction is committed."
-    }
-   ],
+   "proposals": [],
    "agreed": [
     {
-     "t": "Circulate the agenda with grievances from both sides, answers and options.",
+     "t": "Circulate the agenda with grievances from both sides.",
      "own": "Shareholder side",
      "when": "Wed 25 Nov evening"
     },
@@ -531,74 +368,7 @@
     }
    ],
    "confirm": [
-    "The wording of the three options and the amounts referenced in them.",
-    "The market rent reference: source, area and term.",
     "Who holds the Rs 21.2M bank facility, and the opening balances at 1 July 2025."
-   ]
-  },
-  {
-   "id": "exec-delivery-brief",
-   "kind": "paper",
-   "title": "Executive delivery and constraints, 21 October 2026",
-   "short": "Management paper, 21 Oct",
-   "date": "2026-10-21",
-   "venue": "",
-   "format": "Written brief",
-   "present": "",
-   "purpose": "",
-   "matters": [],
-   "proposals": [],
-   "agreed": [],
-   "confirm": [],
-   "grievances": [
-    {
-     "by": "mt",
-     "th": "gov",
-     "doc": "exec-delivery-brief",
-     "t": "The Board has approved none of the eight drafted policies, the SOP directory, the Code of Conduct, the organogram or the delegation of authority, so none of them can be enforced."
-    },
-    {
-     "by": "mt",
-     "th": "fin",
-     "doc": "exec-delivery-brief",
-     "t": "Payments are made at the owners' direction without approval or documentation, and cash cheques and discretionary payments continue."
-    },
-    {
-     "by": "mt",
-     "th": "gov",
-     "doc": "exec-delivery-brief",
-     "t": "Aid committee decisions are overridden by the owners, and concessions agreed outside the committee are not recorded."
-    },
-    {
-     "by": "mt",
-     "th": "acad",
-     "doc": "exec-delivery-brief",
-     "t": "The examinations department works outside its manual: it collects exam fees directly, and the ghost-student and exam-cash audit has not been done."
-    },
-    {
-     "by": "mt",
-     "th": "ppl",
-     "doc": "exec-delivery-brief",
-     "t": "Salary delays and legacy arrears drive staff away, and the institution's reputation makes good staff hard to hire and keep."
-    },
-    {
-     "by": "mt",
-     "th": "ppl",
-     "doc": "exec-delivery-brief",
-     "t": "Finance and administration lack competent staff, and the administration manual is unsigned and not in use."
-    },
-    {
-     "by": "mt",
-     "th": "adm",
-     "doc": "exec-delivery-brief",
-     "t": "The admissions department has not handed over the 2025-26 student files, and student master records are duplicated or incomplete."
-    },
-    {
-     "by": "mt",
-     "th": "rent",
-     "doc": "exec-delivery-brief",
-     "t": "Utilities shared with other occupants of the building are not metered or allocated, and CCTV, electrical and solar repairs need capital."
-    }
    ]
   }
  ]

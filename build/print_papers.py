@@ -19,8 +19,14 @@ def handler(route):
     route.fulfill(status=200, body=f.read_bytes(), headers={'content-type': mimetypes.guess_type(str(f))[0] or 'application/octet-stream'})
 
 
+def jobs():
+    board = json.loads((ROOT / 'data' / 'board.json').read_text())
+    out = [(f"board-{x['id']}", f"Board meeting, 26 Nov 2026. Section {i + 1}: {x['nav']}") for i, x in enumerate(board['sections'])]
+    out += [('notes-23nov', 'Meeting notes, 23 November 2026'), ('notes-24nov', 'Meeting notes, 24 November 2026')]
+    return out
+
+
 def main(only=None):
-    papers = json.loads((ROOT / 'data' / 'papers.json').read_text())['papers']
     OUT.mkdir(exist_ok=True)
     with sync_playwright() as p:
         b = p.chromium.launch()
@@ -28,20 +34,19 @@ def main(only=None):
         pg.emulate_media(color_scheme='light')
         pg.route('**/*', handler)
         pg.on('pageerror', lambda e: print('PAGEERROR', e))
-        for pp in papers:
-            if only and pp['id'] not in only:
+        for pid, label in jobs():
+            if only and pid not in only:
                 continue
-            pg.goto(f"http://room.test/index.html?print={pp['id']}", wait_until='load')
+            pg.goto(f"http://room.test/index.html?print={pid}", wait_until='load')
             pg.wait_for_function('window.__ready === true', timeout=20000)
             pg.wait_for_timeout(300)
-            label = 'Meeting notes' if pp['id'].startswith('notes-') else f"Board paper {pp['n']}"
             foot = ('<div style="width:100%;font-family:Inter,sans-serif;font-size:7.5pt;color:#8a8594;padding:0 14mm;display:flex;justify-content:space-between">'
-                    f"<span>PIHS board sittings, November 2026. {label}: {pp['short']}</span>"
+                    f"<span>PIHS Data Room. {label}</span>"
                     '<span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>')
-            pg.pdf(path=str(OUT / f"{pp['id']}.pdf"), format='A4', print_background=True, display_header_footer=True,
-                   header_template='<span></span>', footer_template=foot,
-                   margin={'top': '14mm', 'bottom': '16mm', 'left': '14mm', 'right': '14mm'})
-            print('printed', pp['id'])
+            pg.pdf(path=str(OUT / f"{pid}.pdf"), format='A4', print_background=True, display_header_footer=True,
+                   header_template='<span></span>', footer_template=foot, scale=0.74,
+                   margin={'top': '12mm', 'bottom': '15mm', 'left': '13mm', 'right': '13mm'})
+            print('printed', pid)
         b.close()
 
 
