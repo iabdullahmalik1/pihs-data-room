@@ -108,18 +108,23 @@ const R = {
   },
   paybars(b) {
     const all = Object.values(b.groups).flat(), mx = Math.max(...all.map(x => x[2]));
-    return card(b.h, Object.entries(b.groups).map(([g, items]) => `<h4 class="gk">${esc(g)}<span class="num">Rs ${n2(items.reduce((a, x) => a + x[2], 0) / 1e6)}M, ${items.reduce((a, x) => a + x[1], 0)} staff</span></h4><div class="hb sm">${items.map(([l, s, v]) => `<div class="hr"><span class="hl">${esc(l)}<small>${s} staff</small></span><span class="ht"><i style="width:${(v / mx * 100).toFixed(1)}%"></i></span><em class="num">${n2(v / 1e6)}</em></div>`).join('')}</div>`).join(''), { sub: 'Rs M a month', cls: 'half' });
+    return card(b.h, Object.entries(b.groups).map(([g, items]) => `<h4 class="gk">${esc(g)}<span class="num">Rs ${n2(items.reduce((a, x) => a + x[2], 0) / 1e6)}M per month, ${items.reduce((a, x) => a + x[1], 0)} staff</span></h4><div class="hb sm pm">${items.map(([l, s, v]) => `<div class="hr"><span class="hl">${esc(l)}<small>${s} staff</small></span><span class="ht"><i style="width:${(v / mx * 100).toFixed(1)}%"></i></span><em class="num">Rs ${n2(v / 1e6)}M<small>per month</small></em></div>`).join('')}</div>`).join(''), { cls: 'half' });
   },
   vacancies(b) {
     return card(b.h, `<div class="vac">${Object.entries(b.groups).map(([g, depts]) => `<div class="vg"><h4 class="gk">${esc(g)}<span class="num">${depts.reduce((a, [, r]) => a + r.reduce((x, [, n]) => x + n, 0), 0)} open</span></h4>${depts.map(([d, roles]) => `<div class="vd"><b>${esc(d)}</b><div class="vr">${roles.map(([r, n]) => `<span class="chip">${esc(r)}${n > 1 ? `<em class="num">${n}</em>` : ''}</span>`).join('')}</div></div>`).join('')}</div>`).join('')}</div>${b.note ? `<p class="fine">${esc(b.note)}</p>` : ''}`, { cls: 'half' });
   },
   org(b) {
-    const o = b.org, node = (x, k) => `<div class="on ${x.s ? '' : 'none'}"><span class="onn">${esc(x.n)}</span><span class="ons"><em class="num">${x.s}</em>${x.o ? `<i class="open num">${x.o} open</i>` : ''}</span></div>`;
+    const o = b.org, open = C?.print ? ' open' : '';
+    const roles = (list, cls) => `<ul class="opl ${cls}">${list.map(([t, n]) => `<li><span>${esc(t)}</span><em class="num">${n}</em></li>`).join('')}</ul>`;
+    const node = x => `<details class="od"${open}><summary>${`<span class="odi">${ic(x.i, 's')}</span>`}<span class="odn">${esc(x.n)}</span>
+        <span class="ods"><em class="num">${x.s}</em>${x.o ? `<i class="open num">${x.o} open</i>` : ''}${ic('chevron-down', 's')}</span></summary>
+      <div class="odb"><div class="odc"><h5>${ic('list-checks', 's')}Responsibilities</h5><ul class="odr">${x.r.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
+        <div class="odc"><h5>${ic('users', 's')}Posts filled</h5>${roles(x.p, '')}${x.v.length ? `<h5 class="rd">${ic('user-plus', 's')}Open posts</h5>${roles(x.v, 'red')}` : ''}</div></div></details>`;
     const blk = bl => { const ns = b.nodes[bl.k]; const st = ns.reduce((a, x) => a + x.s, 0), op = ns.reduce((a, x) => a + x.o, 0);
-      return `<div class="ob"><div class="obh">${ic(bl.i)}<div><b>${esc(bl.t)}</b><span>${esc(bl.s)}</span></div><span class="obc num">${st} staff${op ? `, ${op} open` : ''}</span></div><div class="ol">${ns.map(node).join('')}</div></div>`; };
-    return card('Organisation', `<div class="org"><div class="otop">${ic('landmark')}<div><b>${esc(o.top.t)}</b><span>${esc(o.top.s)}</span></div></div><div class="oline"></div>
-      <div class="oexec">${o.exec.map(([t, s]) => `<div class="ox"><b>${esc(t)}</b><span>${esc(s)}</span></div>`).join('')}</div><div class="oline"></div>
-      <div class="obs">${o.blocks.map(blk).join('')}</div></div><p class="fine">Staff numbers from the October 2026 payroll. Open posts from the HR vacancy lists.</p>`, { cls: 'full' });
+      return `<div class="ob"><div class="obh"><span class="obi">${ic(bl.i)}</span><div><b>${esc(bl.t)}</b><span>${esc(bl.s)}</span></div><span class="obc num">${st} staff${op ? `<i class="open">${op} open</i>` : ''}</span></div><div class="ol">${ns.map(node).join('')}</div></div>`; };
+    return card('Organisation', `<div class="org"><div class="otop"><span class="oti">${ic(o.top.i)}</span><div><b>${esc(o.top.t)}</b><span>${esc(o.top.s)}</span></div></div><div class="oline"></div>
+      <div class="oexec">${o.exec.map(([t, i]) => `<div class="ox"><span class="oxi">${ic(i, 's')}</span><b>${esc(t)}</b></div>`).join('')}</div><div class="oline"></div>
+      <div class="obs">${o.blocks.map(blk).join('')}</div></div><p class="fine">Open any department to see its responsibilities and posts. Staff numbers from the October 2026 payroll; open posts from the HR vacancy lists; responsibilities from the management team's delivery brief.</p>`, { cls: 'full', sub: 'Current structure' });
   },
 
   tabs(b, data) {
@@ -143,7 +148,7 @@ const R = {
         ${r.pmc ? `<i class="pmc ${r.est_m ? 'est' : ''}" style="flex:${r.pmc}"></i>` : ''}<i class="pihs ${r.est_p ? 'est' : ''}" style="flex:${r.pihs}"></i></div></div><span class="num">${r.y}</span></div>`).join('');
     return card(b.h, `<div class="rys-wrap"><div class="disc" style="--a:0;--b:${3 / b.rows.length}"><span>Discount period to Dec 2027</span></div><div class="ryg">${bars}</div></div>
       <ul class="leg row"><li><i style="background:var(--pihs)"></i>PIHS</li><li><i style="background:var(--pmc)"></i>Medical college</li><li><i class="est"></i>Set by the 8% clause</li></ul>
-      <p class="fine">Rs M a month. PIHS: Rs 4.0M to Dec 2025 and Rs 4.4M from Jan 2026, then 8% a year under the affidavit. Medical college: Rs 2.6M, 3.0M and 4.25M under the lease, then 8% a year. The budget assumes 10% a year for PIHS.</p>`, { cls: 'full' });
+      <p class="fine">Figures in Rs M per month. PIHS: Rs 4.0M to Dec 2025 and Rs 4.4M from Jan 2026, then 8% a year under the affidavit. Medical college: Rs 2.6M, 3.0M and 4.25M under the lease, then 8% a year. The budget assumes 10% a year for PIHS.</p>`, { cls: 'full' });
   },
   psf(b) {
     const mx = 50, rows = b.rows;

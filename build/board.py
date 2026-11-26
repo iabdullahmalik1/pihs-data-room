@@ -149,20 +149,44 @@ INDUCT = {'acad': [('Allied Health', 10), ('Pharm-D', 8), ('Nursing', 7), ('Subj
           'adm': [('Office boys and cleaners', 9), ('Administration', 7), ('Student affairs', 5), ('Admissions', 3), ('Finance', 3), ('IT', 2), ('HR', 2), ('Office support', 1)]}
 
 ORG = {
-    'top': {'t': 'Board of Directors', 's': 'Sets direction and approves policy and budget'},
-    'exec': [('Chairman', 'Executive board'), ('Principal', 'Executive board'), ('Managing Director', 'Executive board'), ('Examination Director', 'Executive board')],
+    'top': {'t': 'Board of Directors', 's': 'Approves policy, the budget and the organogram', 'i': 'landmark'},
+    'exec': [('Chairman', 'crown'), ('Principal', 'school'), ('Managing Director', 'briefcase'), ('Examination Director', 'clipboard-check')],
     'blocks': [
         {'t': 'Academic block', 's': 'Led by the Dean', 'i': 'graduation-cap', 'k': 'acad'},
         {'t': 'Administration block', 's': 'Led by the Director Admin', 'i': 'building-2', 'k': 'adm'},
     ],
 }
+# per department: icon, responsibilities (from the delivery brief and meeting notes) and posts on the October 2026 payroll
+DEPT = {
+    'Dean': ('graduation-cap', ['Leads the academic block and the heads of department', 'Sets the academic calendar and timetables', 'Tracks attendance; 75% is required to sit exams'],
+             [('Dean', 1)]),
+    'Nursing': ('heart-pulse', ['Teaches the BSN and Post-RN programmes'], [('Assistant Professor', 1), ('Lecturer', 5), ('Demonstrator', 1), ('Visiting Faculty', 1), ('Trainee Intern', 2)]),
+    'Allied Health': ('microscope', ['Teaches the Allied Health programmes', 'Runs the Allied Health labs'], [('Head of Department', 1), ('Assistant Professor', 1), ('Lecturer', 6), ('Demonstrator', 6), ('Lab Incharge', 1)]),
+    'DPT': ('activity', ['Teaches the Doctor of Physical Therapy programme'], [('Head of Department', 1), ('Lecturer', 3), ('Demonstrator', 1)]),
+    'Pharm-D': ('pill', ['Teaches the Doctor of Pharmacy programme'], [('Assistant Professor', 1), ('Lecturer', 3)]),
+    'FSc': ('flask-conical', ['Teaches the FSc programmes'], [('Head of FSc', 1), ('Demonstrator', 1)]),
+    'Subject specialists': ('book-open', ['Teach English and psychology across programmes'], [('Lecturer, English', 3), ('Lecturer, Psychology', 1)]),
+    'Quality (QEC)': ('badge-check', ['Quality assurance and programme self-assessment'], [('Assistant Director', 1)]),
+    'Lab and library': ('library', ['Runs the library and the lab stock'], [('Library Incharge', 1)]),
+    'Administration and support': ('building-2', ['Operations, procurement, hostel, security, transport and maintenance', 'Works to the operations manual: 5 policies, 28 SOPs and 9 checklists'],
+        [('Director Admin', 1), ('Admin Supervisor', 1), ('Admin Officer', 1), ('Corporate Secretary', 1), ('Office Assistant', 2), ('Procurement Assistant', 1), ('Girls Hostel Warden', 1),
+         ('Maintenance staff', 5), ('Office boys and cleaners', 17), ('Security, driver and transport', 3), ('Imam', 1)]),
+    'Student affairs': ('users', ['Runs the Student Affairs office and the complaints register', 'Applies the Code of Conduct'], [('Deputy Manager, Student Affairs and Compliance', 1), ('Office Assistant', 3), ('Trainee Intern', 2)]),
+    'Admissions': ('user-plus', ['Handles enquiries and admissions, tracked in the admissions CRM', 'Keeps the student record room'], [('Admission Assistant', 3), ('Computer Operator', 1), ('Record Room Incharge', 1)]),
+    'IT': ('monitor', ['Runs the LMS: enrolment, fee vouchers, defaulter blocks and exam registration', 'Official email, CCTV and IT equipment'], [('IT Manager', 1), ('IT Technician', 2), ('Demonstrator', 1)]),
+    'Finance': ('banknote', ['Keeps the ledger, bank reconciliations and student receivables', 'Prepares the budget and financial reports'], [('Finance Manager', 1), ('Senior Finance Assistant', 1), ('Junior Finance Assistant', 1)]),
+    'HR': ('id-card', ['Payroll register with attendance, leave and deductions', 'Staff contracts and the HR manual'], [('HR Manager', 1), ('HR Officer', 1)]),
+    'Examinations': ('clipboard-check', ['Exam registration, eligibility and conduct to the exam manual'], [('Exam Office Assistant', 2)]),
+}
+assert all(sum(n for _, n in DEPT[d][2]) == st for g in PAY.values() for d, st, _ in g), 'posts must match payroll counts'
 
 
 def org_nodes():
     out = {}
     for k, rows in PAY.items():
         vac = {g: sum(n for _, n in r) for g, r in VAC[k]}
-        out[k] = [{'n': n, 's': st, 'o': vac.get(n, 0)} for n, st, _ in rows]
+        roles = dict(VAC[k])
+        out[k] = [{'n': n, 's': st, 'o': vac.get(n, 0), 'i': DEPT[n][0], 'r': DEPT[n][1], 'p': DEPT[n][2], 'v': roles.get(n, [])} for n, st, _ in rows]
         for g, o in vac.items():
             if g not in {n for n, _, _ in rows}:
                 out[k].append({'n': g, 's': 0, 'o': o})
@@ -225,7 +249,7 @@ SECTIONS = [
                 {'t': 'glist', 'side': 'sh', 'h': 'Shareholder side', 'items': GRIEV['sh']}]},
     {'id': 'people', 'nav': 'People', 'i': 'users', 'title': 'People and organisation', 'lede': 'Who works where, what the payroll costs each month, and the posts still open.',
      'docs': D('payroll-oct26', 'hr-vacancies-nov26', 'hr-inductions'),
-     'blocks': [{'t': 'kpis', 'items': [{'v': str(STAFF), 'l': 'Staff on payroll'}, {'v': f'Rs {BASIC / 1e6:.2f}M', 'l': 'Basic salary a month'},
+     'blocks': [{'t': 'kpis', 'items': [{'v': str(STAFF), 'l': 'Staff on payroll'}, {'v': f'Rs {BASIC / 1e6:.2f}M', 'l': 'Basic salary per month'},
                                         {'v': str(VAC_OPEN['acad'] + VAC_OPEN['adm']), 'l': 'Open posts', 'tone': 'red'}, {'v': '65', 'l': 'New inductions recorded'}],
                  'note': 'Payroll for October 2026. Five executive board posts that are not paid through payroll at present are left out.'},
                 {'t': 'org', 'org': ORG, 'nodes': org_nodes()},

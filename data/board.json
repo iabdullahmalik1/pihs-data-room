@@ -1070,7 +1070,7 @@
       },
       {
        "v": "Rs 4.73M",
-       "l": "Basic salary a month"
+       "l": "Basic salary per month"
       },
       {
        "v": "33",
@@ -1089,24 +1089,25 @@
      "org": {
       "top": {
        "t": "Board of Directors",
-       "s": "Sets direction and approves policy and budget"
+       "s": "Approves policy, the budget and the organogram",
+       "i": "landmark"
       },
       "exec": [
        [
         "Chairman",
-        "Executive board"
+        "crown"
        ],
        [
         "Principal",
-        "Executive board"
+        "school"
        ],
        [
         "Managing Director",
-        "Executive board"
+        "briefcase"
        ],
        [
         "Examination Director",
-        "Executive board"
+        "clipboard-check"
        ]
       ],
       "blocks": [
@@ -1129,84 +1130,496 @@
        {
         "n": "Dean",
         "s": 1,
-        "o": 0
+        "o": 0,
+        "i": "graduation-cap",
+        "r": [
+         "Leads the academic block and the heads of department",
+         "Sets the academic calendar and timetables",
+         "Tracks attendance; 75% is required to sit exams"
+        ],
+        "p": [
+         [
+          "Dean",
+          1
+         ]
+        ],
+        "v": []
        },
        {
         "n": "Nursing",
         "s": 10,
-        "o": 1
+        "o": 1,
+        "i": "heart-pulse",
+        "r": [
+         "Teaches the BSN and Post-RN programmes"
+        ],
+        "p": [
+         [
+          "Assistant Professor",
+          1
+         ],
+         [
+          "Lecturer",
+          5
+         ],
+         [
+          "Demonstrator",
+          1
+         ],
+         [
+          "Visiting Faculty",
+          1
+         ],
+         [
+          "Trainee Intern",
+          2
+         ]
+        ],
+        "v": [
+         [
+          "Assistant Professor",
+          1
+         ]
+        ]
        },
        {
         "n": "Allied Health",
         "s": 15,
-        "o": 5
+        "o": 5,
+        "i": "microscope",
+        "r": [
+         "Teaches the Allied Health programmes",
+         "Runs the Allied Health labs"
+        ],
+        "p": [
+         [
+          "Head of Department",
+          1
+         ],
+         [
+          "Assistant Professor",
+          1
+         ],
+         [
+          "Lecturer",
+          6
+         ],
+         [
+          "Demonstrator",
+          6
+         ],
+         [
+          "Lab Incharge",
+          1
+         ]
+        ],
+        "v": [
+         [
+          "Associate Professor",
+          1
+         ],
+         [
+          "Assistant Professor",
+          1
+         ],
+         [
+          "Demonstrator",
+          3
+         ]
+        ]
        },
        {
         "n": "DPT",
         "s": 5,
-        "o": 7
+        "o": 7,
+        "i": "activity",
+        "r": [
+         "Teaches the Doctor of Physical Therapy programme"
+        ],
+        "p": [
+         [
+          "Head of Department",
+          1
+         ],
+         [
+          "Lecturer",
+          3
+         ],
+         [
+          "Demonstrator",
+          1
+         ]
+        ],
+        "v": [
+         [
+          "Associate Professor",
+          1
+         ],
+         [
+          "Assistant Professor",
+          1
+         ],
+         [
+          "Lecturer",
+          2
+         ],
+         [
+          "Demonstrator",
+          3
+         ]
+        ]
        },
        {
         "n": "Pharm-D",
         "s": 4,
-        "o": 8
+        "o": 8,
+        "i": "pill",
+        "r": [
+         "Teaches the Doctor of Pharmacy programme"
+        ],
+        "p": [
+         [
+          "Assistant Professor",
+          1
+         ],
+         [
+          "Lecturer",
+          3
+         ]
+        ],
+        "v": [
+         [
+          "Associate Professor",
+          1
+         ],
+         [
+          "Assistant Professor",
+          1
+         ],
+         [
+          "Lecturer",
+          2
+         ],
+         [
+          "Demonstrator",
+          4
+         ]
+        ]
        },
        {
         "n": "FSc",
         "s": 2,
-        "o": 3
+        "o": 3,
+        "i": "flask-conical",
+        "r": [
+         "Teaches the FSc programmes"
+        ],
+        "p": [
+         [
+          "Head of FSc",
+          1
+         ],
+         [
+          "Demonstrator",
+          1
+         ]
+        ],
+        "v": [
+         [
+          "Assistant Professor",
+          1
+         ],
+         [
+          "Demonstrator",
+          2
+         ]
+        ]
        },
        {
         "n": "Subject specialists",
         "s": 4,
-        "o": 0
+        "o": 0,
+        "i": "book-open",
+        "r": [
+         "Teach English and psychology across programmes"
+        ],
+        "p": [
+         [
+          "Lecturer, English",
+          3
+         ],
+         [
+          "Lecturer, Psychology",
+          1
+         ]
+        ],
+        "v": []
        },
        {
         "n": "Quality (QEC)",
         "s": 1,
-        "o": 0
+        "o": 0,
+        "i": "badge-check",
+        "r": [
+         "Quality assurance and programme self-assessment"
+        ],
+        "p": [
+         [
+          "Assistant Director",
+          1
+         ]
+        ],
+        "v": []
        },
        {
         "n": "Lab and library",
         "s": 1,
-        "o": 1
+        "o": 1,
+        "i": "library",
+        "r": [
+         "Runs the library and the lab stock"
+        ],
+        "p": [
+         [
+          "Library Incharge",
+          1
+         ]
+        ],
+        "v": [
+         [
+          "Lab Incharge",
+          1
+         ]
+        ]
        }
       ],
       "adm": [
        {
         "n": "Administration and support",
         "s": 34,
-        "o": 1
+        "o": 1,
+        "i": "building-2",
+        "r": [
+         "Operations, procurement, hostel, security, transport and maintenance",
+         "Works to the operations manual: 5 policies, 28 SOPs and 9 checklists"
+        ],
+        "p": [
+         [
+          "Director Admin",
+          1
+         ],
+         [
+          "Admin Supervisor",
+          1
+         ],
+         [
+          "Admin Officer",
+          1
+         ],
+         [
+          "Corporate Secretary",
+          1
+         ],
+         [
+          "Office Assistant",
+          2
+         ],
+         [
+          "Procurement Assistant",
+          1
+         ],
+         [
+          "Girls Hostel Warden",
+          1
+         ],
+         [
+          "Maintenance staff",
+          5
+         ],
+         [
+          "Office boys and cleaners",
+          17
+         ],
+         [
+          "Security, driver and transport",
+          3
+         ],
+         [
+          "Imam",
+          1
+         ]
+        ],
+        "v": [
+         [
+          "Hostel Warden",
+          1
+         ]
+        ]
        },
        {
         "n": "Student affairs",
         "s": 6,
-        "o": 0
+        "o": 0,
+        "i": "users",
+        "r": [
+         "Runs the Student Affairs office and the complaints register",
+         "Applies the Code of Conduct"
+        ],
+        "p": [
+         [
+          "Deputy Manager, Student Affairs and Compliance",
+          1
+         ],
+         [
+          "Office Assistant",
+          3
+         ],
+         [
+          "Trainee Intern",
+          2
+         ]
+        ],
+        "v": []
        },
        {
         "n": "Admissions",
         "s": 5,
-        "o": 3
+        "o": 3,
+        "i": "user-plus",
+        "r": [
+         "Handles enquiries and admissions, tracked in the admissions CRM",
+         "Keeps the student record room"
+        ],
+        "p": [
+         [
+          "Admission Assistant",
+          3
+         ],
+         [
+          "Computer Operator",
+          1
+         ],
+         [
+          "Record Room Incharge",
+          1
+         ]
+        ],
+        "v": [
+         [
+          "Manager",
+          1
+         ],
+         [
+          "Admission Officer",
+          2
+         ]
+        ]
        },
        {
         "n": "IT",
         "s": 4,
-        "o": 0
+        "o": 0,
+        "i": "monitor",
+        "r": [
+         "Runs the LMS: enrolment, fee vouchers, defaulter blocks and exam registration",
+         "Official email, CCTV and IT equipment"
+        ],
+        "p": [
+         [
+          "IT Manager",
+          1
+         ],
+         [
+          "IT Technician",
+          2
+         ],
+         [
+          "Demonstrator",
+          1
+         ]
+        ],
+        "v": []
        },
        {
         "n": "Finance",
         "s": 3,
-        "o": 1
+        "o": 1,
+        "i": "banknote",
+        "r": [
+         "Keeps the ledger, bank reconciliations and student receivables",
+         "Prepares the budget and financial reports"
+        ],
+        "p": [
+         [
+          "Finance Manager",
+          1
+         ],
+         [
+          "Senior Finance Assistant",
+          1
+         ],
+         [
+          "Junior Finance Assistant",
+          1
+         ]
+        ],
+        "v": [
+         [
+          "Finance Manager",
+          1
+         ]
+        ]
        },
        {
         "n": "HR",
         "s": 2,
-        "o": 2
+        "o": 2,
+        "i": "id-card",
+        "r": [
+         "Payroll register with attendance, leave and deductions",
+         "Staff contracts and the HR manual"
+        ],
+        "p": [
+         [
+          "HR Manager",
+          1
+         ],
+         [
+          "HR Officer",
+          1
+         ]
+        ],
+        "v": [
+         [
+          "HR Manager",
+          1
+         ],
+         [
+          "HR Assistant",
+          1
+         ]
+        ]
        },
        {
         "n": "Examinations",
         "s": 2,
-        "o": 1
+        "o": 1,
+        "i": "clipboard-check",
+        "r": [
+         "Exam registration, eligibility and conduct to the exam manual"
+        ],
+        "p": [
+         [
+          "Exam Office Assistant",
+          2
+         ]
+        ],
+        "v": [
+         [
+          "Office Assistant",
+          1
+         ]
+        ]
        }
       ]
      }
