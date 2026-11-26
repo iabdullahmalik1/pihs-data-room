@@ -717,11 +717,11 @@ body.print .tabcard>.seg{display:none}
 .sn .ic{color:#fff}
 
 .flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.fl{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;padding:14px 16px;border-radius:var(--r);background:var(--alt)}
-.fli{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--card);color:var(--pihs);box-shadow:var(--shadow-1)}
-.fl b{display:block;font-size:15.5px;font-weight:680;line-height:1.25}
-.fl div>span{display:block;font-size:13.5px;color:var(--ink2);line-height:1.4;margin-top:2px}
-.fl em{display:inline-block;font-style:normal;font-size:12px;font-weight:700;color:var(--pihs);margin-top:6px}
+.flw{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;padding:14px 16px;border-radius:var(--r);background:var(--alt)}
+.flwi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--card);color:var(--pihs);box-shadow:var(--shadow-1)}
+.flw b{display:block;font-size:15.5px;font-weight:680;line-height:1.25}
+.flw div>span{display:block;font-size:13.5px;color:var(--ink2);line-height:1.4;margin-top:2px}
+.flw em{display:inline-block;font-style:normal;font-size:12px;font-weight:700;color:var(--pihs);margin-top:6px}
 .atl{display:inline-flex;align-items:center;gap:4px;font-weight:650;line-height:1.3;color:var(--ink)}
 .atl .ic{color:var(--ink3);transition:transform var(--dur-1,150ms) ease}
 .atl:hover{color:var(--pihs)}.atl:hover .ic{color:var(--pihs);transform:translateX(2px)}
@@ -812,3 +812,15 @@ body.print .tabcard>.seg{display:none}
 body.print .stabs{display:none}
 body.print .lead{break-inside:avoid}
 body.print .rvr{break-inside:avoid}
+
+/* salaries reconciliation */
+.recon{display:grid;max-width:640px}
+.rcr{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
+.rcr:first-child{border-top:0}
+.rcr em{font-style:normal;font-weight:650}
+.rcr.less em{color:var(--red)}
+.rcr.total{border-top:2px solid var(--ink);font-weight:700}
+.rcs{margin:18px 0 6px;font-size:13px;font-weight:650;color:var(--ink2)}
+.rcb{display:flex;height:16px;border-radius:999px;overflow:hidden;max-width:640px;gap:2px}
+.rcb i,.recon~.leg i{display:block}
+.rcb .s0,.leg i.s0{background:var(--gold,#c9a227)}.rcb .s1,.leg i.s1{background:var(--pihs)}

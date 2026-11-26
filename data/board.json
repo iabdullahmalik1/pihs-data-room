@@ -1913,9 +1913,14 @@
        "good": "up"
       },
       {
-       "l": "Salaries",
+       "l": "Salaries due for the quarter",
        "b": 24.1,
-       "a": 14.8
+       "a": 11.8
+      },
+      {
+       "l": "Consultancy, incl. CEO office pay",
+       "b": 3.0,
+       "a": 3.3
       },
       {
        "l": "Rent paid",
@@ -1933,7 +1938,46 @@
        "a": 0.0
       }
      ],
-     "note": "July to September 2026, cash basis."
+     "note": "July to September 2026. Salaries are the amount due for the quarter; the other lines are cash paid or received."
+    },
+    {
+     "t": "recon",
+     "h": "Salaries in the first quarter",
+     "unit": "Rs M",
+     "doc": "budget-fy27",
+     "rows": [
+      [
+       "Owed at 30 June 2026, the May and June payroll",
+       8.92,
+       "open"
+      ],
+      [
+       "Add: salary due for July to September",
+       11.84,
+       "add"
+      ],
+      [
+       "Less: salaries paid July to September",
+       -17.54,
+       "less"
+      ],
+      [
+       "Owed at 30 September 2026",
+       3.22,
+       "total"
+      ]
+     ],
+     "split": [
+      [
+       "Arrears for May and June",
+       8.92
+      ],
+      [
+       "Paid against July to September",
+       8.62
+      ]
+     ],
+     "note": "September salary falls due on 30 September and was paid in October; part of August was also unpaid at 30 September. CEO office pay of Rs 3.02M is now under consultancy."
     },
     {
      "t": "cols",

@@ -5,8 +5,8 @@ export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;'
 export const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS['circle'] || ''}</svg>`;
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const fmtDate = iso => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MON[m - 1]} ${y}`; };
-const n1 = v => (Math.round(v * 10) / 10).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const n2 = v => v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const n1 = v => (Math.round(v * 10) / 10).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const nf = v => v.toLocaleString('en-US');
 const rsM = v => `Rs ${n1(v)}M`;
 const neg = v => v < 0 ? `(${n1(-v)})` : n1(v);
@@ -36,7 +36,7 @@ const R = {
 
   /* agenda flow and business review */
   flow(b) {
-    return `<section class="flow">${b.items.map((f, k) => `<div class="fl"><span class="fli">${ic(f.i)}</span><div><b>${esc(f.t)}</b><span>${esc(f.x)}</span><em class="num">${f.items[0] === f.items[1] ? `Item ${f.items[0]}` : `Items ${f.items[0]} to ${f.items[1]}`}</em></div></div>`).join('')}</section>`;
+    return `<section class="flow">${b.items.map((f, k) => `<div class="flw"><span class="flwi">${ic(f.i)}</span><div><b>${esc(f.t)}</b><span>${esc(f.x)}</span><em class="num">${f.items[0] === f.items[1] ? `Item ${f.items[0]}` : `Items ${f.items[0]} to ${f.items[1]}`}</em></div></div>`).join('')}</section>`;
   },
   lead(b) { return `<section class="lead"><p>${esc(b.x)}</p></section>`; },
   review(b) {
@@ -91,6 +91,12 @@ const R = {
         <span class="pb"><i class="b" style="width:${(x.b / mx * 100).toFixed(1)}%"></i><em class="num">${n1(x.b)}</em></span>
         <span class="pb"><i class="a" style="width:${(x.a / mx * 100).toFixed(1)}%"></i><em class="num">${n1(x.a)}</em></span></div>`).join('')}</div>
       <ul class="leg row"><li><i class="b"></i>Budget</li><li><i class="a"></i>Actual</li></ul>${b.note ? `<p class="fine">${esc(b.note)}</p>` : ''}`, { sub: b.unit });
+  },
+  recon(b) {
+    const paid = b.split.reduce((a, x) => a + x[1], 0);
+    return card(b.h, `<div class="recon">${b.rows.map(([l, v, k]) => `<div class="rcr ${k}"><span>${esc(l)}</span><em class="num">${v < 0 ? '(' + n2(-v) + ')' : n2(v)}</em></div>`).join('')}</div>
+      <p class="rcs">Of the ${n2(paid)} paid</p><div class="rcb">${b.split.map(([l, v], i) => `<i class="s${i}" style="width:${(v / paid * 100).toFixed(1)}%"></i>`).join('')}</div>
+      <ul class="leg row">${b.split.map(([l, v], i) => `<li><i class="s${i}"></i>${esc(l)}, <b class="num">${n2(v)}</b></li>`).join('')}</ul>${b.note ? `<p class="fine">${esc(b.note)}</p>` : ''}`, { sub: b.unit, doc: b.doc, cls: 'full' });
   },
   bands(b) {
     const mx = Math.max(...b.items.map(x => x[1]));
