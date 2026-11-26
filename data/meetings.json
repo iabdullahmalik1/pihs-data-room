@@ -33,7 +33,12 @@
       "Pharmacy has 4 students remaining of 175 admitted across three batches. Refund calls still arrive daily.",
       "About 400 students are enrolled on the sponsored two-year FSc Medical Technology programme, including food and lodging. A first MBBS intake of 100 is planned for January 2027, subject to the NOC.",
       "The institution has about 1,600 core students and about 400 sponsored students. The hostel houses about 800 residents."
-     ]
+     ],
+     "i": "graduation-cap",
+     "k": {
+      "v": "2,000",
+      "l": "students, including 400 sponsored"
+     }
     },
     {
      "h": "Why admissions fell in 2026",
@@ -44,7 +49,12 @@
       "Fees agreed cohort by cohort were standardised. Students read this as a large increase, went on strike and blocked the road, and the district administration became involved. Refunds followed in Pharmacy and BSN. The estimated BSN loss on the affected cohort alone is Rs 6.4 crore.",
       "Departing students posted about the institution on social media, which reduced direct admissions.",
       "The nursing market is saturated. About five years ago Pakistan had 40 to 50 nursing colleges and Islamabad had one; there are now more than 1,200 and 36. Rivals charge Rs 30,000 to Rs 1 lakh a semester against about Rs 1.5 lakh at PIHS."
-     ]
+     ],
+     "i": "trending-down",
+     "k": {
+      "v": "10% to 20%",
+      "l": "pass rate on the university entry test"
+     }
     },
     {
      "h": "Marketing and admissions",
@@ -55,7 +65,12 @@
       "Content is now produced and posted by one outsourced person. There is no dedicated marketing team.",
       "IT built an in-house admissions CRM that replaced the Excel tracker. Each lead receives five follow-up attempts, logged by call, WhatsApp and email.",
       "Both sides accepted that marketing and sales were left too late in the cycle. No individual owner was named for the period from mid 2025."
-     ]
+     ],
+     "i": "megaphone",
+     "k": {
+      "v": "150 to 170",
+      "l": "leads a day under the earlier set-up"
+     }
     },
     {
      "h": "Medical college and hospital",
@@ -64,7 +79,12 @@
       "The hospital is functional, with 24/7 emergency, OT, NICU and ICU and about 350 staff. It is a separate share-based project on the same premises.",
       "The first inspection found two deficiencies: hospital clinical functionality and faculty numbers. The second inspection had not been requested at the time of the meeting.",
       "The targets are an NOC by end December 2026 and a first MBBS batch of 100 in January 2027."
-     ]
+     ],
+     "i": "heart-pulse",
+     "k": {
+      "v": "350",
+      "l": "hospital staff; NOC targeted end December"
+     }
     },
     {
      "h": "Contracts and new revenue",
@@ -72,7 +92,12 @@
      "p": [
       "Sponsored FSc programme: Rs 5 lakh per student over two years for about 400 students, roughly Rs 20 crore, paid in quarterly tranches. No payment had been received at the time of the meeting. The PIHS side regards the programme as break-even with branding value; the management side regards it as a loss.",
       "BSN institutional contract: 100 seats at Rs 15 lakh per student over four years, Rs 15 crore in total. About 80% agreed and pending."
-     ]
+     ],
+     "i": "file-text",
+     "k": {
+      "v": "Rs 15 crore",
+      "l": "BSN contract over four years, about 80% agreed"
+     }
     },
     {
      "h": "Premises and rent",
@@ -81,7 +106,12 @@
       "Four years of the lease were completed in April 2026. The PIHS side said the institution has about one year to settle a 5 to 10 year plan for the premises, and cannot meet its commitments to the landlord otherwise.",
       "A monthly figure of about Rs 70 lakh was cited for the premises; the PIHS accounts carry Rs 4.0M to Rs 4.4M a month.",
       "The management side's benchmark is rent at about 10% of revenue, with 20% as the upper limit. It can carry four to six months of shortfall but not an open-ended one."
-     ]
+     ],
+     "i": "building-2",
+     "k": {
+      "v": "1 year",
+      "l": "to settle a 5 to 10 year plan for the premises"
+     }
     },
     {
      "h": "Finance, reporting and governance",
@@ -91,14 +121,20 @@
       "A two-year budget was requested around May 2026 and had not been delivered at the time of the meeting. The PIHS side undertook to explain the position at the next sitting.",
       "An organogram was drawn but not implemented. In August 2026 roles and contracts were requested for every staff member. Proposed senior salaries of Rs 5 lakh were capped at Rs 2 to 2.5 lakh.",
       "The PIHS side's own diagnosis: the people are capable, but the volume is too small for the structure."
-     ]
+     ],
+     "i": "book-open"
     },
     {
      "h": "Campus use and new lines of business",
      "doc": null,
      "p": [
       "Ideas raised, none decided: new programmes chosen through a market survey; institutional seat contracts; remote work for resident students using campus facilities; BPO and medical billing through a licensed partner; premium home nursing; local and international nursing placements; an AI course; international university tie-ups; leasing space directly, for example as a hostel; and repurposing the premium room."
-     ]
+     ],
+     "i": "zap",
+     "k": {
+      "v": "800",
+      "l": "resident students on campus"
+     }
     }
    ],
    "grievances": [
@@ -257,6 +293,25 @@
     "Monthly rent: since confirmed by the affidavit and lease of February 2026 as Rs 4.4M for PIHS and Rs 2.6M for the medical college, Rs 7.0M in total.",
     "The date of the second medical college inspection.",
     "When the first sponsor tranche will arrive."
+   ],
+   "kpis": [
+    {
+     "v": "18 of 100",
+     "l": "Allied Health seats filled"
+    },
+    {
+     "v": "120 of 200",
+     "l": "BSN cohort after refunds"
+    },
+    {
+     "v": "4 of 175",
+     "l": "Pharmacy students remaining",
+     "tone": "red"
+    },
+    {
+     "v": "36",
+     "l": "Nursing colleges in Islamabad, from one"
+    }
    ]
   },
   {
@@ -276,7 +331,12 @@
       "The management accounts, with 22 Board adjustments approved on 11 November 2026, show revenue of Rs 263.8M, operating costs of Rs 170.4M and a surplus of Rs 92.6M. The team described this as about Rs 9 crore of profit booked on an accrual basis.",
       "Monthly revenue fell from Rs 22M to Rs 33M in Fall 2025 to about Rs 15.1M from April 2026.",
       "The year closed with Rs 1.39M in hand."
-     ]
+     ],
+     "i": "book-open",
+     "k": {
+      "v": "35%",
+      "l": "surplus on revenue"
+     }
     },
     {
      "h": "Rent",
@@ -284,7 +344,8 @@
      "p": [
       "Rent charged in FY 2025-26 was Rs 50.45M against Rs 40.7M paid, leaving Rs 19.5M owed at 30 June 2026.",
       "From July to October 2026, Rs 17.6M fell due against Rs 11.63M paid, so arrears grew by about Rs 5.97M."
-     ]
+     ],
+     "i": "building-2"
     },
     {
      "h": "Work in progress",
@@ -293,7 +354,12 @@
       "The accounting set-up needs at least three more months.",
       "A two-year budget was prepared but not taken forward.",
       "About 50 scholarship applications are pending. A procedure and a tracking measure were built, with reviews at 10 days, 90 days and six months."
-     ]
+     ],
+     "i": "list-checks",
+     "k": {
+      "v": "50",
+      "l": "scholarship applications pending"
+     }
     }
    ],
    "grievances": [
@@ -376,6 +442,26 @@
    ],
    "confirm": [
     "Who holds the Rs 21.2M bank facility, and the opening balances at 1 July 2025."
+   ],
+   "kpis": [
+    {
+     "v": "Rs 263.8M",
+     "l": "Revenue, FY 2025-26"
+    },
+    {
+     "v": "Rs 92.6M",
+     "l": "Surplus, 35%",
+     "tone": "good"
+    },
+    {
+     "v": "Rs 1.39M",
+     "l": "Cash at 30 June 2026",
+     "tone": "red"
+    },
+    {
+     "v": "Rs 15.1M",
+     "l": "Monthly revenue since April"
+    }
    ]
   }
  ]

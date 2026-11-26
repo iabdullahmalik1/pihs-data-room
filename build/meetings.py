@@ -250,6 +250,30 @@ M23['proposals'] = [p for p in M23['proposals'] if not p['t'].startswith('Hold r
 M23['proposals'] = [dict(p, t='Agree KPIs for every role from next year.') if p['t'].startswith('Hold management to account') else p for p in M23['proposals']]
 M24['present'] = 'Management side only: six participants. The PIHS side was not present.'
 
+# visual notes: key numbers per meeting and an icon and lead number per matter
+M23['kpis'] = [{'v': '18 of 100', 'l': 'Allied Health seats filled'}, {'v': '120 of 200', 'l': 'BSN cohort after refunds'},
+               {'v': '4 of 175', 'l': 'Pharmacy students remaining', 'tone': 'red'}, {'v': '36', 'l': 'Nursing colleges in Islamabad, from one'}]
+M24['kpis'] = [{'v': 'Rs 263.8M', 'l': 'Revenue, FY 2025-26'}, {'v': 'Rs 92.6M', 'l': 'Surplus, 35%', 'tone': 'good'},
+               {'v': 'Rs 1.39M', 'l': 'Cash at 30 June 2026', 'tone': 'red'}, {'v': 'Rs 15.1M', 'l': 'Monthly revenue since April'}]
+_MI = {
+    'Programmes and enrolment': ('graduation-cap', '2,000', 'students, including 400 sponsored'),
+    'Why admissions fell in 2026': ('trending-down', '10% to 20%', 'pass rate on the university entry test'),
+    'Marketing and admissions': ('megaphone', '150 to 170', 'leads a day under the earlier set-up'),
+    'Medical college and hospital': ('heart-pulse', '350', 'hospital staff; NOC targeted end December'),
+    'Contracts and new revenue': ('file-text', 'Rs 15 crore', 'BSN contract over four years, about 80% agreed'),
+    'Premises and rent': ('building-2', '1 year', 'to settle a 5 to 10 year plan for the premises'),
+    'Finance, reporting and governance': ('book-open', None, None),
+    'Campus use and new lines of business': ('zap', '800', 'resident students on campus'),
+    'FY 2025-26 accounts': ('book-open', '35%', 'surplus on revenue'),
+    'Rent': ('building-2', None, None),
+    'Work in progress': ('list-checks', '50', 'scholarship applications pending'),
+}
+for _m in (M23, M24):
+    for _x in _m['matters']:
+        i, v, l = _MI.get(_x['h'], ('file-text', None, None))
+        _x['i'] = i
+        if v: _x['k'] = {'v': v, 'l': l}
+
 MEETINGS = [M23, M24]
 
 if __name__ == "__main__":
