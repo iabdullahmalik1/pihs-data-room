@@ -451,7 +451,7 @@ NEW_DOCS += [
     {
         'id': 'wajid-liabilities', 'party': 'pihs', 'by': 'PIHS side', 'cat': 'finance',
         'title': 'Loans and liabilities of Wajid Sb', 'kind': 'List of liabilities', 'date': '2026-11-26', 'period': '', 'access': 'restricted',
-        'summary': 'Two lists read into tables: a printed list of nine lenders with Rs 107.22M paid and Rs 4.02M pending, and a handwritten list of liabilities on PIHS stating Rs 143.8M, with four names having no amount. The original sheets are included.',
+        'summary': 'Two lists read into tables: a printed list of nine lenders with Rs 107.22M paid and Rs 4.02M pending, and a handwritten list of liabilities on PIHS stating Rs 150.3M to 151.3M, with four names having no amount. The original sheets are included.',
         'topics': ['owner'], 'files': [{'name': 'PIHS Loans and Liabilities of Wajid Sb.pdf', 'label': 'Tables and original sheets (PDF)'}],
         'sections': [{'page': 1, 'label': 'List of liabilities, printed sheet', 'topics': ['owner']}, {'page': 2, 'label': 'Liabilities on PIHS, handwritten list', 'topics': ['owner']},
                      {'page': 3, 'label': 'Original sheet 1', 'topics': ['owner']}, {'page': 4, 'label': 'Original sheet 2', 'topics': ['owner']}],

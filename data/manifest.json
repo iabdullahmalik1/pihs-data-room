@@ -1,5 +1,5 @@
 {
- "built": "2026-11-26T15:59",
+ "built": "2026-11-26T16:06",
  "parties": {
   "pihs": {
    "name": "PIHS",
@@ -1054,7 +1054,7 @@
    "kind": "List of liabilities",
    "date": "2026-11-26",
    "access": "restricted",
-   "summary": "Two lists read into tables: a printed list of nine lenders with Rs 107.22M paid and Rs 4.02M pending, and a handwritten list of liabilities on PIHS stating Rs 143.8M, with four names having no amount. The original sheets are included.",
+   "summary": "Two lists read into tables: a printed list of nine lenders with Rs 107.22M paid and Rs 4.02M pending, and a handwritten list of liabilities on PIHS stating Rs 150.3M to 151.3M, with four names having no amount. The original sheets are included.",
    "topics": [
     "owner"
    ],
@@ -1063,7 +1063,7 @@
      "name": "PIHS Loans and Liabilities of Wajid Sb.pdf",
      "label": "Tables and original sheets (PDF)",
      "ext": "pdf",
-     "size": "720.9 KB",
+     "size": "721.7 KB",
      "url": "files/wajid-liabilities/PIHS Loans and Liabilities of Wajid Sb.pdf",
      "view": {
       "type": "pdf",
@@ -1377,7 +1377,7 @@
      "name": "PIHS Board Meeting 26 Nov 2026, Agenda.pdf",
      "label": "Section paper (PDF)",
      "ext": "pdf",
-     "size": "356.4 KB",
+     "size": "357.3 KB",
      "url": "files/board-agenda/PIHS Board Meeting 26 Nov 2026, Agenda.pdf",
      "view": {
       "type": "pdf",
@@ -1479,7 +1479,7 @@
      "name": "PIHS Board Meeting 26 Nov 2026, 03 Accounts FY 2025-26.pdf",
      "label": "Section paper (PDF)",
      "ext": "pdf",
-     "size": "356.6 KB",
+     "size": "357.3 KB",
      "url": "files/board-accounts/PIHS Board Meeting 26 Nov 2026, 03 Accounts FY 2025-26.pdf",
      "view": {
       "type": "pdf",

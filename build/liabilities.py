@@ -27,7 +27,7 @@ PRINTED = [  # name, payable, paid, pending (blank where the sheet is blank)
 HAND = [  # name, as written, rupees (None if no amount or unclear), note
     ('Ex MNA Afreen Khan', 'Rs 7.5 crore', 75_000_000, 'A short note beside the amount is not legible.'),
     ('Malik Misbah', 'Rs 76 lakh', 7_600_000, ''),
-    ('Waqas Ajmal', '76.5 to 75 (unclear)', None, 'The figure and its unit are not clear; to confirm.'),
+    ('Waqas Ajmal', 'Rs 65 to 75 lakh', (6_500_000, 7_500_000), 'A range; the unit is read as lakh, like the other lines.'),
     ('Col Tufail', 'Rs 37 lakh', 3_700_000, ''),
     ('Iftikhar', 'Rs 1.75 crore', 17_500_000, ''),
     ('Umar and Ramez', 'No amount', None, ''),
@@ -39,12 +39,14 @@ HAND = [  # name, as written, rupees (None if no amount or unclear), note
 
 
 def rs(v):
-    return '' if v is None else f'{v:,.0f}'
+    if v is None: return ''
+    return f'{v[0]:,.0f} to {v[1]:,.0f}' if isinstance(v, tuple) else f'{v:,.0f}'
 
 
 def html():
     paid = sum(r[2] for r in PRINTED)
-    stated = sum(r[2] for r in HAND if r[2])
+    lo = sum((r[2][0] if isinstance(r[2], tuple) else r[2]) for r in HAND if r[2])
+    hi = sum((r[2][1] if isinstance(r[2], tuple) else r[2]) for r in HAND if r[2])
     rows1 = ''.join(f'<tr><td class="n">{i}</td><td>{n}</td><td class="r">{rs(a)}</td><td class="r">{rs(b)}</td><td class="r">{rs(c)}</td></tr>' for i, (n, a, b, c) in enumerate(PRINTED, 1))
     rows2 = ''.join(f'<tr><td class="n">{i}</td><td>{n}</td><td>{w}</td><td class="r">{rs(v)}</td><td class="x">{x}</td></tr>' for i, (n, w, v, x) in enumerate(HAND, 1))
     return f'''<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="assets/room.css"><style>
@@ -60,15 +62,15 @@ body{{background:#fff}} .ppage{{max-width:none;padding:0}}
 <header class="pph"><div class="ppm"><img src="assets/brand/pihs-seal-96.png" alt="" width="34" height="34"><span>Prime Institute of Health Sciences</span><img class="dao" src="assets/brand/dao-logo-light.png" alt="" height="22"></div>
 <p class="ppk">Accounts and finance</p><h1>Loans and liabilities of Wajid Sb</h1><p class="ppl">Two lists supplied on 26 November 2026, read into tables. Amounts are in rupees as written on each sheet. The original sheets follow on the last two pages.</p></header>
 <section class="kpis"><div class="kpi"><b class="num">9</b><span>Lenders on the printed list</span></div><div class="kpi"><b class="num">Rs {paid/1e6:.2f}M</b><span>Paid, printed list</span></div>
-<div class="kpi red"><b class="num">Rs 4.02M</b><span>Pending, the only balance shown</span></div><div class="kpi"><b class="num">Rs {stated/1e6:.1f}M</b><span>Amounts stated on the handwritten list</span></div></section>
+<div class="kpi red"><b class="num">Rs 4.02M</b><span>Pending, the only balance shown</span></div><div class="kpi"><b class="num">Rs {lo/1e6:.1f}M to {hi/1e6:.1f}M</b><span>Amounts stated on the handwritten list</span></div></section>
 <section class="card full" style="margin-top:14px"><header class="ch"><h3>1. List of liabilities (printed sheet)</h3><span class="sub">Rupees</span></header>
 <table class="lt"><thead><tr><th>#</th><th>Lender</th><th class="r">Payable</th><th class="r">Paid</th><th class="r">Pending</th></tr></thead><tbody>{rows1}</tbody>
 <tfoot><tr><td></td><td>Total</td><td class="r">35,000,000</td><td class="r">{paid:,.0f}</td><td class="r">4,020,000</td></tr></tfoot></table>
 <p class="fine">Only the first line shows an amount payable and pending; the other lines show the amount paid only. The paid column agrees to the sheet total of Rs 107,220,000.</p></section>
 <section class="card full" style="margin-top:14px"><header class="ch"><h3>2. Liabilities on PIHS (handwritten list)</h3><span class="sub">Rupees</span></header>
 <table class="lt"><thead><tr><th>#</th><th>Name</th><th>As written</th><th class="r">Rupees</th><th>Note</th></tr></thead><tbody>{rows2}</tbody>
-<tfoot><tr><td></td><td colspan="2">Total of the amounts stated</td><td class="r">{stated:,.0f}</td><td></td></tr></tfoot></table>
-<p class="fine">One crore is Rs 10M and one lakh is Rs 0.1M. Four names have no amount and one amount is unclear, so the total is incomplete. Afreen Khan and Waqas Ajmal appear on both lists.</p></section>
+<tfoot><tr><td></td><td colspan="2">Total of the amounts stated</td><td class="r">{lo:,.0f} to {hi:,.0f}</td><td></td></tr></tfoot></table>
+<p class="fine">One crore is Rs 10M and one lakh is Rs 0.1M. Four names have no amount, so the total is incomplete. Waqas Ajmal's line is a range, so the total is a range. Afreen Khan and Waqas Ajmal appear on both lists.</p></section>
 <section class="src"><h3 style="font-size:15px">Original sheet 1: List of liabilities</h3><img src="_liab/printed.jpg" alt="Printed list of liabilities"></section>
 <section class="src"><h3 style="font-size:15px">Original sheet 2: Liabilities on PIHS</h3><img src="_liab/handwritten.jpg" alt="Handwritten list of liabilities"></section>
 </div></body></html>'''

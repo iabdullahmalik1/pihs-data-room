@@ -45,7 +45,7 @@ EVENTS = [
 AGENDA = [
     {'t': 'Opening and background', 'by': 'Chair', 's': 'background', 'docs': []},
     {'t': 'The year in review', 'by': 'Management team', 's': 'review', 'docs': ['exec-delivery-brief']},
-    {'t': 'Financial accounts FY 2025-26', 'by': 'Finance Office', 's': 'accounts', 'docs': ['annual-accounts-fy26', 'funds-report-jul-oct26']},
+    {'t': 'Financial accounts FY 2025-26', 'by': 'Finance Office', 's': 'accounts', 'docs': ['annual-accounts-fy26', 'funds-report-jul-oct26', 'wajid-liabilities']},
     {'t': 'Business review: what worked and what did not', 'by': 'Management team', 's': 'business', 'docs': ['budget-fy27']},
     {'t': 'Matters raised by both sides', 'by': 'Both sides', 's': 'matters', 'docs': ['notes-23nov', 'notes-24nov']},
     {'t': 'People and organisation', 'by': 'Management team', 's': 'people', 'docs': ['payroll-oct26', 'hr-vacancies-nov26', 'hr-inductions']},
@@ -360,7 +360,7 @@ SECTIONS = [
      'docs': D('exec-delivery-brief'),
      'blocks': [{'t': 'ilist', 'tone': 'good', 'h': 'Delivered this year', 'items': HIGHLIGHTS}, Dv.block()]},
     {'id': 'accounts', 'nav': 'Accounts FY 2025-26', 'i': 'book-open', 'title': 'Financial accounts FY 2025-26', 'lede': 'The year to 30 June 2026, after the 22 adjustments approved on 11 November.',
-     'docs': D('annual-accounts-fy26', 'funds-report-jul-oct26'),
+     'docs': D('annual-accounts-fy26', 'funds-report-jul-oct26', 'wajid-liabilities'),
      'blocks': [{'t': 'kpis', 'items': [{'v': 'Rs 263.8M', 'l': 'Revenue'}, {'v': 'Rs 170.4M', 'l': 'Operating costs'},
                                         {'v': 'Rs 92.6M', 'l': 'Surplus, 35%', 'tone': 'good'}, {'v': 'Rs 1.39M', 'l': 'Cash at 30 June', 'tone': 'red'}]},
                 {'t': 'line', 'w': 'half', 'h': 'Revenue by month', 'unit': 'Rs M', 'cats': ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
@@ -436,7 +436,7 @@ assert all(s['n'] is not None for s in SECTIONS)
 
 SHORT = {'exec-delivery-brief': 'Delivery brief', 'annual-accounts-fy26': 'Annual accounts', 'funds-report-jul-oct26': 'Funds report', 'budget-fy27': 'Budget workbook',
          'notes-23nov': 'Notes, 23 Nov', 'notes-24nov': 'Notes, 24 Nov', 'payroll-oct26': 'Payroll', 'hr-vacancies-nov26': 'Open posts', 'hr-inductions': 'Inductions',
-         'affidavit-feb2026': 'Affidavit', 'lease-pmdc-2026': 'Medical college lease'}
+         'affidavit-feb2026': 'Affidavit', 'wajid-liabilities': 'Loans and liabilities', 'lease-pmdc-2026': 'Medical college lease'}
 
 OUT = {'short': SHORT, 'cats': CATS, 'events': EVENTS, 'agenda': AGENDA, 'flow': FLOW, 'sections': SECTIONS,
        'meeting': {'title': 'Board meeting', 'date': '2026-11-26', 'sub': 'Prime Institute of Health Sciences', 'limit': 'Under 3 hours'}}

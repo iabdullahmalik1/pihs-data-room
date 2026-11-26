@@ -10,6 +10,7 @@
   "hr-vacancies-nov26": "Open posts",
   "hr-inductions": "Inductions",
   "affidavit-feb2026": "Affidavit",
+  "wajid-liabilities": "Loans and liabilities",
   "lease-pmdc-2026": "Medical college lease"
  },
  "cats": [
@@ -204,7 +205,8 @@
    "s": "accounts",
    "docs": [
     "annual-accounts-fy26",
-    "funds-report-jul-oct26"
+    "funds-report-jul-oct26",
+    "wajid-liabilities"
    ]
   },
   {
@@ -704,7 +706,8 @@
    "lede": "The year to 30 June 2026, after the 22 adjustments approved on 11 November.",
    "docs": [
     "annual-accounts-fy26",
-    "funds-report-jul-oct26"
+    "funds-report-jul-oct26",
+    "wajid-liabilities"
    ],
    "blocks": [
     {
