@@ -128,22 +128,127 @@ REVIEW = [
 ]
 SEATS = [('BSN cohort after refunds', 120, 200), ('Allied Health, 2026 intake', 18, 100), ('Pharm-D, three batches', 4, 175)]
 # benchmarks researched for the earlier financial paper (sources listed with the card)
+S_OECD = ('OECD, The Financial Sustainability of Higher Education', 'https://www.oecd.org/en/publications/the-financial-sustainability-of-higher-education_f544ccfe-en/full-report/component-5.html')
+S_BUZZ = ('Buzzacott, Further Education benchmarking report 2026', 'https://www.buzzacott.co.uk/insights/further-education-benchmarking-report-2026')
+S_UPCEA = ('UPCEA 2024 higher education marketing survey', 'https://upcea.edu/?p=95643')
+S_UPCEA2 = ('UPCEA and Search Influence, cost per enrolled student, July 2024', 'https://upcea.edu/?p=88431')
+S_PNMC = ('PNMC, Establishment of nursing educational institutions (degree programmes), 2021', 'https://pnmc.gov.pk/wp-content/uploads/2023/03/ESTABLISHMENT-NURSING-EDUCATIONAL-INSTITUTIONS-DEGREE-PROGRAMS-2021.pdf')
+S_HECV = ('HEC, Guidelines for engagement of visiting faculty: student-teacher ratio counts full-time faculty only', 'https://www.hec.gov.pk/english/policies/Documents/Guidelines%20for%20Engagement%20of%20Visiting%20Faculty%20in%20Higher%20Education%20Institutions.pdf')
+S_FUCN = ('Foundation University College of Nursing, BSN fee structure', 'https://www.fush.fui.edu.pk/index.php/fee-structure-policy-for-nursing-programs')
+S_RCN = ('Rawal College of Nursing, BSN fee structure 2025-29', 'https://rihs.edu.pk/pages/Nursing_Fee_Structure.php')
+S_PINC = ('Pak International Nursing College, Peshawar, BSN fee structure 2025-26', 'https://pimc.edu.pk/wp-content/uploads/2025/09/Fee-Structure-for-BSN-Generic-Session-2025-26.pdf')
+S_ILM = ('ilmkidunya, BS Nursing fee list (Green International University)', 'https://www.ilmkidunya.com/bsn/fee')
+
+# each benchmark: what PIHS scores, how it was worked out, what the benchmark is and where it comes from
 BENCH = [
-    {'i': 'users', 'l': 'Staff costs, % of revenue', 'band': [50, 65], 'bl': '50% to 65% for colleges and universities', 'marks': [['FY 2025-26', 20.2], ['FY 2026-27 budget', 38.8]], 'max': 70},
-    {'i': 'building-2', 'l': 'Rent, % of revenue', 'band': [10, 20], 'bl': '10% target, 20% ceiling', 'marks': [['FY 2025-26', 19.1], ['FY 2026-27 budget', 22.3]], 'max': 70},
-    {'i': 'megaphone', 'l': 'Marketing, % of revenue', 'band': [5.3, 11.9], 'bl': '5.3% median to 11.9% average', 'marks': [['FY 2025-26', 1.9], ['FY 2026-27 budget', 9.4]], 'max': 70},
-    {'i': 'line-chart', 'l': 'Operating margin', 'band': [7, 12], 'bl': 'About 9% for colleges with staff costs under 60%', 'marks': [['FY 2025-26', 35.1], ['FY 2026-27 budget', -10.2]], 'max': 70},
-    {'i': 'banknote', 'l': 'Fees not collected, % of gross', 'band': [0, 10], 'bl': 'Under 10% with bank-only collection', 'marks': [['FY 2026-27 budget', 25.0]], 'max': 70},
-    {'i': 'wallet', 'l': 'Payments made in cash, %', 'band': [0, 5], 'bl': 'Petty cash only, per the Accounts Manual', 'marks': [['FY 2025-26', 72.0], ['Jul to Oct 2026', 74.5]], 'max': 80},
+    {'i': 'users', 'l': 'Staff costs, % of revenue', 'u': '%', 'max': 70, 'band': [50, 65], 'bl': '50% to 65% of income',
+     'marks': [['FY 2025-26', 20.2], ['FY 2026-27 budget', 38.8]],
+     'f': 'Salaries and wages divided by revenue',
+     'calc': [('FY 2025-26: Rs 53.2M of salaries on Rs 263.8M of revenue', '20.2%'), ('FY 2026-27 budget: Rs 96.4M on Rs 248.7M', '38.8%')],
+     'docs': ['annual-accounts-fy26', 'budget-fy27'],
+     'b': 'Colleges and universities spend about two-thirds of their budget on staff. Colleges that keep staff costs under 60% of income are the ones that make a surplus.',
+     'src': [S_OECD, S_BUZZ],
+     'read': 'PIHS runs on a thin team. That explains the high FY 2025-26 margin, and also the 33 open posts and the faculty gap below.'},
+    {'i': 'graduation-cap', 'l': 'Nursing students per full-time teacher', 'u': ':1', 'max': 160, 'band': [0, 50], 'bl': 'No more than 50 for classroom teaching',
+     'marks': [['October 2026', 154]],
+     'f': 'Nursing students divided by full-time nursing faculty',
+     'calc': [('BSN and Post-RN students in the FY 2026-27 budget', '1,080'), ('Full-time nursing faculty on the October payroll (1 assistant professor, 5 lecturers, 1 demonstrator)', '7'), ('Students per full-time teacher', '154')],
+     'docs': ['budget-fy27', 'payroll-oct26'],
+     'b': 'PNMC sets 1 teacher to 50 students for classroom teaching, 1 to 20 for tutorials and 1 to 10 for clinical teaching, with at least 13 full-time nursing faculty for an intake of 50. HEC counts full-time faculty only.',
+     'src': [S_PNMC, S_HECV],
+     'read': 'The single largest compliance gap. About 22 full-time nursing faculty are needed for classroom teaching alone.'},
+    {'i': 'building-2', 'l': 'Rent, % of revenue', 'u': '%', 'max': 70, 'band': [10, 20], 'bl': '10% target, 20% ceiling',
+     'marks': [['FY 2025-26', 19.1], ['FY 2026-27 budget', 22.3]],
+     'f': 'Rent charged divided by revenue',
+     'calc': [('FY 2025-26: Rs 50.45M of rent on Rs 263.8M of revenue', '19.1%'), ('FY 2026-27 budget: Rs 55.5M on Rs 248.7M', '22.3%')],
+     'docs': ['annual-accounts-fy26', 'budget-fy27'],
+     'b': 'The management side\'s stated test, recorded in the 23 November notes: rent at about 10% of revenue, with 20% as the upper limit.',
+     'src': [],
+     'read': 'Rent is at the ceiling now and goes above it on the budget, because revenue falls while rent rises.'},
+    {'i': 'megaphone', 'l': 'Marketing, % of revenue', 'u': '%', 'max': 70, 'band': [5.3, 11.9], 'bl': '5.3% median to 11.9% average',
+     'marks': [['FY 2025-26', 1.9], ['FY 2026-27 budget', 9.4], ['Q1 FY 2026-27', 1.1]],
+     'f': 'Marketing, admissions and events spend divided by revenue',
+     'calc': [('FY 2025-26: Rs 5.1M on Rs 263.8M', '1.9%'), ('FY 2026-27 budget: Rs 23.3M on Rs 248.7M', '9.4%'), ('Q1 FY 2026-27: Rs 0.74M spent on Rs 69.7M collected', '1.1%')],
+     'docs': ['annual-accounts-fy26', 'budget-fy27'],
+     'b': 'Institutions spend a median 5.3% and an average 11.9% of revenue on marketing. Recruiting one undergraduate costs about USD 1,505 on average.',
+     'src': [S_UPCEA, S_UPCEA2],
+     'read': 'The budget is in the right range, but spending has not followed it, and the peak window was missed.'},
+    {'i': 'line-chart', 'l': 'Operating margin', 'u': '%', 'max': 70, 'band': [7, 12], 'bl': 'About 9% for colleges with staff costs under 60%',
+     'marks': [['FY 2025-26', 35.1], ['FY 2026-27 budget', -10.2]],
+     'f': 'Operating surplus divided by revenue',
+     'calc': [('FY 2025-26: Rs 92.6M surplus on Rs 263.8M', '35.1%'), ('FY 2026-27 budget: Rs 25.3M deficit on Rs 248.7M', '(10.2%)')],
+     'docs': ['annual-accounts-fy26', 'budget-fy27'],
+     'b': 'Colleges with staff costs below 60% of income averaged a 9.2% EBITDA margin.',
+     'src': [S_BUZZ],
+     'read': 'Last year\'s margin was far above the sector because of low staff costs. The budget swings to a loss as revenue falls and posts are filled.'},
+    {'i': 'banknote', 'l': 'BSN tuition per semester', 'u': 'Rs k', 'max': 200, 'band': [118, 157], 'bl': 'Rs 118,000 to 157,000 at established colleges',
+     'marks': [['PIHS', 150]],
+     'f': 'Standard tuition per semester, before discounts',
+     'calc': [('PIHS standard fee, from the 23 November notes', 'About Rs 150,000'), ('Smaller rivals in Islamabad, from the same notes', 'Rs 30,000 to 100,000')],
+     'docs': ['notes-23nov'],
+     'b': 'Foundation University College of Nursing charges Rs 157,000; Rawal College of Nursing Rs 150,000 to 155,000; Green International University Rs 135,000; Pak International Nursing College Rs 118,000 to 157,300 across the programme.',
+     'src': [S_FUCN, S_RCN, S_ILM, S_PINC],
+     'read': 'PIHS is priced with the established colleges, not the low-cost ones. It has to win on outcomes and placement, not price.'},
+    {'i': 'circle-check', 'l': 'Seats filled', 'u': '%', 'max': 100, 'band': [85, 100], 'bl': '85% or more (our planning judgement)',
+     'marks': [['BSN cohort', 60], ['Allied Health', 18]],
+     'f': 'Students enrolled divided by seats offered',
+     'calc': [('BSN cohort after refunds: 120 of 200', '60%'), ('Allied Health, 2026 intake: 18 of 100', '18%'), ('Pharm-D, three batches: 4 of 175', '2%')],
+     'docs': ['notes-23nov'],
+     'b': 'No published standard. HEC asks institutions to report the share of admission seats filled; 85% is our working threshold for a class that covers its teaching cost.',
+     'src': [],
+     'read': 'Volume is the root problem. Every other ratio improves if seats fill.'},
+    {'i': 'wallet', 'l': 'Fees not collected, % of gross', 'u': '%', 'max': 70, 'band': [0, 10], 'bl': 'Under 10% with bank-only collection',
+     'marks': [['FY 2026-27 budget', 25.0], ['FY 2025-26 provision', 5.5]],
+     'f': 'Doubtful fees divided by gross fees',
+     'calc': [('FY 2026-27 budget: Rs 91.2M doubtful on Rs 364.9M gross fees', '25.0%'), ('FY 2025-26: Rs 14.4M provision on Rs 263.8M revenue', '5.5%')],
+     'docs': ['budget-fy27', 'annual-accounts-fy26'],
+     'b': 'A working threshold drawn from the institution\'s own Accounts Manual, which requires fees to be paid into the bank.',
+     'src': [],
+     'read': 'The budget writes off a quarter of fees before the year starts. Bank-only collection is the cheapest revenue gain available.'},
+    {'i': 'scale', 'l': 'Payments made in cash', 'u': '%', 'max': 80, 'band': [0, 5], 'bl': 'Petty cash only',
+     'marks': [['FY 2025-26', 72.0], ['Jul to Oct 2026', 74.5]],
+     'f': 'Payments made in cash divided by all payments',
+     'calc': [('FY 2025-26, from the accounts working', '72%'), ('July to 26 October 2026: Rs 57.5M of Rs 77.2M paid in cash', '74.5%')],
+     'docs': ['annual-accounts-fy26', 'funds-report-jul-oct26'],
+     'b': 'The institution\'s Accounts Manual allows cash for petty items only.',
+     'src': [],
+     'read': 'Three rupees in four leave in cash, which makes payments hard to check against approvals.'},
 ]
-BENCH_SRC = [
-    ('OECD, The Financial Sustainability of Higher Education: about two-thirds of spending goes on staff', 'https://www.oecd.org/en/publications/the-financial-sustainability-of-higher-education_f544ccfe-en/full-report/component-5.html'),
-    ('Buzzacott, Further Education benchmarking 2026: colleges with staff costs under 60% of income averaged 9.2% EBITDA', 'https://www.buzzacott.co.uk/insights/further-education-benchmarking-report-2026'),
-    ('UPCEA 2024 marketing survey: marketing at 5.3% (median) to 11.9% (average) of revenue', 'https://upcea.edu/?p=95643'),
-]
+
 PNMC = {'src': ('PNMC, Establishment of nursing educational institutions (degree programmes), 2021', 'https://pnmc.gov.pk/wp-content/uploads/2023/03/ESTABLISHMENT-NURSING-EDUCATIONAL-INSTITUTIONS-DEGREE-PROGRAMS-2021.pdf'),
         'norms': [('1 : 10', 'Clinical teaching and supervision'), ('1 : 20', 'Tutorials'), ('1 : 50', 'Classroom teaching'), ('13', 'Full-time nursing faculty, minimum for an intake of 50')],
         'x': 'With about 1,080 BSN and Post-RN students, the classroom ratio alone points to about 22 nursing faculty. The October payroll shows 10 in the Nursing department, including two trainee interns and one visiting member, and one post is open.'}
+
+# new lines of business that fit what PIHS already has: nursing faculty, a hospital on site, 800 hostel residents, a campus and a CRM
+NICHES = [
+    {'i': 'globe', 't': 'Overseas nursing pathway', 'fit': 'Nursing is 79% of fees, and graduates already leave for the Gulf, the UK and Germany.',
+     'ev': [('Nurses are the fastest-growing group of Pakistani professionals abroad, up 54% a year from 2019 to 2024, and Pakistan produces only about 5,600 nursing graduates a year.', 'https://www.dawn.com/news/1930496'),
+            ('Germany is recruiting Pakistani nurses through recognition and adaptation programmes.', 'https://propakistani.pk/2026/04/17/germany-offer-job-opportunities-for-skilled-pakistani-nurses/'),
+            ('Saudi Arabia opened posts for Pakistani female nurses at SAR 4,500 a month.', 'https://tribune.com.pk/story/2577030/saudi-arabia-opens-jobs-for-pakistani-nurses')],
+     'what': 'English (OET or IELTS) and German language preparation, licensing exam coaching and placement through licensed recruiters, sold to current students and graduates.',
+     'step': 'Sign one licensed recruitment partner and run a pilot cohort from the final-year BSN class.'},
+    {'i': 'heart-pulse', 't': 'Midwifery programmes', 'fit': 'Uses the nursing faculty and the hospital on site for clinical hours.',
+     'ev': [('Pakistan is short of about 82,000 midwives, with 2.2 per 10,000 people, half the global average.', 'https://propakistani.pk/2026/05/05/midwife-shortage-threatens-maternal-health-in-pakistan/'),
+            ('A four-year BS Midwifery, approved by HEC, now runs alongside the two-year diploma, with a bridge for diploma holders.', 'https://www.dawn.com/news/1996930')],
+     'what': 'BS Midwifery, and the PNMC Community Midwife (18 months) and Lady Health Visitor (2 years) diplomas.',
+     'step': 'Check PNMC and university affiliation requirements and the clinical capacity of the hospital.'},
+    {'i': 'microscope', 't': 'Allied health technologies', 'fit': 'The hospital on site gives the clinical placements these programmes need.',
+     'ev': [('All allied health professionals must now register with the Allied Health Professionals Council, which also accredits the institutions that train them.', 'https://www.dentalnews.pk/29-Jan-2026/pakistan-mandatory-registration-allied-health-professionals'),
+            ('Islamabad\'s public colleges run anaesthesia, radiology, lab, dental and cardiovascular technology at 25 seats each.', 'https://www.result.pk/educom/college-of-medical-technology-pims-admissions-2025-bs-degree-programs-52223.htm')],
+     'what': 'Anaesthesia, operation theatre, radiology and medical lab technology, as BS degrees or shorter diplomas.',
+     'step': 'Pick two disciplines through the market survey already agreed, given that Allied Health filled only 18 of 100 seats this year.'},
+    {'i': 'clipboard-check', 't': 'Post-basic and short nursing certificates', 'fit': 'Working nurses study part-time, so these fill evenings and weekends without new buildings.',
+     'ev': [('PNMC runs one-year post-basic specialty diplomas for registered nurses.', 'https://pnmc.gov.pk/diploma-programs/'),
+            ('Peer colleges in Rawalpindi already sell perioperative nursing, midwifery and nursing assistant courses.', 'https://fush.fui.edu.pk/node/588')],
+     'what': 'Critical care, operation theatre and paediatric nursing diplomas, and a certified nursing assistant course.',
+     'step': 'Choose one specialty with the hospital and open it to working nurses in the next intake.'},
+    {'i': 'monitor', 't': 'Medical billing and coding', 'fit': 'Uses the 800 hostel residents and the campus, as in the proposal under item 5.',
+     'ev': [('NAVTTC has notified medical billing and coding as a three-month national vocational course.', 'https://pk.linkedin.com/in/faizahmadpahadi'),
+            ('One new medical billing operation in Pakistan plans more than 1,000 jobs at a minimum salary of Rs 350,000.', 'https://tribune.com.pk/story/2579442/pakistan-targets-15-billion-in-it-exports-by-2030'),
+            ('Call centre and BPO exports passed USD 300M in the first eleven months of FY 2025-26.', 'https://www.brecorder.com/news/amp/40428933')],
+     'what': 'A three-month certificate, then paid remote work for graduates through a licensed billing partner.',
+     'step': 'Agree terms with one licensed billing company and train a first batch of 30.'},
+]
 
 RC = [('FY 2025-26', 263.8, 170.4, 'Actual', 92.6), ('FY 2026-27', 248.7, 274.0, 'Budget', -25.3), ('FY 2027-28', 296.7, 289.6, 'Projection', 7.2), ('FY 2028-29', 337.1, 316.8, 'Projection', 20.3)]
 
@@ -267,8 +372,7 @@ SECTIONS = [
      'docs': D('budget-fy27', 'annual-accounts-fy26', 'exec-delivery-brief', 'notes-23nov'),
      'blocks': [{'t': 'lead', 'x': 'PIHS is better run than a year ago, but fewer students now pay for a cost base that keeps growing.'},
                 {'t': 'review', 'items': REVIEW},
-                {'t': 'bench', 'h': 'PIHS against benchmarks', 'rows': BENCH, 'src': BENCH_SRC,
-                 'note': 'Rent uses the 10% to 20% test stated by the management side. The collection and cash lines use the institution\'s own Accounts Manual.'},
+                {'t': 'bench', 'h': 'PIHS against benchmarks', 'rows': BENCH},
                 {'t': 'fill', 'w': 'half', 'h': 'Seats filled', 'items': SEATS, 'doc': 'notes-23nov'},
                 {'t': 'rc', 'w': 'half', 'h': 'Revenue and costs by year', 'unit': 'Rs M', 'items': RC, 'doc': 'budget-fy27'}]},
     {'id': 'matters', 'nav': 'Matters raised', 'i': 'message-square', 'title': 'Matters raised by both sides', 'lede': 'The grievances each side raised before the board, side by side.',
@@ -317,6 +421,7 @@ SECTIONS = [
                           ('Less: salaries paid July to September', -17.54, 'less'), ('Owed at 30 September 2026', 3.22, 'total')],
                  'split': [('Arrears for May and June', 8.92), ('Paid against July to September', 8.62)],
                  'note': 'September salary falls due on 30 September and was paid in October; part of August was also unpaid at 30 September. CEO office pay of Rs 3.02M is now under consultancy.'},
+                {'t': 'niches', 'h': 'New lines of business to explore', 'items': NICHES},
                 {'t': 'cols', 'w': 'half', 'h': 'Operating result by year', 'unit': 'Rs M', 'cats': ['FY 2026-27', 'FY 2027-28', 'FY 2028-29'], 'v': [-25.3, 7.2, 20.3]},
                 {'t': 'hbars', 'w': 'half', 'h': 'Largest costs, FY 2026-27', 'unit': 'Rs M', 'items': [('Salaries', 96.4), ('Rent', 55.4), ('Marketing', 23.3), ('Accreditation and affiliation', 21.2),
                                                                                            ('Building maintenance', 16.3), ('Utilities and internet', 15.3)]}]},
