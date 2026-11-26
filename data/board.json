@@ -893,6 +893,143 @@
      ]
     },
     {
+     "t": "bench",
+     "h": "PIHS against benchmarks",
+     "rows": [
+      {
+       "i": "users",
+       "l": "Staff costs, % of revenue",
+       "band": [
+        50,
+        65
+       ],
+       "bl": "50% to 65% for colleges and universities",
+       "marks": [
+        [
+         "FY 2025-26",
+         20.2
+        ],
+        [
+         "FY 2026-27 budget",
+         38.8
+        ]
+       ],
+       "max": 70
+      },
+      {
+       "i": "building-2",
+       "l": "Rent, % of revenue",
+       "band": [
+        10,
+        20
+       ],
+       "bl": "10% target, 20% ceiling",
+       "marks": [
+        [
+         "FY 2025-26",
+         19.1
+        ],
+        [
+         "FY 2026-27 budget",
+         22.3
+        ]
+       ],
+       "max": 70
+      },
+      {
+       "i": "megaphone",
+       "l": "Marketing, % of revenue",
+       "band": [
+        5.3,
+        11.9
+       ],
+       "bl": "5.3% median to 11.9% average",
+       "marks": [
+        [
+         "FY 2025-26",
+         1.9
+        ],
+        [
+         "FY 2026-27 budget",
+         9.4
+        ]
+       ],
+       "max": 70
+      },
+      {
+       "i": "line-chart",
+       "l": "Operating margin",
+       "band": [
+        7,
+        12
+       ],
+       "bl": "About 9% for colleges with staff costs under 60%",
+       "marks": [
+        [
+         "FY 2025-26",
+         35.1
+        ],
+        [
+         "FY 2026-27 budget",
+         -10.2
+        ]
+       ],
+       "max": 70
+      },
+      {
+       "i": "banknote",
+       "l": "Fees not collected, % of gross",
+       "band": [
+        0,
+        10
+       ],
+       "bl": "Under 10% with bank-only collection",
+       "marks": [
+        [
+         "FY 2026-27 budget",
+         25.0
+        ]
+       ],
+       "max": 70
+      },
+      {
+       "i": "wallet",
+       "l": "Payments made in cash, %",
+       "band": [
+        0,
+        5
+       ],
+       "bl": "Petty cash only, per the Accounts Manual",
+       "marks": [
+        [
+         "FY 2025-26",
+         72.0
+        ],
+        [
+         "Jul to Oct 2026",
+         74.5
+        ]
+       ],
+       "max": 80
+      }
+     ],
+     "src": [
+      [
+       "OECD, The Financial Sustainability of Higher Education: about two-thirds of spending goes on staff",
+       "https://www.oecd.org/en/publications/the-financial-sustainability-of-higher-education_f544ccfe-en/full-report/component-5.html"
+      ],
+      [
+       "Buzzacott, Further Education benchmarking 2026: colleges with staff costs under 60% of income averaged 9.2% EBITDA",
+       "https://www.buzzacott.co.uk/insights/further-education-benchmarking-report-2026"
+      ],
+      [
+       "UPCEA 2024 marketing survey: marketing at 5.3% (median) to 11.9% (average) of revenue",
+       "https://upcea.edu/?p=95643"
+      ]
+     ],
+     "note": "Rent uses the 10% to 20% test stated by the management side. The collection and cash lines use the institution's own Accounts Manual."
+    },
+    {
      "t": "fill",
      "w": "half",
      "h": "Seats filled",
@@ -1665,6 +1802,33 @@
        }
       ]
      }
+    },
+    {
+     "t": "norms",
+     "h": "Nursing faculty against PNMC norms",
+     "src": [
+      "PNMC, Establishment of nursing educational institutions (degree programmes), 2021",
+      "https://pnmc.gov.pk/wp-content/uploads/2023/03/ESTABLISHMENT-NURSING-EDUCATIONAL-INSTITUTIONS-DEGREE-PROGRAMS-2021.pdf"
+     ],
+     "norms": [
+      [
+       "1 : 10",
+       "Clinical teaching and supervision"
+      ],
+      [
+       "1 : 20",
+       "Tutorials"
+      ],
+      [
+       "1 : 50",
+       "Classroom teaching"
+      ],
+      [
+       "13",
+       "Full-time nursing faculty, minimum for an intake of 50"
+      ]
+     ],
+     "x": "With about 1,080 BSN and Post-RN students, the classroom ratio alone points to about 22 nursing faculty. The October payroll shows 10 in the Nursing department, including two trainee interns and one visiting member, and one post is open."
     },
     {
      "t": "tabs",

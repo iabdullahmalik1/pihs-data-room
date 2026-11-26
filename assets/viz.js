@@ -1,5 +1,5 @@
 /* PIHS data room: renderers for the board sections and the meeting notes. Plain functions that return HTML. */
-import { ICONS } from './icons.js?v=202611261444';
+import { ICONS } from './icons.js?v=202611261547';
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS['circle'] || ''}</svg>`;
@@ -97,6 +97,19 @@ const R = {
     return card(b.h, `<div class="recon">${b.rows.map(([l, v, k]) => `<div class="rcr ${k}"><span>${esc(l)}</span><em class="num">${v < 0 ? '(' + n2(-v) + ')' : n2(v)}</em></div>`).join('')}</div>
       <p class="rcs">Of the ${n2(paid)} paid</p><div class="rcb">${b.split.map(([l, v], i) => `<i class="s${i}" style="width:${(v / paid * 100).toFixed(1)}%"></i>`).join('')}</div>
       <ul class="leg row">${b.split.map(([l, v], i) => `<li><i class="s${i}"></i>${esc(l)}, <b class="num">${n2(v)}</b></li>`).join('')}</ul>${b.note ? `<p class="fine">${esc(b.note)}</p>` : ''}`, { sub: b.unit, doc: b.doc, cls: 'full' });
+  },
+  bench(b) {
+    const MC = ['var(--pihs)', 'var(--gold)'], fmt = v => (v < 0 ? `(${Math.abs(v).toFixed(1)}%)` : `${v.toFixed(1)}%`);
+    const rows = b.rows.map(r => { const p = v => Math.max(0, Math.min(100, v / r.max * 100));
+      return `<div class="bnr"><div class="bnl"><span class="bni">${ic(r.i, 's')}</span><div><b>${esc(r.l)}</b><span>Benchmark: ${esc(r.bl)}</span></div></div>
+        <div class="bnw"><div class="bnt"><span class="bnb" style="left:${p(r.band[0])}%;width:${Math.max(p(r.band[1]) - p(r.band[0]), 1)}%"></span>${r.marks.map((m, k) => `<span class="bnm" style="left:${p(m[1])}%;--mc:${MC[k]}"></span>`).join('')}</div>
+        <div class="bnv">${r.marks.map((m, k) => `<span><i style="background:${MC[k]}"></i>${esc(m[0])} <b class="num">${fmt(m[1])}</b></span>`).join('')}</div></div></div>`; }).join('');
+    const src = b.src ? `<ul class="bns">${b.src.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${ic('external-link', 's')}<span>${esc(t)}</span></a></li>`).join('')}</ul>` : '';
+    return card(b.h, `<div class="bn">${rows}</div><ul class="leg row"><li><i class="bandk"></i>Benchmark range</li></ul>${b.note ? `<p class="fine">${esc(b.note)}</p>` : ''}${src}`, { cls: 'full', sub: 'Sources below' });
+  },
+  norms(b) {
+    return card(b.h, `<div class="nrm">${b.norms.map(([v, l]) => `<div class="nrk"><b class="num">${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div><p class="nrx">${esc(b.x)}</p>
+      <ul class="bns"><li><a href="${esc(b.src[1])}" target="_blank" rel="noopener">${ic('external-link', 's')}<span>${esc(b.src[0])}</span></a></li></ul>`, { cls: 'full', sub: 'Teacher to student' });
   },
   bands(b) {
     const mx = Math.max(...b.items.map(x => x[1]));
