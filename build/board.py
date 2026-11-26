@@ -76,6 +76,7 @@ GRIEV = {
         ('file-text', 'Policies, SOPs and the Code of Conduct are drafted but still await Board approval.'),
         ('scale', 'There is no written delegation of authority, so agreed decisions can be reversed later.'),
         ('calculator', 'A two-year budget was prepared but not taken forward.'),
+        ('book-open', 'The FY 2024-25 accounts have not been received.'),
         ('network', 'The organogram was drawn but never put in place, and roles have no agreed targets.'),
         ('megaphone', 'Marketing has no owner and no dedicated team.'),
         ('banknote', 'Most payments are made in cash and outside the approved payment workflow.'),
@@ -84,6 +85,11 @@ GRIEV = {
         ('heart', 'The sponsored batch runs at a loss.'),
     ],
 }
+
+def gkeys(side):   # a stable key per point, so notes added against it survive reordering
+    import hashlib
+    return [(i, t, side + '-' + hashlib.md5(t.encode()).hexdigest()[:8]) for i, t in GRIEV[side]]
+
 
 HIGHLIGHTS = [  # from the management team's delivery brief and the accounts
     ('calendar-check', 'Classes run to an academic calendar and timetable, against fewer than 10% held before.'),
@@ -247,8 +253,8 @@ SECTIONS = [
                 {'t': 'rc', 'w': 'half', 'h': 'Revenue and costs by year', 'unit': 'Rs M', 'items': RC, 'doc': 'budget-fy27'}]},
     {'id': 'matters', 'nav': 'Matters raised', 'i': 'message-square', 'title': 'Matters raised by both sides', 'lede': 'The grievances each side raised before the board, side by side.',
      'docs': D('notes-23nov', 'notes-24nov'),
-     'blocks': [{'t': 'glist', 'side': 'pihs', 'h': 'PIHS side', 'items': GRIEV['pihs']},
-                {'t': 'glist', 'side': 'sh', 'h': 'Management side', 'items': GRIEV['sh']},
+     'blocks': [{'t': 'glist', 'side': 'pihs', 'h': 'PIHS side', 'items': gkeys('pihs')},
+                {'t': 'glist', 'side': 'sh', 'h': 'Management side', 'items': gkeys('sh')},
                 {'t': 'ilist', 'tone': 'good', 'h': 'Proposal', 'items': [('users', 'Use the 800 resident students and the campus for remote work, BPO or medical billing through a licensed partner.')]}]},
     {'id': 'people', 'nav': 'People', 'i': 'users', 'title': 'People and organisation', 'lede': 'Who works where, what the payroll costs each month, and the posts still open.',
      'docs': D('payroll-oct26', 'hr-vacancies-nov26', 'hr-inductions'),

@@ -974,39 +974,48 @@
      "items": [
       [
        "trending-down",
-       "The nursing market is saturated: 36 colleges in Islamabad, charging Rs 30,000 to Rs 1 lakh a semester."
+       "The nursing market is saturated: 36 colleges in Islamabad, charging Rs 30,000 to Rs 1 lakh a semester.",
+       "pihs-540f2790"
       ],
       [
        "megaphone",
-       "No marketing ran in the peak admissions season."
+       "No marketing ran in the peak admissions season.",
+       "pihs-12fdc1c5"
       ],
       [
        "users",
-       "Student numbers are too small for the cost and staff structure."
+       "Student numbers are too small for the cost and staff structure.",
+       "pihs-2e67f08d"
       ],
       [
        "building-2",
-       "About one year remains to settle a 5 to 10 year plan for the premises."
+       "About one year remains to settle a 5 to 10 year plan for the premises.",
+       "pihs-a5635021"
       ],
       [
        "map-pin",
-       "New faculty and staff leave within a week because of the road."
+       "New faculty and staff leave within a week because of the road.",
+       "pihs-2aa8ac29"
       ],
       [
        "shield-check",
-       "Inspection teams complain about the location and the journey."
+       "Inspection teams complain about the location and the journey.",
+       "pihs-5c0e2636"
       ],
       [
        "graduation-cap",
-       "The university passed only 10% to 20% of applicants and did not hold a second entry test."
+       "The university passed only 10% to 20% of applicants and did not hold a second entry test.",
+       "pihs-39e48365"
       ],
       [
        "wallet",
-       "The finance function is weak and runs on ad hoc arrangements."
+       "The finance function is weak and runs on ad hoc arrangements.",
+       "pihs-3cbc53c9"
       ],
       [
        "scale",
-       "Fee standardisation went ahead against the PIHS side's view and led to the strike and refunds."
+       "Fee standardisation went ahead against the PIHS side's view and led to the strike and refunds.",
+       "pihs-d3fe6407"
       ]
      ]
     },
@@ -1017,39 +1026,53 @@
      "items": [
       [
        "file-text",
-       "Policies, SOPs and the Code of Conduct are drafted but still await Board approval."
+       "Policies, SOPs and the Code of Conduct are drafted but still await Board approval.",
+       "sh-f591932b"
       ],
       [
        "scale",
-       "There is no written delegation of authority, so agreed decisions can be reversed later."
+       "There is no written delegation of authority, so agreed decisions can be reversed later.",
+       "sh-f4b1763f"
       ],
       [
        "calculator",
-       "A two-year budget was prepared but not taken forward."
+       "A two-year budget was prepared but not taken forward.",
+       "sh-6b36a45e"
+      ],
+      [
+       "book-open",
+       "The FY 2024-25 accounts have not been received.",
+       "sh-7f56dd95"
       ],
       [
        "network",
-       "The organogram was drawn but never put in place, and roles have no agreed targets."
+       "The organogram was drawn but never put in place, and roles have no agreed targets.",
+       "sh-2ad190e3"
       ],
       [
        "megaphone",
-       "Marketing has no owner and no dedicated team."
+       "Marketing has no owner and no dedicated team.",
+       "sh-8489ba54"
       ],
       [
        "banknote",
-       "Most payments are made in cash and outside the approved payment workflow."
+       "Most payments are made in cash and outside the approved payment workflow.",
+       "sh-2e37b939"
       ],
       [
        "wallet",
-       "The accounts show a surplus of Rs 92.6M but only Rs 1.39M of cash at year end."
+       "The accounts show a surplus of Rs 92.6M but only Rs 1.39M of cash at year end.",
+       "sh-fecb6eaf"
       ],
       [
        "users",
-       "Salary delays make it hard to keep staff."
+       "Salary delays make it hard to keep staff.",
+       "sh-bd25ed6c"
       ],
       [
        "heart",
-       "The sponsored batch runs at a loss."
+       "The sponsored batch runs at a loss.",
+       "sh-77251eee"
       ]
      ]
     },

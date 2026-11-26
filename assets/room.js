@@ -1,8 +1,8 @@
 /* PIHS Data Room. Home: categories, the board meeting, the timeline of events and systems.
    Board meeting: one section at a time, with the agenda as a table that also opens as a pop-up.
    Every document opens in a page with its files, sections and pages, and in the original viewer. */
-import { ICONS } from './icons.js?v=202611261436';
-import { renderBlocks, wire, setCtx, agendaTable } from './viz.js?v=202611261436';
+import { ICONS } from './icons.js?v=202611261444';
+import { renderBlocks, wire, setCtx, agendaTable } from './viz.js?v=202611261444';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -193,7 +193,7 @@ function renderBoard(id, keepScroll) {
   const shell = $('#board');
   if (!shell) { $('#app').innerHTML = `<div class="board" id="board">${html}</div>`; }
   else shell.innerHTML = html;
-  wire($('#bmain'));
+  wire($('#bmain')); resPaint($('#bmain'));
   const on = $('.bside a.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
   if (keepScroll) { const top = $('#board').offsetTop; if (scrollY > top) scrollTo(0, 0); } else scrollTo(0, 0);
   S.tabOf = null;
@@ -209,6 +209,104 @@ function showTab(doc) {
   const t = $('.stabs', m);
   if (t) { t.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); if (changed && t.getBoundingClientRect().top < 60) t.scrollIntoView({ block: 'start' }); }
 }
+
+
+/* ------------------------------------------------------------------ notes added against each point, kept in the repository */
+const GH = { repo: 'iabdullahmalik1/pihs-data-room', branch: 'main', path: 'data/resolutions.json' };
+const RES = { data: null, key: () => store.get('pihs-gh-key') || '' };
+const b64 = str => btoa(unescape(encodeURIComponent(str)));
+const unb64 = str => decodeURIComponent(escape(atob(str.replace(/\n/g, ''))));
+async function resLoad() {
+  if (RES.data) return RES.data;
+  let pub = { rev: 0, items: [] };
+  try { pub = await fetch(GH.path, { cache: 'no-cache' }).then(r => r.ok ? r.json() : pub); } catch {}
+  let loc = null; try { loc = JSON.parse(store.get('pihs-res-cache') || 'null'); } catch {}
+  RES.data = loc && loc.rev > pub.rev ? loc : pub;
+  return RES.data;
+}
+async function gh(path, opt = {}) {
+  const r = await fetch(`https://api.github.com/repos/${GH.repo}/contents/${path}`, { ...opt, headers: { Authorization: `Bearer ${RES.key()}`, Accept: 'application/vnd.github+json', ...(opt.headers || {}) } });
+  if (r.status === 401 || r.status === 403) { store.set('pihs-gh-key', ''); throw new Error('key'); }
+  return r;
+}
+async function resCommit(change, msg) {   // read the latest file, apply the change, write it back; retry once on a clash
+  for (let n = 0; n < 2; n++) {
+    const r = await gh(`${GH.path}?ref=${GH.branch}`);
+    let cur = { rev: 0, items: [] }, sha;
+    if (r.ok) { const j = await r.json(); sha = j.sha; cur = JSON.parse(unb64(j.content)); }
+    const next = change(cur); next.rev = (cur.rev || 0) + 1;
+    const w = await gh(GH.path, { method: 'PUT', body: JSON.stringify({ message: msg, content: b64(JSON.stringify(next, null, 1) + '\n'), branch: GH.branch, ...(sha ? { sha } : {}) }) });
+    if (w.ok) { RES.data = next; store.set('pihs-res-cache', JSON.stringify(next)); return next; }
+    if (w.status !== 409 && w.status !== 422) throw new Error('save');
+  }
+  throw new Error('save');
+}
+async function resUpload(file) {
+  const data = await new Promise((ok, no) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(',')[1]); fr.onerror = no; fr.readAsDataURL(file); });
+  const safe = file.name.replace(/[^\w.\- ]+/g, '').replace(/\s+/g, ' ').trim() || 'document';
+  const path = `files/notes/${Date.now()}-${safe}`;
+  const w = await gh(encodeURI(path), { method: 'PUT', body: JSON.stringify({ message: `Add document: ${safe}`, content: data, branch: GH.branch }) });
+  if (!w.ok) throw new Error('upload');
+  return { name: file.name, path };
+}
+function resPaint(root) {
+  const slots = $$('[data-gres]', root); if (!slots.length) return;
+  resLoad().then(d => slots.forEach(el => {
+    const list = d.items.filter(x => x.g === el.dataset.gres);
+    el.innerHTML = list.map(x => `<div class="gr"><span class="gri">${ic('check', 's')}</span><div class="grt"><p>${esc(x.t)}</p>
+      ${x.doc ? `<a class="grd" href="${encodeURI(x.doc.path)}" target="_blank" rel="noopener">${ic('paperclip', 's')}<span>${esc(x.doc.name)}</span></a>` : ''}
+      <small>${esc(fmtDate(x.at.slice(0, 10)))}</small></div><button class="grx" type="button" data-grx="${x.id}" aria-label="Remove">${ic('x', 's')}</button></div>`).join('');
+    el.closest('li')?.classList.toggle('has', list.length > 0);
+  }));
+}
+function resDialog(key) {
+  const li = $(`[data-g="${key}"]`), text = li ? $('.gt', li).textContent : '';
+  let dlg = $('#rsd');
+  if (!dlg) { dlg = document.createElement('dialog'); dlg.id = 'rsd'; dlg.className = 'sheet rsd'; document.body.append(dlg); }
+  const needKey = !RES.key();
+  dlg.innerHTML = `<form method="dialog" class="rsf"><p class="rsq">${esc(text)}</p>
+    <textarea name="t" rows="4" required placeholder="Write here" aria-label="Text"></textarea>
+    <label class="rsa">${ic('paperclip', 's')}<span data-fn>Attach a document</span><input type="file" name="f" hidden></label>
+    ${needKey ? `<label class="rsk">${ic('key-round', 's')}<input type="password" name="k" placeholder="GitHub access key" autocomplete="off" aria-label="GitHub access key" required></label><p class="rsh">Needed once on this device to save to the repository.</p>` : ''}
+    <p class="rse" role="alert" hidden></p>
+    <div class="rsb"><button type="button" class="btn sm ghost" data-close>Cancel</button><button type="submit" class="btn sm">${ic('check', 's')}<span>Save</span></button></div></form>`;
+  const f = $('form', dlg), err = $('.rse', dlg);
+  $('[name=f]', dlg).onchange = e => { $('[data-fn]', dlg).textContent = e.target.files[0]?.name || 'Attach a document'; };
+  $('[data-close]', dlg).onclick = () => dlg.close();
+  f.onsubmit = async e => {
+    e.preventDefault(); err.hidden = true;
+    const t = f.t.value.trim(); if (!t) return;
+    if (needKey) store.set('pihs-gh-key', f.k.value.trim());
+    const btn = $('[type=submit]', f); btn.disabled = true; btn.lastElementChild.textContent = 'Saving…';
+    try {
+      const file = f.f.files[0];
+      if (file && file.size > 20e6) throw new Error('size');
+      const doc = file ? await resUpload(file) : null;
+      const item = { id: Math.random().toString(36).slice(2, 10), g: key, t, doc, at: new Date().toISOString() };
+      await resCommit(cur => ({ ...cur, items: [...(cur.items || []), item] }), `Add note to ${key}`);
+      dlg.close(); resPaint($('#bmain')); toast('Saved');
+    } catch (x) {
+      err.hidden = false;
+      err.textContent = x.message === 'key' ? 'The access key was not accepted. Check it and try again.' : x.message === 'size' ? 'The document is over 20 MB.' : 'Could not save. Check the connection and try again.';
+      btn.disabled = false; btn.lastElementChild.textContent = 'Save';
+    }
+  };
+  dlg.showModal(); setTimeout(() => f.t.focus(), 30);
+}
+async function resRemove(id) {
+  if (!RES.key()) { const k = prompt('GitHub access key'); if (!k) return; store.set('pihs-gh-key', k.trim()); }
+  if (!confirm('Remove this?')) return;
+  try {
+    const item = (await resLoad()).items.find(x => x.id === id);
+    await resCommit(cur => ({ ...cur, items: (cur.items || []).filter(x => x.id !== id) }), 'Remove note');
+    if (item?.doc) { try { const r = await gh(`${encodeURI(item.doc.path)}?ref=${GH.branch}`); if (r.ok) { const j = await r.json(); await gh(encodeURI(item.doc.path), { method: 'DELETE', body: JSON.stringify({ message: 'Remove document', sha: j.sha, branch: GH.branch }) }); } } catch {} }
+    resPaint($('#bmain')); toast('Removed');
+  } catch (x) { toast(x.message === 'key' ? 'The access key was not accepted' : 'Could not remove'); }
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-gadd]'); if (a) { e.preventDefault(); resDialog(a.dataset.gadd); return; }
+  const x = e.target.closest('[data-grx]'); if (x) { e.preventDefault(); resRemove(x.dataset.grx); }
+});
 
 /* ------------------------------------------------------------------ a document shown inside its agenda item */
 function pickFile(d) { const i = d.files.findIndex(f => f.ext === 'pdf'); if (i >= 0) return i; const j = d.files.findIndex(f => f.view?.type === 'pdf'); return j >= 0 ? j : 0; }

@@ -1,5 +1,5 @@
 /* PIHS data room: renderers for the board sections and the meeting notes. Plain functions that return HTML. */
-import { ICONS } from './icons.js?v=202611261436';
+import { ICONS } from './icons.js?v=202611261444';
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS['circle'] || ''}</svg>`;
@@ -31,7 +31,7 @@ const R = {
     return card(b.h || null, `<ul class="ilist two ${b.tone}">${b.items.map(([i, t]) => `<li><span class="ii">${ic(i)}</span><span>${esc(t)}</span></li>`).join('')}</ul>`, { cls: b.h ? 'full ilcard' : 'flush' });
   },
   glist(b) {
-    return card(null, `<header class="gh s-${b.side}"><i class="dot"></i><h3>${esc(b.h)}</h3><span class="cnt">${b.items.length}</span></header><ul class="ilist">${b.items.map(([i, t]) => `<li><span class="ii">${ic(i)}</span><span>${esc(t)}</span></li>`).join('')}</ul>`, { cls: 'flush half' });
+    return card(null, `<header class="gh s-${b.side}"><i class="dot"></i><h3>${esc(b.h)}</h3><span class="cnt">${b.items.length}</span></header><ul class="ilist">${b.items.map(([i, t, k]) => `<li${k ? ` data-g="${k}"` : ''}><span class="ii">${ic(i)}</span><span class="gt">${esc(t)}</span>${k && !C?.print ? `<button class="gadd" type="button" data-gadd="${k}" aria-label="Add">${ic('plus', 's')}</button><div class="gres" data-gres="${k}"></div>` : ''}</li>`).join('')}</ul>`, { cls: 'flush half' });
   },
 
   /* agenda flow and business review */
