@@ -23,6 +23,8 @@ A general data room for the Prime Institute of Health Sciences, used by the PIHS
 3. `python3 -I build/print_papers.py [ids]` prints each board section and the meeting notes to A4 PDF (`index.html?print=board-<section>`).
 4. `python3 -I build/build.py` imports, sanitises, OCRs and writes `data/manifest.json` and `data/search.json`.
 
+5. `python3 -I build/stamp.py` stamps a version on scripts and styles so browsers load the latest.
+
 Delete `files/<id>` and `derived/<id>` before rebuilding a changed document.
 
 ## Links
