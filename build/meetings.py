@@ -274,6 +274,14 @@ for _m in (M23, M24):
         _x['i'] = i
         if v: _x['k'] = {'v': v, 'l': l}
 
+# 26 Nov: premium room and diversification points held back; resident students kept as a proposal
+M23['grievances'] = [g for g in M23['grievances'] if 'premium space' not in g['t'] and 'diversification' not in g['t']]
+M23['proposals'] = [p for p in M23['proposals'] if 'premium room' not in p['t']]
+M23['proposals'] = [dict(p, t='Use the 800 resident students and the campus for remote work, BPO or medical billing through a licensed partner.') if p['t'].startswith('Use the resident students') else p for p in M23['proposals']]
+
+for _x in M23['matters']:
+    _x['p'] = [t.replace('; leasing space directly, for example as a hostel; and repurposing the premium room.', '.').replace('; and repurposing the premium room.', '.') for t in _x['p']]
+
 MEETINGS = [M23, M24]
 
 if __name__ == "__main__":

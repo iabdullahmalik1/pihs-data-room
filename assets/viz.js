@@ -1,5 +1,5 @@
 /* PIHS data room: renderers for the board sections and the meeting notes. Plain functions that return HTML. */
-import { ICONS } from './icons.js?v=202611261428';
+import { ICONS } from './icons.js?v=202611261436';
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS['circle'] || ''}</svg>`;

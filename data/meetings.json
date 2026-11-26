@@ -128,7 +128,7 @@
      "h": "Campus use and new lines of business",
      "doc": null,
      "p": [
-      "Ideas raised, none decided: new programmes chosen through a market survey; institutional seat contracts; remote work for resident students using campus facilities; BPO and medical billing through a licensed partner; premium home nursing; local and international nursing placements; an AI course; international university tie-ups; leasing space directly, for example as a hostel; and repurposing the premium room."
+      "Ideas raised, none decided: new programmes chosen through a market survey; institutional seat contracts; remote work for resident students using campus facilities; BPO and medical billing through a licensed partner; premium home nursing; local and international nursing placements; an AI course; international university tie-ups."
      ],
      "i": "zap",
      "k": {
@@ -209,18 +209,6 @@
      "th": "ppl",
      "t": "The organogram was drawn but never implemented.",
      "doc": null
-    },
-    {
-     "by": "sh",
-     "th": "strat",
-     "t": "The premium space, the most expensive room on campus, earns no revenue.",
-     "doc": null
-    },
-    {
-     "by": "sh",
-     "th": "strat",
-     "t": "There has been no diversification despite 800 resident students and the campus facilities.",
-     "doc": null
     }
    ],
    "proposals": [
@@ -237,24 +225,16 @@
      "t": "Settle a 5 to 10 year plan for the premises within the year."
     },
     {
-     "by": "pihs",
-     "t": "Keep the premium room for closing institutional partnerships."
-    },
-    {
      "by": "sh",
      "t": "Agree KPIs for every role from next year."
     },
     {
      "by": "sh",
-     "t": "Use the resident students and campus for remote work, BPO or medical billing through a licensed partner."
+     "t": "Use the 800 resident students and the campus for remote work, BPO or medical billing through a licensed partner."
     },
     {
      "by": "sh",
      "t": "Add premium home nursing, nursing placements and international tie-ups."
-    },
-    {
-     "by": "sh",
-     "t": "Put the highest-use activity in the premium room."
     }
    ],
    "agreed": [

@@ -82,7 +82,6 @@ GRIEV = {
         ('wallet', 'The accounts show a surplus of Rs 92.6M but only Rs 1.39M of cash at year end.'),
         ('users', 'Salary delays make it hard to keep staff.'),
         ('heart', 'The sponsored batch runs at a loss.'),
-        ('layers', 'The premium space earns no revenue, and 800 resident students have not led to new income.'),
     ],
 }
 
@@ -249,7 +248,8 @@ SECTIONS = [
     {'id': 'matters', 'nav': 'Matters raised', 'i': 'message-square', 'title': 'Matters raised by both sides', 'lede': 'The grievances each side raised before the board, side by side.',
      'docs': D('notes-23nov', 'notes-24nov'),
      'blocks': [{'t': 'glist', 'side': 'pihs', 'h': 'PIHS side', 'items': GRIEV['pihs']},
-                {'t': 'glist', 'side': 'sh', 'h': 'Management side', 'items': GRIEV['sh']}]},
+                {'t': 'glist', 'side': 'sh', 'h': 'Management side', 'items': GRIEV['sh']},
+                {'t': 'ilist', 'tone': 'good', 'h': 'Proposal', 'items': [('users', 'Use the 800 resident students and the campus for remote work, BPO or medical billing through a licensed partner.')]}]},
     {'id': 'people', 'nav': 'People', 'i': 'users', 'title': 'People and organisation', 'lede': 'Who works where, what the payroll costs each month, and the posts still open.',
      'docs': D('payroll-oct26', 'hr-vacancies-nov26', 'hr-inductions'),
      'blocks': [{'t': 'kpis', 'items': [{'v': str(STAFF), 'l': 'Staff on payroll'}, {'v': f'Rs {BASIC / 1e6:.2f}M', 'l': 'Basic salary per month'},

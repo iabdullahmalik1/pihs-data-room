@@ -1050,10 +1050,17 @@
       [
        "heart",
        "The sponsored batch runs at a loss."
-      ],
+      ]
+     ]
+    },
+    {
+     "t": "ilist",
+     "tone": "good",
+     "h": "Proposal",
+     "items": [
       [
-       "layers",
-       "The premium space earns no revenue, and 800 resident students have not led to new income."
+       "users",
+       "Use the 800 resident students and the campus for remote work, BPO or medical billing through a licensed partner."
       ]
      ]
     }
