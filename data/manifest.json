@@ -1,5 +1,5 @@
 {
- "built": "2026-11-26T15:48",
+ "built": "2026-11-26T15:51",
  "parties": {
   "pihs": {
    "name": "PIHS",
@@ -1045,6 +1045,72 @@
    "sheets": 0,
    "collection": false,
    "cat": "reports"
+  },
+  {
+   "id": "wajid-liabilities",
+   "title": "Loans and liabilities of Wajid Sb",
+   "party": "pihs",
+   "by": "PIHS side",
+   "kind": "List of liabilities",
+   "date": "2026-11-26",
+   "access": "restricted",
+   "summary": "Two lists read into tables: a printed list of nine lenders with Rs 107.22M paid and Rs 4.02M pending, and a handwritten list of liabilities on PIHS stating Rs 143.8M, with four names having no amount. The original sheets are included.",
+   "topics": [
+    "owner"
+   ],
+   "files": [
+    {
+     "name": "PIHS Loans and Liabilities of Wajid Sb.pdf",
+     "label": "Tables and original sheets (PDF)",
+     "ext": "pdf",
+     "size": "720.9 KB",
+     "url": "files/wajid-liabilities/PIHS Loans and Liabilities of Wajid Sb.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/wajid-liabilities/PIHS Loans and Liabilities of Wajid Sb.pdf",
+      "pages": 4
+     }
+    }
+   ],
+   "sections": [
+    {
+     "page": 1,
+     "label": "List of liabilities, printed sheet",
+     "topics": [
+      "owner"
+     ],
+     "file": 0
+    },
+    {
+     "page": 2,
+     "label": "Liabilities on PIHS, handwritten list",
+     "topics": [
+      "owner"
+     ],
+     "file": 0
+    },
+    {
+     "page": 3,
+     "label": "Original sheet 1",
+     "topics": [
+      "owner"
+     ],
+     "file": 0
+    },
+    {
+     "page": 4,
+     "label": "Original sheet 2",
+     "topics": [
+      "owner"
+     ],
+     "file": 0
+    }
+   ],
+   "thumb": "derived/wajid-liabilities/thumb.webp",
+   "pages": 4,
+   "sheets": 0,
+   "collection": false,
+   "cat": "finance"
   },
   {
    "id": "payroll-oct26",

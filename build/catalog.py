@@ -449,6 +449,14 @@ NEW_DOCS += [
         'topics': ['people'], 'files': [{'name': 'PIHS Payroll Oct 2026.xlsx', 'label': 'Payroll workbook'}], 'sections': [],
     },
     {
+        'id': 'wajid-liabilities', 'party': 'pihs', 'by': 'PIHS side', 'cat': 'finance',
+        'title': 'Loans and liabilities of Wajid Sb', 'kind': 'List of liabilities', 'date': '2026-11-26', 'period': '', 'access': 'restricted',
+        'summary': 'Two lists read into tables: a printed list of nine lenders with Rs 107.22M paid and Rs 4.02M pending, and a handwritten list of liabilities on PIHS stating Rs 143.8M, with four names having no amount. The original sheets are included.',
+        'topics': ['owner'], 'files': [{'name': 'PIHS Loans and Liabilities of Wajid Sb.pdf', 'label': 'Tables and original sheets (PDF)'}],
+        'sections': [{'page': 1, 'label': 'List of liabilities, printed sheet', 'topics': ['owner']}, {'page': 2, 'label': 'Liabilities on PIHS, handwritten list', 'topics': ['owner']},
+                     {'page': 3, 'label': 'Original sheet 1', 'topics': ['owner']}, {'page': 4, 'label': 'Original sheet 2', 'topics': ['owner']}],
+    },
+    {
         'id': 'hr-vacancies-nov26', 'party': 'pihs', 'by': 'PIHS Human Resources', 'cat': 'people',
         'title': 'Staff requirement and open posts', 'kind': 'HR vacancy lists', 'date': '2026-11-25', 'period': '', 'access': 'board',
         'summary': 'Required, actual and open posts for the administration and academic departments. Seven administration and 24 academic posts are open; the HR Manager and Finance Manager posts are also being filled.',
@@ -479,6 +487,7 @@ NEW_DOCS += [
 IMPORT.update({
     'payroll-oct26/PIHS Payroll Oct 2026.xlsx': 'payroll-oct26.xlsx',
     'hr-vacancies-nov26/PIHS Staff Requirement Nov 2026.pdf': 'hr-vacancies-nov26.pdf',
+    'wajid-liabilities/PIHS Loans and Liabilities of Wajid Sb.pdf': 'wajid-liabilities.pdf',
     'hr-inductions/PIHS New Inductions Summary.pdf': 'hr-inductions.pdf',
     'affidavit-feb2026/PIHS Affidavit 2 Feb 2026.pdf': 'affidavit-feb2026.pdf',
     'lease-pmdc-2026/PIHS Lease Agreement PMDC 4 Feb 2026.pdf': 'lease-pmdc-2026.pdf',
@@ -500,6 +509,6 @@ for _k, _v in CAT.items():
     _by[_k]['cat'] = _v
 # Documents supplied in chat, the meeting notes and the board meeting section papers. Drive documents and the N Capital
 # advisory strategy (marked not for circulation to the PIHS side) stay out.
-ROOM_SET = list(CAT) + ['payroll-oct26', 'hr-vacancies-nov26', 'hr-inductions', 'affidavit-feb2026', 'lease-pmdc-2026'] + [f"board-{s['id']}" for s in _B['sections']]
+ROOM_SET = list(CAT) + ['wajid-liabilities', 'payroll-oct26', 'hr-vacancies-nov26', 'hr-inductions', 'affidavit-feb2026', 'lease-pmdc-2026'] + [f"board-{s['id']}" for s in _B['sections']]
 DOCS = [_by[i] for i in ROOM_SET]
 IMPORT = {k: v for k, v in IMPORT.items() if k.split('/')[0] in ROOM_SET}
