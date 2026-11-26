@@ -220,6 +220,36 @@ M24['agreed'] = [dict(a, t='Circulate the agenda with grievances from both sides
 M24['confirm'] = _drop(M24['confirm'], 'three options', 'market rent reference')
 M24['purpose'] = 'To review the FY 2025-26 accounts and the discussion of 23 November, and prepare the agenda for the board sitting.'
 
+# 26 Nov revision: one management side; marketing raised by the PIHS side; rent disagreement held back;
+# the management side's own points from its working session and the delivery brief.
+for _x in M23['matters']:
+    if _x['h'] == 'Premises and rent':
+        _x['p'] = [t for t in _x['p'] if not t.startswith('Rent has been paid irregularly')]
+        _x['p'] = [t.replace(', and below about Rs 70 to 100 per sq ft of earnings it is better off leasing the space directly', '') for t in _x['p']]
+M23['grievances'] = [g for g in M23['grievances'] if not g['t'].startswith('Rent is paid irregularly') and 'No marketing ran' not in g['t']]
+M23['grievances'].insert(3, {'by': 'pihs', 'th': 'adm', 't': 'No marketing ran in the peak admissions season.', 'doc': None})
+M24['grievances'] = [dict(g, by='sh') for g in M24['grievances']] + [
+    {'by': 'sh', 'th': 'gov', 't': 'Policies, SOPs and the Code of Conduct are drafted but still await Board approval.', 'doc': 'exec-delivery-brief'},
+    {'by': 'sh', 'th': 'gov', 't': 'There is no written delegation of authority, so agreed decisions can be reversed later.', 'doc': None},
+    {'by': 'sh', 'th': 'fin', 't': 'Payments are made outside the approved payment workflow.', 'doc': 'exec-delivery-brief'},
+    {'by': 'sh', 'th': 'adm', 't': 'Salary delays make it hard to keep staff.', 'doc': 'exec-delivery-brief'},
+]
+SIDES['sh'] = 'Management side'
+SIDES['mt'] = 'Management side'
+def _ms(t):
+    return t.replace('Shareholder side', 'Management side').replace('shareholder side', 'management side')
+for _m in (M23, M24):
+    _m['present'] = _ms(_m['present'])
+    for _x in _m['matters']: _x['p'] = [_ms(t) for t in _x['p']]
+    for k in ('grievances', 'proposals'):
+        for g in _m[k]: g['t'] = _ms(g['t'])
+    for a in _m['agreed']: a['own'] = _ms(a['own'])
+M23['grievances'] = [g for g in M23['grievances'] if not g['t'].startswith('The two-year budget and financial reporting')]
+M23['grievances'] = [dict(g, t='There are no agreed KPIs for any role.') if g['t'].startswith('No one owns last year') else g for g in M23['grievances']]
+M23['proposals'] = [p for p in M23['proposals'] if not p['t'].startswith('Hold rent to 10%')]
+M23['proposals'] = [dict(p, t='Agree KPIs for every role from next year.') if p['t'].startswith('Hold management to account') else p for p in M23['proposals']]
+M24['present'] = 'Management side only: six participants. The PIHS side was not present.'
+
 MEETINGS = [M23, M24]
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 {
- "built": "2026-11-26T13:48",
+ "built": "2026-11-26T14:20",
  "parties": {
   "pihs": {
    "name": "PIHS",
@@ -92,7 +92,7 @@
      "name": "PIHS Meeting Notes 23 Nov 2026.pdf",
      "label": "Notes (PDF)",
      "ext": "pdf",
-     "size": "365.9 KB",
+     "size": "337.2 KB",
      "url": "files/notes-23nov/PIHS Meeting Notes 23 Nov 2026.pdf",
      "view": {
       "type": "pdf",
@@ -116,7 +116,7 @@
    "kind": "Meeting notes",
    "date": "2026-11-24",
    "access": "board",
-   "summary": "Management working session: the FY 2025-26 accounts, rent, owner accounts, governance and authority, options presented, with the grievance register and actions agreed.",
+   "summary": "Management working session: the FY 2025-26 accounts, rent, work in progress, the management side's points and the actions agreed.",
    "topics": [
     "governance",
     "grievances",
@@ -128,7 +128,7 @@
      "name": "PIHS Meeting Notes 24 Nov 2026.pdf",
      "label": "Notes (PDF)",
      "ext": "pdf",
-     "size": "334.1 KB",
+     "size": "313.4 KB",
      "url": "files/notes-24nov/PIHS Meeting Notes 24 Nov 2026.pdf",
      "view": {
       "type": "pdf",
@@ -1481,7 +1481,7 @@
      "name": "PIHS Board Meeting 26 Nov 2026, 05 Matters raised.pdf",
      "label": "Section paper (PDF)",
      "ext": "pdf",
-     "size": "303.2 KB",
+     "size": "307.1 KB",
      "url": "files/board-matters/PIHS Board Meeting 26 Nov 2026, 05 Matters raised.pdf",
      "view": {
       "type": "pdf",

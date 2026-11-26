@@ -236,7 +236,7 @@
   },
   {
    "t": "Premises and rent",
-   "by": "Shareholder side",
+   "by": "Management side",
    "s": "rent",
    "docs": [
     "affidavit-feb2026",
@@ -977,12 +977,16 @@
        "The nursing market is saturated: 36 colleges in Islamabad, charging Rs 30,000 to Rs 1 lakh a semester."
       ],
       [
-       "building-2",
-       "About one year remains to settle a 5 to 10 year plan for the premises."
+       "megaphone",
+       "No marketing ran in the peak admissions season."
       ],
       [
        "users",
        "Student numbers are too small for the cost and staff structure."
+      ],
+      [
+       "building-2",
+       "About one year remains to settle a 5 to 10 year plan for the premises."
       ],
       [
        "map-pin",
@@ -1009,31 +1013,39 @@
     {
      "t": "glist",
      "side": "sh",
-     "h": "Shareholder side",
+     "h": "Management side",
      "items": [
       [
-       "calendar",
-       "Rent is paid irregularly, at times up to six months late."
-      ],
-      [
-       "target",
-       "There are no KPIs, and no one owns last year's results."
-      ],
-      [
        "file-text",
-       "The two-year budget and financial reporting were not delivered on time."
+       "Policies, SOPs and the Code of Conduct are drafted but still await Board approval."
       ],
       [
-       "megaphone",
-       "No marketing ran in the peak admissions season."
+       "scale",
+       "There is no written delegation of authority, so agreed decisions can be reversed later."
+      ],
+      [
+       "calculator",
+       "A two-year budget was prepared but not taken forward."
       ],
       [
        "network",
-       "The organogram was drawn but never put in place."
+       "The organogram was drawn but never put in place, and roles have no agreed targets."
+      ],
+      [
+       "megaphone",
+       "Marketing has no owner and no dedicated team."
       ],
       [
        "banknote",
-       "Most payments are made in cash, against the Accounts Manual."
+       "Most payments are made in cash and outside the approved payment workflow."
+      ],
+      [
+       "wallet",
+       "The accounts show a surplus of Rs 92.6M but only Rs 1.39M of cash at year end."
+      ],
+      [
+       "users",
+       "Salary delays make it hard to keep staff."
       ],
       [
        "heart",

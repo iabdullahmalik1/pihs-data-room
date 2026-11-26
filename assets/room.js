@@ -1,8 +1,8 @@
 /* PIHS Data Room. Home: categories, the board meeting, the timeline of events and systems.
    Board meeting: one section at a time, with the agenda as a table that also opens as a pop-up.
    Every document opens in a page with its files, sections and pages, and in the original viewer. */
-import { ICONS } from './icons.js?v=202611261352';
-import { renderBlocks, wire, setCtx, agendaTable } from './viz.js?v=202611261352';
+import { ICONS } from './icons.js?v=202611261419';
+import { renderBlocks, wire, setCtx, agendaTable } from './viz.js?v=202611261419';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -218,9 +218,14 @@ function sectionHref(d, s) { if (!s) return `#/d/${d.id}`; const f = s.file || 0
 function inlineDoc(box, d) {
   const fi = pickFile(d), f = d.files[fi], sheet = f.view?.type === 'sheet';
   box.innerHTML = `<section class="idoc"><header class="idh"><span class="dic ${sheet ? 'sheet' : ''}">${ic(KIND_ICON(d))}</span><div class="idt"><b>${esc(d.title)}</b><span>${esc(d.kind)}<i></i>${esc(fmtDate(d.date))}<i></i>${esc(extent(d))}</span></div>
-    <div class="ida"><a class="btn sm ghost" href="#/d/${d.id}?f=${fi}">${ic('maximize-2', 's')}<span>Full screen</span></a><a class="btn sm ghost" href="${encodeURI(f.url)}" download="${esc(f.name)}">${ic('download', 's')}<span>Download</span></a></div></header>
+    <div class="ida"><a class="btn sm ghost" href="#/d/${d.id}?f=${fi}">${ic('maximize-2', 's')}<span>${S.meet?.meetings.some(m => m.id === d.id) ? 'Open the PDF' : 'Full screen'}</span></a><a class="btn sm ghost" href="${encodeURI(f.url)}" download="${esc(f.name)}">${ic('download', 's')}<span>Download</span></a></div></header>
     ${d.summary ? `<p class="ids">${esc(d.summary)}</p>` : ''}<div class="idb"></div></section>`;
   const body = $('.idb', box);
+  if (S.meet?.meetings.some(m => m.id === d.id)) {   // meeting notes read as a designed page; the PDF stays one click away
+    body.classList.add('inote');
+    body.innerHTML = `<div class="sgrid">${renderBlocks([{ t: 'meeting', id: d.id }], { ...S.board, meetings: S.meet.meetings, sides: S.meet.sides })}</div>`;
+    wire(body); return;
+  }
   return sheet ? inlineSheet(body, f) : inlinePdf(body, f);
 }
 async function inlinePdf(body, f) {

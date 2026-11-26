@@ -394,7 +394,7 @@ NEW_DOCS = [
         'id': 'notes-24nov', 'party': 'ft', 'by': 'DAO PropTech Consultants',
         'title': 'Meeting notes, 24 November 2026',
         'kind': 'Meeting notes', 'date': '2026-11-24', 'period': '', 'access': 'board',
-        'summary': 'Management working session: the FY 2025-26 accounts, rent, owner accounts, governance and authority, options presented, with the grievance register and actions agreed.',
+        'summary': 'Management working session: the FY 2025-26 accounts, rent, work in progress, the management side\'s points and the actions agreed.',
         'topics': ['governance', 'grievances', 'rent', 'owner'],
         'files': [{'name': 'PIHS Meeting Notes 24 Nov 2026.pdf', 'label': 'Notes (PDF)'}],
         'sections': [],

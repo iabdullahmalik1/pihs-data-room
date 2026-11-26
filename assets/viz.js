@@ -1,5 +1,5 @@
 /* PIHS data room: renderers for the board sections and the meeting notes. Plain functions that return HTML. */
-import { ICONS } from './icons.js?v=202611261352';
+import { ICONS } from './icons.js?v=202611261419';
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS['circle'] || ''}</svg>`;
@@ -31,7 +31,7 @@ const R = {
     return card(b.h || null, `<ul class="ilist two ${b.tone}">${b.items.map(([i, t]) => `<li><span class="ii">${ic(i)}</span><span>${esc(t)}</span></li>`).join('')}</ul>`, { cls: b.h ? 'full ilcard' : 'flush' });
   },
   glist(b) {
-    return card(null, `<header class="gh ${b.side}"><i class="dot"></i><h3>${esc(b.h)}</h3><span class="cnt">${b.items.length}</span></header><ul class="ilist">${b.items.map(([i, t]) => `<li><span class="ii">${ic(i)}</span><span>${esc(t)}</span></li>`).join('')}</ul>`, { cls: 'flush half' });
+    return card(null, `<header class="gh s-${b.side}"><i class="dot"></i><h3>${esc(b.h)}</h3><span class="cnt">${b.items.length}</span></header><ul class="ilist">${b.items.map(([i, t]) => `<li><span class="ii">${ic(i)}</span><span>${esc(t)}</span></li>`).join('')}</ul>`, { cls: 'flush half' });
   },
 
   /* agenda flow and business review */
@@ -196,7 +196,7 @@ const R = {
     const m = data.meetings.find(x => x.id === b.id), sides = data.sides;
     const meta = `<dl class="meta"><dt>Date</dt><dd>${esc(fmtDate(m.date))}</dd><dt>Venue</dt><dd>${esc(m.venue)}</dd><dt>Present</dt><dd>${esc(m.present)}</dd><dt>Purpose</dt><dd>${esc(m.purpose)}</dd><dt>Record</dt><dd>Points are recorded by subject and by side. No statement is attributed to an individual.</dd></dl>`;
     const mats = m.matters.map((x, k) => `<div class="mm"><h4><span>${k + 1}</span>${esc(x.h)}</h4><ol>${x.p.map((p, j) => `<li><i>${k + 1}.${j + 1}</i><span>${esc(p)}</span></li>`).join('')}</ol></div>`).join('');
-    const bySide = (list, f) => ['pihs', 'sh', 'mt'].filter(s => list.some(x => x.by === s)).map(s => `<div class="mg ${s}"><h5><i class="dot"></i>${esc(sides[s])}</h5><ul>${list.filter(x => x.by === s).map(x => `<li>${esc(f(x))}</li>`).join('')}</ul></div>`).join('');
+    const bySide = (list, f) => ['pihs', 'sh', 'mt'].filter(s => list.some(x => x.by === s)).map(s => `<div class="mg s-${s}"><h5><i class="dot"></i>${esc(sides[s])}</h5><ul>${list.filter(x => x.by === s).map(x => `<li>${esc(f(x))}</li>`).join('')}</ul></div>`).join('');
     return card(null, meta, { cls: 'flush' }) + card('Matters discussed', `<div class="mms">${mats}</div>`, { cls: 'full' })
       + (m.grievances.length ? card('Grievances raised', `<div class="mgs">${bySide(m.grievances, x => x.t)}</div>`, { cls: 'full' }) : '')
       + (m.proposals.length ? card('Proposals put forward', `<div class="mgs">${bySide(m.proposals, x => x.t)}</div>`, { cls: 'full' }) : '')

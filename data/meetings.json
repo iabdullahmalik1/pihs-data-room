@@ -1,8 +1,8 @@
 {
  "sides": {
   "pihs": "PIHS side",
-  "sh": "Shareholder side",
-  "mt": "Management team"
+  "sh": "Management side",
+  "mt": "Management side"
  },
  "themes": {
   "gov": "Governance and authority",
@@ -21,7 +21,7 @@
    "date": "2026-11-23",
    "venue": "PIHS campus, H-15 Islamabad",
    "format": "Hospital round, walkthrough of the building, solar plant and hostel, then a discussion in the main office",
-   "present": "PIHS side: the chief executive and the head of student affairs and admissions. Shareholder side: two members. Hospital clinical staff joined the site round, and a tax consultant was introduced.",
+   "present": "PIHS side: the chief executive and the head of student affairs and admissions. Management side: two members. Hospital clinical staff joined the site round, and a tax consultant was introduced.",
    "purpose": "To review where the institution stands after the 2026 admissions cycle, hear each side's concerns, and agree how the board sittings will run.",
    "matters": [
     {
@@ -70,7 +70,7 @@
      "h": "Contracts and new revenue",
      "doc": null,
      "p": [
-      "Sponsored FSc programme: Rs 5 lakh per student over two years for about 400 students, roughly Rs 20 crore, paid in quarterly tranches. No payment had been received at the time of the meeting. The PIHS side regards the programme as break-even with branding value; the shareholder side regards it as a loss.",
+      "Sponsored FSc programme: Rs 5 lakh per student over two years for about 400 students, roughly Rs 20 crore, paid in quarterly tranches. No payment had been received at the time of the meeting. The PIHS side regards the programme as break-even with branding value; the management side regards it as a loss.",
       "BSN institutional contract: 100 seats at Rs 15 lakh per student over four years, Rs 15 crore in total. About 80% agreed and pending."
      ]
     },
@@ -80,8 +80,7 @@
      "p": [
       "Four years of the lease were completed in April 2026. The PIHS side said the institution has about one year to settle a 5 to 10 year plan for the premises, and cannot meet its commitments to the landlord otherwise.",
       "A monthly figure of about Rs 70 lakh was cited for the premises; the PIHS accounts carry Rs 4.0M to Rs 4.4M a month.",
-      "Rent has been paid irregularly, at times up to six months late. A discount was given earlier.",
-      "The shareholder side's benchmark is rent at about 10% of revenue, with 20% as the upper limit. It can carry four to six months of shortfall but not an open-ended one, and below about Rs 70 to 100 per sq ft of earnings it is better off leasing the space directly."
+      "The management side's benchmark is rent at about 10% of revenue, with 20% as the upper limit. It can carry four to six months of shortfall but not an open-ended one."
      ]
     },
     {
@@ -123,6 +122,12 @@
     },
     {
      "by": "pihs",
+     "th": "adm",
+     "t": "No marketing ran in the peak admissions season.",
+     "doc": null
+    },
+    {
+     "by": "pihs",
      "th": "ppl",
      "t": "New faculty and staff leave within a week because of the road, which delays closing the faculty gap.",
      "doc": null
@@ -153,12 +158,6 @@
     },
     {
      "by": "sh",
-     "th": "rent",
-     "t": "Rent is paid irregularly, at times up to six months late, after an earlier discount.",
-     "doc": "annual-accounts-fy26"
-    },
-    {
-     "by": "sh",
      "th": "fin",
      "t": "The sponsored batch runs at a loss, and charity is affordable only once salaries, rent and utilities are covered.",
      "doc": null
@@ -166,19 +165,7 @@
     {
      "by": "sh",
      "th": "gov",
-     "t": "No one owns last year's failures, and there are no KPIs.",
-     "doc": null
-    },
-    {
-     "by": "sh",
-     "th": "fin",
-     "t": "The two-year budget and financial reporting were not delivered.",
-     "doc": "budget-fy27"
-    },
-    {
-     "by": "sh",
-     "th": "adm",
-     "t": "No marketing ran in the peak season, and no one was accountable for it.",
+     "t": "There are no agreed KPIs for any role.",
      "doc": null
     },
     {
@@ -219,11 +206,7 @@
     },
     {
      "by": "sh",
-     "t": "Hold rent to 10% of revenue as a target and 20% as a ceiling, with rent paid on time."
-    },
-    {
-     "by": "sh",
-     "t": "Hold management to account against KPIs from next year."
+     "t": "Agree KPIs for every role from next year."
     },
     {
      "by": "sh",
@@ -266,7 +249,7 @@
     },
     {
      "t": "Write the minutes of the sittings and circulate them.",
-     "own": "Shareholder side",
+     "own": "Management side",
      "when": "After each sitting"
     }
    ],
@@ -283,7 +266,7 @@
    "date": "2026-11-24",
    "venue": "Bahria Town, Rawalpindi",
    "format": "Working session, about 70 minutes across four recordings",
-   "present": "Management side only: six participants from the shareholder side and the management team. The PIHS side was not present.",
+   "present": "Management side only: six participants. The PIHS side was not present.",
    "purpose": "To review the FY 2025-26 accounts and the discussion of 23 November, and prepare the agenda for the board sitting.",
    "matters": [
     {
@@ -315,7 +298,7 @@
    ],
    "grievances": [
     {
-     "by": "mt",
+     "by": "sh",
      "th": "fin",
      "t": "The prepared two-year budget was not taken forward.",
      "doc": "budget-fy27"
@@ -337,13 +320,37 @@
      "th": "adm",
      "t": "No one owns marketing; it is not the management lead's job and it has no resource.",
      "doc": null
+    },
+    {
+     "by": "sh",
+     "th": "gov",
+     "t": "Policies, SOPs and the Code of Conduct are drafted but still await Board approval.",
+     "doc": "exec-delivery-brief"
+    },
+    {
+     "by": "sh",
+     "th": "gov",
+     "t": "There is no written delegation of authority, so agreed decisions can be reversed later.",
+     "doc": null
+    },
+    {
+     "by": "sh",
+     "th": "fin",
+     "t": "Payments are made outside the approved payment workflow.",
+     "doc": "exec-delivery-brief"
+    },
+    {
+     "by": "sh",
+     "th": "adm",
+     "t": "Salary delays make it hard to keep staff.",
+     "doc": "exec-delivery-brief"
     }
    ],
    "proposals": [],
    "agreed": [
     {
      "t": "Circulate the agenda with grievances from both sides.",
-     "own": "Shareholder side",
+     "own": "Management side",
      "when": "Wed 25 Nov evening"
     },
     {
