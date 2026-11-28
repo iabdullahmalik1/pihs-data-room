@@ -4,18 +4,22 @@ Run: python3 -I build/board.py"""
 import json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import delivery as Dv
+import sitting2 as S2
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # ------------------------------------------------------------------ data room categories
 CATS = [
-    {'k': 'board', 'n': 'Board papers', 'i': 'presentation', 'd': 'The agenda and each section of the 26 November board meeting as a PDF.'},
+    {'k': 'board', 'n': 'Board papers', 'i': 'presentation', 'd': 'The agenda and each section of both sittings of the board meeting, 26 and 28 November, as PDFs.'},
     {'k': 'meetings', 'n': 'Meetings', 'i': 'message-square', 'd': 'Notes of the meetings held before the board.'},
     {'k': 'finance', 'n': 'Accounts and finance', 'i': 'banknote', 'd': 'Annual accounts, funds report and working files.'},
     {'k': 'budget', 'n': 'Budget', 'i': 'calculator', 'd': 'Budget FY 2026-27 with the projection to FY 2028-29.'},
     {'k': 'people', 'n': 'People and payroll', 'i': 'users', 'd': 'Payroll, open posts and new inductions.'},
     {'k': 'premises', 'n': 'Premises and lease', 'i': 'building-2', 'd': 'Affidavit and lease agreement for Nayyer Complex.'},
     {'k': 'reports', 'n': 'Management reports', 'i': 'clipboard-list', 'd': 'Reports to the Chairman and outside reviews.'},
+    {'k': 'marketing', 'n': 'Marketing and admissions', 'i': 'megaphone', 'd': 'The marketing landscape and plan, and the ambassador programme.'},
+    {'k': 'policies', 'n': 'Policies and manuals', 'i': 'file-text', 'd': 'Code of Conduct, administration, admissions and scholarship manuals for approval.'},
+    {'k': 'strategy', 'n': 'Way forward', 'i': 'route', 'd': 'Institutional options, the decision brief and paper, and the landscape research.'},
 ]
 
 # ------------------------------------------------------------------ timeline of events
@@ -33,7 +37,8 @@ EVENTS = [
     {'d': '2026-11-11', 't': 'Accounts adjustments approved', 's': '22 adjusting entries to the FY 2025-26 accounts.', 'k': 'finance', 'doc': 'annual-accounts-fy26'},
     {'d': '2026-11-23', 't': 'Meeting with the PIHS side', 's': 'Premises visit and discussion.', 'k': 'meetings', 'doc': 'notes-23nov'},
     {'d': '2026-11-24', 't': 'Management working session', 's': 'Accounts, governance and the board agenda.', 'k': 'meetings', 'doc': 'notes-24nov'},
-    {'d': '2026-11-26', 't': 'Board meeting', 's': 'The year in review, the accounts, matters raised and the year ahead.', 'k': 'board', 'now': True},
+    {'d': '2026-11-26', 't': 'Board meeting, sitting I', 's': 'The year in review, the accounts, matters raised and the year ahead.', 'k': 'board', 'link': '#/board/agenda', 'doc': 'notes-26nov'},
+    {'d': '2026-11-28', 't': 'Board meeting, sitting II', 's': 'Accounts adjustments, creditors, budget, organisation, marketing, manuals and the way forward.', 'k': 'board', 'now': True},
     {'d': '2027-12-31', 't': 'Rental discount ends', 's': 'The settlement through shareholding covers the discount to this date.', 'k': 'premises', 'doc': 'affidavit-feb2026'},
     {'d': '2028-01-01', 't': 'Medical college rent steps up', 's': 'Rs 42.5 lakh a month under the lease.', 'k': 'premises', 'doc': 'lease-pmdc-2026'},
     {'d': '2029-01-01', 't': '8% a year from here', 's': 'Annual increase applies until the lease ends.', 'k': 'premises', 'doc': 'lease-pmdc-2026'},
@@ -353,7 +358,7 @@ MARKET = [  # asking rents on zameen.com, November 2026, Rs per sq ft a month
 D = lambda *ids: list(ids)
 SECTIONS = [
     {'id': 'agenda', 'n': 0, 'nav': 'Agenda', 'i': 'clipboard-list', 'title': 'Agenda', 'lede': 'Nine items, under three hours. Open any item to see its section and documents.',
-     'docs': [], 'blocks': [{'t': 'flow', 'items': FLOW}, {'t': 'agenda'}]},
+     'docs': [], 'blocks': [{'t': 'flow', 'items': FLOW}, {'t': 'agenda', 'sit': 's1'}]},
     {'id': 'background', 'nav': 'Background', 'i': 'history', 'title': 'Opening and background', 'lede': 'How we got here, from the lease in 2022 to the end of the medical college lease in 2058.',
      'docs': [], 'blocks': [{'t': 'timeline'}]},
     {'id': 'review', 'nav': 'Year in review', 'i': 'calendar-check', 'title': 'The year in review', 'lede': 'The management team\'s report on the past year: what it inherited, what it did and where each workstream stands.',
@@ -427,19 +432,33 @@ SECTIONS = [
                                                                                            ('Building maintenance', 16.3), ('Utilities and internet', 15.3)]}]},
 ]
 
-# section papers listed in the Board meeting category (each prints to a PDF)
-_num = {a['s']: k + 1 for k, a in enumerate(AGENDA) if a['s']}
+# both sittings: sitting I sections carry 'sit': 's1'; sitting II sections come from sitting2.py
 for s in SECTIONS:
-    s['pdf'] = f"board-{s['id']}"
-    s.setdefault('n', _num.get(s['id']))
+    s.setdefault('sit', 's1')
+SECTIONS += S2.SECTIONS
+SITTINGS = [
+    {'id': 's1', 'n': 'Sitting I', 'date': '2026-11-26', 'home': 'agenda', 'agenda': AGENDA, 'flow': FLOW, 'x': 'The year in review, the accounts, a business review, matters raised by both sides and the year ahead.'},
+    {'id': 's2', 'n': 'Sitting II', 'date': S2.DATE, 'home': 's2-agenda', 'agenda': S2.AGENDA, 'flow': S2.FLOW, 'x': 'The accounts adjustments, creditors, the budget gap, the organisation, marketing, manuals for approval and the way forward.'},
+]
+# section papers listed in the Board meeting category (each prints to a PDF); numbers follow each sitting's agenda
+for st in SITTINGS:
+    _num = {a['s']: k + 1 for k, a in enumerate(st['agenda']) if a['s']}
+    for s in SECTIONS:
+        if s['sit'] == st['id']:
+            s['pdf'] = f"board-{s['id']}"
+            s.setdefault('n', _num.get(s['id']))
 assert all(s['n'] is not None for s in SECTIONS)
 
 SHORT = {'exec-delivery-brief': 'Delivery brief', 'annual-accounts-fy26': 'Annual accounts', 'funds-report-jul-oct26': 'Funds report', 'budget-fy27': 'Budget workbook',
          'notes-23nov': 'Notes, 23 Nov', 'notes-24nov': 'Notes, 24 Nov', 'payroll-oct26': 'Payroll', 'hr-vacancies-nov26': 'Open posts', 'hr-inductions': 'Inductions',
          'affidavit-feb2026': 'Affidavit', 'wajid-liabilities': 'Loans and liabilities', 'lease-pmdc-2026': 'Medical college lease'}
 
-OUT = {'short': SHORT, 'cats': CATS, 'events': EVENTS, 'agenda': AGENDA, 'flow': FLOW, 'sections': SECTIONS,
-       'meeting': {'title': 'Board meeting', 'date': '2026-11-26', 'sub': 'Prime Institute of Health Sciences', 'limit': 'Under 3 hours'}}
+SHORT.update({'notes-26nov': 'Notes, 26 Nov', 'wajid-statement-fy26': 'Owner statement', 'marketing-plan': 'Marketing plan', 'ambassador-proposal': 'Ambassador proposal',
+              'ambassador-sop': 'Ambassador SOP', 'manual-conduct': 'Code of Conduct', 'manual-admin': 'Administration manual', 'manual-admissions': 'Admissions manuals',
+              'options-brief': 'Decision brief', 'options-paper': 'Decision paper', 'landscape-research': 'Landscape research'})
+OUT = {'short': SHORT, 'cats': CATS, 'events': EVENTS, 'agenda': S2.AGENDA, 'flow': S2.FLOW, 'sections': SECTIONS, 'sittings': SITTINGS,
+       'orgcur': {'org': ORG, 'nodes': org_nodes()}, 'mkt': S2.MKT,
+       'meeting': {'title': 'Board meeting', 'date': S2.DATE, 'sit': 's2', 'sub': 'Prime Institute of Health Sciences', 'limit': 'Under 3 hours'}}
 
 if __name__ == '__main__':
     (ROOT / 'data' / 'board.json').write_text(json.dumps(OUT, ensure_ascii=False, indent=1))

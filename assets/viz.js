@@ -1,5 +1,5 @@
 /* PIHS data room: renderers for the board sections and the meeting notes. Plain functions that return HTML. */
-import { ICONS } from './icons.js?v=202611261606';
+import { ICONS } from './icons.js?v=202611281058';
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS['circle'] || ''}</svg>`;
@@ -28,7 +28,7 @@ const R = {
   note(b) { return `<div class="callout ${b.tone || ''}">${ic(b.tone === 'warn' ? 'triangle-alert' : 'info')}<p>${esc(b.x)}</p></div>`; },
 
   ilist(b) {
-    return card(b.h || null, `<ul class="ilist two ${b.tone}">${b.items.map(([i, t]) => `<li><span class="ii">${ic(i)}</span><span>${esc(t)}</span></li>`).join('')}</ul>`, { cls: b.h ? 'full ilcard' : 'flush' });
+    return card(b.h || null, `<ul class="ilist ${_W === 'half' ? '' : 'two'} ${b.tone}">${b.items.map(([i, t]) => `<li><span class="ii">${ic(i)}</span><span>${esc(t)}</span></li>`).join('')}</ul>`, { cls: b.h ? 'full ilcard' : 'flush' });
   },
   glist(b) {
     return card(null, `<header class="gh s-${b.side}"><i class="dot"></i><h3>${esc(b.h)}</h3><span class="cnt">${b.items.length}</span></header><ul class="ilist">${b.items.map(([i, t, k]) => `<li${k ? ` data-g="${k}"` : ''}><span class="ii">${ic(i)}</span><span class="gt">${esc(t)}</span>${k && !C?.print ? `<button class="gadd" type="button" data-gadd="${k}" aria-label="Add">${ic('plus', 's')}</button><div class="gres" data-gres="${k}"></div>` : ''}</li>`).join('')}</ul>`, { cls: 'flush half' });
@@ -78,7 +78,8 @@ const R = {
   },
   hbars(b) {
     const mx = Math.max(...b.items.map(x => x[1]));
-    return card(b.h, `<div class="hb">${b.items.map(([l, v]) => `<div class="hr"><span class="hl">${esc(l)}</span><span class="ht"><i style="width:${(v / mx * 100).toFixed(1)}%"></i></span><em class="num">${n1(v)}</em></div>`).join('')}</div>`, { sub: b.unit });
+    const f = b.dp === 0 ? nf : b.dp === 2 || mx < 25 ? n2 : n1;
+    return card(b.h, `<div class="hb">${b.items.map(([l, v]) => `<div class="hr"><span class="hl">${esc(l)}</span><span class="ht"><i style="width:${(v / mx * 100).toFixed(1)}%"></i></span><em class="num">${f(v)}</em></div>`).join('')}</div>`, { sub: b.unit, doc: b.doc });
   },
   split(b) {
     const tot = b.items.reduce((a, x) => a + x[1], 0), pal = ['var(--pihs)', 'var(--pmc)', 'var(--gold)', 'var(--c4)', 'var(--c5)', 'var(--c6)'];
@@ -93,8 +94,10 @@ const R = {
       <ul class="leg row"><li><i class="b"></i>Budget</li><li><i class="a"></i>Actual</li></ul>${b.note ? `<p class="fine">${esc(b.note)}</p>` : ''}`, { sub: b.unit });
   },
   recon(b) {
+    const rows = `<div class="recon">${b.rows.map(([l, v, k]) => `<div class="rcr ${k}"><span>${esc(l)}</span><em class="num">${v < 0 ? '(' + n2(-v) + ')' : n2(v)}</em></div>`).join('')}</div>`;
+    if (!b.split) return card(b.h, rows + (b.note ? `<p class="fine">${esc(b.note)}</p>` : ''), { sub: b.unit, doc: b.doc, cls: _W ? '' : 'full' });
     const paid = b.split.reduce((a, x) => a + x[1], 0);
-    return card(b.h, `<div class="recon">${b.rows.map(([l, v, k]) => `<div class="rcr ${k}"><span>${esc(l)}</span><em class="num">${v < 0 ? '(' + n2(-v) + ')' : n2(v)}</em></div>`).join('')}</div>
+    return card(b.h, `${rows}
       <p class="rcs">Of the ${n2(paid)} paid</p><div class="rcb">${b.split.map(([l, v], i) => `<i class="s${i}" style="width:${(v / paid * 100).toFixed(1)}%"></i>`).join('')}</div>
       <ul class="leg row">${b.split.map(([l, v], i) => `<li><i class="s${i}"></i>${esc(l)}, <b class="num">${n2(v)}</b></li>`).join('')}</ul>${b.note ? `<p class="fine">${esc(b.note)}</p>` : ''}`, { sub: b.unit, doc: b.doc, cls: 'full' });
   },
@@ -191,14 +194,97 @@ const R = {
       <div class="sha"><span>0%</span><span>10%</span><span>20%</span><span>30%</span></div></div><ul class="leg row"><li><i style="background:color-mix(in srgb,var(--good) 35%,transparent)"></i>10% to 20%, the range discussed on 23 Nov</li></ul>`, { cls: 'half' });
   },
 
+  /* sitting II */
+  table(b) {
+    const isNum = v => /^\(?[\d.,%]+\)?( (Dr|Cr))?$|^Rs [\d.,]+$|^Nil$|^Settled$/.test(String(v));
+    const numCol = b.cols.map((c, i) => i > 0 && b.rows.every(r => isNum(r[i]) || r[i] === ''));
+    const row = (r, tag = 'td') => `<tr>${r.map((v, i) => `<${tag} class="${numCol[i] ? 'r num' : ''}${i === 0 && b.cls === 'dec' ? ' k' : ''}">${esc(v)}</${tag}>`).join('')}</tr>`;
+    const head = b.cols.map((c, i) => `<th class="${numCol[i] ? 'r' : ''}">${esc(c)}</th>`).join('');
+    return card(b.h, `<div class="tw"><table class="tbl ${b.cls || ''}"><thead><tr>${head}</tr></thead><tbody>${b.rows.map(r => row(r)).join('')}</tbody>${b.foot ? `<tfoot>${row(b.foot)}</tfoot>` : ''}</table></div>${b.note ? `<p class="fine">${esc(b.note)}</p>` : ''}`, { sub: b.sub, doc: b.doc, cls: _W ? '' : 'full' });
+  },
+  ba(b) {
+    const mx = Math.max(...b.items.flatMap(x => [Math.abs(x[1]), Math.abs(x[2])])), w = v => (Math.abs(v) / mx * 100).toFixed(1);
+    const f = v => v < 0 ? `(${n2(-v)})` : n2(v);
+    return card(b.h, `<div class="ba">${b.items.map(([l, x, y]) => { const d = y - x;
+      return `<div class="bar"><span class="bal">${esc(l)}</span><div class="bab"><span class="bat b"><i class="${x < 0 ? 'neg' : ''}" style="width:${w(x)}%"></i><em class="num">${f(x)}</em></span><span class="bat a"><i class="${y < 0 ? 'neg' : ''}" style="width:${w(y)}%"></i><em class="num">${f(y)}</em></span></div><span class="bdl num ${d > 0 ? 'up' : 'dn'}">${d > 0 ? '+' : '−'}${n2(Math.abs(d))}</span></div>`; }).join('')}</div>
+      <ul class="leg row"><li><i class="b"></i>Before</li><li><i class="a"></i>After the 28 November entries</li><li><i class="ng"></i>Below zero</li></ul>`, { sub: b.unit, doc: b.doc, cls: 'full' });
+  },
+  await(b) {
+    return card(null, `<header class="gh s-aw"><span class="awi">${ic('hourglass', 's')}</span><h3>${esc(b.h || 'Awaited')}</h3><span class="cnt">${b.items.length}</span></header><ul class="ilist aw">${b.items.map(a => `<li data-g="${a.k}"><span class="ii">${ic('inbox')}</span><span class="gt"><b>${esc(a.t)}</b><small>From ${esc(a.from)}<i class="awt">Awaited</i></small></span>${!C?.print ? `<button class="gadd" type="button" data-gadd="${a.k}" aria-label="Add when received">${ic('upload', 's')}</button><div class="gres" data-gres="${a.k}"></div>` : ''}</li>`).join('')}</ul>`, { cls: 'flush full awcard' });
+  },
+  opts(b) {
+    return card(b.h, `<div class="opts">${b.items.map((o, k) => `<div class="opt"><div class="oph"><span class="opi">${ic(o.i)}</span><div><small>Option ${String.fromCharCode(65 + k)}</small><b>${esc(o.t)}</b></div></div><p>${esc(o.x)}</p>
+      <ul class="opg">${o.good.map(t => `<li>${ic('circle-check', 's')}<span>${esc(t)}</span></li>`).join('')}</ul><ul class="opb">${o.bad.map(t => `<li>${ic('triangle-alert', 's')}<span>${esc(t)}</span></li>`).join('')}</ul></div>`).join('')}</div>
+      ${b.rec ? `<p class="oprec">${ic('arrow-right', 's')}<span><b>Our view.</b> ${esc(b.rec)}</span></p>` : ''}`, { cls: 'full', sub: `${b.items.length} options` });
+  },
+  chips(b) {
+    return card(b.h, `<div class="chipr">${b.items.map((c, i) => `<span class="chip"><em class="num" style="color:var(--ink3)">${i + 1}</em>${esc(c)}</span>`).join('')}</div>${b.note ? `<p class="fine">${esc(b.note)}</p>` : ''}`, { cls: 'full' });
+  },
+  orgp(b) {
+    const o = b.org, open = C?.print ? ' open' : '';
+    const head = h => `<details class="oh"${open}><summary><span class="ohi">${ic(h.i, 's')}</span><span class="ohn"><b>${esc(h.t)}</b><small>${esc(h.h)}</small></span>${ic('chevron-down', 's')}</summary>
+      <div class="ohb"><h5>${ic('list-checks', 's')}Owns</h5><ul>${h.r.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+        <h5>${ic('network', 's')}Teams</h5><ul class="ohu">${h.units.map(([u, x]) => `<li><b>${esc(u)}</b><span>${esc(x)}</span></li>`).join('')}</ul>
+        <h5>${ic('target', 's')}Measured by</h5><ul>${h.kpi.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div></details>`;
+    return card('Proposed organogram', `<div class="orgp">
+      <div class="otop"><span class="oti">${ic(o.board.i)}</span><div><b>${esc(o.board.t)}</b><span>${esc(o.board.s)}</span></div></div>
+      <div class="ocom">${o.committees.map(([t, x, i]) => `<div class="oc"><span class="oci">${ic(i, 's')}</span><div><b>${esc(t)}</b><small>${esc(x)}</small></div></div>`).join('')}</div>
+      <div class="oline"></div>
+      <div class="ochair"><span class="oxi">${ic(o.chair.i, 's')}</span><div><b>${esc(o.chair.t)}</b><small>${esc(o.chair.h)}. ${esc(o.chair.s)}</small></div></div>
+      <div class="oline"></div>
+      <div class="omc"><span class="oxi">${ic(o.mc.i, 's')}</span><div><b>${esc(o.mc.t)}</b><small>${esc(o.mc.s)}</small></div></div>
+      <div class="oline"></div>
+      <div class="oheads">${o.heads.map(head).join('')}</div></div>
+      <p class="fine">Open each head to see what it owns, its teams and how it is measured. Names are proposals to confirm.</p>`, { cls: 'full', sub: 'For approval' });
+  },
+  orgcur(b, data) {
+    return R.org({ org: data.orgcur.org, nodes: data.orgcur.nodes }).replace('<h3>Organisation</h3>', '<h3>Current organogram</h3>').replace('>Current structure<', '>As presented on 26 November<');
+  },
+  levels(b) {
+    return card(b.h, `<ol class="lvls">${b.items.map(([t, x, i], k) => `<li style="--k:${k}"><span class="lvi">${ic(i, 's')}</span><b>${esc(t)}</b><small>${esc(x)}</small></li>`).join('')}</ol>`, { cls: 'full', sub: 'Each level follows the one above' });
+  },
+  pmap(b) {
+    const st = x => `<span class="pst ${x === 'For approval' ? 'ok' : x === 'Awaited' ? 'aw' : 'it'}">${esc(x)}</span>`;
+    return card(b.h, `<div class="pmap">${b.items.map(g => `<div class="pmg"><h4>${ic(g.i, 's')}${esc(g.o)}</h4><ul>${g.docs.map(([t, d, x]) => `<li>${d && C?.docTitle(d) ? `<a href="${docHref(d)}">${esc(t)}</a>` : `<span>${esc(t)}</span>`}${st(x)}</li>`).join('')}</ul></div>`).join('')}</div>`, { cls: 'full' });
+  },
+  gbars(b) {
+    const W = 460, H = 240, T = 24, B = 40, lo = 40, hi = 80, gw = W / b.cats.length, bw = Math.min(26, gw / (b.series.length + 1.2));
+    const y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+    const g = b.cats.map((c, i) => { const cx = (i + .5) * gw;
+      return b.series.map(([n, vs], k) => { const x = cx + (k - (b.series.length - 1) / 2) * (bw + 4) - bw / 2;
+        return `<rect x="${x}" y="${y(vs[i])}" width="${bw}" height="${H - B - y(vs[i])}" rx="5" class="gb g${k}"/><text x="${x + bw / 2}" y="${y(vs[i]) - 5}" class="vl gs" text-anchor="middle">${n1(vs[i])}</text>`; }).join('') +
+        `<text x="${cx}" y="${H - 16}" class="ax" text-anchor="middle">${esc(c)}</text>`; }).join('');
+    return card(b.h, `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(b.h)}"><line x1="0" x2="${W}" y1="${H - B}" y2="${H - B}" class="zl"/>${g}</svg></div>
+      <ul class="leg row">${b.series.map(([n], k) => `<li><i class="g${k}"></i>${esc(n)}</li>`).join('')}</ul>${b.note ? `<p class="fine">${esc(b.note)}</p>` : ''}`, { sub: b.sub, doc: b.doc });
+  },
+  stress(b) {
+    const mx = Math.max(b.base, ...b.items.map(x => x[1])) * 1.05;
+    return card(b.h, `<div class="hb">${b.items.map(([l, v, loss]) => `<div class="hr st"><span class="hl">${esc(l)}<small>${loss > 0 ? `Rs ${n2(loss)}M tuition lost in year 1` : `Rs ${n2(-loss)}M gained in year 1`}</small></span><span class="ht"><i style="width:${(v / mx * 100).toFixed(1)}%"></i><b class="base" style="left:${(b.base / mx * 100).toFixed(1)}%"></b></span><em class="num">${v}</em></div>`).join('')}</div>
+      <ul class="leg row"><li><i class="a"></i>New students a year</li><li><i class="bl"></i>Present intake, ${b.base}</li></ul>`, { sub: 'New intake under SZABMU', doc: b.doc });
+  },
+  miles(b) {
+    return card(b.h, `<ol class="miles">${b.items.map(([d, t, w]) => `<li><span class="md num">${esc(d)}</span><div><b>${esc(t)}</b><small>${esc(w)}</small></div></li>`).join('')}</ol>`, { cls: 'full' });
+  },
+  mktplan(b, data) {
+    const m = data.mkt;
+    let out = R.table({ h: 'Who PIHS competes with for nursing students', ...m.comp, doc: 'marketing-plan' }) +
+      R.ilist({ h: 'Where PIHS stands today', tone: 'bad', items: m.stage }) +
+      R.ilist({ h: 'Rebuild trust before buying reach', tone: 'good', items: m.rebuild }) +
+      card('Channels', `<div class="chg">${m.channels.map(([i, t, x]) => `<div class="chn"><span class="chi">${ic(i)}</span><b>${esc(t)}</b><small>${esc(x)}</small></div>`).join('')}</div>`, { cls: 'full', sub: `${m.channels.length} channels` });
+    const prev = _W; _W = 'half';
+    out += R.hbars({ h: 'New students in the budget, by programme', unit: 'Students', items: m.mix, doc: 'budget-fy27', dp: 0 }) + R.table({ h: 'Targets for FY 2026-27', ...m.targets });
+    _W = prev;
+    return out;
+  },
+
   /* agenda and timeline */
   agenda(b, data) {
-    return `<section class="card flush full">${agendaTable(data)}</section>`;
+    return `<section class="card flush full">${agendaTable(data, b.sit)}</section>`;
   },
   timeline(b, data) {
     const groups = [['Lease and set-up, 2022 to 2025', e => e.d < '2026'], ['2026', e => e.d >= '2026' && e.d < '2027'], ['Ahead, 2027 to 2058', e => e.d >= '2027']];
     return groups.map(([h, f]) => { const ev = data.events.filter(f);
-      return card(h, `<div class="tgrid">${ev.map(e => `<div class="tcard ${e.k} ${e.now ? 'now' : ''} ${e.d > '2026-11-26' ? 'fut' : ''}"><span class="td num">${esc(fmtDate(e.d))}</span><b>${esc(e.t)}</b><span>${esc(e.s)}</span>${e.doc && C?.docTitle(e.doc) ? `<a class="src" href="${docHref(e.doc)}" title="${esc(C.docTitle(e.doc))}">${ic('file-text', 's')}Document</a>` : ''}</div>`).join('')}</div>`, { sub: `${ev.length} events` }); }).join('');
+      return card(h, `<div class="tgrid">${ev.map(e => `<div class="tcard ${e.k} ${e.now ? 'now' : ''} ${e.d > data.meeting.date ? 'fut' : ''}"><span class="td num">${esc(fmtDate(e.d))}</span><b>${esc(e.t)}</b><span>${esc(e.s)}</span>${e.doc && C?.docTitle(e.doc) ? `<a class="src" href="${docHref(e.doc)}" title="${esc(C.docTitle(e.doc))}">${ic('file-text', 's')}Document</a>` : ''}</div>`).join('')}</div>`, { sub: `${ev.length} events` }); }).join('');
   },
 
   /* management brief, verbatim */
@@ -231,16 +317,17 @@ const R = {
   },
 };
 
-export function agendaTable(data) {
+export function agendaTable(data, sit) {
   const secs = Object.fromEntries(data.sections.map(s => [s.id, s]));
-  const rows = data.agenda.map((a, k) => {
+  const st = (data.sittings || []).find(x => x.id === (sit || data.meeting.sit)), agenda = st ? st.agenda : data.agenda;
+  const rows = agenda.map((a, k) => {
     const s = a.s && secs[a.s];
     const docs = a.docs.filter(d => C?.docTitle(d)).map(d => `<a class="dchip" href="#/board/${s.id}?doc=${d}">${ic('file-text', 's')}<span>${esc(C.docShort ? C.docShort(d) : C.docTitle(d))}</span></a>`).join('');
     const title = s ? `<a class="atl" href="#/board/${s.id}">${esc(a.t)}${ic('chevron-right', 's')}</a>` : `<b>${esc(a.t)}</b>`;
     return `<tr class="${s ? 'go' : ''}"><td class="an num">${k + 1}</td><td class="at">${title}<span class="ab">${esc(a.by)}</span></td><td class="ad">${docs}</td></tr>`;
   }).join('');
   return `<div class="agenda"><table class="atbl"><thead><tr><th>#</th><th>Item</th><th>Documents</th></tr></thead><tbody>${rows}</tbody></table>
-    <p class="atot">${ic('clock', 's')}<span>${data.agenda.length} items, to finish in under three hours</span></p></div>`;
+    <p class="atot">${ic('clock', 's')}<span>${st ? `${esc(st.n)}, ${esc(fmtDate(st.date))}. ` : ''}${agenda.length} items, to finish in under three hours</span></p></div>`;
 }
 
 export function renderBlocks(blocks, data) {

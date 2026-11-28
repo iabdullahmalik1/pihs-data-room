@@ -44,12 +44,12 @@ DOCS = [
         'id': 'annual-accounts-fy26', 'party': 'ft', 'by': 'Finance Office',
         'title': 'Annual accounts FY 2025-26',
         'kind': 'Management accounts', 'date': '2026-11-11', 'period': 'Jul 2025 to Jun 2026', 'access': 'board',
-        'summary': 'Revenue Rs 263.8M, surplus Rs 92.6M and cash of Rs 1.39M at 30 June 2026, after the 22 adjusting entries approved on 11 Nov 2026.',
+        'summary': 'Revenue Rs 263.8M and cash of Rs 1.39M at 30 June 2026. The report shows the 22 adjustments approved on 11 Nov 2026 (surplus Rs 92.6M). The workbook also carries the entries of 28 Nov 2026 on drawings, the owner loan account and loans brought forward, proposed for approval: surplus Rs 89.9M.',
         'topics': ['revenue', 'rent', 'owner', 'cash', 'students'],
         'files': [
-            {'name': 'PIHS Annual Accounts FY2025-26.pdf', 'label': 'Report (PDF)'},
-            {'name': 'PIHS Annual Accounts FY2025-26.xlsx', 'label': 'Workbook'},
-            {'name': 'PIHS Annual Accounts FY2025-26.docx', 'label': 'Report (Word)'},
+            {'name': 'PIHS Annual Accounts FY2025-26.pdf', 'label': 'Report (PDF), 11 Nov'},
+            {'name': 'PIHS Annual Accounts FY2025-26.xlsx', 'label': 'Workbook, with the 28 Nov entries'},
+            {'name': 'PIHS Annual Accounts FY2025-26.docx', 'label': 'Report (Word), 11 Nov'},
         ],
         'sections': [
             {'page': 1, 'label': 'Summary', 'topics': ['revenue', 'governance']},
@@ -81,15 +81,17 @@ DOCS = [
     {
         'id': 'wajid-statement-fy26', 'party': 'ft', 'by': 'Finance Office',
         'title': 'Owner drawings and loan account statement FY 2025-26',
-        'kind': 'Statement for verification', 'date': '2026-11-11', 'period': 'Jul 2025 to Jun 2026', 'access': 'restricted',
-        'summary': 'Line-by-line drawings (Rs 26.7M), the loan account (Rs 15.2M owed to him) and other entries naming him, sent for his verification.',
+        'kind': 'Statement for verification', 'date': '2026-11-28', 'period': 'Jul 2025 to Jun 2026', 'access': 'restricted',
+        'summary': 'Line-by-line drawings and the loan account, reviewed with Wajid Sb. Updated 28 Nov 2026 with the Finance Office adjusting entries: drawings of Rs 26.7M become Rs 19.0M and the balance owed to him of Rs 15.2M becomes Rs 19.4M. Also lists the loans brought forward from before July 2025.',
         'topics': ['owner'],
-        'files': [{'name': 'PIHS Wajid Sb Drawings and Loan Statement FY2025-26.xlsx', 'label': 'Workbook'}],
+        'files': [{'name': 'PIHS Wajid Sb Drawings and Loan Statement FY2025-26.xlsx', 'label': 'Workbook, updated 28 Nov'}],
         'sections': [
-            {'sheet': 'Summary', 'label': 'Summary', 'topics': ['owner']},
-            {'sheet': 'Drawings', 'label': 'Drawings, line by line', 'topics': ['owner']},
-            {'sheet': 'Loan Account', 'label': 'Loan account', 'topics': ['owner']},
+            {'sheet': 'Summary', 'label': 'Summary, before and after the adjustments', 'topics': ['owner']},
+            {'sheet': 'Drawings', 'label': 'Drawings, line by line, with the entries', 'topics': ['owner']},
+            {'sheet': 'Loan Account', 'label': 'Loan account, with the entries', 'topics': ['owner']},
             {'sheet': 'Other Entries', 'label': 'Other entries naming Wajid Sb', 'topics': ['owner']},
+            {'sheet': 'Adj. Entries Required to be inc', 'label': 'Adjusting entries for 28 Nov', 'topics': ['owner', 'books']},
+            {'sheet': 'Adj. Entries for Loan Accounts', 'label': 'Loans brought forward', 'topics': ['owner', 'books']},
         ],
     },
     {
@@ -495,13 +497,61 @@ IMPORT.update({
 # Board meeting section papers, printed from data/board.json by build/print_papers.py
 import json as _json, pathlib as _pl
 _B = _json.loads((_pl.Path(__file__).resolve().parent.parent / 'data' / 'board.json').read_text())
-for _i, _s in enumerate(_B['sections']):
-    _id = f"board-{_s['id']}"; _n = _s['n']
-    _fn = f"PIHS Board Meeting 26 Nov 2026, {_n:02d} {_s['nav']}.pdf" if _n else "PIHS Board Meeting 26 Nov 2026, Agenda.pdf"
-    NEW_DOCS.append({'id': _id, 'party': 'dao', 'by': 'DAO PropTech Consultants', 'cat': 'board', 'title': f"{_n}. {_s['title']}" if _n else 'Agenda', 'kind': f"Agenda item {_n}" if _n else 'Agenda',
-                     'date': '2026-11-26', 'period': '', 'access': 'board', 'summary': _s['lede'], 'topics': ['governance'],
-                     'files': [{'name': _fn, 'label': 'Section paper (PDF)'}], 'sections': [], 'order': _i})
+_SIT = {x['id']: x for x in _B.get('sittings', [])}
+_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+_order = sorted(range(len(_B['sections'])), key=lambda k: (0 if _B['sections'][k].get('sit', 's1') != 's1' else 1, k))   # latest sitting first
+for _o, _i in enumerate(_order):
+    _s = _B['sections'][_i]
+    _id = f"board-{_s['id']}"; _n = _s['n']; _st = _SIT.get(_s.get('sit', 's1'), {'n': 'Sitting I', 'date': '2026-11-26'})
+    _y, _m, _d = _st['date'].split('-'); _dl = f"{int(_d)} {_MON[int(_m) - 1]} {_y}"
+    _fn = f"PIHS Board Meeting {_dl}, {_n:02d} {_s['nav']}.pdf" if _n else f"PIHS Board Meeting {_dl}, Agenda.pdf"
+    NEW_DOCS.append({'id': _id, 'party': 'dao', 'by': 'DAO PropTech Consultants', 'cat': 'board', 'title': f"{_st['n']}: {_n}. {_s['title']}" if _n else f"{_st['n']}: agenda", 'kind': f"{_st['n']}, agenda item {_n}" if _n else f"{_st['n']}, agenda",
+                     'date': _st['date'], 'period': '', 'access': 'board', 'summary': _s['lede'], 'topics': ['governance'],
+                     'files': [{'name': _fn, 'label': 'Section paper (PDF)'}], 'sections': [], 'order': _o})
     IMPORT[f"{_id}/{_fn}"] = f"{_id}.pdf"
+_ls = lambda d: [{'name': n, 'label': n.rsplit('.', 1)[0]} for n in sorted(os.listdir(_pl.Path(__file__).resolve().parent.parent / 'files' / d))] if (_pl.Path(__file__).resolve().parent.parent / 'files' / d).is_dir() else []
+NEW_DOCS += [
+    {'id': 'notes-26nov', 'party': 'dao', 'by': 'DAO PropTech Consultants', 'cat': 'meetings',
+     'title': 'Board meeting notes, 26 November 2026', 'kind': 'Meeting notes for signature', 'date': '2026-11-26', 'period': '', 'access': 'board',
+     'summary': 'Sitting I: proposals, structure, the eleven decisions, 38 actions by department, the items carried to 28 November, the reconciliation format and the signature box.',
+     'topics': ['governance', 'grievances', 'owner'], 'files': [{'name': 'PIHS Board Meeting Notes 26 Nov 2026.pdf', 'label': 'Notes (PDF)'}], 'sections': []},
+    {'id': 'options-brief', 'party': 'ft', 'by': 'Fawad Sb', 'cat': 'strategy',
+     'title': 'Strategic institutional options: board decision brief', 'kind': 'Decision brief, Sitting II', 'date': '2026-11-28', 'period': '', 'access': 'board',
+     'summary': 'Four routes (SZABMU, a Prime DAI, PUNST, a partner campus), the SZABMU intake stress test, land and capital, royalties, the weighted matrix and a dual-track recommendation with milestones to 31 December.',
+     'topics': ['governance'], 'files': [{'name': 'PIHS Board Decision Brief, Strategic Institutional Options.docx', 'label': 'Brief (Word)'}], 'sections': []},
+    {'id': 'options-paper', 'party': 'ft', 'by': 'Fawad Sb', 'cat': 'strategy',
+     'title': 'Strategic institutional options: board decision paper', 'kind': 'Decision paper, Sitting II', 'date': '2026-11-28', 'period': '', 'access': 'board',
+     'summary': 'The full paper behind the brief: the 20-criterion matrix, the mandatory gates, the evidence register and the proposed resolution.',
+     'topics': ['governance'], 'files': [{'name': 'PIHS Board Decision Paper, Strategic Institutional Options.docx', 'label': 'Paper (Word)'}], 'sections': []},
+    {'id': 'landscape-research', 'party': 'dao', 'by': 'DAO PropTech Consultants', 'cat': 'strategy',
+     'title': 'Education landscape, charters, partners and valuation', 'kind': 'Research paper', 'date': '2026-11-27', 'period': '', 'access': 'board',
+     'summary': 'Regulator moratoria, the PUNST bill, HEC norms for a university and a DAI, likely university partners, the recommended route and an indicative valuation of PIHS.',
+     'topics': ['governance'], 'files': [{'name': 'PIHS Education Landscape, Charters, Partners and Valuation.pdf', 'label': 'Paper (PDF)'}], 'sections': []},
+    {'id': 'marketing-plan', 'party': 'dao', 'by': 'DAO PropTech Consultants', 'cat': 'marketing',
+     'title': 'Marketing landscape and plan, FY 2026-27', 'kind': 'Board paper', 'date': '2026-11-28', 'period': 'FY 2026-27', 'access': 'board',
+     'summary': 'Competitors and fees, where PIHS stands, what rebuilds trust, the channels, the team for each, targets for FY 2026-27 and how the plan is carried out.',
+     'topics': ['students', 'budget'], 'files': [{'name': 'PIHS Marketing Landscape and Plan FY2026-27.pdf', 'label': 'Paper (PDF)'}], 'sections': []},
+    {'id': 'ambassador-proposal', 'party': 'pihs', 'by': 'Najib Sb', 'cat': 'marketing',
+     'title': 'Ambassador programme: proposal', 'kind': 'Proposal', 'date': '2026-11-27', 'period': '', 'access': 'board',
+     'summary': 'Who can apply, referral codes, training, commission per confirmed admission and the Bronze, Silver, Gold and Elite levels.',
+     'topics': ['students'], 'files': [{'name': 'PIHS Ambassador Program Proposal.docx', 'label': 'Proposal (Word)'}], 'sections': []},
+    {'id': 'ambassador-sop', 'party': 'pihs', 'by': 'Najib Sb', 'cat': 'marketing',
+     'title': 'Ambassador programme: SOP', 'kind': 'SOP', 'date': '2026-11-27', 'period': '', 'access': 'board',
+     'summary': 'Registration, training, referral tracking, verification and payout, prohibited actions and no direct fee collection.',
+     'topics': ['students', 'governance'], 'files': [{'name': 'PIHS Ambassador Program SOP.docx', 'label': 'SOP (Word)'}], 'sections': []},
+    {'id': 'manual-conduct', 'party': 'ft', 'by': 'Management team', 'cat': 'policies',
+     'title': 'Code of Conduct and Disciplinary Rules 2026, v2.3, with handbooks', 'kind': 'Policy for approval', 'date': '2026-11-28', 'period': '', 'access': 'board',
+     'summary': 'The Code and Disciplinary Rules, with the Student, Faculty and Staff, and Support and Contract Staff handbooks and the review note.',
+     'topics': ['governance', 'people', 'students'], 'files': _ls('manual-conduct'), 'sections': []},
+    {'id': 'manual-admin', 'party': 'ft', 'by': 'Management team', 'cat': 'policies',
+     'title': 'Administration Operations Manual, PIHS-OPS-MAN-001, with forms and checklists', 'kind': 'Manual for approval', 'date': '2026-11-28', 'period': '', 'access': 'board',
+     'summary': 'Campus operations, procurement, assets and stores, security and maintenance policies, with the opening, closing and readiness checklists, the key register, the night log and the forms compendium.',
+     'topics': ['governance'], 'files': _ls('manual-admin'), 'sections': []},
+    {'id': 'manual-admissions', 'party': 'ft', 'by': 'Management team', 'cat': 'policies',
+     'title': 'Admissions and scholarship manuals, SOPs and forms', 'kind': 'Manuals for approval', 'date': '2026-11-28', 'period': '', 'access': 'board',
+     'summary': 'ADM-00 to ADM-07 (policy and operations manual, SOP book, desk and applicant guides, form, register and merit workbook) and SFA-01 to SFA-06 (scholarship and financial aid manual, guides, forms and register).',
+     'topics': ['students', 'governance'], 'files': _ls('manual-admissions'), 'sections': []},
+]
 CAT = {'notes-23nov': 'meetings', 'notes-24nov': 'meetings', 'budget-fy27': 'budget', 'funds-report-jul-oct26': 'finance', 'annual-accounts-fy26': 'finance',
        'wajid-statement-fy26': 'finance', 'je-tb-working-a3': 'finance', 'exec-delivery-brief': 'reports', 'ncapital-performance-review': 'reports'}
 _by = {d['id']: d for d in DOCS + NEW_DOCS}
@@ -509,6 +559,8 @@ for _k, _v in CAT.items():
     _by[_k]['cat'] = _v
 # Documents supplied in chat, the meeting notes and the board meeting section papers. Drive documents and the N Capital
 # advisory strategy (marked not for circulation to the PIHS side) stay out.
-ROOM_SET = list(CAT) + ['wajid-liabilities', 'payroll-oct26', 'hr-vacancies-nov26', 'hr-inductions', 'affidavit-feb2026', 'lease-pmdc-2026'] + [f"board-{s['id']}" for s in _B['sections']]
+ROOM_SET = list(CAT) + ['wajid-liabilities', 'payroll-oct26', 'hr-vacancies-nov26', 'hr-inductions', 'affidavit-feb2026', 'lease-pmdc-2026',
+                        'notes-26nov', 'options-brief', 'options-paper', 'landscape-research', 'marketing-plan', 'ambassador-proposal', 'ambassador-sop',
+                        'manual-conduct', 'manual-admin', 'manual-admissions'] + [f"board-{s['id']}" for s in _B['sections']]
 DOCS = [_by[i] for i in ROOM_SET]
 IMPORT = {k: v for k, v in IMPORT.items() if k.split('/')[0] in ROOM_SET}

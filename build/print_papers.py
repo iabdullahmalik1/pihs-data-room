@@ -21,7 +21,13 @@ def handler(route):
 
 def jobs():
     board = json.loads((ROOT / 'data' / 'board.json').read_text())
-    out = [(f"board-{x['id']}", f"Board meeting, 26 Nov 2026. Agenda item {x['n']}: {x['nav']}" if x['n'] else 'Board meeting, 26 Nov 2026. Agenda') for x in board['sections']]
+    sit = {x['id']: x for x in board.get('sittings', [])}
+    mon = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+    def lab(x):
+        st = sit.get(x.get('sit', 's1'), {'n': 'Sitting I', 'date': '2026-11-26'}); y, m, d = st['date'].split('-')
+        head = f"Board meeting, {st['n']}, {int(d)} {mon[int(m) - 1]} {y}."
+        return f"{head} Agenda item {x['n']}: {x['nav']}" if x['n'] else f"{head} Agenda"
+    out = [(f"board-{x['id']}", lab(x)) for x in board['sections']]
     out += [('notes-23nov', 'Meeting notes, 23 November 2026'), ('notes-24nov', 'Meeting notes, 24 November 2026')]
     return out
 

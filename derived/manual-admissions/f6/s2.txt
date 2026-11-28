@@ -1,0 +1,1 @@
+Inquiry and lead log (ADM-002) · Log every inquiry the same day. Lead ID format PIHS-INQ-YYYY-NNNNN. Follow-up due is two working days after the inquiry. Official channels only. · Lead ID · Inquiry date · Channel · Source or campaign · Name · Contact consent · Programme interest · Counsellor · Response date · Same day · Follow-up due · Lead status · Application ID · Notes

@@ -1,5 +1,5 @@
 {
- "built": "2026-11-26T16:06",
+ "built": "2026-11-28T10:58",
  "parties": {
   "pihs": {
    "name": "PIHS",
@@ -362,7 +362,7 @@
    "date": "2026-11-11",
    "period": "Jul 2025 to Jun 2026",
    "access": "board",
-   "summary": "Revenue Rs 263.8M, surplus Rs 92.6M and cash of Rs 1.39M at 30 June 2026, after the 22 adjusting entries approved on 11 Nov 2026.",
+   "summary": "Revenue Rs 263.8M and cash of Rs 1.39M at 30 June 2026. The report shows the 22 adjustments approved on 11 Nov 2026 (surplus Rs 92.6M). The workbook also carries the entries of 28 Nov 2026 on drawings, the owner loan account and loans brought forward, proposed for approval: surplus Rs 89.9M.",
    "topics": [
     "revenue",
     "rent",
@@ -373,7 +373,7 @@
    "files": [
     {
      "name": "PIHS Annual Accounts FY2025-26.pdf",
-     "label": "Report (PDF)",
+     "label": "Report (PDF), 11 Nov",
      "ext": "pdf",
      "size": "1.3 MB",
      "url": "files/annual-accounts-fy26/PIHS Annual Accounts FY2025-26.pdf",
@@ -385,9 +385,9 @@
     },
     {
      "name": "PIHS Annual Accounts FY2025-26.xlsx",
-     "label": "Workbook",
+     "label": "Workbook, with the 28 Nov entries",
      "ext": "xlsx",
-     "size": "683.9 KB",
+     "size": "759.2 KB",
      "url": "files/annual-accounts-fy26/PIHS Annual Accounts FY2025-26.xlsx",
      "view": {
       "type": "sheet",
@@ -436,13 +436,13 @@
        },
        {
         "name": "Adjusting Entries",
-        "rows": 88,
+        "rows": 145,
         "cols": 12,
         "url": "derived/annual-accounts-fy26/f1/s7.json"
        },
        {
         "name": "Adjusted TB",
-        "rows": 146,
+        "rows": 149,
         "cols": 9,
         "url": "derived/annual-accounts-fy26/f1/s8.json"
        },
@@ -454,7 +454,7 @@
        },
        {
         "name": "Loans & Drawings",
-        "rows": 42,
+        "rows": 44,
         "cols": 5,
         "url": "derived/annual-accounts-fy26/f1/s10.json"
        },
@@ -487,7 +487,7 @@
     },
     {
      "name": "PIHS Annual Accounts FY2025-26.docx",
-     "label": "Report (Word)",
+     "label": "Report (Word), 11 Nov",
      "ext": "docx",
      "size": "920.6 KB",
      "url": "files/annual-accounts-fy26/PIHS Annual Accounts FY2025-26.docx",
@@ -712,19 +712,19 @@
    "party": "ft",
    "by": "Finance Office",
    "kind": "Statement for verification",
-   "date": "2026-11-11",
+   "date": "2026-11-28",
    "period": "Jul 2025 to Jun 2026",
    "access": "restricted",
-   "summary": "Line-by-line drawings (Rs 26.7M), the loan account (Rs 15.2M owed to him) and other entries naming him, sent for his verification.",
+   "summary": "Line-by-line drawings and the loan account, reviewed with Wajid Sb. Updated 28 Nov 2026 with the Finance Office adjusting entries: drawings of Rs 26.7M become Rs 19.0M and the balance owed to him of Rs 15.2M becomes Rs 19.4M. Also lists the loans brought forward from before July 2025.",
    "topics": [
     "owner"
    ],
    "files": [
     {
      "name": "PIHS Wajid Sb Drawings and Loan Statement FY2025-26.xlsx",
-     "label": "Workbook",
+     "label": "Workbook, updated 28 Nov",
      "ext": "xlsx",
-     "size": "80.7 KB",
+     "size": "102.2 KB",
      "url": "files/wajid-statement-fy26/PIHS Wajid Sb Drawings and Loan Statement FY2025-26.xlsx",
      "view": {
       "type": "sheet",
@@ -732,19 +732,19 @@
        {
         "name": "Summary",
         "rows": 111,
-        "cols": 6,
+        "cols": 9,
         "url": "derived/wajid-statement-fy26/f0/s0.json"
        },
        {
         "name": "Drawings",
         "rows": 322,
-        "cols": 15,
+        "cols": 20,
         "url": "derived/wajid-statement-fy26/f0/s1.json"
        },
        {
         "name": "Loan Account",
         "rows": 57,
-        "cols": 15,
+        "cols": 20,
         "url": "derived/wajid-statement-fy26/f0/s2.json"
        },
        {
@@ -752,6 +752,18 @@
         "rows": 384,
         "cols": 13,
         "url": "derived/wajid-statement-fy26/f0/s3.json"
+       },
+       {
+        "name": "Adj. Entries for Loan Accounts",
+        "rows": 7,
+        "cols": 6,
+        "url": "derived/wajid-statement-fy26/f0/s4.json"
+       },
+       {
+        "name": "Adj. Entries Required to be inc",
+        "rows": 51,
+        "cols": 5,
+        "url": "derived/wajid-statement-fy26/f0/s5.json"
        }
       ]
      }
@@ -760,7 +772,7 @@
    "sections": [
     {
      "sheet": "Summary",
-     "label": "Summary",
+     "label": "Summary, before and after the adjustments",
      "topics": [
       "owner"
      ],
@@ -768,7 +780,7 @@
     },
     {
      "sheet": "Drawings",
-     "label": "Drawings, line by line",
+     "label": "Drawings, line by line, with the entries",
      "topics": [
       "owner"
      ],
@@ -776,7 +788,7 @@
     },
     {
      "sheet": "Loan Account",
-     "label": "Loan account",
+     "label": "Loan account, with the entries",
      "topics": [
       "owner"
      ],
@@ -789,11 +801,29 @@
       "owner"
      ],
      "file": 0
+    },
+    {
+     "sheet": "Adj. Entries Required to be inc",
+     "label": "Adjusting entries for 28 Nov",
+     "topics": [
+      "owner",
+      "books"
+     ],
+     "file": 0
+    },
+    {
+     "sheet": "Adj. Entries for Loan Accounts",
+     "label": "Loans brought forward",
+     "topics": [
+      "owner",
+      "books"
+     ],
+     "file": 0
     }
    ],
    "thumb": "derived/wajid-statement-fy26/thumb.webp",
    "pages": 0,
-   "sheets": 4,
+   "sheets": 6,
    "collection": false,
    "cat": "finance"
   },
@@ -1361,11 +1391,768 @@
    "cat": "premises"
   },
   {
-   "id": "board-agenda",
-   "title": "Agenda",
+   "id": "notes-26nov",
+   "title": "Board meeting notes, 26 November 2026",
    "party": "dao",
    "by": "DAO PropTech Consultants",
-   "kind": "Agenda",
+   "kind": "Meeting notes for signature",
+   "date": "2026-11-26",
+   "access": "board",
+   "summary": "Sitting I: proposals, structure, the eleven decisions, 38 actions by department, the items carried to 28 November, the reconciliation format and the signature box.",
+   "topics": [
+    "governance",
+    "grievances",
+    "owner"
+   ],
+   "files": [
+    {
+     "name": "PIHS Board Meeting Notes 26 Nov 2026.pdf",
+     "label": "Notes (PDF)",
+     "ext": "pdf",
+     "size": "372.7 KB",
+     "url": "files/notes-26nov/PIHS Board Meeting Notes 26 Nov 2026.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/notes-26nov/PIHS Board Meeting Notes 26 Nov 2026.pdf",
+      "pages": 8
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/notes-26nov/thumb.webp",
+   "pages": 8,
+   "sheets": 0,
+   "collection": false,
+   "cat": "meetings"
+  },
+  {
+   "id": "options-brief",
+   "title": "Strategic institutional options: board decision brief",
+   "party": "ft",
+   "by": "Fawad Sb",
+   "kind": "Decision brief, Sitting II",
+   "date": "2026-11-28",
+   "access": "board",
+   "summary": "Four routes (SZABMU, a Prime DAI, PUNST, a partner campus), the SZABMU intake stress test, land and capital, royalties, the weighted matrix and a dual-track recommendation with milestones to 31 December.",
+   "topics": [
+    "governance"
+   ],
+   "files": [
+    {
+     "name": "PIHS Board Decision Brief, Strategic Institutional Options.docx",
+     "label": "Brief (Word)",
+     "ext": "docx",
+     "size": "101.9 KB",
+     "url": "files/options-brief/PIHS Board Decision Brief, Strategic Institutional Options.docx",
+     "view": {
+      "type": "pdf",
+      "url": "derived/options-brief/PIHS Board Decision Brief, Strategic Institutional Options.pdf",
+      "pages": 3,
+      "converted": true
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/options-brief/thumb.webp",
+   "pages": 3,
+   "sheets": 0,
+   "collection": false,
+   "cat": "strategy"
+  },
+  {
+   "id": "options-paper",
+   "title": "Strategic institutional options: board decision paper",
+   "party": "ft",
+   "by": "Fawad Sb",
+   "kind": "Decision paper, Sitting II",
+   "date": "2026-11-28",
+   "access": "board",
+   "summary": "The full paper behind the brief: the 20-criterion matrix, the mandatory gates, the evidence register and the proposed resolution.",
+   "topics": [
+    "governance"
+   ],
+   "files": [
+    {
+     "name": "PIHS Board Decision Paper, Strategic Institutional Options.docx",
+     "label": "Paper (Word)",
+     "ext": "docx",
+     "size": "108.5 KB",
+     "url": "files/options-paper/PIHS Board Decision Paper, Strategic Institutional Options.docx",
+     "view": {
+      "type": "pdf",
+      "url": "derived/options-paper/PIHS Board Decision Paper, Strategic Institutional Options.pdf",
+      "pages": 11,
+      "converted": true
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/options-paper/thumb.webp",
+   "pages": 11,
+   "sheets": 0,
+   "collection": false,
+   "cat": "strategy"
+  },
+  {
+   "id": "landscape-research",
+   "title": "Education landscape, charters, partners and valuation",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Research paper",
+   "date": "2026-11-27",
+   "access": "board",
+   "summary": "Regulator moratoria, the PUNST bill, HEC norms for a university and a DAI, likely university partners, the recommended route and an indicative valuation of PIHS.",
+   "topics": [
+    "governance"
+   ],
+   "files": [
+    {
+     "name": "PIHS Education Landscape, Charters, Partners and Valuation.pdf",
+     "label": "Paper (PDF)",
+     "ext": "pdf",
+     "size": "739.2 KB",
+     "url": "files/landscape-research/PIHS Education Landscape, Charters, Partners and Valuation.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/landscape-research/PIHS Education Landscape, Charters, Partners and Valuation.pdf",
+      "pages": 10
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/landscape-research/thumb.webp",
+   "pages": 10,
+   "sheets": 0,
+   "collection": false,
+   "cat": "strategy"
+  },
+  {
+   "id": "marketing-plan",
+   "title": "Marketing landscape and plan, FY 2026-27",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Board paper",
+   "date": "2026-11-28",
+   "period": "FY 2026-27",
+   "access": "board",
+   "summary": "Competitors and fees, where PIHS stands, what rebuilds trust, the channels, the team for each, targets for FY 2026-27 and how the plan is carried out.",
+   "topics": [
+    "students",
+    "budget"
+   ],
+   "files": [
+    {
+     "name": "PIHS Marketing Landscape and Plan FY2026-27.pdf",
+     "label": "Paper (PDF)",
+     "ext": "pdf",
+     "size": "321.3 KB",
+     "url": "files/marketing-plan/PIHS Marketing Landscape and Plan FY2026-27.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/marketing-plan/PIHS Marketing Landscape and Plan FY2026-27.pdf",
+      "pages": 4
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/marketing-plan/thumb.webp",
+   "pages": 4,
+   "sheets": 0,
+   "collection": false,
+   "cat": "marketing"
+  },
+  {
+   "id": "ambassador-proposal",
+   "title": "Ambassador programme: proposal",
+   "party": "pihs",
+   "by": "Najib Sb",
+   "kind": "Proposal",
+   "date": "2026-11-27",
+   "access": "board",
+   "summary": "Who can apply, referral codes, training, commission per confirmed admission and the Bronze, Silver, Gold and Elite levels.",
+   "topics": [
+    "students"
+   ],
+   "files": [
+    {
+     "name": "PIHS Ambassador Program Proposal.docx",
+     "label": "Proposal (Word)",
+     "ext": "docx",
+     "size": "25.9 KB",
+     "url": "files/ambassador-proposal/PIHS Ambassador Program Proposal.docx",
+     "view": {
+      "type": "pdf",
+      "url": "derived/ambassador-proposal/PIHS Ambassador Program Proposal.pdf",
+      "pages": 2,
+      "converted": true
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/ambassador-proposal/thumb.webp",
+   "pages": 2,
+   "sheets": 0,
+   "collection": false,
+   "cat": "marketing"
+  },
+  {
+   "id": "ambassador-sop",
+   "title": "Ambassador programme: SOP",
+   "party": "pihs",
+   "by": "Najib Sb",
+   "kind": "SOP",
+   "date": "2026-11-27",
+   "access": "board",
+   "summary": "Registration, training, referral tracking, verification and payout, prohibited actions and no direct fee collection.",
+   "topics": [
+    "students",
+    "governance"
+   ],
+   "files": [
+    {
+     "name": "PIHS Ambassador Program SOP.docx",
+     "label": "SOP (Word)",
+     "ext": "docx",
+     "size": "27.3 KB",
+     "url": "files/ambassador-sop/PIHS Ambassador Program SOP.docx",
+     "view": {
+      "type": "pdf",
+      "url": "derived/ambassador-sop/PIHS Ambassador Program SOP.pdf",
+      "pages": 5,
+      "converted": true
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/ambassador-sop/thumb.webp",
+   "pages": 5,
+   "sheets": 0,
+   "collection": false,
+   "cat": "marketing"
+  },
+  {
+   "id": "manual-conduct",
+   "title": "Code of Conduct and Disciplinary Rules 2026, v2.3, with handbooks",
+   "party": "ft",
+   "by": "Management team",
+   "kind": "Policy for approval",
+   "date": "2026-11-28",
+   "access": "board",
+   "summary": "The Code and Disciplinary Rules, with the Student, Faculty and Staff, and Support and Contract Staff handbooks and the review note.",
+   "topics": [
+    "governance",
+    "people",
+    "students"
+   ],
+   "files": [
+    {
+     "name": "PIHS Code of Conduct and Disciplinary Rules 2026 v2.3.docx",
+     "label": "PIHS Code of Conduct and Disciplinary Rules 2026 v2.3",
+     "ext": "docx",
+     "size": "132.5 KB",
+     "url": "files/manual-conduct/PIHS Code of Conduct and Disciplinary Rules 2026 v2.3.docx",
+     "view": {
+      "type": "pdf",
+      "url": "derived/manual-conduct/PIHS Code of Conduct and Disciplinary Rules 2026 v2.3.pdf",
+      "pages": 67,
+      "converted": true
+     }
+    },
+    {
+     "name": "PIHS Faculty and Staff Handbook Code of Conduct v2.3.docx",
+     "label": "PIHS Faculty and Staff Handbook Code of Conduct v2.3",
+     "ext": "docx",
+     "size": "69.9 KB",
+     "url": "files/manual-conduct/PIHS Faculty and Staff Handbook Code of Conduct v2.3.docx",
+     "view": {
+      "type": "pdf",
+      "url": "derived/manual-conduct/PIHS Faculty and Staff Handbook Code of Conduct v2.3.pdf",
+      "pages": 33,
+      "converted": true
+     }
+    },
+    {
+     "name": "PIHS Review Note Code of Conduct v2.3.docx",
+     "label": "PIHS Review Note Code of Conduct v2.3",
+     "ext": "docx",
+     "size": "16.3 KB",
+     "url": "files/manual-conduct/PIHS Review Note Code of Conduct v2.3.docx",
+     "view": {
+      "type": "pdf",
+      "url": "derived/manual-conduct/PIHS Review Note Code of Conduct v2.3.pdf",
+      "pages": 3,
+      "converted": true
+     }
+    },
+    {
+     "name": "PIHS Student Handbook Code of Conduct v2.3.docx",
+     "label": "PIHS Student Handbook Code of Conduct v2.3",
+     "ext": "docx",
+     "size": "87.2 KB",
+     "url": "files/manual-conduct/PIHS Student Handbook Code of Conduct v2.3.docx",
+     "view": {
+      "type": "pdf",
+      "url": "derived/manual-conduct/PIHS Student Handbook Code of Conduct v2.3.pdf",
+      "pages": 42,
+      "converted": true
+     }
+    },
+    {
+     "name": "PIHS Support and Contract Staff Handbook Code of Conduct v2.3.docx",
+     "label": "PIHS Support and Contract Staff Handbook Code of Conduct v2.3",
+     "ext": "docx",
+     "size": "67.5 KB",
+     "url": "files/manual-conduct/PIHS Support and Contract Staff Handbook Code of Conduct v2.3.docx",
+     "view": {
+      "type": "pdf",
+      "url": "derived/manual-conduct/PIHS Support and Contract Staff Handbook Code of Conduct v2.3.pdf",
+      "pages": 34,
+      "converted": true
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/manual-conduct/thumb.webp",
+   "pages": 179,
+   "sheets": 0,
+   "collection": false,
+   "cat": "policies"
+  },
+  {
+   "id": "manual-admin",
+   "title": "Administration Operations Manual, PIHS-OPS-MAN-001, with forms and checklists",
+   "party": "ft",
+   "by": "Management team",
+   "kind": "Manual for approval",
+   "date": "2026-11-28",
+   "access": "board",
+   "summary": "Campus operations, procurement, assets and stores, security and maintenance policies, with the opening, closing and readiness checklists, the key register, the night log and the forms compendium.",
+   "topics": [
+    "governance"
+   ],
+   "files": [
+    {
+     "name": "CHK-OPS-001 Daily Campus Opening Checklist.docx",
+     "label": "CHK-OPS-001 Daily Campus Opening Checklist",
+     "ext": "docx",
+     "size": "16.7 KB",
+     "url": "files/manual-admin/CHK-OPS-001 Daily Campus Opening Checklist.docx",
+     "view": {
+      "type": "pdf",
+      "url": "derived/manual-admin/CHK-OPS-001 Daily Campus Opening Checklist.pdf",
+      "pages": 4,
+      "converted": true
+     }
+    },
+    {
+     "name": "CHK-OPS-001C Daily Campus Closing Checklist.docx",
+     "label": "CHK-OPS-001C Daily Campus Closing Checklist",
+     "ext": "docx",
+     "size": "16.3 KB",
+     "url": "files/manual-admin/CHK-OPS-001C Daily Campus Closing Checklist.docx",
+     "view": {
+      "type": "pdf",
+      "url": "derived/manual-admin/CHK-OPS-001C Daily Campus Closing Checklist.pdf",
+      "pages": 3,
+      "converted": true
+     }
+    },
+    {
+     "name": "CHK-OPS-002 Classroom Readiness Checklist.docx",
+     "label": "CHK-OPS-002 Classroom Readiness Checklist",
+     "ext": "docx",
+     "size": "16.1 KB",
+     "url": "files/manual-admin/CHK-OPS-002 Classroom Readiness Checklist.docx",
+     "view": {
+      "type": "pdf",
+      "url": "derived/manual-admin/CHK-OPS-002 Classroom Readiness Checklist.pdf",
+      "pages": 3,
+      "converted": true
+     }
+    },
+    {
+     "name": "CHK-OPS-002L Laboratory and Skills Laboratory Readiness Checklist.docx",
+     "label": "CHK-OPS-002L Laboratory and Skills Laboratory Readiness Checklist",
+     "ext": "docx",
+     "size": "17.4 KB",
+     "url": "files/manual-admin/CHK-OPS-002L Laboratory and Skills Laboratory Readiness Checklist.docx",
+     "view": {
+      "type": "pdf",
+      "url": "derived/manual-admin/CHK-OPS-002L Laboratory and Skills Laboratory Readiness Checklist.pdf",
+      "pages": 4,
+      "converted": true
+     }
+    },
+    {
+     "name": "FRM-OPS-002 Special After-Hours Opening Authorisation.docx",
+     "label": "FRM-OPS-002 Special After-Hours Opening Authorisation",
+     "ext": "docx",
+     "size": "15.6 KB",
+     "url": "files/manual-admin/FRM-OPS-002 Special After-Hours Opening Authorisation.docx",
+     "view": {
+      "type": "pdf",
+      "url": "derived/manual-admin/FRM-OPS-002 Special After-Hours Opening Authorisation.pdf",
+      "pages": 3,
+      "converted": true
+     }
+    },
+    {
+     "name": "PIHS Administration Operations Manual.docx",
+     "label": "PIHS Administration Operations Manual",
+     "ext": "docx",
+     "size": "241.2 KB",
+     "url": "files/manual-admin/PIHS Administration Operations Manual.docx",
+     "view": {
+      "type": "pdf",
+      "url": "derived/manual-admin/PIHS Administration Operations Manual.pdf",
+      "pages": 152,
+      "converted": true
+     }
+    },
+    {
+     "name": "PIHS Forms and Checklists Compendium.docx",
+     "label": "PIHS Forms and Checklists Compendium",
+     "ext": "docx",
+     "size": "166.3 KB",
+     "url": "files/manual-admin/PIHS Forms and Checklists Compendium.docx",
+     "view": {
+      "type": "pdf",
+      "url": "derived/manual-admin/PIHS Forms and Checklists Compendium.pdf",
+      "pages": 111,
+      "converted": true
+     }
+    },
+    {
+     "name": "REC-OPS-001 Key Issue and Return Register.docx",
+     "label": "REC-OPS-001 Key Issue and Return Register",
+     "ext": "docx",
+     "size": "23.7 KB",
+     "url": "files/manual-admin/REC-OPS-001 Key Issue and Return Register.docx",
+     "view": {
+      "type": "pdf",
+      "url": "derived/manual-admin/REC-OPS-001 Key Issue and Return Register.pdf",
+      "pages": 9,
+      "converted": true
+     }
+    },
+    {
+     "name": "REC-SEC-002 Night Shift Log.docx",
+     "label": "REC-SEC-002 Night Shift Log",
+     "ext": "docx",
+     "size": "20.0 KB",
+     "url": "files/manual-admin/REC-SEC-002 Night Shift Log.docx",
+     "view": {
+      "type": "pdf",
+      "url": "derived/manual-admin/REC-SEC-002 Night Shift Log.pdf",
+      "pages": 3,
+      "converted": true
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/manual-admin/thumb.webp",
+   "pages": 292,
+   "sheets": 0,
+   "collection": false,
+   "cat": "policies"
+  },
+  {
+   "id": "manual-admissions",
+   "title": "Admissions and scholarship manuals, SOPs and forms",
+   "party": "ft",
+   "by": "Management team",
+   "kind": "Manuals for approval",
+   "date": "2026-11-28",
+   "access": "board",
+   "summary": "ADM-00 to ADM-07 (policy and operations manual, SOP book, desk and applicant guides, form, register and merit workbook) and SFA-01 to SFA-06 (scholarship and financial aid manual, guides, forms and register).",
+   "topics": [
+    "students",
+    "governance"
+   ],
+   "files": [
+    {
+     "name": "ADM-00 PIHS Admissions Suite Index and Review Note.docx",
+     "label": "ADM-00 PIHS Admissions Suite Index and Review Note",
+     "ext": "docx",
+     "size": "210.3 KB",
+     "url": "files/manual-admissions/ADM-00 PIHS Admissions Suite Index and Review Note.docx",
+     "view": {
+      "type": "pdf",
+      "url": "derived/manual-admissions/ADM-00 PIHS Admissions Suite Index and Review Note.pdf",
+      "pages": 8,
+      "converted": true
+     }
+    },
+    {
+     "name": "ADM-01 PIHS Admissions Policy and Operations Manual.docx",
+     "label": "ADM-01 PIHS Admissions Policy and Operations Manual",
+     "ext": "docx",
+     "size": "374.7 KB",
+     "url": "files/manual-admissions/ADM-01 PIHS Admissions Policy and Operations Manual.docx",
+     "view": {
+      "type": "pdf",
+      "url": "derived/manual-admissions/ADM-01 PIHS Admissions Policy and Operations Manual.pdf",
+      "pages": 20,
+      "converted": true
+     }
+    },
+    {
+     "name": "ADM-02 PIHS Admissions SOP Book.docx",
+     "label": "ADM-02 PIHS Admissions SOP Book",
+     "ext": "docx",
+     "size": "250.4 KB",
+     "url": "files/manual-admissions/ADM-02 PIHS Admissions SOP Book.docx",
+     "view": {
+      "type": "pdf",
+      "url": "derived/manual-admissions/ADM-02 PIHS Admissions SOP Book.pdf",
+      "pages": 35,
+      "converted": true
+     }
+    },
+    {
+     "name": "ADM-04 PIHS Admissions Desk Guide.docx",
+     "label": "ADM-04 PIHS Admissions Desk Guide",
+     "ext": "docx",
+     "size": "206.8 KB",
+     "url": "files/manual-admissions/ADM-04 PIHS Admissions Desk Guide.docx",
+     "view": {
+      "type": "pdf",
+      "url": "derived/manual-admissions/ADM-04 PIHS Admissions Desk Guide.pdf",
+      "pages": 6,
+      "converted": true
+     }
+    },
+    {
+     "name": "ADM-05 PIHS Applicant Admission Guide.docx",
+     "label": "ADM-05 PIHS Applicant Admission Guide",
+     "ext": "docx",
+     "size": "201.4 KB",
+     "url": "files/manual-admissions/ADM-05 PIHS Applicant Admission Guide.docx",
+     "view": {
+      "type": "pdf",
+      "url": "derived/manual-admissions/ADM-05 PIHS Applicant Admission Guide.pdf",
+      "pages": 4,
+      "converted": true
+     }
+    },
+    {
+     "name": "ADM-06 PIHS Admission Application Form.docx",
+     "label": "ADM-06 PIHS Admission Application Form",
+     "ext": "docx",
+     "size": "197.1 KB",
+     "url": "files/manual-admissions/ADM-06 PIHS Admission Application Form.docx",
+     "view": {
+      "type": "pdf",
+      "url": "derived/manual-admissions/ADM-06 PIHS Admission Application Form.pdf",
+      "pages": 4,
+      "converted": true
+     }
+    },
+    {
+     "name": "ADM-07 PIHS Admissions Register and Merit Workbook.xlsx",
+     "label": "ADM-07 PIHS Admissions Register and Merit Workbook",
+     "ext": "xlsx",
+     "size": "542.1 KB",
+     "url": "files/manual-admissions/ADM-07 PIHS Admissions Register and Merit Workbook.xlsx",
+     "view": {
+      "type": "sheet",
+      "sheets": [
+       {
+        "name": "Instructions",
+        "rows": 30,
+        "cols": 2,
+        "url": "derived/manual-admissions/f6/s0.json"
+       },
+       {
+        "name": "Schedule",
+        "rows": 12,
+        "cols": 26,
+        "url": "derived/manual-admissions/f6/s1.json"
+       },
+       {
+        "name": "Inquiries",
+        "rows": 6,
+        "cols": 14,
+        "url": "derived/manual-admissions/f6/s2.json"
+       },
+       {
+        "name": "Applications",
+        "rows": 506,
+        "cols": 47,
+        "url": "derived/manual-admissions/f6/s3.json"
+       },
+       {
+        "name": "Merit List",
+        "rows": 306,
+        "cols": 8,
+        "url": "derived/manual-admissions/f6/s4.json"
+       },
+       {
+        "name": "Offers",
+        "rows": 6,
+        "cols": 20,
+        "url": "derived/manual-admissions/f6/s5.json"
+       },
+       {
+        "name": "Seat Control",
+        "rows": 10,
+        "cols": 14,
+        "url": "derived/manual-admissions/f6/s6.json"
+       },
+       {
+        "name": "Refunds",
+        "rows": 13,
+        "cols": 26,
+        "url": "derived/manual-admissions/f6/s7.json"
+       },
+       {
+        "name": "Handover",
+        "rows": 6,
+        "cols": 15,
+        "url": "derived/manual-admissions/f6/s8.json"
+       },
+       {
+        "name": "Cases",
+        "rows": 6,
+        "cols": 14,
+        "url": "derived/manual-admissions/f6/s9.json"
+       },
+       {
+        "name": "Dashboard",
+        "rows": 26,
+        "cols": 16,
+        "url": "derived/manual-admissions/f6/s10.json"
+       }
+      ]
+     }
+    },
+    {
+     "name": "SFA-01 PIHS Scholarship Financial Aid Manual v1.1.docx",
+     "label": "SFA-01 PIHS Scholarship Financial Aid Manual v1.1",
+     "ext": "docx",
+     "size": "233.8 KB",
+     "url": "files/manual-admissions/SFA-01 PIHS Scholarship Financial Aid Manual v1.1.docx",
+     "view": {
+      "type": "pdf",
+      "url": "derived/manual-admissions/SFA-01 PIHS Scholarship Financial Aid Manual v1.1.pdf",
+      "pages": 10,
+      "converted": true
+     }
+    },
+    {
+     "name": "SFA-02 PIHS Admissions Scholarship Guide v1.1.docx",
+     "label": "SFA-02 PIHS Admissions Scholarship Guide v1.1",
+     "ext": "docx",
+     "size": "222.2 KB",
+     "url": "files/manual-admissions/SFA-02 PIHS Admissions Scholarship Guide v1.1.docx",
+     "view": {
+      "type": "pdf",
+      "url": "derived/manual-admissions/SFA-02 PIHS Admissions Scholarship Guide v1.1.pdf",
+      "pages": 3,
+      "converted": true
+     }
+    },
+    {
+     "name": "SFA-03 PIHS Student Scholarship Guide v1.1.docx",
+     "label": "SFA-03 PIHS Student Scholarship Guide v1.1",
+     "ext": "docx",
+     "size": "221.8 KB",
+     "url": "files/manual-admissions/SFA-03 PIHS Student Scholarship Guide v1.1.docx",
+     "view": {
+      "type": "pdf",
+      "url": "derived/manual-admissions/SFA-03 PIHS Student Scholarship Guide v1.1.pdf",
+      "pages": 3,
+      "converted": true
+     }
+    },
+    {
+     "name": "SFA-04 PIHS Scholarship Forms and Proformas v1.1.docx",
+     "label": "SFA-04 PIHS Scholarship Forms and Proformas v1.1",
+     "ext": "docx",
+     "size": "239.5 KB",
+     "url": "files/manual-admissions/SFA-04 PIHS Scholarship Forms and Proformas v1.1.docx",
+     "view": {
+      "type": "pdf",
+      "url": "derived/manual-admissions/SFA-04 PIHS Scholarship Forms and Proformas v1.1.pdf",
+      "pages": 29,
+      "converted": true
+     }
+    },
+    {
+     "name": "SFA-05 PIHS Scholarship Application Form v1.1.docx",
+     "label": "SFA-05 PIHS Scholarship Application Form v1.1",
+     "ext": "docx",
+     "size": "224.2 KB",
+     "url": "files/manual-admissions/SFA-05 PIHS Scholarship Application Form v1.1.docx",
+     "view": {
+      "type": "pdf",
+      "url": "derived/manual-admissions/SFA-05 PIHS Scholarship Application Form v1.1.pdf",
+      "pages": 8,
+      "converted": true
+     }
+    },
+    {
+     "name": "SFA-06 PIHS Scholarship Register and Budget v1.1.xlsx",
+     "label": "SFA-06 PIHS Scholarship Register and Budget v1.1",
+     "ext": "xlsx",
+     "size": "70.8 KB",
+     "url": "files/manual-admissions/SFA-06 PIHS Scholarship Register and Budget v1.1.xlsx",
+     "view": {
+      "type": "sheet",
+      "sheets": [
+       {
+        "name": "Budget Control",
+        "rows": 18,
+        "cols": 8,
+        "url": "derived/manual-admissions/f12/s0.json"
+       },
+       {
+        "name": "Rate Schedule",
+        "rows": 24,
+        "cols": 9,
+        "url": "derived/manual-admissions/f12/s1.json"
+       },
+       {
+        "name": "Award Register",
+        "rows": 6,
+        "cols": 30,
+        "url": "derived/manual-admissions/f12/s2.json"
+       },
+       {
+        "name": "Applications",
+        "rows": 6,
+        "cols": 15,
+        "url": "derived/manual-admissions/f12/s3.json"
+       },
+       {
+        "name": "Donor Funds",
+        "rows": 29,
+        "cols": 11,
+        "url": "derived/manual-admissions/f12/s4.json"
+       },
+       {
+        "name": "Instructions",
+        "rows": 33,
+        "cols": 2,
+        "url": "derived/manual-admissions/f12/s5.json"
+       }
+      ]
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/manual-admissions/thumb.webp",
+   "pages": 130,
+   "sheets": 17,
+   "collection": false,
+   "cat": "policies"
+  },
+  {
+   "id": "board-agenda",
+   "title": "Sitting I: agenda",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Sitting I, agenda",
    "date": "2026-11-26",
    "access": "board",
    "summary": "Nine items, under three hours. Open any item to see its section and documents.",
@@ -1392,14 +2179,14 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 0
+   "order": 9
   },
   {
    "id": "board-background",
-   "title": "1. Opening and background",
+   "title": "Sitting I: 1. Opening and background",
    "party": "dao",
    "by": "DAO PropTech Consultants",
-   "kind": "Agenda item 1",
+   "kind": "Sitting I, agenda item 1",
    "date": "2026-11-26",
    "access": "board",
    "summary": "How we got here, from the lease in 2022 to the end of the medical college lease in 2058.",
@@ -1426,14 +2213,14 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 1
+   "order": 10
   },
   {
    "id": "board-review",
-   "title": "2. The year in review",
+   "title": "Sitting I: 2. The year in review",
    "party": "dao",
    "by": "DAO PropTech Consultants",
-   "kind": "Agenda item 2",
+   "kind": "Sitting I, agenda item 2",
    "date": "2026-11-26",
    "access": "board",
    "summary": "The management team's report on the past year: what it inherited, what it did and where each workstream stands.",
@@ -1460,14 +2247,14 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 2
+   "order": 11
   },
   {
    "id": "board-accounts",
-   "title": "3. Financial accounts FY 2025-26",
+   "title": "Sitting I: 3. Financial accounts FY 2025-26",
    "party": "dao",
    "by": "DAO PropTech Consultants",
-   "kind": "Agenda item 3",
+   "kind": "Sitting I, agenda item 3",
    "date": "2026-11-26",
    "access": "board",
    "summary": "The year to 30 June 2026, after the 22 adjustments approved on 11 November.",
@@ -1494,14 +2281,14 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 3
+   "order": 12
   },
   {
    "id": "board-business",
-   "title": "4. Business review: what worked and what did not",
+   "title": "Sitting I: 4. Business review: what worked and what did not",
    "party": "dao",
    "by": "DAO PropTech Consultants",
-   "kind": "Agenda item 4",
+   "kind": "Sitting I, agenda item 4",
    "date": "2026-11-26",
    "access": "board",
    "summary": "A high-level view, area by area, drawn from the accounts, the budget and the year's reports.",
@@ -1528,14 +2315,14 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 4
+   "order": 13
   },
   {
    "id": "board-matters",
-   "title": "5. Matters raised by both sides",
+   "title": "Sitting I: 5. Matters raised by both sides",
    "party": "dao",
    "by": "DAO PropTech Consultants",
-   "kind": "Agenda item 5",
+   "kind": "Sitting I, agenda item 5",
    "date": "2026-11-26",
    "access": "board",
    "summary": "The grievances each side raised before the board, side by side.",
@@ -1562,14 +2349,14 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 5
+   "order": 14
   },
   {
    "id": "board-people",
-   "title": "6. People and organisation",
+   "title": "Sitting I: 6. People and organisation",
    "party": "dao",
    "by": "DAO PropTech Consultants",
-   "kind": "Agenda item 6",
+   "kind": "Sitting I, agenda item 6",
    "date": "2026-11-26",
    "access": "board",
    "summary": "Who works where, what the payroll costs each month, and the posts still open.",
@@ -1596,14 +2383,14 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 6
+   "order": 15
   },
   {
    "id": "board-rent",
-   "title": "7. Premises and rent",
+   "title": "Sitting I: 7. Premises and rent",
    "party": "dao",
    "by": "DAO PropTech Consultants",
-   "kind": "Agenda item 7",
+   "kind": "Sitting I, agenda item 7",
    "date": "2026-11-26",
    "access": "board",
    "summary": "How the space is shared, what rent has been and what the leases set for the years ahead.",
@@ -1630,14 +2417,14 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 7
+   "order": 16
   },
   {
    "id": "board-budget",
-   "title": "8. Budget FY 2026-27 and the year ahead",
+   "title": "Sitting I: 8. Budget FY 2026-27 and the year ahead",
    "party": "dao",
    "by": "DAO PropTech Consultants",
-   "kind": "Agenda item 8",
+   "kind": "Sitting I, agenda item 8",
    "date": "2026-11-26",
    "access": "board",
    "summary": "This year's budget, the first quarter against it, and the projection to FY 2028-29.",
@@ -1661,6 +2448,312 @@
    "sections": [],
    "thumb": "derived/board-budget/thumb.webp",
    "pages": 3,
+   "sheets": 0,
+   "collection": false,
+   "cat": "board",
+   "order": 17
+  },
+  {
+   "id": "board-s2-agenda",
+   "title": "Sitting II: agenda",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Sitting II, agenda",
+   "date": "2026-11-28",
+   "access": "board",
+   "summary": "Nine items, under three hours. The first sitting looked back; this one settles the accounts, the money, the organisation and the direction.",
+   "topics": [
+    "governance"
+   ],
+   "files": [
+    {
+     "name": "PIHS Board Meeting 28 Nov 2026, Agenda.pdf",
+     "label": "Section paper (PDF)",
+     "ext": "pdf",
+     "size": "374.4 KB",
+     "url": "files/board-s2-agenda/PIHS Board Meeting 28 Nov 2026, Agenda.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/board-s2-agenda/PIHS Board Meeting 28 Nov 2026, Agenda.pdf",
+      "pages": 1
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/board-s2-agenda/thumb.webp",
+   "pages": 1,
+   "sheets": 0,
+   "collection": false,
+   "cat": "board",
+   "order": 0
+  },
+  {
+   "id": "board-s2-opening",
+   "title": "Sitting II: 1. Opening: the 26 November decisions",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Sitting II, agenda item 1",
+   "date": "2026-11-28",
+   "access": "board",
+   "summary": "Read back the eleven decisions of the first sitting, see where each is taken up today, and sign the notes.",
+   "topics": [
+    "governance"
+   ],
+   "files": [
+    {
+     "name": "PIHS Board Meeting 28 Nov 2026, 01 Opening.pdf",
+     "label": "Section paper (PDF)",
+     "ext": "pdf",
+     "size": "369.5 KB",
+     "url": "files/board-s2-opening/PIHS Board Meeting 28 Nov 2026, 01 Opening.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/board-s2-opening/PIHS Board Meeting 28 Nov 2026, 01 Opening.pdf",
+      "pages": 1
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/board-s2-opening/thumb.webp",
+   "pages": 1,
+   "sheets": 0,
+   "collection": false,
+   "cat": "board",
+   "order": 1
+  },
+  {
+   "id": "board-s2-accounts",
+   "title": "Sitting II: 2. Accounts FY 2025-26: the adjustments of 28 November",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Sitting II, agenda item 2",
+   "date": "2026-11-28",
+   "access": "board",
+   "summary": "Entries agreed with Wajid Sb on his drawings and loan account, and loans brought forward from before July 2025, posted to the accounts workbook for the Board's approval.",
+   "topics": [
+    "governance"
+   ],
+   "files": [
+    {
+     "name": "PIHS Board Meeting 28 Nov 2026, 02 Accounts adjustments.pdf",
+     "label": "Section paper (PDF)",
+     "ext": "pdf",
+     "size": "500.2 KB",
+     "url": "files/board-s2-accounts/PIHS Board Meeting 28 Nov 2026, 02 Accounts adjustments.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/board-s2-accounts/PIHS Board Meeting 28 Nov 2026, 02 Accounts adjustments.pdf",
+      "pages": 3
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/board-s2-accounts/thumb.webp",
+   "pages": 3,
+   "sheets": 0,
+   "collection": false,
+   "cat": "board",
+   "order": 2
+  },
+  {
+   "id": "board-s2-loans",
+   "title": "Sitting II: 3. Loans and creditors: what PIHS owes and how to settle it",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Sitting II, agenda item 3",
+   "date": "2026-11-28",
+   "access": "board",
+   "summary": "Three lists of what PIHS owes do not yet agree. The creditor register settles them line by line; the Board then chooses how each lender is paid.",
+   "topics": [
+    "governance"
+   ],
+   "files": [
+    {
+     "name": "PIHS Board Meeting 28 Nov 2026, 03 Loans and creditors.pdf",
+     "label": "Section paper (PDF)",
+     "ext": "pdf",
+     "size": "464.8 KB",
+     "url": "files/board-s2-loans/PIHS Board Meeting 28 Nov 2026, 03 Loans and creditors.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/board-s2-loans/PIHS Board Meeting 28 Nov 2026, 03 Loans and creditors.pdf",
+      "pages": 2
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/board-s2-loans/thumb.webp",
+   "pages": 2,
+   "sheets": 0,
+   "collection": false,
+   "cat": "board",
+   "order": 3
+  },
+  {
+   "id": "board-s2-budget",
+   "title": "Sitting II: 4. Budget FY 2026-27: funding the gap and the controls",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Sitting II, agenda item 4",
+   "date": "2026-11-28",
+   "access": "board",
+   "summary": "The budget shows an operating shortfall of about Rs 2.5 crore and about Rs 4.4 crore of capital works. The Board approves the budget and how the gap is funded, and the controls on spending start today.",
+   "topics": [
+    "governance"
+   ],
+   "files": [
+    {
+     "name": "PIHS Board Meeting 28 Nov 2026, 04 Budget and controls.pdf",
+     "label": "Section paper (PDF)",
+     "ext": "pdf",
+     "size": "427.5 KB",
+     "url": "files/board-s2-budget/PIHS Board Meeting 28 Nov 2026, 04 Budget and controls.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/board-s2-budget/PIHS Board Meeting 28 Nov 2026, 04 Budget and controls.pdf",
+      "pages": 2
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/board-s2-budget/thumb.webp",
+   "pages": 2,
+   "sheets": 0,
+   "collection": false,
+   "cat": "board",
+   "order": 4
+  },
+  {
+   "id": "board-s2-people",
+   "title": "Sitting II: 5. Organisation: roles, reporting lines and the organogram",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Sitting II, agenda item 5",
+   "date": "2026-11-28",
+   "access": "board",
+   "summary": "Who does what, who reports to whom and when, and the posts to add. The Board recommends and approves; the heads run the institute.",
+   "topics": [
+    "governance"
+   ],
+   "files": [
+    {
+     "name": "PIHS Board Meeting 28 Nov 2026, 05 Organisation.pdf",
+     "label": "Section paper (PDF)",
+     "ext": "pdf",
+     "size": "882.3 KB",
+     "url": "files/board-s2-people/PIHS Board Meeting 28 Nov 2026, 05 Organisation.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/board-s2-people/PIHS Board Meeting 28 Nov 2026, 05 Organisation.pdf",
+      "pages": 7
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/board-s2-people/thumb.webp",
+   "pages": 7,
+   "sheets": 0,
+   "collection": false,
+   "cat": "board",
+   "order": 5
+  },
+  {
+   "id": "board-s2-marketing",
+   "title": "Sitting II: 6. Marketing and admissions: rebuilding the intake",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Sitting II, agenda item 6",
+   "date": "2026-11-28",
+   "access": "board",
+   "summary": "Rebuild trust first, then reach. The landscape and plan, the ambassador programme and its SOP.",
+   "topics": [
+    "governance"
+   ],
+   "files": [
+    {
+     "name": "PIHS Board Meeting 28 Nov 2026, 06 Marketing.pdf",
+     "label": "Section paper (PDF)",
+     "ext": "pdf",
+     "size": "496.9 KB",
+     "url": "files/board-s2-marketing/PIHS Board Meeting 28 Nov 2026, 06 Marketing.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/board-s2-marketing/PIHS Board Meeting 28 Nov 2026, 06 Marketing.pdf",
+      "pages": 3
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/board-s2-marketing/thumb.webp",
+   "pages": 3,
+   "sheets": 0,
+   "collection": false,
+   "cat": "board",
+   "order": 6
+  },
+  {
+   "id": "board-s2-policies",
+   "title": "Sitting II: 7. Policies and manuals for approval",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Sitting II, agenda item 7",
+   "date": "2026-11-28",
+   "access": "board",
+   "summary": "Four sets are ready for signature. Each document has an owner, sits at one level of the hierarchy and is kept with a version and date.",
+   "topics": [
+    "governance"
+   ],
+   "files": [
+    {
+     "name": "PIHS Board Meeting 28 Nov 2026, 07 Policies and manuals.pdf",
+     "label": "Section paper (PDF)",
+     "ext": "pdf",
+     "size": "441.2 KB",
+     "url": "files/board-s2-policies/PIHS Board Meeting 28 Nov 2026, 07 Policies and manuals.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/board-s2-policies/PIHS Board Meeting 28 Nov 2026, 07 Policies and manuals.pdf",
+      "pages": 2
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/board-s2-policies/thumb.webp",
+   "pages": 2,
+   "sheets": 0,
+   "collection": false,
+   "cat": "board",
+   "order": 7
+  },
+  {
+   "id": "board-s2-options",
+   "title": "Sitting II: 8. Way forward: institutional options and the landscape",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Sitting II, agenda item 8",
+   "date": "2026-11-28",
+   "access": "board",
+   "summary": "Four routes to a lasting degree-awarding position. The decision asked for today is a time-bound review, not a commitment.",
+   "topics": [
+    "governance"
+   ],
+   "files": [
+    {
+     "name": "PIHS Board Meeting 28 Nov 2026, 08 Way forward.pdf",
+     "label": "Section paper (PDF)",
+     "ext": "pdf",
+     "size": "469.9 KB",
+     "url": "files/board-s2-options/PIHS Board Meeting 28 Nov 2026, 08 Way forward.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/board-s2-options/PIHS Board Meeting 28 Nov 2026, 08 Way forward.pdf",
+      "pages": 2
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/board-s2-options/thumb.webp",
+   "pages": 2,
    "sheets": 0,
    "collection": false,
    "cat": "board",
