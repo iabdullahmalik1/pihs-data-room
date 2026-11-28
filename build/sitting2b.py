@@ -3,6 +3,7 @@
 Figures: the accounts workbook with all 156 review entries posted (reconciled to the Finance Office revised workbook),
 the loans lists of 26 November, and the 'Final budget with COA' sheet of the FY 2026-27 budget workbook."""
 import sitting2 as S
+import mktdir as _MD
 
 AW = lambda key, t, frm, st='', doc='': {'k': key, 't': t, 'from': frm, 'st': st, 'doc': doc}
 
@@ -308,7 +309,11 @@ NEW = {
                                                                      AW('s2b-committee', 'Finance committee members and the two signatories', 'Board'),
                                                                      AW('s2b-payroll', 'Payroll plan against the approved organogram', 'HR and Finance Office')]}]},
     's2-marketing': {'lede': 'Who does marketing well, what works, and the channels and teams PIHS needs.', 'docs': ['marketing-plan', 'ambassador-proposal', 'ambassador-sop'],
-                     'blocks': [{'t': 'mktmap'}, {'t': 'chmatrix'}, {'t': 'working'}, {'t': 'mstage'}, {'t': 'mchannels'}, {'t': 'mteams'}, {'t': 'feecard'},
+                     'pages': [{'id': 'directory', 't': 'Marketing directory', 'i': 'compass', 'src': 'marketing/?embed=1',
+                                'x': 'Thirty-three institutions: positioning, hospital, admissions, scholarships, channels, events, student life and lessons for PIHS.'}],
+                     'blocks': [{'t': 'mdir', 'wo': True, 'sec': 's2-marketing', 'logos': [[x['id'], x['logo'], x['mono'], x['short']] for x in _MD.INST if x['id'] != 'pihs'],
+                                 'stats': [[len(_MD.INST), 'institutions'], [len(_MD.EVENTS), 'kinds of event'], [len(_MD.TACTICS), 'admissions tactics'], [len(_MD.FACT), 'factors compared']]},
+                                {'t': 'mktmap'}, {'t': 'chmatrix'}, {'t': 'working'}, {'t': 'mstage'}, {'t': 'mchannels'}, {'t': 'mteams'}, {'t': 'feecard'},
                                 {'t': 'ilist', 'w': 'half', 'h': 'Ambassador programme, as proposed', 'tone': 'good', 'items': [
                                     ('id-card', 'Registered with Admissions; referral code each.'), ('graduation-cap', 'Trained on programmes and what may not be promised.'),
                                     ('badge-check', 'Commission after the student pays.'), ('trending-up', 'Bronze, Silver, Gold and Elite levels.'), ('shield-check', 'No fee collection, no discount promises.')]},
@@ -333,6 +338,19 @@ def patch(sections):
                        'read': 'Read as: the Registrar reports to the VC and heads every administrative department. Pharmacy and Lab and Library were not in the list and are kept as they are. Responsibilities are drafts for discussion.',
                        'leaf': {'t': 'Academic departments', 'x': 'Report to the VC or Campus Director', 'i': 'graduation-cap'}},
                       dao, {'t': 'builder'}]
+            # each organogram, and the payroll structure, is a view of its own; the overview links to them and they still print with the item
+            olds, wajd, payroll = b[1], b[2], next(x for x in b if x['t'] == 'orgcur')
+            for x in (olds, wajd, dao, payroll):
+                x['po'] = True
+            b.remove(payroll); b.insert(b.index(dao) + 1, payroll)
+            V = [('org-old', 'Organogram (Old)', 'history', 'As it stands: administration and academic blocks', olds, 'existing', '#7B5BBF'),
+                 ('org-wajid', 'Organogram (Wajid Sb Proposed)', 'badge-check', 'For Board approval', wajd, 'wajid', '#452974'),
+                 ('org-dao', 'Organogram (DAO Proposed)', 'network', 'Proposed earlier by DAO PropTech Consultants', dao, 'dao', '#0A7C93'),
+                 ('payroll', 'Payroll structure', 'users', 'Departments and posts on the payroll, 26 November', payroll, 'current', '#C47A12')]
+            s['pages'] = [{'id': k, 't': tt, 'i': ii, 'x': xx, 'blocks': [{**blk, 'po': False}], 'full': f'org.html?o={o}', 'edit': f'orgbuilder.html#t={o}'} for k, tt, ii, xx, blk, o, c in V] + [
+                {'id': 'builder', 't': 'Create organogram', 'i': 'workflow', 'src': 'orgbuilder.html?embed=1#t=blank', 'x': 'Drag positions, duties and people; change any reporting line; print or save.'}]
+            b.insert(1, {'t': 'onav', 'wo': True, 'sec': 's2-people', 'h': 'The organograms', 'sub': 'Each in its own view',
+                         'items': [{'id': k, 't': tt, 'i': ii, 'sub': xx, 'org': o, 'c': c, 'full': f'org.html?o={o}'} for k, tt, ii, xx, blk, o, c in V]})
             for blk in b:
                 if blk['t'] == 'await':
                     for a in blk['items']:

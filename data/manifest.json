@@ -1,5 +1,5 @@
 {
- "built": "2026-11-28T14:05",
+ "built": "2026-11-28T14:50",
  "parties": {
   "pihs": {
    "name": "PIHS",
@@ -1600,7 +1600,7 @@
    "date": "2026-11-28",
    "period": "FY 2026-27",
    "access": "board",
-   "summary": "Who markets well among nearby colleges, institutes of the same scale, regional universities and national benchmarks, channel by channel; what is working for them; where PIHS stands; how trust is rebuilt; the channels proposed and the teams required. Fees are one point.",
+   "summary": "Who markets well among nearby colleges, institutes of the same scale, regional universities and national benchmarks, channel by channel; what is working for them; where PIHS stands; how trust is rebuilt; the channels proposed and the teams required. Fees are one point. The appendix profiles 33 institutions, including Punjab College and KIPS, and lists 30 events and activities PIHS can run, in order.",
    "topics": [
     "students",
     "budget"
@@ -1610,18 +1610,18 @@
      "name": "PIHS Marketing Landscape and Plan FY2026-27.pdf",
      "label": "Paper (PDF)",
      "ext": "pdf",
-     "size": "615.4 KB",
+     "size": "1.0 MB",
      "url": "files/marketing-plan/PIHS Marketing Landscape and Plan FY2026-27.pdf",
      "view": {
       "type": "pdf",
       "url": "files/marketing-plan/PIHS Marketing Landscape and Plan FY2026-27.pdf",
-      "pages": 5
+      "pages": 10
      }
     }
    ],
    "sections": [],
    "thumb": "derived/marketing-plan/thumb.webp",
-   "pages": 5,
+   "pages": 10,
    "sheets": 0,
    "collection": false,
    "cat": "marketing"
@@ -2705,7 +2705,7 @@
      "name": "PIHS Board Meeting 28 Nov 2026, 05 Organisation.pdf",
      "label": "Section paper (PDF)",
      "ext": "pdf",
-     "size": "2.0 MB",
+     "size": "1.6 MB",
      "url": "files/board-s2-people/PIHS Board Meeting 28 Nov 2026, 05 Organisation.pdf",
      "view": {
       "type": "pdf",

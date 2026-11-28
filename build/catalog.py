@@ -524,7 +524,7 @@ NEW_DOCS += [
      'topics': ['governance'], 'files': [{'name': 'PIHS Education Landscape, Charters, Partners and Valuation.pdf', 'label': 'Paper (PDF)'}], 'sections': []},
     {'id': 'marketing-plan', 'party': 'dao', 'by': 'DAO PropTech Consultants', 'cat': 'marketing',
      'title': 'Marketing landscape and plan, FY 2026-27', 'kind': 'Board paper', 'date': '2026-11-28', 'period': 'FY 2026-27', 'access': 'board',
-     'summary': 'Who markets well among nearby colleges, institutes of the same scale, regional universities and national benchmarks, channel by channel; what is working for them; where PIHS stands; how trust is rebuilt; the channels proposed and the teams required. Fees are one point.',
+     'summary': 'Who markets well among nearby colleges, institutes of the same scale, regional universities and national benchmarks, channel by channel; what is working for them; where PIHS stands; how trust is rebuilt; the channels proposed and the teams required. Fees are one point. The appendix profiles 33 institutions, including Punjab College and KIPS, and lists 30 events and activities PIHS can run, in order.',
      'topics': ['students', 'budget'], 'files': [{'name': 'PIHS Marketing Landscape and Plan FY2026-27.pdf', 'label': 'Paper (PDF)'}], 'sections': []},
     {'id': 'ambassador-proposal', 'party': 'pihs', 'by': 'Najib Sb', 'cat': 'marketing',
      'title': 'Ambassador programme: proposal', 'kind': 'Proposal', 'date': '2026-11-27', 'period': '', 'access': 'board',

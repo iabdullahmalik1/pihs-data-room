@@ -4432,12 +4432,58 @@
      "x": "One owner for every function, one line of reporting for every head, and nothing spent outside the budget without the Board."
     },
     {
+     "t": "onav",
+     "wo": true,
+     "sec": "s2-people",
+     "h": "The organograms",
+     "sub": "Each in its own view",
+     "items": [
+      {
+       "id": "org-old",
+       "t": "Organogram (Old)",
+       "i": "history",
+       "sub": "As it stands: administration and academic blocks",
+       "org": "existing",
+       "c": "#7B5BBF",
+       "full": "org.html?o=existing"
+      },
+      {
+       "id": "org-wajid",
+       "t": "Organogram (Wajid Sb Proposed)",
+       "i": "badge-check",
+       "sub": "For Board approval",
+       "org": "wajid",
+       "c": "#452974",
+       "full": "org.html?o=wajid"
+      },
+      {
+       "id": "org-dao",
+       "t": "Organogram (DAO Proposed)",
+       "i": "network",
+       "sub": "Proposed earlier by DAO PropTech Consultants",
+       "org": "dao",
+       "c": "#0A7C93",
+       "full": "org.html?o=dao"
+      },
+      {
+       "id": "payroll",
+       "t": "Payroll structure",
+       "i": "users",
+       "sub": "Departments and posts on the payroll, 26 November",
+       "org": "current",
+       "c": "#C47A12",
+       "full": "org.html?o=current"
+      }
+     ]
+    },
+    {
      "t": "otree",
      "h": "Organogram (Old)",
      "sub": "As it stands: administration and academic blocks",
      "org": "existing",
      "doc": "org-existing",
-     "old": true
+     "old": true,
+     "po": true
     },
     {
      "t": "odoc",
@@ -4486,7 +4532,8 @@
       "t": "Academic departments",
       "x": "Report to the VC or Campus Director",
       "i": "graduation-cap"
-     }
+     },
+     "po": true
     },
     {
      "t": "orgp",
@@ -4680,7 +4727,13 @@
       ]
      },
      "h": "Organogram (DAO Proposed)",
-     "sub": "Proposed earlier by DAO PropTech Consultants"
+     "sub": "Proposed earlier by DAO PropTech Consultants",
+     "po": true
+    },
+    {
+     "t": "orgcur",
+     "po": true,
+     "h": "Departments and posts on the payroll, 26 November"
     },
     {
      "t": "builder"
@@ -4901,10 +4954,6 @@
      "note": "Salary levels are planning estimates for the budget; HR confirms them against the market before hiring. Paid media, production and events come from the marketing budget of Rs 23.3M."
     },
     {
-     "t": "orgcur",
-     "h": "Departments and posts on the payroll, 26 November"
-    },
-    {
      "t": "await",
      "h": "Awaited",
      "items": [
@@ -4927,6 +4976,313 @@
      ]
     }
    ],
+   "pages": [
+    {
+     "id": "org-old",
+     "t": "Organogram (Old)",
+     "i": "history",
+     "x": "As it stands: administration and academic blocks",
+     "blocks": [
+      {
+       "t": "otree",
+       "h": "Organogram (Old)",
+       "sub": "As it stands: administration and academic blocks",
+       "org": "existing",
+       "doc": "org-existing",
+       "old": true,
+       "po": false
+      }
+     ],
+     "full": "org.html?o=existing",
+     "edit": "orgbuilder.html#t=existing"
+    },
+    {
+     "id": "org-wajid",
+     "t": "Organogram (Wajid Sb Proposed)",
+     "i": "badge-check",
+     "x": "For Board approval",
+     "blocks": [
+      {
+       "t": "odoc",
+       "h": "Organogram (Wajid Sb Proposed)",
+       "sub": "For Board approval",
+       "org": "wajid",
+       "changes": [
+        [
+         "school",
+         "VC or Campus Director",
+         "Heads academics"
+        ],
+        [
+         "clipboard-list",
+         "Registrar",
+         "Heads all admin departments"
+        ],
+        [
+         "heart-pulse",
+         "Nursing and Midwifery",
+         "Headed by a Dean Nursing"
+        ],
+        [
+         "activity",
+         "Rehabilitation Sciences",
+         "Was DPT; headed by an HOD"
+        ],
+        [
+         "microscope",
+         "Allied Health Sciences",
+         "HOD at Professor level"
+        ],
+        [
+         "shield-check",
+         "Public Health",
+         "New department; HOD"
+        ],
+        [
+         "flask-conical",
+         "FSc / MTG",
+         "Headed by a coordinator"
+        ]
+       ],
+       "read": "Read as: the Registrar reports to the VC and heads every administrative department. Pharmacy and Lab and Library were not in the list and are kept as they are. Responsibilities are drafts for discussion.",
+       "leaf": {
+        "t": "Academic departments",
+        "x": "Report to the VC or Campus Director",
+        "i": "graduation-cap"
+       },
+       "po": false
+      }
+     ],
+     "full": "org.html?o=wajid",
+     "edit": "orgbuilder.html#t=wajid"
+    },
+    {
+     "id": "org-dao",
+     "t": "Organogram (DAO Proposed)",
+     "i": "network",
+     "x": "Proposed earlier by DAO PropTech Consultants",
+     "blocks": [
+      {
+       "t": "orgp",
+       "org": {
+        "board": {
+         "t": "Board of Directors",
+         "s": "Approves policy, the budget, the organogram and any spending outside the budget",
+         "i": "landmark"
+        },
+        "committees": [
+         [
+          "Finance committee",
+          "Budget, two-signature payments, the creditor register",
+          "wallet"
+         ],
+         [
+          "Academic and examinations committee",
+          "Academic calendar, results and appointments",
+          "graduation-cap"
+         ],
+         [
+          "Discipline and appeals",
+          "Applies the Code of Conduct",
+          "scale"
+         ]
+        ],
+        "chair": {
+         "t": "Chairman of the Board",
+         "h": "Proposed: Wajid Sb",
+         "s": "Advisory and non-executive: regulators, universities and outside relationships. No authority over finance or day-to-day decisions.",
+         "i": "crown"
+        },
+        "mc": {
+         "t": "Management committee",
+         "s": "The heads below meet weekly and report to the Board monthly. The Board names one of them to chair it.",
+         "i": "users"
+        },
+        "heads": [
+         {
+          "k": "fin",
+          "t": "Finance and IT",
+          "h": "Proposed: Fawad Sb as head, with Talha on the accounts, systems and reporting",
+          "i": "banknote",
+          "r": [
+           "Ledger, bank reconciliations and month-end close",
+           "Budget, monthly budget against actual and cash flow",
+           "Payments with two signatures; the creditor register",
+           "LMS and ERP, fee vouchers and system access"
+          ],
+          "units": [
+           [
+            "Finance",
+            "Finance Manager (Amir)"
+           ],
+           [
+            "IT",
+            "IT Manager"
+           ]
+          ],
+          "kpi": [
+           "Books closed by the 10th of each month",
+           "No payment outside the budget",
+           "Fees collected through the bank"
+          ]
+         },
+         {
+          "k": "ops",
+          "t": "Administration and HR",
+          "h": "Proposed: Fawad Anjum Sb",
+          "i": "building-2",
+          "r": [
+           "Campus operations, procurement, stores, security, maintenance, hostel and transport",
+           "HR: hiring, contracts, attendance and payroll inputs",
+           "Student Affairs, from the second semester (D1)"
+          ],
+          "units": [
+           [
+            "Administration",
+            "Head of Administration"
+           ],
+           [
+            "HR",
+            "HR Manager"
+           ],
+           [
+            "Student Affairs",
+            "Head of Student Affairs"
+           ]
+          ],
+          "kpi": [
+           "Posts filled against the approved organogram",
+           "Complaints closed within the set time",
+           "Campus checklists completed daily"
+          ]
+         },
+         {
+          "k": "mkt",
+          "t": "Marketing and admissions",
+          "h": "Proposed: Najib Sb, advised by Fawad Nayyar Sb",
+          "i": "megaphone",
+          "r": [
+           "Brand, digital channels and content",
+           "Outreach, events and the ambassador programme",
+           "Admissions to the second semester (D1), through the CRM"
+          ],
+          "units": [
+           [
+            "Digital marketing",
+            "On-campus team of 4"
+           ],
+           [
+            "Outreach",
+            "Outreach officers and the ambassador lead"
+           ],
+           [
+            "Admissions",
+            "Admissions Manager"
+           ]
+          ],
+          "kpi": [
+           "Leads, applications and confirmed admissions each month",
+           "Cost per enrolled student",
+           "Response to every enquiry within a day"
+          ]
+         },
+         {
+          "k": "acad",
+          "t": "Academics",
+          "h": "Proposed: Muzaffar Sb as Dean",
+          "i": "graduation-cap",
+          "r": [
+           "Heads of department and faculty",
+           "Academic calendar, timetables and attendance",
+           "Quality (QEC) and programme approvals"
+          ],
+          "units": [
+           [
+            "Departments",
+            "Nursing, Allied Health, DPT, Pharm-D, FSc"
+           ],
+           [
+            "Quality",
+            "QEC"
+           ]
+          ],
+          "kpi": [
+           "Classes held against the timetable",
+           "Faculty against PNMC and HEC norms",
+           "Pass rates by programme"
+          ]
+         },
+         {
+          "k": "exam",
+          "t": "Examinations",
+          "h": "Proposed: Controller of Examinations, from inside or hired from outside",
+          "i": "clipboard-check",
+          "r": [
+           "Exam registration, eligibility and conduct to the exam manual",
+           "Results and records, kept apart from teaching"
+          ],
+          "units": [
+           [
+            "Exam office",
+            "Controller and exam staff"
+           ]
+          ],
+          "kpi": [
+           "Results on the published date",
+           "No eligibility exceptions without a record"
+          ]
+         },
+         {
+          "k": "clin",
+          "t": "Clinical affairs",
+          "h": "Proposed: Sarwar Sb, clinical work only",
+          "i": "heart-pulse",
+          "r": [
+           "Clinical placements and hospital rotations",
+           "Clinical hours against PNMC requirements"
+          ],
+          "units": [
+           [
+            "Clinical",
+            "Placements and rotations"
+           ]
+          ],
+          "kpi": [
+           "Clinical hours completed by every student"
+          ]
+         }
+        ]
+       },
+       "h": "Organogram (DAO Proposed)",
+       "sub": "Proposed earlier by DAO PropTech Consultants",
+       "po": false
+      }
+     ],
+     "full": "org.html?o=dao",
+     "edit": "orgbuilder.html#t=dao"
+    },
+    {
+     "id": "payroll",
+     "t": "Payroll structure",
+     "i": "users",
+     "x": "Departments and posts on the payroll, 26 November",
+     "blocks": [
+      {
+       "t": "orgcur",
+       "po": false
+      }
+     ],
+     "full": "org.html?o=current",
+     "edit": "orgbuilder.html#t=current"
+    },
+    {
+     "id": "builder",
+     "t": "Create organogram",
+     "i": "workflow",
+     "src": "orgbuilder.html?embed=1#t=blank",
+     "x": "Drag positions, duties and people; change any reporting line; print or save."
+    }
+   ],
    "pdf": "board-s2-people",
    "n": 5
   },
@@ -4943,6 +5299,223 @@
     "ambassador-sop"
    ],
    "blocks": [
+    {
+     "t": "mdir",
+     "wo": true,
+     "sec": "s2-marketing",
+     "logos": [
+      [
+       "shifa",
+       "assets/logos/shifa.png",
+       "S",
+       "Shifa"
+      ],
+      [
+       "riphah",
+       "assets/logos/riphah.png",
+       "R",
+       "Riphah"
+      ],
+      [
+       "fui",
+       "assets/logos/fui.png",
+       "F",
+       "Foundation"
+      ],
+      [
+       "rawal",
+       "assets/logos/rawal.png",
+       "R",
+       "Rawal"
+      ],
+      [
+       "margalla",
+       "assets/logos/margalla.png",
+       "M",
+       "Margalla"
+      ],
+      [
+       "bahria",
+       "assets/logos/bahria.png",
+       "B",
+       "Bahria"
+      ],
+      [
+       "fazaia",
+       "assets/logos/fazaia.png",
+       "F",
+       "Fazaia"
+      ],
+      [
+       "hitec",
+       "assets/logos/hitec.png",
+       "H",
+       "HITEC-IMS"
+      ],
+      [
+       "imdc",
+       "assets/logos/imdc.png",
+       "IMDC",
+       "IMDC"
+      ],
+      [
+       "hamdard",
+       "assets/logos/hamdard.png",
+       "H",
+       "Hamdard"
+      ],
+      [
+       "isra",
+       "assets/logos/isra.png",
+       "ISRA",
+       "Isra"
+      ],
+      [
+       "nums",
+       "assets/logos/nums.png",
+       "NUMS",
+       "NUMS"
+      ],
+      [
+       "hsa",
+       "assets/logos/hsa.png",
+       "HSA",
+       "HSA"
+      ],
+      [
+       "nust",
+       "assets/logos/nust.png",
+       "NUST",
+       "NUST"
+      ],
+      [
+       "nwihs",
+       "assets/logos/nwihs.png",
+       "N",
+       "Northwest"
+      ],
+      [
+       "rmi",
+       "assets/logos/rmi.png",
+       "RMI",
+       "RMI"
+      ],
+      [
+       "kmu",
+       "assets/logos/kmu.png",
+       "KMU",
+       "KMU"
+      ],
+      [
+       "uol",
+       "assets/logos/uol.png",
+       "UOL",
+       "UOL"
+      ],
+      [
+       "superior",
+       "assets/logos/superior.png",
+       "S",
+       "Superior"
+      ],
+      [
+       "umt",
+       "assets/logos/umt.png",
+       "UMT",
+       "UMT"
+      ],
+      [
+       "comsats",
+       "assets/logos/comsats.png",
+       "C",
+       "COMSATS"
+      ],
+      [
+       "aku",
+       "assets/logos/aku.png",
+       "AKU",
+       "AKU"
+      ],
+      [
+       "zu",
+       "assets/logos/zu.png",
+       "Z",
+       "Ziauddin"
+      ],
+      [
+       "duhs",
+       "assets/logos/duhs.png",
+       "DOW",
+       "Dow"
+      ],
+      [
+       "iuhs",
+       "assets/logos/iuhs.png",
+       "I",
+       "Indus"
+      ],
+      [
+       "lums",
+       "assets/logos/lums.png",
+       "LUMS",
+       "LUMS"
+      ],
+      [
+       "habib",
+       "assets/logos/habib.png",
+       "H",
+       "Habib"
+      ],
+      [
+       "szabist",
+       "",
+       "SZ",
+       "SZABIST"
+      ],
+      [
+       "pgc",
+       "assets/logos/pgc.png",
+       "PC",
+       "Punjab College"
+      ],
+      [
+       "sgc",
+       "assets/logos/sgc.png",
+       "SC",
+       "Superior Colleges"
+      ],
+      [
+       "aspire",
+       "",
+       "AG",
+       "Aspire"
+      ],
+      [
+       "kips",
+       "assets/logos/kips.png",
+       "KIPS",
+       "KIPS"
+      ]
+     ],
+     "stats": [
+      [
+       33,
+       "institutions"
+      ],
+      [
+       30,
+       "kinds of event"
+      ],
+      [
+       14,
+       "admissions tactics"
+      ],
+      [
+       12,
+       "factors compared"
+      ]
+     ]
+    },
     {
      "t": "mktmap"
     },
@@ -5031,6 +5604,15 @@
        "doc": ""
       }
      ]
+    }
+   ],
+   "pages": [
+    {
+     "id": "directory",
+     "t": "Marketing directory",
+     "i": "compass",
+     "src": "marketing/?embed=1",
+     "x": "Thirty-three institutions: positioning, hospital, admissions, scholarships, channels, events, student life and lessons for PIHS."
     }
    ],
    "pdf": "board-s2-marketing",

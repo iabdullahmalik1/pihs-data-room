@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cut">
+<title>Organogram | PIHS Data Room</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/png" href="assets/brand/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/room.css?v=202611281450">
+<style>
+body{min-height:100dvh;background:var(--bg)}
+.ohd{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;padding:10px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.ohd .br{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;min-width:0}
+.ohd .br img{width:32px;height:32px;border-radius:50%}
+.ohd .br b{display:block;font-size:14px;color:var(--pihs);line-height:1.2}.ohd .br small{display:block;font-size:12px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ohd .sp{flex:1}
+.osw{display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--alt);border:1px solid var(--line);overflow-x:auto;scrollbar-width:none;max-width:100%}
+.osw a{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:7px 12px;border-radius:9px;color:var(--ink3);text-decoration:none;white-space:nowrap}
+.osw a[aria-current]{background:var(--card);color:var(--pihs);box-shadow:var(--shadow-1)}
+.oact{display:flex;gap:6px}
+.oact a,.oact button{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:650;color:var(--ink2);text-decoration:none}
+.oact a:hover,.oact button:hover{color:var(--pihs);border-color:var(--pihs)}
+.oact .ib{width:38px;padding:0;justify-content:center}
+.omain{padding:16px;max-width:1800px;margin:0 auto}
+.omain .sgrid{display:block}
+.omain .card{margin:0}
+.oswrow{display:none;padding:8px 16px 0}
+@media(max-width:1100px){.ohd .osw{display:none}.oswrow{display:block}}
+@media(max-width:640px){.ohd .br b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw}.ohd .br>span{min-width:0}.oact .lbl{display:none}.oact a,.oact button{width:38px;padding:0;justify-content:center}.ohd .br small{display:none}}
+@media print{.ohd,.oswrow{display:none!important}.omain{padding:0}@page{size:A4 landscape;margin:10mm}}
+</style>
+</head>
+<body>
+<header class="ohd">
+  <a class="br" href="index.html#/board/s2-people" title="Back to the data room"><img src="assets/brand/pihs-seal-96.png" alt=""><span><b id="ot">Organogram</b><small>PIHS Data Room · Sitting II</small></span></a>
+  <span class="sp"></span>
+  <nav class="osw" id="osw" aria-label="Organograms"></nav>
+  <div class="oact"><a id="oedit" href="orgbuilder.html"><span data-i="pencil"></span><span class="lbl">Edit a copy</span></a><button id="oprint" type="button"><span data-i="printer"></span><span class="lbl">Print</span></button>
+    <button id="otheme" class="ib" type="button" aria-label="Switch light or dark theme"></button><a class="ib" href="index.html#/board/s2-people" aria-label="Back to the data room"><span data-i="x"></span></a></div>
+</header>
+<div class="oswrow"><nav class="osw" id="osw2" aria-label="Organograms"></nav></div>
+<main class="omain" id="om"><p style="padding:60px;text-align:center;color:var(--ink3)">Loading…</p></main>
+<script type="module">
+import { ICONS } from './assets/icons.js?v=202611281450';
+import { renderBlocks, wire, setCtx } from './assets/viz.js?v=202611281450';
+const $ = s => document.querySelector(s), ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ''}</svg>`;
+const paint = () => document.querySelectorAll('[data-i]').forEach(e => { e.outerHTML = ic(e.dataset.i); });
+const root = document.documentElement;
+let th = null; try { th = localStorage.getItem('pihs-theme'); } catch (e) {}
+const setT = t => { root.dataset.theme = t; $('#otheme').innerHTML = ic(t === 'dark' ? 'sun' : 'moon'); $('meta[name=theme-color]').content = t === 'dark' ? '#0B0812' : '#FFFFFF'; };
+setT(th || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+$('#otheme').onclick = () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; setT(t); try { localStorage.setItem('pihs-theme', t); } catch (e) {} };
+paint();
+const [B, M] = await Promise.all(['data/board.json', 'data/manifest.json'].map(u => fetch(u, { cache: 'no-cache' }).then(r => r.json())));
+const byId = Object.fromEntries(M.docs.map(d => [d.id, d]));
+const ctx = { docTitle: id => byId[id]?.title || '', docHref: id => `index.html#/d/${id}`, print: false };
+setCtx(ctx);
+const sec = B.sections.find(s => s.id === 's2-people'), views = (sec.pages || []).filter(p => p.blocks);
+const key = p => (p.full.match(/o=(\w+)/) || [])[1];
+let cur = views.find(v => key(v) === new URLSearchParams(location.search).get('o')) || views[0];
+const data = { ...B, meetings: [], sides: [] };
+function draw() {
+  document.title = `${cur.t} | PIHS Data Room`; $('#ot').textContent = cur.t;
+  const sw = views.map(v => `<a href="?o=${key(v)}" data-o="${key(v)}" ${v === cur ? 'aria-current="page"' : ''}>${ic(v.i)}${v.t.replace('Organogram ', '').replace(/[()]/g, '')}</a>`).join('');
+  $('#osw').innerHTML = sw; $('#osw2').innerHTML = sw;
+  $('#oedit').href = cur.edit;
+  $('#om').innerHTML = `<div class="sgrid">${renderBlocks(cur.blocks.map(b => ({ ...b, po: false })), data)}</div>`;
+  wire($('#om'));
+}
+document.addEventListener('click', e => { const a = e.target.closest('[data-o]'); if (!a) return; e.preventDefault(); cur = views.find(v => key(v) === a.dataset.o); history.replaceState(null, '', `?o=${a.dataset.o}`); draw(); scrollTo(0, 0); });
+$('#oprint').onclick = () => { ctx.print = true; document.body.classList.add('print'); draw(); setTimeout(() => print(), 120); };
+addEventListener('afterprint', () => { ctx.print = false; document.body.classList.remove('print'); draw(); });
+draw();
+</script>
+</body>
+</html>

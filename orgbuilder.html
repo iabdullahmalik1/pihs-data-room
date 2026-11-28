@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/orgbuilder.css?v=202611281408">
+<link rel="stylesheet" href="assets/orgbuilder.css?v=202611281450">
 <style id="pagecss">@page{size:A4 landscape;margin:10mm}</style>
 </head>
 <body>
@@ -25,6 +25,7 @@
   <div class="menu"><button class="tb" data-menu aria-haspopup="true"><span data-i="layers"></span><span class="lbl">Start from</span></button><div hidden id="tpl"></div></div>
   <div class="grp"><button class="tb" id="undo" aria-label="Undo" title="Undo (Ctrl Z)"><span data-i="undo-2"></span></button><button class="tb" id="redo" aria-label="Redo" title="Redo (Ctrl Shift Z)"><span data-i="redo-2"></span></button></div>
   <div class="grp"><button class="tb" id="dirv" aria-pressed="true" title="Top to bottom"><span data-i="network"></span><span class="lbl">Vertical</span></button><button class="tb" id="dirh" aria-pressed="false" title="Left to right"><span data-i="workflow"></span><span class="lbl">Horizontal</span></button></div>
+  <button class="tb" id="help" title="How to build"><span data-i="circle-help"></span><span class="lbl">Help</span></button>
   <div class="menu"><button class="tb" data-menu aria-haspopup="true"><span data-i="eye"></span><span class="lbl">Show</span></button><div hidden id="showm"></div></div>
   <div class="menu"><button class="tb" data-menu aria-haspopup="true"><span data-i="folder"></span><span class="lbl">File</span></button><div hidden>
     <button id="expjson"><span data-i="file-down"></span><span>Download the chart<small>A file you can open here again</small></span></button>
@@ -41,7 +42,7 @@
 </header>
 <div class="app">
   <aside class="left" id="left" aria-label="Structure and positions">
-    <div class="ltab" role="tablist"><button id="tabS" aria-pressed="true"><span data-i="list-tree"></span>Structure</button><button id="tabP" aria-pressed="false"><span data-i="layers"></span>Positions</button></div>
+    <div class="ltab" role="tablist"><button data-tab="S" aria-pressed="true" title="Structure"><span data-i="list-tree"></span><span>Structure</span></button><button data-tab="P" aria-pressed="false" title="Positions"><span data-i="layers"></span><span>Positions</span></button><button data-tab="D" aria-pressed="false" title="Duties"><span data-i="list-checks"></span><span>Duties</span></button><button data-tab="U" aria-pressed="false" title="People"><span data-i="users"></span><span>People</span></button></div>
     <div class="lpane" id="paneS">
       <label class="srch"><span data-i="search"></span><input id="q" placeholder="Find a box or a person" autocomplete="off"></label>
       <div class="lh"><span id="cnt">Structure</span><button id="expall" title="Open every box"><span data-i="expand"></span></button><button id="colall" title="Fold every box"><span data-i="shrink"></span></button><button id="addtop" title="Add a separate chart"><span data-i="plus"></span></button></div>
@@ -49,8 +50,19 @@
     </div>
     <div class="lpane lib" id="paneP" hidden>
       <label class="srch"><span data-i="search"></span><input id="pq" placeholder="Find a position" autocomplete="off"></label>
-      <p class="hintl">Click a position to add it under the selected box, or drag it onto any box. With nothing selected it starts a new chart.</p>
+      <p class="hintl">Drag a position onto a box to put it under that box. Click to add it under the selected box.</p>
       <div id="lib"></div>
+    </div>
+    <div class="lpane lib" id="paneD" hidden>
+      <label class="srch"><span data-i="search"></span><input id="dq" placeholder="Find a duty" autocomplete="off"></label>
+      <form class="addrow" id="dform"><input id="dnew" placeholder="Write a new duty" autocomplete="off" aria-label="New duty"><button class="tb pri" aria-label="Add the duty"><span data-i="plus"></span></button></form>
+      <p class="hintl">Drag a duty onto any box. Click to add it to the selected box. Duties you write are kept here.</p>
+      <div id="duties"></div>
+    </div>
+    <div class="lpane lib" id="paneU" hidden>
+      <form class="addrow" id="uform"><input id="unew" placeholder="Add a name" autocomplete="off" aria-label="New name"><button class="tb pri" aria-label="Add the name"><span data-i="user-plus"></span></button></form>
+      <p class="hintl">Drag a name onto a box to give that person the post. Click to assign the selected box.</p>
+      <div id="people"></div>
     </div>
   </aside>
   <main class="cv" id="cv" aria-label="Organogram canvas">
@@ -60,6 +72,12 @@
     <div class="empty" id="empty" hidden><div><span data-i="workflow"></span><b>Start your organogram</b><p>Add the first box, or pick positions from the library on the left.</p><button class="tb pri" id="first"><span data-i="plus"></span>Add the first box</button></div></div>
     <div class="zm"><button id="zo" aria-label="Zoom out"><span data-i="zoom-out"></span></button><span id="zl">100%</span><button id="zi" aria-label="Zoom in"><span data-i="zoom-in"></span></button><button id="zf" aria-label="Fit to screen"><span data-i="maximize"></span></button></div>
     <p class="hint">Drag a box onto another to move it under that box, or onto its edge to place it beside. Double-click to rename.</p>
+    <div class="tips" id="tips" hidden><div class="tph"><span data-i="mouse-pointer-2"></span><b>Build by dragging</b><button class="tb" id="tipx" aria-label="Close the tips"><span data-i="x"></span></button></div>
+      <ol><li><span data-i="layers"></span><span><b>Positions.</b> Drag one onto a box to put it under that box.</span></li>
+        <li><span data-i="git-branch"></span><span><b>Reporting.</b> Drag a box onto another to change who it reports to; onto its edge to place it beside. On a phone, hold the box first.</span></li>
+        <li><span data-i="list-checks"></span><span><b>Duties.</b> Drag duties onto a box, or write them on the right. Drag a duty from one box to another to move it; hold Ctrl to copy.</span></li>
+        <li><span data-i="users"></span><span><b>People.</b> Drag a name onto a box to give that person the post.</span></li></ol>
+      <button class="tb pri" id="tipok">Start building</button></div>
     <div class="roles" id="roles" hidden></div>
   </main>
   <aside class="right" id="right" aria-label="Properties"></aside>
@@ -67,6 +85,6 @@
 <div id="print"></div>
 <div class="toast" id="toast" role="status"></div>
 <dialog id="dlg"><div class="dh"><span data-i="search"></span><input id="iq" placeholder="Find an icon" autocomplete="off"><button class="tb" id="dx" aria-label="Close"><span data-i="x"></span></button></div><div class="igrid" id="ig"></div></dialog>
-<script type="module" src="assets/orgbuilder.js?v=202611281408"></script>
+<script type="module" src="assets/orgbuilder.js?v=202611281450"></script>
 </body>
 </html>

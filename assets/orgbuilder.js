@@ -1,6 +1,6 @@
 /* Organogram builder: any structure, every box editable, reporting lines (solid, dotted, assistant, also reports to),
    responsibilities, posts and measures for each box, a library of positions, a roles document, undo, autosave, files and print. */
-import { ICONS } from './icons.js?v=202611281408';
+import { ICONS } from './icons.js?v=202611281450';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS.circle || ''}</svg>`;
@@ -109,6 +109,7 @@ const LIB = [
 ];
 
 let ORGS = {}, doc = null, sel = null, hist = [], hi = -1, view = { x: 40, y: 50, z: 1 }, LAY = {}, mode = 'chart', clip = null;
+const OPEN = new Set((() => { try { return JSON.parse(localStorage.getItem('pihs-org-open')) || ['post', 'resp', 'rep']; } catch { return ['post', 'resp', 'rep']; } })());
 const ser = (d, sp) => JSON.stringify(d, (k, v) => k[0] === '_' ? undefined : v, sp);
 const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)); } catch {} } };
 const uid = () => Math.random().toString(36).slice(2, 9);
@@ -123,12 +124,12 @@ function newDoc(k) {
   const top = { id: 'top', virt: true, t: '', ch: [] };
   if (k === 'blank' || !ORGS[k]) top.ch.push({ ...base(), t: 'Board of Directors', i: 'landmark', color: '#B08900', resp: ['Approves policy, the budget and the organogram'] });
   else top.ch.push(fromTpl(ORGS[k].tree));
-  return { v: 2, key: k, title: TITLES[k] || 'Organogram', sub: 'Prime Institute of Health Sciences', root: top,
+  return { v: 2, key: k, title: TITLES[k] || 'Organogram', sub: 'Prime Institute of Health Sciences', root: top, people: [],
     set: { dir: 'v', compact: true, show: { people: true, posts: false, resp: false, kpi: false, grade: true }, nw: 210, gx: 22, gy: 48, page: 'A4', orient: 'landscape' } };
 }
 function migrate(d) {
   if (!d.root.virt) d.root = { id: 'top', virt: true, t: '', ch: [d.root] };
-  d.root.ch.forEach(norm); d.v = 2;
+  d.root.ch.forEach(norm); d.v = 2; d.people = d.people || [];
   d.set.show = d.set.show || { people: true, posts: d.set.posts !== false, resp: false, kpi: false, grade: true };
   return d;
 }
@@ -228,7 +229,7 @@ function layout() {
 const tagCls = t => /vacant/i.test(t) ? 'r' : /renamed|changed|acting|interim/i.test(t) ? 'w' : '';
 function nodeHTML(n, top) {
   const S = doc.set.show, folded = n.ch.length && n.fold ? `<span class="fold">+${countAll(n) - 1}</span>` : '';
-  const chips = [n.tag ? `<span class="chip tag ${tagCls(n.tag)}">${esc(n.tag)}</span>` : '', n.head ? `<span class="chip">${esc(n.head)} staff</span>` : '', n.vac ? `<span class="chip vac">${esc(n.vac)} open</span>` : ''].join('');
+  const chips = [!S.resp && n.resp.length ? `<span class="chip dut" title="${n.resp.length} responsibilities">${ic('list-checks', 'xs')}${n.resp.length}</span>` : '', n.tag ? `<span class="chip tag ${tagCls(n.tag)}">${esc(n.tag)}</span>` : '', n.head ? `<span class="chip">${esc(n.head)} staff</span>` : '', n.vac ? `<span class="chip vac">${esc(n.vac)} open</span>` : ''].join('');
   const list = (arr, cls, lbl) => arr.length ? `${lbl ? `<span class="lbl">${lbl}</span>` : ''}<ul class="${cls}">${arr.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : '';
   const who = n.vacant ? `<span class="pr vac">${ic('user-x', 'xs')}Vacant</span>` : S.people && n.person ? `<span class="pr">${ic('user-round', 'xs')}${esc(n.person)}</span>` : '';
   return `<div class="nd t-${n.type}${n.vacant ? ' vac' : ''}${top ? ' rootn' : ''}${doc.set.dir === 'h' ? ' h' : ''}${n.id === sel ? ' sel' : ''}" data-id="${n.id}" style="--c:${n.color}" tabindex="0" role="button" aria-label="${esc(n.t)}">
@@ -246,8 +247,10 @@ function render() {
   $('#ln').innerHTML = L.map(([d, c]) => `<path class="ln ${c}" d="${d}"/>`).join('');
   st.style.width = W + 'px'; st.style.height = H + 'px'; st._W = W; st._H = H;
   $('#empty').hidden = !!doc.root.ch.length;
-  applyView(); outline(); inspector(); topbar(); if (mode === 'roles') roles();
+  applyView(); outline(); if (!quiet) inspector(); topbar(); if (mode === 'roles') roles();
+  if (!$('#paneU').hidden) people();
 }
+let quiet = false, qr; function quietRender() { cancelAnimationFrame(qr); qr = requestAnimationFrame(() => { quiet = true; render(); quiet = false; }); }
 function topbar() {
   $('#ttl').textContent = doc.title; document.title = `${doc.title} · Organogram builder`;
   $('#dirv').setAttribute('aria-pressed', String(doc.set.dir === 'v')); $('#dirh').setAttribute('aria-pressed', String(doc.set.dir === 'h'));
@@ -283,7 +286,7 @@ function library() {
   const q = $('#pq').value.trim().toLowerCase();
   $('#lib').innerHTML = LIB.map(([cat, ci, col, items], k) => { const f = items.filter(x => !q || x[0].toLowerCase().includes(q) || cat.toLowerCase().includes(q));
     return f.length ? `<h5 style="--c:${col}"><i>${ic(ci, 'xs')}</i>${esc(cat)}<em>${f.length}</em></h5>` +
-      f.map(x => `<button class="it" draggable="true" data-lib="${k}|${items.indexOf(x)}" style="--c:${col}">${ic(x[1], 's')}<span>${esc(x[0])}</span>${KIND[x[3]] ? `<small>${KIND[x[3]]}</small>` : ''}</button>`).join('') : ''; }).join('');
+      f.map(x => `<button class="it" data-lib="${k}|${items.indexOf(x)}" style="--c:${col}">${ic(x[1], 's')}<span>${esc(x[0])}</span>${KIND[x[3]] ? `<small>${KIND[x[3]]}</small>` : ''}</button>`).join('') : ''; }).join('');
 }
 function fromLib(ref) {
   const [k, j] = ref.split('|').map(Number), [, , col, items] = LIB[k], [t, i, resp, ty] = items[j];
@@ -334,53 +337,63 @@ function inspector() {
   const alsoOpts = []; walk(doc.root, (x, _, d) => { if (!x.virt && x.id !== n.id && x.id !== p.id && !n.also.includes(x.id) && !isDesc(n, x)) alsoOpts.push(`<option value="${x.id}">${' '.repeat(Math.max(0, d - 1))}${esc(x.t)}</option>`); });
   const segB = (k, v, l, dis = false) => `<button type="button" data-set="${k}" data-v="${v}" aria-pressed="${n[k] === v}" ${dis ? 'disabled' : ''}>${l}</button>`;
   const idx = p.ch.indexOf(n);
+  const sec = (k, icn, title, body, extra = '') => `<details class="fs" data-sec="${k}" ${OPEN.has(k) ? 'open' : ''}><summary><h5>${ic(icn, 'xs')}${title}${extra}</h5>${ic('chevron-down', 'xs chev')}</summary><div class="fsb">${body}</div></details>`;
+  const LE = (f, label, ph) => `<div class="le" data-list="${f}" data-owner="${n.id}">${n[f].map((x, i) => `<div class="lr" data-i="${i}"><span class="gh" title="Drag to reorder, or onto another box to move it">${ic('grip-vertical', 'xs')}</span><input data-li="${f}:${i}" value="${esc(x)}" aria-label="${label} ${i + 1}"><button type="button" class="x" data-lrm="${f}:${i}" aria-label="Remove">${ic('x', 'xs')}</button></div>`).join('')}
+    <div class="ladd"><input data-ladd="${f}" placeholder="${ph}" aria-label="Add: ${label}"><button type="button" data-laddb="${f}" aria-label="Add">${ic('plus', 'xs')}</button></div></div>`;
+  const cnt = a => a.length ? `<em class="ct">${a.length}</em>` : '';
+  const ppl = names().map(([x]) => `<option value="${esc(x)}">`).join('');
   RP.innerHTML = `<div class="ih"><span class="ndi" style="--c:${n.color}">${ic(n.i)}</span><div><b>${esc(n.t)}</b><small>${atTop ? 'Top of a chart' : `Reports to ${esc(p.t)}`}${n.ch.length ? `, ${n.ch.length} below` : ''}</small></div></div>
-  <div class="fs"><h5>${ic('user-round', 'xs')}Post</h5>
-    <label class="f"><span>Title</span><input data-f="t" value="${esc(n.t)}"></label>
-    <div class="f"><span>Kind of box</span><div class="seg">${TYPES.map(([v, l, i]) => `<button type="button" data-set="type" data-v="${v}" aria-pressed="${n.type === v}">${ic(i, 'xs')}${l}</button>`).join('')}</div></div>
-    <div class="two"><label class="f"><span>Held by</span><input data-f="person" value="${esc(n.person)}" placeholder="Name" ${n.vacant ? 'disabled' : ''}></label><label class="f"><span>Grade or level</span><input data-f="grade" value="${esc(n.grade)}" placeholder="e.g. BPS-19"></label></div>
+  <div class="qbar"><button data-a="child" title="Add a box below (Tab)">${ic('plus', 's')}<span>Below</span></button><button data-a="sib" title="Add a box beside (Enter)">${ic('columns-3', 's')}<span>Beside</span></button><button data-a="asst" title="Add an assistant">${ic('corner-down-right', 's')}<span>Assistant</span></button><button data-a="dup" title="Duplicate (Ctrl D)">${ic('copy', 's')}<span>Copy</span></button><button data-a="del" class="del" title="Delete (Del)">${ic('trash-2', 's')}<span>Delete</span></button></div>
+  ${sec('post', 'user-round', 'Post', `<label class="f"><span>Title</span><input data-f="t" value="${esc(n.t)}"></label>
+    <div class="two"><label class="f"><span>Held by</span><input data-f="person" list="pplist" value="${esc(n.person)}" placeholder="Name" ${n.vacant ? 'disabled' : ''}><datalist id="pplist">${ppl}</datalist></label><label class="f"><span>Grade or level</span><input data-f="grade" value="${esc(n.grade)}" placeholder="e.g. BPS-19"></label></div>
     <label class="tg">Vacant post<input type="checkbox" id="vacant" ${n.vacant ? 'checked' : ''}></label>
     <label class="f"><span>Note</span><input data-f="note" value="${esc(n.note)}" placeholder="One line"></label>
-    <label class="f"><span>Label</span><input data-f="tag" list="tags" value="${esc(n.tag)}" placeholder="New, Renamed, Acting…"><datalist id="tags">${TAGS.map(t => `<option value="${t}">`).join('')}</datalist></label>
-  </div>
-  <div class="fs"><h5>${ic('git-branch', 'xs')}Reporting</h5>
-    <label class="f"><span>Reports to</span><select id="par">${opts.join('')}</select></label>
+    <label class="f"><span>Label</span><input data-f="tag" list="tags" value="${esc(n.tag)}" placeholder="New, Renamed, Acting…"><datalist id="tags">${TAGS.map(x => `<option value="${x}">`).join('')}</datalist></label>`)}
+  ${sec('resp', 'list-checks', 'Responsibilities', LE('resp', 'Responsibility', 'Add a responsibility and press Enter') + `<button type="button" class="lnk" data-gotab="D">${ic('layers', 'xs')}Pick from the duty library</button>`, cnt(n.resp))}
+  ${sec('rep', 'git-branch', 'Reporting', `<label class="f"><span>Reports to</span><select id="par">${opts.join('')}</select></label>
     ${atTop ? '' : `<div class="f"><span>Line to the manager</span><div class="seg">${segB('line', 'solid', 'Solid')}${segB('line', 'dotted', 'Dotted')}</div></div>
     <div class="f"><span>Place</span><div class="seg">${segB('kind', 'node', 'Below the manager')}${segB('kind', 'asst', 'Assistant beside', doc.set.dir === 'h')}</div></div>`}
     <div class="f"><span>Also reports to <em>dotted line</em></span>${n.also.length ? `<div class="also">${n.also.map(id => `<span>${esc(find(id)?.n.t || '?')}<button type="button" data-rmalso="${id}" aria-label="Remove">${ic('x', 'xs')}</button></span>`).join('')}</div>` : ''}
       <select id="addalso"><option value="">Add another manager…</option>${alsoOpts.join('')}</select></div>
     ${n.ch.length ? `<div class="f"><span>Reporting to this box <em>${n.ch.length}</em></span><div class="kids">${n.ch.map(c => `<button type="button" data-goto="${c.id}">${esc(c.t)}</button>`).join('')}</div></div>
     <div class="f"><span>Boxes below</span><div class="seg">${segB('layout', 'auto', 'Auto')}${segB('layout', 'row', 'Side by side', doc.set.dir === 'h')}${segB('layout', 'stack', 'Stacked', doc.set.dir === 'h')}</div></div>
-    <label class="tg">Fold the ${countAll(n) - 1} boxes below<input type="checkbox" id="fold" ${n.fold ? 'checked' : ''}></label>` : ''}
-  </div>
-  <div class="fs"><h5>${ic('list-checks', 'xs')}Duties</h5>
-    <label class="f"><span>Responsibilities <em>one per line</em></span><textarea data-f="resp" rows="5" placeholder="What this post is responsible for">${esc(n.resp.join('\n'))}</textarea></label>
-    <label class="f"><span>Posts under it <em>one per line</em></span><textarea data-f="posts" rows="3">${esc(n.posts.join('\n'))}</textarea></label>
-    <label class="f"><span>Measured by <em>one per line</em></span><textarea data-f="kpi" rows="3" placeholder="How the post is judged">${esc(n.kpi.join('\n'))}</textarea></label>
-    <div class="two"><label class="f"><span>Staff</span><input data-f="head" inputmode="numeric" value="${esc(n.head)}"></label><label class="f"><span>Open posts</span><input data-f="vac" inputmode="numeric" value="${esc(n.vac)}"></label></div>
-  </div>
-  <div class="fs"><h5>${ic('palette', 'xs')}Look</h5>
+    <label class="tg">Fold the ${countAll(n) - 1} boxes below<input type="checkbox" id="fold" ${n.fold ? 'checked' : ''}></label>` : ''}`)}
+  ${sec('posts', 'users', 'Posts and measures', `<div class="f"><span>Posts under it</span>${LE('posts', 'Post', 'Add a post and press Enter')}</div>
+    <div class="f"><span>Measured by</span>${LE('kpi', 'Measure', 'How the post is judged')}</div>
+    <div class="two"><label class="f"><span>Staff</span><input data-f="head" inputmode="numeric" value="${esc(n.head)}"></label><label class="f"><span>Open posts</span><input data-f="vac" inputmode="numeric" value="${esc(n.vac)}"></label></div>`, cnt([...n.posts, ...n.kpi]))}
+  ${sec('look', 'palette', 'Kind and look', `<div class="f"><span>Kind of box</span><div class="seg">${TYPES.map(([v, l, i]) => `<button type="button" data-set="type" data-v="${v}" aria-pressed="${n.type === v}">${ic(i, 'xs')}${l}</button>`).join('')}</div></div>
     <button class="icb" type="button" id="pick">${ic(n.i)}<span>Icon: ${esc(n.i.replace(/-/g, ' '))}</span></button>
     <div class="sw">${PAL.map(([l, c]) => `<button type="button" data-col="${c}" style="--c:${c}" aria-label="${l}" aria-pressed="${n.color.toLowerCase() === c.toLowerCase()}"></button>`).join('')}<input type="color" id="colx" value="${n.color}" aria-label="Any colour"></div>
-    ${n.ch.length ? `<button class="icb" type="button" id="colkids">${ic('palette')}<span>Use this colour for every box below</span></button>` : ''}
-  </div>
-  <div class="fs"><h5>${ic('settings-2', 'xs')}Actions</h5><div class="acts">
-    <button data-a="child">${ic('plus', 's')}Add below</button><button data-a="sib">${ic('columns-3', 's')}Add beside</button>
-    <button data-a="asst">${ic('corner-down-right', 's')}Add assistant</button><button data-a="dup">${ic('copy', 's')}Duplicate</button>
+    ${n.ch.length ? `<button class="icb" type="button" id="colkids">${ic('palette')}<span>Use this colour for every box below</span></button>` : ''}`)}
+  ${sec('more', 'settings-2', 'More actions', `<div class="acts">
     <button data-a="up" ${idx === 0 ? 'disabled' : ''}>${ic('arrow-left', 's')}Move earlier</button><button data-a="down" ${idx === p.ch.length - 1 ? 'disabled' : ''}>${ic('arrow-right', 's')}Move later</button>
     <button data-a="copy">${ic('clipboard', 's')}Copy branch</button><button data-a="paste" ${clip ? '' : 'disabled'}>${ic('clipboard-list', 's')}Paste below</button>
-    <button data-a="lift" ${atTop ? 'disabled' : ''}>${ic('arrow-up', 's')}Up a level</button><button data-a="del" class="del">${ic('trash-2', 's')}Delete</button>
-  </div></div>`;
+    <button data-a="lift" ${atTop ? 'disabled' : ''}>${ic('arrow-up', 's')}Up a level</button><button data-a="del" class="del">${ic('trash-2', 's')}Delete</button></div>`)}`;
+  RP.querySelectorAll('details[data-sec]').forEach(d => d.ontoggle = () => { if (d.open) OPEN.add(d.dataset.sec); else OPEN.delete(d.dataset.sec); store.set('pihs-org-open', [...OPEN]); });
   RP.querySelectorAll('[data-f]').forEach(inp => {
-    inp.oninput = () => { const f = inp.dataset.f; n[f] = ['posts', 'resp', 'kpi'].includes(f) ? inp.value.split('\n').map(s => s.trim()).filter(Boolean) : inp.value; softRender(); };
-    inp.onchange = () => commit();
+    inp.oninput = () => { n[inp.dataset.f] = inp.value; quietRender(); };
+    inp.onchange = () => { commit(); if (inp.dataset.f === 't' || inp.dataset.f === 'person') render(); };
   });
+  // list editors: type to edit, Enter to add, x to remove, drag the handle to reorder or onto another box
+  RP.querySelectorAll('[data-li]').forEach(inp => { const [f, i] = inp.dataset.li.split(':');
+    inp.oninput = () => { n[f][+i] = inp.value; quietRender(); };
+    inp.onchange = () => { if (!inp.value.trim()) { n[f].splice(+i, 1); commit('Removed'); render(); } else commit(); };
+    inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); RP.querySelector(`[data-ladd="${f}"]`)?.focus(); } }; });
+  RP.querySelectorAll('[data-lrm]').forEach(b => b.onclick = () => { const [f, i] = b.dataset.lrm.split(':'); n[f].splice(+i, 1); commit('Removed. Undo with Ctrl Z'); render(); });
+  const addL = f => { const inp = RP.querySelector(`[data-ladd="${f}"]`), v = inp.value.split('\n').map(s => s.trim()).filter(Boolean); if (!v.length) return;
+    v.forEach(x => { if (!n[f].includes(x)) n[f].push(x); }); OPEN.add(f === 'resp' ? 'resp' : 'posts'); commit(); render(); RP.querySelector(`[data-ladd="${f}"]`)?.focus(); };
+  RP.querySelectorAll('[data-ladd]').forEach(inp => { inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); addL(inp.dataset.ladd); } };
+    inp.onpaste = e => { const x = e.clipboardData.getData('text'); if (x.includes('\n')) { e.preventDefault(); inp.value = x; addL(inp.dataset.ladd); } }; });
+  RP.querySelectorAll('[data-laddb]').forEach(b => b.onclick = () => addL(b.dataset.laddb));
+  RP.querySelectorAll('.lr .gh').forEach(h => h.onpointerdown = e => { const r = h.closest('.lr'), f = h.closest('.le').dataset.list, i = +r.dataset.i;
+    armDrag(e, r, { k: 'item', id: n.id, f, i, text: n[f][i] }, `${ic('list-checks', 's')}<span>${esc(n[f][i])}</span>`); });
+  RP.querySelectorAll('[data-gotab]').forEach(b => b.onclick = () => { tab(b.dataset.gotab); if (innerWidth <= 820) { $('#right').classList.remove('on'); $('#left').classList.add('on'); } });
   RP.querySelectorAll('[data-set]').forEach(b => b.onclick = () => { n[b.dataset.set] = b.dataset.v; if (b.dataset.set === 'type' && b.dataset.v === 'committee') n.line = 'dotted'; commit(); render(); });
   RP.querySelectorAll('[data-col]').forEach(b => b.onclick = () => { n.color = b.dataset.col; commit(); render(); });
   RP.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => { sel = b.dataset.goto; render(); if (mode === 'chart') centerOn(sel); });
   RP.querySelectorAll('[data-rmalso]').forEach(b => b.onclick = () => { n.also = n.also.filter(x => x !== b.dataset.rmalso); commit(); render(); });
   $('#addalso').onchange = e => { if (e.target.value) { n.also.push(e.target.value); commit('Dotted line added'); render(); } };
-  $('#colx').oninput = e => { n.color = e.target.value; softRender(); }; $('#colx').onchange = () => { commit(); render(); };
+  $('#colx').oninput = e => { n.color = e.target.value; quietRender(); }; $('#colx').onchange = () => { commit(); render(); };
   if ($('#colkids')) $('#colkids').onclick = () => { walk(n, x => { x.color = n.color; }); commit('Colour applied below'); render(); };
   $('#vacant').onchange = e => { n.vacant = e.target.checked; commit(); render(); };
   $('#pick').onclick = () => openIcons(i => { n.i = i; commit(); render(); });
@@ -388,8 +401,6 @@ function inspector() {
   if ($('#fold')) $('#fold').onchange = e => { n.fold = e.target.checked; commit(); render(); };
   RP.querySelectorAll('[data-a]').forEach(b => b.onclick = () => act(b.dataset.a));
 }
-let sr; function softRender() { cancelAnimationFrame(sr); sr = requestAnimationFrame(() => { const ae = document.activeElement, f = ae?.dataset?.f, pos = ae?.selectionStart;
-  render(); if (f) { const e = $(`#right [data-f="${f}"]`); if (e) { e.focus(); try { e.setSelectionRange(pos, pos); } catch {} } } }); }
 function chartPanel() {
   const s = doc.set, b = (k, v, l) => `<button type="button" data-cs="${k}" data-v="${v}" aria-pressed="${s[k] === v}">${l}</button>`, all = real();
   return `<div class="ih"><span class="ndi" style="--c:#452974">${ic('network')}</span><div><b>Chart settings</b><small>${all.length} boxes. Select a box to change it.</small></div></div>
@@ -456,10 +467,11 @@ function inlineEdit(id) {
 const cv = $('#cv'); let drag = null; const pts = new Map();
 const dist = () => { const [a, b] = [...pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
 cv.addEventListener('pointerdown', e => {
-  if (e.target.closest('.zm,.qa,.roles,.ied,.empty>div,.legend')) return;
+  if (e.target.closest('.zm,.qa,.roles,.ied,.empty>div,.legend,.tips')) return;
   pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
   const nd = e.target.closest('.nd');
-  drag = { id: nd?.dataset.id, x: e.clientX, y: e.clientY, vx: view.x, vy: view.y, moved: false, ghost: null, pinch: pts.size === 2 ? { d: dist(), z: view.z } : null };
+  drag = { id: nd?.dataset.id, x: e.clientX, y: e.clientY, vx: view.x, vy: view.y, moved: false, ghost: null, lp: false, pinch: pts.size === 2 ? { d: dist(), z: view.z } : null };
+  if (nd && e.pointerType === 'touch') { const d0 = drag; d0.lt = setTimeout(() => { if (drag === d0 && !d0.moved) { d0.lp = true; nd.classList.add('lift'); navigator.vibrate?.(15); } }, 380); }
   cv.setPointerCapture(e.pointerId);
 });
 cv.addEventListener('pointermove', e => {
@@ -467,8 +479,8 @@ cv.addEventListener('pointermove', e => {
   if (pts.size === 2) { if (!drag.pinch) drag.pinch = { d: dist(), z: view.z }; zoomAt(Math.max(.12, Math.min(2.5, drag.pinch.z * dist() / drag.pinch.d)), cv.clientWidth / 2, cv.clientHeight / 2); drag.moved = true; return; }
   const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
   if (!drag.moved && Math.hypot(dx, dy) < 6) return;
-  drag.moved = true;
-  if (drag.id && e.pointerType !== 'touch') {
+  drag.moved = true; clearTimeout(drag.lt);
+  if (drag.id && (e.pointerType !== 'touch' || drag.lp)) {
     if (!drag.ghost) { drag.ghost = document.querySelector(`.nd[data-id="${drag.id}"]`); drag.ghost.classList.add('ghost'); $('#qa').hidden = true; }
     drag.ghost.style.translate = `${dx / view.z}px ${dy / view.z}px`;
     const under = document.elementsFromPoint(e.clientX, e.clientY).find(x => x.classList?.contains('nd') && x.dataset.id !== drag.id);
@@ -479,7 +491,7 @@ cv.addEventListener('pointermove', e => {
   } else { cv.classList.add('pan'); view.x = drag.vx + dx; view.y = drag.vy + dy; applyView(); }
 });
 const up = e => {
-  pts.delete(e.pointerId); if (!drag) return; cv.classList.remove('pan');
+  pts.delete(e.pointerId); if (!drag) return; cv.classList.remove('pan'); clearTimeout(drag.lt); $$('.nd.lift').forEach(x => x.classList.remove('lift'));
   if (drag.ghost) { const t = $('.nd.drop,.nd.drop-b,.nd.drop-a'); drag.ghost.style.translate = ''; drag.ghost.classList.remove('ghost');
     if (t) { const z = t.classList.contains('drop-b') ? 'before' : t.classList.contains('drop-a') ? 'after' : 'child'; t.classList.remove('drop', 'drop-b', 'drop-a'); reparent(drag.id, t.dataset.id, z); } else quick(); }
   else if (!drag.moved && mode === 'chart') { sel = drag.id || null; render(); if (sel && innerWidth <= 820) $('#right').classList.add('on'); }
@@ -498,20 +510,16 @@ $('#qa').onclick = e => { const b = e.target.closest('[data-q]'); if (b) act(b.d
 $('#first').onclick = () => addNode({ ...base(), t: 'Board of Directors', i: 'landmark', color: '#B08900' }, null);
 // library: click to add, drag onto a box
 $('#lib').addEventListener('click', e => { const b = e.target.closest('[data-lib]'); if (!b) return; addNode(fromLib(b.dataset.lib), sel); if (innerWidth <= 820) $('#left').classList.remove('on'); });
-$('#lib').addEventListener('dragstart', e => { const b = e.target.closest('[data-lib]'); if (b) { e.dataTransfer.setData('text/plain', 'lib:' + b.dataset.lib); e.dataTransfer.effectAllowed = 'copy'; } });
-cv.addEventListener('dragover', e => { e.preventDefault(); cv.classList.add('dropping'); const under = document.elementsFromPoint(e.clientX, e.clientY).find(x => x.classList?.contains('nd'));
-  $$('.nd.drop').forEach(x => x !== under && x.classList.remove('drop')); if (under) under.classList.add('drop'); });
-cv.addEventListener('dragleave', e => { if (!cv.contains(e.relatedTarget)) { cv.classList.remove('dropping'); $$('.nd.drop').forEach(x => x.classList.remove('drop')); } });
-cv.addEventListener('drop', e => { e.preventDefault(); cv.classList.remove('dropping'); const d = e.dataTransfer.getData('text/plain'), t = $('.nd.drop'); $$('.nd.drop').forEach(x => x.classList.remove('drop'));
-  if (d.startsWith('lib:')) addNode(fromLib(d.slice(4)), t ? t.dataset.id : null); });
+$('#lib').addEventListener('pointerdown', e => { const b = e.target.closest('[data-lib]'); if (b) armDrag(e, b, { k: 'lib', ref: b.dataset.lib }, b.innerHTML); });
 $('#ol').onclick = e => { const b = e.target.closest('[data-id]'); if (!b) return; sel = b.dataset.id; render();
   if (mode === 'chart') centerOn(sel); else $(`[data-rid="${sel}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
   if (innerWidth <= 820) { $('#left').classList.remove('on'); $('#right').classList.add('on'); } };
 $('#q').oninput = outline;
 $('#q').onkeydown = e => { if (e.key === 'Enter') { const h = $('.ol button.hit'); if (h) { sel = h.dataset.id; render(); centerOn(sel); } } };
 $('#pq').oninput = library;
-const tab = s => { $('#paneS').hidden = !s; $('#paneP').hidden = s; $('#tabS').setAttribute('aria-pressed', String(s)); $('#tabP').setAttribute('aria-pressed', String(!s)); };
-$('#tabS').onclick = () => tab(true); $('#tabP').onclick = () => tab(false);
+function tab(k) { ['S', 'P', 'D', 'U'].forEach(x => { $('#pane' + x).hidden = x !== k; }); $$('[data-tab]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tab === k)));
+  if (k === 'D') duties(); if (k === 'U') people(); }
+$$('[data-tab]').forEach(b => b.onclick = () => tab(b.dataset.tab));
 $('#expall').onclick = () => { walk(doc.root, n => { n.fold = false; }); commit(); render(); fit(); };
 $('#colall').onclick = () => { walk(doc.root, (n, p, d) => { if (d >= 2 && n.ch.length) n.fold = true; }); commit(); render(); fit(); };
 $('#addtop').onclick = () => addNode({ ...base(), t: 'New chart', i: 'landmark', color: '#475569' }, null);
@@ -603,6 +611,92 @@ function svgExport() {
       ${tl.map((t, i) => `<text x="${r.x + 50}" y="${y0 + i * 15}" font-size="12.5" font-weight="700" fill="#15111F">${esc(t)}</text>`).join('')}${body}</g>`; }).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Inter, Segoe UI, Arial, sans-serif"><rect width="100%" height="100%" fill="#fff"/><style>.ln{fill:none;stroke:#B8AFCB;stroke-width:1.6}.dot{stroke-dasharray:4 5}.also{stroke:#C47A12;stroke-dasharray:6 5}</style>${lines}${boxes}</svg>`;
 }
+
+/* ---------------------------------------------------------------- drag anything onto a box: positions, duties, people, list items */
+let swallow = false;
+document.addEventListener('click', e => { if (swallow) { e.stopPropagation(); e.preventDefault(); } }, true);
+function armDrag(e, el, payload, label) {
+  if (e.button > 0) return;
+  const touch = e.pointerType === 'touch', sx = e.clientX, sy = e.clientY, st = { payload, over: null, started: false, id: e.pointerId };
+  const begin = (x, y) => { st.started = true; st.g = document.createElement('div'); st.g.className = 'dghost'; st.g.innerHTML = label; document.body.appendChild(st.g);
+    document.body.classList.add('dragging'); el.classList.add('dsrc'); if (innerWidth <= 820) { $('#left').classList.remove('on'); $('#right').classList.remove('on'); } move(x, y); };
+  const move = (x, y) => { st.g.style.transform = `translate(${x + 14}px,${y + 12}px)`; hover(st, x, y); };
+  const onMove = ev => { if (ev.pointerId !== st.id) return; const dx = ev.clientX - sx, dy = ev.clientY - sy;
+    if (!st.started) { if (touch) { if (Math.hypot(dx, dy) > 8) done(); return; } if (Math.hypot(dx, dy) < 5) return; begin(ev.clientX, ev.clientY); }
+    ev.preventDefault(); move(ev.clientX, ev.clientY); };
+  const onUp = ev => { if (ev.pointerId !== st.id) return; if (st.started) { swallow = true; setTimeout(() => { swallow = false; }, 60); dropOn(st, ev); } done(); };
+  const block = ev => { if (st.started) ev.preventDefault(); };
+  const done = () => { clearTimeout(st.t); removeEventListener('pointermove', onMove); removeEventListener('pointerup', onUp); removeEventListener('pointercancel', onUp); removeEventListener('touchmove', block);
+    st.g?.remove(); document.body.classList.remove('dragging'); el.classList.remove('dsrc'); clearHover(); };
+  if (touch) st.t = setTimeout(() => { begin(sx, sy); navigator.vibrate?.(15); }, 260);
+  addEventListener('pointermove', onMove, { passive: false }); addEventListener('pointerup', onUp); addEventListener('pointercancel', onUp); addEventListener('touchmove', block, { passive: false });
+}
+function clearHover() { $$('.nd.drop').forEach(x => x.classList.remove('drop')); $$('.lr.ins-b,.lr.ins-a').forEach(x => x.classList.remove('ins-b', 'ins-a')); $('#cv').classList.remove('dropping'); }
+function hover(st, x, y) {
+  clearHover(); st.over = null; const P = st.payload, els = document.elementsFromPoint(x, y);
+  const lr = els.find(el => el.classList?.contains('lr')), nd = els.find(el => el.classList?.contains('nd'));
+  if (P.k === 'item' && lr) { const le = lr.closest('.le'); if (le.dataset.list === P.f && le.dataset.owner === P.id) { const r = lr.getBoundingClientRect(), b = y < r.top + r.height / 2;
+    lr.classList.add(b ? 'ins-b' : 'ins-a'); st.over = { lr, before: b }; return; } }
+  if (nd && !(P.k === 'item' && nd.dataset.id === P.id)) { nd.classList.add('drop'); st.over = { nd }; return; }
+  if (P.k === 'lib' && els.includes($('#cv')) && mode === 'chart') { $('#cv').classList.add('dropping'); st.over = { canvas: true }; }
+}
+function dropOn(st, ev) {
+  const P = st.payload, o = st.over; if (!o) return;
+  if (P.k === 'lib') addNode(fromLib(P.ref), o.nd ? o.nd.dataset.id : null);
+  else if (P.k === 'duty' && o.nd) addTo(o.nd.dataset.id, 'resp', P.text);
+  else if (P.k === 'person' && o.nd) assign(o.nd.dataset.id, P.name);
+  else if (P.k === 'item') {
+    const src = find(P.id)?.n; if (!src) return;
+    if (o.lr) { const arr = src[P.f], [x] = arr.splice(P.i, 1); let to = +o.lr.dataset.i + (o.before ? 0 : 1); if (P.i < to) to--; arr.splice(to, 0, x); commit('Reordered'); render(); }
+    else if (o.nd) { const tg = find(o.nd.dataset.id).n, copy = ev.ctrlKey || ev.metaKey || ev.altKey; if (!tg[P.f].includes(P.text)) tg[P.f].push(P.text); if (!copy) src[P.f].splice(P.i, 1);
+      commit(`${copy ? 'Copied' : 'Moved'} to ${tg.t}`); render(); }
+  }
+}
+function addTo(id, f, text) { const r = find(id); if (!r) return; const n = r.n; if (n[f].includes(text)) { toast(`${n.t} already has this`); return; }
+  n[f].push(text); sel = id; OPEN.add('resp'); commit(`Added to ${n.t}`); render(); flash(id); }
+function assign(id, name) { const r = find(id); if (!r) return; r.n.person = name; r.n.vacant = false; sel = id; commit(`${name} now holds ${r.n.t}`); render(); flash(id); }
+function flash(id) { const e = $(`.nd[data-id="${id}"]`); if (!e) return; e.classList.add('pop'); setTimeout(() => e.classList.remove('pop'), 700); }
+
+/* ---------------------------------------------------------------- duty library */
+const DUTY_MORE = [['Every head', 'clipboard-list', '#475569', ['Attends the weekly management meeting', 'Sends a monthly report to the Board', 'Prepares the yearly budget for the department', 'Hires, trains and supervises staff', 'Keeps records and files up to date', 'Answers complaints within two days', 'Follows the approved policies and SOPs', 'Signs off attendance and leave', 'Reviews performance once a year']]];
+let MYD = store.get('pihs-org-duties') || [];
+function duties() {
+  const q = $('#dq').value.trim().toLowerCase();
+  const areas = LIB.filter(c => !['Shapes', 'Departments'].includes(c[0])).map(([cat, ci, col, items]) => [cat, ci, col, [...new Set(items.flatMap(x => x[2]))]]);
+  const groups = [['Written by you', 'pencil', '#B5367A', MYD, true], ...DUTY_MORE, ...areas];
+  $('#duties').innerHTML = groups.map(([cat, ci, col, arr, mine]) => { const f = arr.filter(d => !q || d.toLowerCase().includes(q) || cat.toLowerCase().includes(q));
+    return f.length ? `<h5 style="--c:${col}"><i>${ic(ci, 'xs')}</i>${esc(cat)}<em>${f.length}</em></h5>` + f.map(d => `<div class="dt" data-duty="${esc(d)}" style="--c:${col}" tabindex="0" role="button" title="Drag onto a box, or click to add it to the selected box">${ic('grip-vertical', 'xs')}<span>${esc(d)}</span>${mine ? `<button type="button" class="x" data-dutyrm="${esc(d)}" aria-label="Remove from the library">${ic('x', 'xs')}</button>` : ''}</div>`).join('') : ''; }).join('') || '<p class="hintl">No duty matches. Write it above.</p>';
+}
+$('#dq').oninput = duties;
+$('#dform').onsubmit = e => { e.preventDefault(); const v = $('#dnew').value.trim(); if (!v) return; if (!MYD.includes(v)) MYD.unshift(v); store.set('pihs-org-duties', MYD); $('#dnew').value = ''; $('#dq').value = '';
+  duties(); if (sel) addTo(sel, 'resp', v); else toast('Added to the library. Drag it onto a box.'); };
+$('#duties').addEventListener('click', e => { const x = e.target.closest('[data-dutyrm]'); if (x) { MYD = MYD.filter(d => d !== x.dataset.dutyrm); store.set('pihs-org-duties', MYD); duties(); return; }
+  const d = e.target.closest('[data-duty]'); if (!d) return; if (sel) addTo(sel, 'resp', d.dataset.duty); else toast('Select a box first, or drag the duty onto a box'); });
+$('#duties').addEventListener('keydown', e => { const d = e.target.closest('[data-duty]'); if (d && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); d.click(); } });
+$('#duties').addEventListener('pointerdown', e => { if (e.target.closest('[data-dutyrm]')) return; const d = e.target.closest('[data-duty]'); if (d) armDrag(e, d, { k: 'duty', text: d.dataset.duty }, `${ic('list-checks', 's')}<span>${esc(d.dataset.duty)}</span>`); });
+
+/* ---------------------------------------------------------------- people */
+const initials = s => s.replace(/\b(Sb|Dr|Mr|Ms|Mrs|Prof)\b\.?/gi, '').trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase();
+function names() { const m = new Map(); (doc.people || []).forEach(x => m.set(x, 0)); walk(doc.root, n => { if (n.person && !n.vacant) m.set(n.person, (m.get(n.person) || 0) + 1); }); return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0])); }
+function people() {
+  const list = names(), open = real().filter(x => x.n.type === 'position' && !x.n.person).length;
+  $('#people').innerHTML = (list.length ? list.map(([x, c]) => `<div class="dt pp" data-person="${esc(x)}" tabindex="0" role="button" title="Drag onto a box, or click to give the selected post">${ic('grip-vertical', 'xs')}<span class="av">${esc(initials(x) || '?')}</span><span>${esc(x)}</span><em>${c ? `${c} post${c > 1 ? 's' : ''}` : 'No post'}</em><button type="button" class="x" data-personrm="${esc(x)}" aria-label="Remove ${esc(x)}">${ic('x', 'xs')}</button></div>`).join('')
+    : '<p class="hintl">No names yet. Add the people who will hold the posts.</p>') + `<p class="hintl">${open} post${open === 1 ? ' has' : 's have'} no one named.</p>`;
+}
+$('#uform').onsubmit = e => { e.preventDefault(); const v = $('#unew').value.trim(); if (!v) return; if (!names().some(([x]) => x === v)) { doc.people.push(v); commit(`${v} added`); } $('#unew').value = ''; people();
+  if (sel && !find(sel)?.n.person) assign(sel, v); };
+$('#people').addEventListener('click', e => { const x = e.target.closest('[data-personrm]');
+  if (x) { const nm = x.dataset.personrm, c = (names().find(([a]) => a === nm) || [])[1] || 0; if (c && !confirm(`Remove ${nm}? The ${c} post${c > 1 ? 's' : ''} they hold will show no name.`)) return;
+    doc.people = doc.people.filter(a => a !== nm); walk(doc.root, n => { if (n.person === nm) n.person = ''; }); commit(`${nm} removed. Undo with Ctrl Z`); render(); people(); return; }
+  const p = e.target.closest('[data-person]'); if (!p) return; if (sel) assign(sel, p.dataset.person); else toast('Select a box first, or drag the name onto a box'); });
+$('#people').addEventListener('keydown', e => { const d = e.target.closest('[data-person]'); if (d && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); d.click(); } });
+$('#people').addEventListener('pointerdown', e => { if (e.target.closest('[data-personrm]')) return; const d = e.target.closest('[data-person]'); if (d) armDrag(e, d, { k: 'person', name: d.dataset.person }, `${ic('user-round', 's')}<span>${esc(d.dataset.person)}</span>`); });
+
+/* ---------------------------------------------------------------- tips, help and the data room frame */
+const tips = on => { $('#tips').hidden = !on; if (!on) store.set('pihs-org-tips', 1); };
+$('#tipx').onclick = () => tips(false); $('#tipok').onclick = () => tips(false); $('#help').onclick = () => tips($('#tips').hidden);
+if (!store.get('pihs-org-tips')) tips(true);
+if (window.self !== window.top || /[?&]embed=1/.test(location.search)) { document.documentElement.classList.add('embed'); $('.brand').target = '_top'; }
 
 /* ---------------------------------------------------------------- start */
 function load() {

@@ -12,3 +12,6 @@ sub('assets/viz.js', [(r"'\./icons\.js(\?v=\w+)?'", f"'./icons.js?v={V}'"), (r"'
 sub('orgbuilder.html', [(r'assets/orgbuilder\.js(\?v=\w+)?', f'assets/orgbuilder.js?v={V}'), (r'assets/orgbuilder\.css(\?v=\w+)?', f'assets/orgbuilder.css?v={V}')])
 sub('assets/orgbuilder.js', [(r"'\./icons\.js(\?v=\w+)?'", f"'./icons.js?v={V}'")])
 print('stamped', V)
+sub('org.html', [(r'assets/room\.css(\?v=\w+)?', f'assets/room.css?v={V}'), (r"assets/(icons|viz)\.js(\?v=\w+)?'", rf"assets/\1.js?v={V}'")])
+sub('marketing/index.html', [(r'app\.js(\?v=\w+)?', f'app.js?v={V}')])
+sub('marketing/app.js', [(r"assets/(icons|brands)\.js(\?v=\w+)?'", rf"assets/\1.js?v={V}'")])

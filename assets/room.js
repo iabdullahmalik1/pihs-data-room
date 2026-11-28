@@ -1,8 +1,8 @@
 /* PIHS Data Room. Home: categories, the board meeting, the timeline of events and systems.
    Board meeting: one section at a time, with the agenda as a table that also opens as a pop-up.
    Every document opens in a page with its files, sections and pages, and in the original viewer. */
-import { ICONS } from './icons.js?v=202611281408';
-import { renderBlocks, wire, setCtx, agendaTable } from './viz.js?v=202611281408';
+import { ICONS } from './icons.js?v=202611281450';
+import { renderBlocks, wire, setCtx, agendaTable } from './viz.js?v=202611281450';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -206,6 +206,13 @@ function renderBoard(id, keepScroll) {
 }
 /* a section can carry an interactive page of its own, shown in a frame inside the section */
 function inlinePage(p, pg) {
+  if (pg.blocks) {   // a view built from the section's own blocks, with a full-screen page of its own
+    const B = S.board;
+    p.innerHTML = `<div class="xpage xin"><div class="xbar"><span class="xt">${ic(pg.i || 'globe', 's')}<span><b>${esc(pg.t)}</b><small>${esc(pg.x || '')}</small></span></span>
+      <span class="xact">${pg.edit ? `<a class="btn sm" href="${esc(pg.edit)}">${ic('pencil', 's')}<span>Edit a copy</span></a>` : ''}${pg.full ? `<a class="btn sm" href="${esc(pg.full)}" target="_blank" rel="noopener">${ic('maximize-2', 's')}<span>Full screen</span></a>` : ''}</span></div>
+      <div class="sgrid">${renderBlocks(pg.blocks, { ...B, meetings: S.meet.meetings, sides: S.meet.sides })}</div></div>`;
+    wire(p); return;
+  }
   const full = pg.src.replace(/[?&]embed=1/, '');
   p.innerHTML = `<div class="xpage"><div class="xbar"><span class="xt">${ic(pg.i || 'globe', 's')}<span><b>${esc(pg.t)}</b><small>${esc(pg.x || '')}</small></span></span><a class="btn sm" href="${esc(full)}" target="_blank" rel="noopener">${ic('external-link', 's')}<span>Full screen</span></a></div>
     <iframe src="${esc(pg.src)}" title="${esc(pg.t)}" loading="lazy"></iframe></div>`;

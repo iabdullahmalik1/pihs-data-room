@@ -1,6 +1,6 @@
 /* PIHS data room: renderers for the board sections and the meeting notes. Plain functions that return HTML. */
-import { ICONS } from './icons.js?v=202611281408';
-import { BRANDS } from './brands.js?v=202611281408';
+import { ICONS } from './icons.js?v=202611281450';
+import { BRANDS } from './brands.js?v=202611281450';
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS['circle'] || ''}</svg>`;
@@ -439,11 +439,11 @@ Object.assign(R, {
     const chain = []; let n = t; while (n) { chain.push(n); n = n.ch.length === 1 ? n.ch[0] : null; }
     const top = chain[chain.length - 1], branches = top.ch.filter(c => c.ch.length), leaves = top.ch.filter(c => !c.ch.length);
     const tag = x => x.tag ? `<em class="otg ${x.tag.toLowerCase()}">${esc(x.tag)}</em>` : '';
-    const resp = x => x.resp?.length ? `<h6>${ic('list-checks', 's')}Responsibilities <i>Draft</i></h6><ul class="odr">${x.resp.map(r => `<li>${ic('check', 's')}<span>${esc(r)}</span></li>`).join('')}</ul>` : '';
-    const band = (x, k) => `<div class="odb c-${x.c || 'x'}"><span class="odbi">${ic(x.i, 'l')}</span><div class="odbt"><b>${esc(x.t)}</b>${tag(x)}${x.note ? `<small>${esc(x.note)}</small>` : ''}${x.posts.length ? `<small>${esc(x.posts.join(', '))}</small>` : ''}</div>
+    const resp = x => x.resp?.length ? `<h6>${ic('list-checks', 's')}Responsibilities <i>Draft</i></h6><ul class="wdr">${x.resp.map(r => `<li>${ic('check', 's')}<span>${esc(r)}</span></li>`).join('')}</ul>` : '';
+    const band = (x, k) => `<div class="wdb c-${x.c || 'x'}"><span class="odbi">${ic(x.i, 'l')}</span><div class="odbt"><b>${esc(x.t)}</b>${tag(x)}${x.note ? `<small>${esc(x.note)}</small>` : ''}${x.posts.length ? `<small>${esc(x.posts.join(', '))}</small>` : ''}</div>
       ${x.resp?.length ? `<details class="odbd"${open}><summary>${ic('list-checks', 's')}Responsibilities</summary>${resp(x)}</details>` : ''}</div>${k < chain.length - 1 ? '<i class="odln"></i>' : ''}`;
-    const dcard = x => `<details class="odc c-${x.c || 'x'}${x.tag ? ' tg' : ''}"${open}><summary><span class="odci">${ic(x.i, 's')}</span><span class="odct"><b>${esc(x.t)}</b><small>${esc(x.posts[0] || x.note || '')}</small></span>${tag(x)}${ic('chevron-down', 's odchev')}</summary>
-      <div class="odcb">${x.note && x.posts.length ? `<p class="odn">${ic('info', 's')}${esc(x.note)}</p>` : ''}${resp(x)}
+    const dcard = x => `<details class="wdc c-${x.c || 'x'}${x.tag ? ' tg' : ''}"${open}><summary><span class="odci">${ic(x.i, 's')}</span><span class="odct"><b>${esc(x.t)}</b><small>${esc(x.posts[0] || x.note || '')}</small></span>${tag(x)}${ic('chevron-down', 's odchev')}</summary>
+      <div class="odcb">${x.note && x.posts.length ? `<p class="wdn">${ic('info', 's')}${esc(x.note)}</p>` : ''}${resp(x)}
         ${x.posts.length ? `<h6>${ic('users', 's')}Posts</h6><div class="odp">${x.posts.map(p => `<span>${esc(p)}</span>`).join('')}</div>` : ''}
         ${x.ch.length ? `<h6>${ic('network', 's')}Units</h6><ul class="odu">${x.ch.map(u => `<li>${ic(u.i, 's')}<b>${esc(u.t)}</b>${u.posts.length ? `<small>${esc(u.posts.join(', '))}</small>` : ''}</li>`).join('')}</ul>` : ''}</div></details>`;
     const col = (h, i, x, items, cls) => `<section class="odcol ${cls}"><header><span>${ic(i)}</span><div><b>${esc(h)}</b>${tag(x || {})}<small>${esc((x && x.note) || (b.leaf && b.leaf.x) || '')}</small></div><em class="num">${items.length}</em></header>
@@ -455,6 +455,20 @@ Object.assign(R, {
     return card(b.h, `${ch}${b.read ? `<p class="oread">${ic('info', 's')}<span>${esc(b.read)}</span></p>` : ''}${sw}
       <div class="odoc" data-odoc><div class="odchain">${chain.map(band).join('')}<i class="odsplit"></i></div><div class="odcols n${cols.length}">${cols.join('')}</div></div>
       <div class="odchart" hidden>${orgTools(b.org, true)}${orgChart(t)}</div>`, { cls: 'full ocard odcard prop', sub: b.sub, doc: b.doc });
+  },
+  onav(b, data) {
+    const cnt = t => { let n = 0; const w = x => { n++; (x.ch || []).forEach(w); }; w(t); return n; };
+    return `<section class="card full onav"><header class="ch"><h3>${esc(b.h)}</h3>${b.sub ? `<span class="chs">${esc(b.sub)}</span>` : ''}</header><div class="onv">${b.items.map(x => {
+      const t = x.org && data.orgs[x.org] ? data.orgs[x.org].tree : null;
+      return `<article class="onc" style="--c:${x.c || 'var(--pihs)'}"><a class="onm" href="#/board/${esc(b.sec)}?doc=${esc(x.id)}"><span class="oni">${ic(x.i)}</span><span><b>${esc(x.t)}</b><small>${esc(x.sub)}</small></span>${t ? `<em class="num">${cnt(t)}<i>boxes</i></em>` : ''}</a>
+        <div class="ona"><a href="#/board/${esc(b.sec)}?doc=${esc(x.id)}">${ic('eye', 's')}Open</a>${x.full ? `<a href="${esc(x.full)}" target="_blank" rel="noopener">${ic('maximize-2', 's')}Full screen</a>` : ''}${x.org ? `<a href="orgbuilder.html#t=${esc(x.org)}">${ic('pencil', 's')}Edit a copy</a>` : ''}</div></article>`; }).join('')}</div></section>`;
+  },
+  mdir(b) {
+    const L = b.logos.map(([id, src, mono, t]) => `<a class="mdl" href="marketing/#p=${esc(id)}" target="_blank" rel="noopener" title="${esc(t)}">${src ? `<img src="${esc(src)}" alt="">` : `<span>${esc(mono)}</span>`}</a>`).join('');
+    return `<section class="card full mdir"><div class="mdh"><span class="bldi">${ic('compass')}</span><div><h3>Marketing directory</h3><p>Every institution profiled with its positioning, hospital, admissions, scholarships, channels, events and student life, and the lesson for PIHS.</p>
+      <div class="mds">${b.stats.map(([v, l]) => `<span><b class="num">${v}</b>${esc(l)}</span>`).join('')}</div></div>
+      <div class="mda"><a class="btn pri" href="#/board/${esc(b.sec)}?doc=directory">${ic('compass', 's')}Open the directory</a><a class="btn" href="marketing/" target="_blank" rel="noopener">${ic('maximize-2', 's')}Full screen</a></div></div>
+      <div class="mdr"><div class="mdt">${L}${L}</div></div></section>`;
   },
   builder() {
     if (C?.print) return '';
@@ -537,7 +551,7 @@ export function agendaTable(data, sit) {
 }
 
 export function renderBlocks(blocks, data) {
-  return blocks.map(b => { const prev = _W; _W = b.w || ''; const h = R[b.t] ? R[b.t](b, data) : ''; _W = prev; return h; }).join('');
+  return blocks.filter(b => !(b.po && !C?.print) && !(b.wo && C?.print)).map(b => { const prev = _W; _W = b.w || ''; const h = R[b.t] ? R[b.t](b, data) : ''; _W = prev; return h; }).join('');
 }
 
 export function wire(root) {

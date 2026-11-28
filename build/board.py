@@ -6,6 +6,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import delivery as Dv
 import sitting2 as S2
 import sitting2b as S2B
+import mktdir as MD
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -472,6 +473,7 @@ OUT = {'short': SHORT, 'cats': CATS, 'events': EVENTS, 'agenda': S2.AGENDA, 'flo
 
 if __name__ == '__main__':
     (ROOT / 'data' / 'board.json').write_text(json.dumps(OUT, ensure_ascii=False, indent=1))
+    (ROOT / 'data' / 'mktdir.json').write_text(json.dumps(MD.build(), ensure_ascii=False, separators=(',', ':')))
     print('wrote board.json', len(SECTIONS), 'sections; staff', STAFF, 'basic', BASIC, 'open', VAC_OPEN)
     for r in RENT_ROWS:
         print(r)
