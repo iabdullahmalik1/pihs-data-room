@@ -1,8 +1,8 @@
 /* PIHS Data Room. Home: categories, the board meeting, the timeline of events and systems.
    Board meeting: one section at a time, with the agenda as a table that also opens as a pop-up.
    Every document opens in a page with its files, sections and pages, and in the original viewer. */
-import { ICONS } from './icons.js?v=202611281405';
-import { renderBlocks, wire, setCtx, agendaTable } from './viz.js?v=202611281405';
+import { ICONS } from './icons.js?v=202611281408';
+import { renderBlocks, wire, setCtx, agendaTable } from './viz.js?v=202611281408';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];

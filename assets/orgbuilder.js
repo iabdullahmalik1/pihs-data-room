@@ -1,6 +1,6 @@
 /* Organogram builder: any structure, every box editable, reporting lines (solid, dotted, assistant, also reports to),
    responsibilities, posts and measures for each box, a library of positions, a roles document, undo, autosave, files and print. */
-import { ICONS } from './icons.js?v=202611281405';
+import { ICONS } from './icons.js?v=202611281408';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS.circle || ''}</svg>`;
