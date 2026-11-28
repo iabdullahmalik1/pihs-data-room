@@ -453,7 +453,7 @@ assert all(s['n'] is not None for s in SECTIONS)
 def cur_tree():
     """The 26 November organogram in the tree format shared with the organogram builder."""
     nodes = org_nodes()
-    dept = lambda d, c: S2B.P(d['n'], *[f"{t} ({n})" if n > 1 else t for t, n in d.get('p', [])], i=d.get('i', 'users'), c=c,
+    dept = lambda d, c: S2B.P(d['n'], *[f"{t} ({n})" if n > 1 else t for t, n in d.get('p', [])], i=d.get('i', 'users'), c=c, resp=d.get('r', []), type='department',
                                note=f"{d['s']} on the payroll" + (f", {d['o']} open" if d.get('o') else ''))
     blocks = [S2B.P(b['t'], note=b['s'], i=b['i'], c='blk', ch=[dept(d, b['k']) for d in nodes.get(b['k'], [])]) for b in ORG['blocks']]
     return S2B.P(ORG['top']['t'], note=ORG['top']['s'], i=ORG['top']['i'], c='top', ch=[S2B.P('Executive', *[t for t, _ in ORG['exec']], i='briefcase', c='exec', ch=blocks)])
@@ -467,7 +467,7 @@ SHORT.update({'notes-26nov': 'Notes, 26 Nov', 'wajid-statement-fy26': 'Owner sta
               'ambassador-sop': 'Ambassador SOP', 'manual-conduct': 'Code of Conduct', 'manual-admin': 'Administration manual', 'manual-admissions': 'Admissions manuals',
               'options-brief': 'Decision brief', 'accounts-review-28nov': 'Accounts review', 'org-existing': 'Existing organogram', 'options-paper': 'Decision paper', 'landscape-research': 'Landscape research'})
 OUT = {'short': SHORT, 'cats': CATS, 'events': EVENTS, 'agenda': S2.AGENDA, 'flow': S2.FLOW, 'sections': SECTIONS, 'sittings': SITTINGS,
-       'orgcur': {'org': ORG, 'nodes': org_nodes()}, 'mkt': S2B.MKT, 'orgs': {**S2B.ORGS, 'current': {'n': 'As presented on 26 November', 'tree': cur_tree()}},
+       'orgcur': {'org': ORG, 'nodes': org_nodes()}, 'mkt': S2B.MKT, 'orgs': {**S2B.ORGS, 'current': {'n': 'Departments on the payroll, 26 November', 'tree': cur_tree()}},
        'meeting': {'title': 'Board meeting', 'date': S2.DATE, 'sit': 's2', 'sub': 'Prime Institute of Health Sciences', 'limit': 'Under 3 hours'}}
 
 if __name__ == '__main__':

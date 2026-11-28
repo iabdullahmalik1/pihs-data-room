@@ -1,6 +1,6 @@
 /* PIHS data room: renderers for the board sections and the meeting notes. Plain functions that return HTML. */
-import { ICONS } from './icons.js?v=202611281357';
-import { BRANDS } from './brands.js?v=202611281357';
+import { ICONS } from './icons.js?v=202611281405';
+import { BRANDS } from './brands.js?v=202611281405';
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS['circle'] || ''}</svg>`;
@@ -243,7 +243,7 @@ const R = {
       <p class="fine">Open each head to see what it owns, its teams and how it is measured. Names are proposals to confirm.</p>`, { cls: 'full', sub: b.sub || 'For approval' });
   },
   orgcur(b, data) {
-    return R.org({ org: data.orgcur.org, nodes: data.orgcur.nodes }).replace('<h3>Organisation</h3>', '<h3>Current organogram</h3>').replace('>Current structure<', '>As presented on 26 November<');
+    return R.org({ org: data.orgcur.org, nodes: data.orgcur.nodes }).replace('<h3>Organisation</h3>', `<h3>${esc(b.h || 'Current organogram')}</h3>`).replace('>Current structure<', '>As presented on 26 November<');
   },
   levels(b) {
     return card(b.h, `<ol class="lvls">${b.items.map(([t, x, i], k) => `<li style="--k:${k}"><span class="lvi">${ic(i, 's')}</span><b>${esc(t)}</b><small>${esc(x)}</small></li>`).join('')}</ol>`, { cls: 'full', sub: 'Each level follows the one above' });
@@ -334,6 +334,26 @@ const STAT = { today: ['Taken up today', 'ok'], part: ['Partly done', 'pt'], wai
 const LVL = ['None', 'Light', 'Active', 'Strong'];
 const meter = v => `<span class="mtr l${v}" aria-label="${LVL[v]}"><i></i><i></i><i></i></span>`;
 
+/* organogram chart shared by the old organogram and the chart view of a proposal */
+function orgTools(key, inner = false) {
+  if (C?.print) return '';
+  return `<div class="otools">${inner ? '' : `<div class="seg sm"><button type="button" data-ov="chart" aria-pressed="false">${ic('network', 's')}Chart</button><button type="button" data-ov="list" aria-pressed="false">${ic('list-tree', 's')}List</button></div>`}
+    <button type="button" class="opt2" data-op aria-pressed="false">${ic('list', 's')}Posts</button><div class="ozm"><button type="button" data-oz="-1" aria-label="Zoom out">${ic('zoom-out', 's')}</button><button type="button" data-oz="0" aria-label="Fit">${ic('maximize', 's')}</button><button type="button" data-oz="1" aria-label="Zoom in">${ic('zoom-in', 's')}</button></div>
+    ${inner ? '' : `<a class="obld" href="orgbuilder.html#t=${key}">${ic('pencil', 's')}Edit in the builder</a>`}</div>`;
+}
+function orgChart(t) {
+  const leaf = n => !n.ch.length;
+  const box = n => `<div class="onode c-${n.c || 'x'}"><span class="oni">${ic(n.i || 'user-round', 's')}</span><div class="onb"><b>${esc(n.t)}</b>${n.tag ? `<em class="otg ${n.tag.toLowerCase()}">${esc(n.tag)}</em>` : ''}${n.note ? `<small>${esc(n.note)}</small>` : ''}${n.posts.length ? `<em class="opc">${n.posts.length} ${n.posts.length === 1 ? 'post' : 'posts'}</em><ul>${n.posts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}</div></div>`;
+  const kids = n => { if (!n.ch.length) return '';
+    const lv = n.ch.filter(leaf), nl = n.ch.filter(c => !leaf(c));
+    if (!nl.length) return `<ul class="ostk">${n.ch.map(c => `<li>${box(c)}</li>`).join('')}</ul>`;
+    const cols = [...nl.map(c => `<li>${tree(c)}</li>`), ...(lv.length >= 3 ? [`<li class="og"><ul class="ostk">${lv.map(c => `<li>${box(c)}</li>`).join('')}</ul></li>`] : lv.map(c => `<li>${tree(c)}</li>`))];
+    return `<ul class="orow${cols.length === 1 ? ' one' : ''}">${cols.join('')}</ul>`; };
+  const tree = n => `${box(n)}${kids(n)}`;
+  const out = n => `<li><span class="oo c-${n.c || 'x'}">${ic(n.i || 'user-round', 's')}<b>${esc(n.t)}</b>${n.tag ? `<em class="otg ${n.tag.toLowerCase()}">${esc(n.tag)}</em>` : ''}</span>${n.posts.length || n.note ? `<small>${esc([n.note, n.posts.join(', ')].filter(Boolean).join(' · '))}</small>` : ''}${n.ch.length ? `<ul>${n.ch.map(out).join('')}</ul>` : ''}</li>`;
+  return `<div class="otw" data-ozw><div class="otc" data-otc><div class="otree">${tree(t)}</div></div></div><ul class="ool">${out(t)}</ul>`;
+}
+
 Object.assign(R, {
   sigs(b) {
     const n = b.items.length, done = b.items.filter(x => x[1]).length, C0 = 2 * Math.PI * 26;
@@ -408,28 +428,41 @@ Object.assign(R, {
 
   /* organograms */
   otree(b, data) {
-    const o = data.orgs[b.org], t = o.tree;
-    const leaf = n => !n.ch.length;
-    const box = n => `<div class="onode c-${n.c || 'x'}"><span class="oni">${ic(n.i || 'user-round', 's')}</span><div class="onb"><b>${esc(n.t)}</b>${n.tag ? `<em class="otg ${n.tag.toLowerCase()}">${esc(n.tag)}</em>` : ''}${n.note ? `<small>${esc(n.note)}</small>` : ''}${n.posts.length ? `<em class="opc">${n.posts.length} ${n.posts.length === 1 ? 'post' : 'posts'}</em><ul>${n.posts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}</div></div>`;
-    const kids = n => { if (!n.ch.length) return '';
-      const lv = n.ch.filter(leaf), nl = n.ch.filter(c => !leaf(c));
-      if (!nl.length) return `<ul class="ostk">${n.ch.map(c => `<li>${box(c)}</li>`).join('')}</ul>`;
-      const cols = [...nl.map(c => `<li>${tree(c)}</li>`), ...(lv.length >= 3 ? [`<li class="og"><ul class="ostk">${lv.map(c => `<li>${box(c)}</li>`).join('')}</ul></li>`] : lv.map(c => `<li>${tree(c)}</li>`))];
-      return `<ul class="orow${cols.length === 1 ? ' one' : ''}">${cols.join('')}</ul>`; };
-    const tree = n => `${box(n)}${kids(n)}`;
-    const out = n => `<li><span class="oo c-${n.c || 'x'}">${ic(n.i || 'user-round', 's')}<b>${esc(n.t)}</b>${n.tag ? `<em class="otg ${n.tag.toLowerCase()}">${esc(n.tag)}</em>` : ''}</span>${n.posts.length || n.note ? `<small>${esc([n.note, n.posts.join(', ')].filter(Boolean).join(' · '))}</small>` : ''}${n.ch.length ? `<ul>${n.ch.map(out).join('')}</ul>` : ''}</li>`;
+    const t = data.orgs[b.org].tree;
     const ch = b.changes ? `<div class="ochg">${b.changes.map(([i, t, x]) => `<div class="oc2"><span>${ic(i, 's')}</span><b>${esc(t)}</b><small>${esc(x)}</small></div>`).join('')}</div>` : '';
-    const tools = C?.print ? '' : `<div class="otools"><div class="seg sm"><button type="button" data-ov="chart" aria-pressed="false">${ic('network', 's')}Chart</button><button type="button" data-ov="list" aria-pressed="false">${ic('list-tree', 's')}List</button></div>
-      <button type="button" class="opt2" data-op aria-pressed="false">${ic('list', 's')}Posts</button><div class="ozm"><button type="button" data-oz="-1" aria-label="Zoom out">${ic('zoom-out', 's')}</button><button type="button" data-oz="0" aria-label="Fit">${ic('maximize', 's')}</button><button type="button" data-oz="1" aria-label="Zoom in">${ic('zoom-in', 's')}</button></div>
-      <a class="obld" href="orgbuilder.html#t=${b.org}">${ic('pencil', 's')}Edit in the builder</a></div>`;
-    return card(b.h, `${ch}${b.read ? `<p class="oread">${ic('info', 's')}<span>${esc(b.read)}</span></p>` : ''}${tools}
-      <div class="otw" data-ozw><div class="otc" data-otc><div class="otree">${tree(t)}</div></div></div><ul class="ool">${out(t)}</ul>`, { cls: 'full ocard' + (b.changes ? ' prop' : ''), sub: b.sub, doc: b.doc });
+    return card(b.h, `${ch}${b.read ? `<p class="oread">${ic('info', 's')}<span>${esc(b.read)}</span></p>` : ''}${orgTools(b.org)}${orgChart(t)}`,
+      { cls: 'full ocard' + (b.old ? ' old' : '') + (b.changes ? ' prop' : ''), sub: b.sub, doc: b.doc });
+  },
+  /* a proposal laid out as a designed document: the chain of command as bands, then one column per branch with a card for each department */
+  odoc(b, data) {
+    const t = data.orgs[b.org].tree, open = C?.print ? ' open' : '';
+    const chain = []; let n = t; while (n) { chain.push(n); n = n.ch.length === 1 ? n.ch[0] : null; }
+    const top = chain[chain.length - 1], branches = top.ch.filter(c => c.ch.length), leaves = top.ch.filter(c => !c.ch.length);
+    const tag = x => x.tag ? `<em class="otg ${x.tag.toLowerCase()}">${esc(x.tag)}</em>` : '';
+    const resp = x => x.resp?.length ? `<h6>${ic('list-checks', 's')}Responsibilities <i>Draft</i></h6><ul class="odr">${x.resp.map(r => `<li>${ic('check', 's')}<span>${esc(r)}</span></li>`).join('')}</ul>` : '';
+    const band = (x, k) => `<div class="odb c-${x.c || 'x'}"><span class="odbi">${ic(x.i, 'l')}</span><div class="odbt"><b>${esc(x.t)}</b>${tag(x)}${x.note ? `<small>${esc(x.note)}</small>` : ''}${x.posts.length ? `<small>${esc(x.posts.join(', '))}</small>` : ''}</div>
+      ${x.resp?.length ? `<details class="odbd"${open}><summary>${ic('list-checks', 's')}Responsibilities</summary>${resp(x)}</details>` : ''}</div>${k < chain.length - 1 ? '<i class="odln"></i>' : ''}`;
+    const dcard = x => `<details class="odc c-${x.c || 'x'}${x.tag ? ' tg' : ''}"${open}><summary><span class="odci">${ic(x.i, 's')}</span><span class="odct"><b>${esc(x.t)}</b><small>${esc(x.posts[0] || x.note || '')}</small></span>${tag(x)}${ic('chevron-down', 's odchev')}</summary>
+      <div class="odcb">${x.note && x.posts.length ? `<p class="odn">${ic('info', 's')}${esc(x.note)}</p>` : ''}${resp(x)}
+        ${x.posts.length ? `<h6>${ic('users', 's')}Posts</h6><div class="odp">${x.posts.map(p => `<span>${esc(p)}</span>`).join('')}</div>` : ''}
+        ${x.ch.length ? `<h6>${ic('network', 's')}Units</h6><ul class="odu">${x.ch.map(u => `<li>${ic(u.i, 's')}<b>${esc(u.t)}</b>${u.posts.length ? `<small>${esc(u.posts.join(', '))}</small>` : ''}</li>`).join('')}</ul>` : ''}</div></details>`;
+    const col = (h, i, x, items, cls) => `<section class="odcol ${cls}"><header><span>${ic(i)}</span><div><b>${esc(h)}</b>${tag(x || {})}<small>${esc((x && x.note) || (b.leaf && b.leaf.x) || '')}</small></div><em class="num">${items.length}</em></header>
+      ${x && x.resp?.length ? `<details class="odbd in"${open}><summary>${ic('list-checks', 's')}Responsibilities</summary>${resp(x)}</details>` : ''}<div class="odg">${items.map(dcard).join('')}</div></section>`;
+    const cols = [...branches.map(x => col(x.t, x.i, x, x.ch, 'br')), ...(leaves.length ? [col(b.leaf?.t || 'Reporting directly', b.leaf?.i || 'users', null, leaves, 'lv')] : [])];
+    const ch = b.changes ? `<div class="ochg">${b.changes.map(([i, t, x]) => `<div class="oc2"><span>${ic(i, 's')}</span><b>${esc(t)}</b><small>${esc(x)}</small></div>`).join('')}</div>` : '';
+    const sw = C?.print ? '' : `<div class="otools"><div class="seg sm"><button type="button" data-odv="doc" aria-pressed="true">${ic('file-text', 's')}Document</button><button type="button" data-odv="chart" aria-pressed="false">${ic('network', 's')}Chart</button></div>
+      <button type="button" class="opt2" data-odx aria-pressed="false">${ic('maximize-2', 's')}Open all</button><a class="obld" href="orgbuilder.html#t=${b.org}">${ic('pencil', 's')}Edit in the builder</a></div>`;
+    return card(b.h, `${ch}${b.read ? `<p class="oread">${ic('info', 's')}<span>${esc(b.read)}</span></p>` : ''}${sw}
+      <div class="odoc" data-odoc><div class="odchain">${chain.map(band).join('')}<i class="odsplit"></i></div><div class="odcols n${cols.length}">${cols.join('')}</div></div>
+      <div class="odchart" hidden>${orgTools(b.org, true)}${orgChart(t)}</div>`, { cls: 'full ocard odcard prop', sub: b.sub, doc: b.doc });
   },
   builder() {
     if (C?.print) return '';
-    const T = [['existing', 'Existing', 'building-2'], ['wajid', 'Wajid Sb proposal', 'badge-check'], ['dao', 'DAO proposal', 'network'], ['current', '26 November', 'history'], ['blank', 'Blank page', 'plus']];
-    return `<section class="card full bld"><div class="bldh"><span class="bldi">${ic('workflow')}</span><div><h3>Organogram builder</h3><p>Start from any structure or a blank page, change every box, line and colour, and print it to PDF.</p></div>
-      <a class="btn pri" href="orgbuilder.html">${ic('square-pen', 's')}Open the builder</a></div><div class="bldt">${T.map(([k, t, i]) => `<a href="orgbuilder.html#t=${k}">${ic(i, 's')}${esc(t)}</a>`).join('')}</div></section>`;
+    const T = [['blank', 'Blank page', 'plus'], ['existing', 'Organogram (Old)', 'building-2'], ['wajid', 'Wajid Sb Proposed', 'badge-check'], ['dao', 'DAO Proposed', 'network'], ['current', 'Payroll, 26 November', 'history']];
+    const F = [['move', 'Any structure'], ['git-branch', 'Change who reports to whom'], ['list-checks', 'Responsibilities for each post'], ['layers', 'Library of positions'], ['printer', 'Print or PDF']];
+    return `<section class="card full bld"><div class="bldh"><span class="bldi">${ic('workflow')}</span><div><h3>Create an organogram</h3><p>Build any structure from scratch or from one of the organograms above. Every box, reporting line, responsibility and colour can be changed.</p>
+      <div class="bldf">${F.map(([i, t]) => `<span>${ic(i, 's')}${esc(t)}</span>`).join('')}</div></div>
+      <a class="btn pri" href="orgbuilder.html#t=blank">${ic('plus', 's')}Create organogram</a></div><div class="bldt"><span>Start from</span>${T.map(([k, t, i]) => `<a href="orgbuilder.html#t=${k}">${ic(i, 's')}${esc(t)}</a>`).join('')}</div></section>`;
   },
 
   /* marketing */
@@ -541,6 +574,12 @@ export function wire(root) {
     if (c.dataset.view !== 'chart') { c.dataset.view = 'chart'; c.querySelectorAll('[data-ov]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.ov === 'chart'))); }
     const d = +btn.dataset.oz; if (!d) return fit(w); t.style.zoom = Math.max(.3, Math.min(1.6, (+t.style.zoom || 1) + d * .15)).toFixed(3); });
   if (!window.__ofit) { window.__ofit = 1; let tm; addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(() => document.querySelectorAll('[data-ozw]').forEach(fit), 150); }); }
+  root.querySelectorAll('[data-odv]').forEach(btn => btn.onclick = () => { const c = btn.closest('.odcard'), v = btn.dataset.odv;
+    c.querySelectorAll('[data-odv]').forEach(x => x.setAttribute('aria-pressed', String(x === btn)));
+    c.querySelector('[data-odoc]').hidden = v !== 'doc'; c.querySelector('.odchart').hidden = v !== 'chart'; c.dataset.view = v === 'chart' ? 'chart' : '';
+    c.querySelector('[data-odx]').hidden = v !== 'doc'; if (v === 'chart') fit(c.querySelector('[data-ozw]')); });
+  root.querySelectorAll('[data-odx]').forEach(btn => btn.onclick = () => { const c = btn.closest('.odcard'), on = btn.getAttribute('aria-pressed') !== 'true';
+    c.querySelectorAll('[data-odoc] details').forEach(d => d.open = on); btn.setAttribute('aria-pressed', String(on)); btn.lastChild.textContent = on ? 'Close all' : 'Open all'; });
   root.querySelectorAll('[data-mk]').forEach(mk => {
     const stage = mk.querySelector('.mks');
     mk.querySelectorAll('[data-mview]').forEach(btn => btn.onclick = () => { stage.dataset.view = btn.dataset.mview; mk.querySelectorAll('[data-mview]').forEach(x => x.setAttribute('aria-pressed', String(x === btn))); });

@@ -4420,7 +4420,7 @@
    "nav": "Organisation",
    "i": "network",
    "title": "Organisation: roles, reporting lines and the organogram",
-   "lede": "Wajid Sb's proposed organogram for approval, the existing structure, and the roles and reporting lines.",
+   "lede": "The old organogram, Wajid Sb's proposal for approval, the DAO proposal, and a builder to create any structure.",
    "docs": [
     "org-existing",
     "payroll-oct26",
@@ -4433,7 +4433,15 @@
     },
     {
      "t": "otree",
-     "h": "Organogram proposed by Wajid Sb",
+     "h": "Organogram (Old)",
+     "sub": "As it stands: administration and academic blocks",
+     "org": "existing",
+     "doc": "org-existing",
+     "old": true
+    },
+    {
+     "t": "odoc",
+     "h": "Organogram (Wajid Sb Proposed)",
      "sub": "For Board approval",
      "org": "wajid",
      "changes": [
@@ -4473,17 +4481,12 @@
        "Headed by a coordinator"
       ]
      ],
-     "read": "Read as: the Registrar reports to the VC and heads every administrative department. Pharmacy and Lab and Library were not in the list and are kept as they are."
-    },
-    {
-     "t": "otree",
-     "h": "Existing organogram",
-     "sub": "Administration and academic blocks",
-     "org": "existing",
-     "doc": "org-existing"
-    },
-    {
-     "t": "builder"
+     "read": "Read as: the Registrar reports to the VC and heads every administrative department. Pharmacy and Lab and Library were not in the list and are kept as they are. Responsibilities are drafts for discussion.",
+     "leaf": {
+      "t": "Academic departments",
+      "x": "Report to the VC or Campus Director",
+      "i": "graduation-cap"
+     }
     },
     {
      "t": "orgp",
@@ -4676,8 +4679,11 @@
        }
       ]
      },
-     "h": "Organogram proposed by DAO PropTech Consultants",
-     "sub": "For comparison"
+     "h": "Organogram (DAO Proposed)",
+     "sub": "Proposed earlier by DAO PropTech Consultants"
+    },
+    {
+     "t": "builder"
     },
     {
      "t": "table",
@@ -4895,7 +4901,8 @@
      "note": "Salary levels are planning estimates for the budget; HR confirms them against the market before hiring. Paid media, production and events come from the marketing budget of Rs 23.3M."
     },
     {
-     "t": "orgcur"
+     "t": "orgcur",
+     "h": "Departments and posts on the payroll, 26 November"
     },
     {
      "t": "await",
@@ -7186,7 +7193,7 @@
  },
  "orgs": {
   "existing": {
-   "n": "Existing organogram",
+   "n": "Organogram (Old)",
    "tree": {
     "t": "Chairman",
     "i": "crown",
@@ -7231,7 +7238,10 @@
             ],
             "note": "",
             "ch": [],
-            "tag": ""
+            "tag": "",
+            "resp": [],
+            "kpi": [],
+            "type": "position"
            },
            {
             "t": "Maintenance Officer",
@@ -7243,7 +7253,10 @@
             ],
             "note": "",
             "ch": [],
-            "tag": ""
+            "tag": "",
+            "resp": [],
+            "kpi": [],
+            "type": "position"
            },
            {
             "t": "Procurement Officer",
@@ -7252,7 +7265,10 @@
             "posts": [],
             "note": "",
             "ch": [],
-            "tag": ""
+            "tag": "",
+            "resp": [],
+            "kpi": [],
+            "type": "position"
            },
            {
             "t": "Hostel Warden",
@@ -7261,7 +7277,10 @@
             "posts": [],
             "note": "",
             "ch": [],
-            "tag": ""
+            "tag": "",
+            "resp": [],
+            "kpi": [],
+            "type": "position"
            },
            {
             "t": "Admin Assistant",
@@ -7270,10 +7289,16 @@
             "posts": [],
             "note": "",
             "ch": [],
-            "tag": ""
+            "tag": "",
+            "resp": [],
+            "kpi": [],
+            "type": "position"
            }
           ],
-          "tag": ""
+          "tag": "",
+          "resp": [],
+          "kpi": [],
+          "type": "department"
          },
          {
           "t": "IT Department",
@@ -7285,7 +7310,10 @@
           ],
           "note": "",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [],
+          "kpi": [],
+          "type": "department"
          },
          {
           "t": "Examinations Department",
@@ -7301,7 +7329,10 @@
           ],
           "note": "",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [],
+          "kpi": [],
+          "type": "department"
          },
          {
           "t": "HR Department",
@@ -7314,7 +7345,10 @@
           ],
           "note": "",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [],
+          "kpi": [],
+          "type": "department"
          },
          {
           "t": "Admissions Department",
@@ -7329,7 +7363,10 @@
           ],
           "note": "",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [],
+          "kpi": [],
+          "type": "department"
          },
          {
           "t": "Student Affairs Department",
@@ -7342,7 +7379,10 @@
           ],
           "note": "",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [],
+          "kpi": [],
+          "type": "department"
          },
          {
           "t": "Accounts Department",
@@ -7355,10 +7395,16 @@
           ],
           "note": "",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [],
+          "kpi": [],
+          "type": "department"
          }
         ],
-        "tag": ""
+        "tag": "",
+        "resp": [],
+        "kpi": [],
+        "type": "group"
        },
        {
         "t": "Academic block",
@@ -7385,7 +7431,10 @@
           ],
           "note": "",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [],
+          "kpi": [],
+          "type": "department"
          },
          {
           "t": "DPT Department",
@@ -7399,7 +7448,10 @@
           ],
           "note": "",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [],
+          "kpi": [],
+          "type": "department"
          },
          {
           "t": "AHS Department",
@@ -7413,7 +7465,10 @@
           ],
           "note": "",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [],
+          "kpi": [],
+          "type": "department"
          },
          {
           "t": "FSc Department",
@@ -7427,7 +7482,10 @@
           ],
           "note": "",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [],
+          "kpi": [],
+          "type": "department"
          },
          {
           "t": "Pharmacy Department",
@@ -7441,7 +7499,10 @@
           ],
           "note": "",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [],
+          "kpi": [],
+          "type": "department"
          },
          {
           "t": "Lab and Library Department",
@@ -7453,20 +7514,32 @@
           ],
           "note": "",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [],
+          "kpi": [],
+          "type": "department"
          }
         ],
-        "tag": ""
+        "tag": "",
+        "resp": [],
+        "kpi": [],
+        "type": "group"
        }
       ],
-      "tag": ""
+      "tag": "",
+      "resp": [],
+      "kpi": [],
+      "type": "position"
      }
     ],
-    "tag": ""
+    "tag": "",
+    "resp": [],
+    "kpi": [],
+    "type": "position"
    }
   },
   "wajid": {
-   "n": "Proposed by Wajid Sb",
+   "n": "Organogram (Wajid Sb Proposed)",
    "tree": {
     "t": "Chairman",
     "i": "crown",
@@ -7518,7 +7591,10 @@
               ],
               "note": "",
               "ch": [],
-              "tag": ""
+              "tag": "",
+              "resp": [],
+              "kpi": [],
+              "type": "position"
              },
              {
               "t": "Maintenance Officer",
@@ -7530,7 +7606,10 @@
               ],
               "note": "",
               "ch": [],
-              "tag": ""
+              "tag": "",
+              "resp": [],
+              "kpi": [],
+              "type": "position"
              },
              {
               "t": "Procurement Officer",
@@ -7539,7 +7618,10 @@
               "posts": [],
               "note": "",
               "ch": [],
-              "tag": ""
+              "tag": "",
+              "resp": [],
+              "kpi": [],
+              "type": "position"
              },
              {
               "t": "Hostel Warden",
@@ -7548,7 +7630,10 @@
               "posts": [],
               "note": "",
               "ch": [],
-              "tag": ""
+              "tag": "",
+              "resp": [],
+              "kpi": [],
+              "type": "position"
              },
              {
               "t": "Admin Assistant",
@@ -7557,10 +7642,20 @@
               "posts": [],
               "note": "",
               "ch": [],
-              "tag": ""
+              "tag": "",
+              "resp": [],
+              "kpi": [],
+              "type": "position"
              }
             ],
-            "tag": ""
+            "tag": "",
+            "resp": [
+             "Campus operations, security, transport and cleaning",
+             "Maintenance, procurement and stores",
+             "Hostel and visitor management"
+            ],
+            "kpi": [],
+            "type": "department"
            },
            {
             "t": "IT Department",
@@ -7572,7 +7667,14 @@
             ],
             "note": "",
             "ch": [],
-            "tag": ""
+            "tag": "",
+            "resp": [
+             "LMS, ERP and the admissions CRM",
+             "Network, devices and system access",
+             "Data backups and IT support"
+            ],
+            "kpi": [],
+            "type": "department"
            },
            {
             "t": "Examinations Department",
@@ -7588,7 +7690,14 @@
             ],
             "note": "",
             "ch": [],
-            "tag": ""
+            "tag": "",
+            "resp": [
+             "Examination schedules, papers and conduct",
+             "Results, transcripts and enrolment records",
+             "Compliance with the university and councils"
+            ],
+            "kpi": [],
+            "type": "department"
            },
            {
             "t": "HR Department",
@@ -7601,7 +7710,14 @@
             ],
             "note": "",
             "ch": [],
-            "tag": ""
+            "tag": "",
+            "resp": [
+             "Hiring, contracts and inductions",
+             "Attendance, leave and payroll inputs",
+             "Staff records and HR policy"
+            ],
+            "kpi": [],
+            "type": "department"
            },
            {
             "t": "Admissions Department",
@@ -7616,7 +7732,14 @@
             ],
             "note": "",
             "ch": [],
-            "tag": ""
+            "tag": "",
+            "resp": [
+             "Enquiries, applications and merit lists",
+             "Admission files and the CRM",
+             "First year with each student, to the second semester"
+            ],
+            "kpi": [],
+            "type": "department"
            },
            {
             "t": "Student Affairs Department",
@@ -7629,7 +7752,14 @@
             ],
             "note": "",
             "ch": [],
-            "tag": ""
+            "tag": "",
+            "resp": [
+             "Student welfare, counselling and complaints",
+             "Discipline cases under the Code of Conduct",
+             "Societies, events and career support"
+            ],
+            "kpi": [],
+            "type": "department"
            },
            {
             "t": "Accounts Department",
@@ -7642,10 +7772,25 @@
             ],
             "note": "",
             "ch": [],
-            "tag": ""
+            "tag": "",
+            "resp": [
+             "Fees collected through the bank",
+             "Payments with two signatures, within the budget",
+             "Ledgers, bank reconciliations and the monthly close"
+            ],
+            "kpi": [],
+            "type": "department"
            }
           ],
-          "tag": "New"
+          "tag": "New",
+          "resp": [
+           "Heads every administrative department",
+           "Student records, registration and enrolment",
+           "Policies, notices and the minutes of statutory committees",
+           "Coordinates admissions, examinations, HR and accounts"
+          ],
+          "kpi": [],
+          "type": "position"
          },
          {
           "t": "Department of Nursing and Midwifery",
@@ -7656,7 +7801,14 @@
           ],
           "note": "Was Nursing Department",
           "ch": [],
-          "tag": "Renamed"
+          "tag": "Renamed",
+          "resp": [
+           "BSN, Post-RN and midwifery programmes",
+           "Clinical placements and supervision",
+           "PNC requirements and inspections"
+          ],
+          "kpi": [],
+          "type": "department"
          },
          {
           "t": "Department of Rehabilitation Sciences",
@@ -7667,7 +7819,14 @@
           ],
           "note": "Was DPT Department",
           "ch": [],
-          "tag": "Renamed"
+          "tag": "Renamed",
+          "resp": [
+           "DPT and rehabilitation programmes",
+           "Clinical rotations and patient practice",
+           "Curriculum and faculty for the department"
+          ],
+          "kpi": [],
+          "type": "department"
          },
          {
           "t": "Department of Allied Health Sciences",
@@ -7678,7 +7837,14 @@
           ],
           "note": "",
           "ch": [],
-          "tag": "Changed"
+          "tag": "Changed",
+          "resp": [
+           "Allied health programmes and their labs",
+           "AHPC requirements and inspections",
+           "Research led at Professor level"
+          ],
+          "kpi": [],
+          "type": "department"
          },
          {
           "t": "Department of Public Health",
@@ -7689,7 +7855,14 @@
           ],
           "note": "",
           "ch": [],
-          "tag": "New"
+          "tag": "New",
+          "resp": [
+           "New programmes in public health",
+           "Community health work and camps",
+           "Research and partnerships"
+          ],
+          "kpi": [],
+          "type": "department"
          },
          {
           "t": "Department of FSc / MTG",
@@ -7700,7 +7873,14 @@
           ],
           "note": "Was FSc Department",
           "ch": [],
-          "tag": "Changed"
+          "tag": "Changed",
+          "resp": [
+           "FSc and MTG classes and timetables",
+           "Attendance and results",
+           "Progression of students into degree programmes"
+          ],
+          "kpi": [],
+          "type": "department"
          },
          {
           "t": "Pharmacy Department",
@@ -7714,7 +7894,14 @@
           ],
           "note": "Not mentioned in the proposal; kept as it is",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [
+           "Pharm-D programme",
+           "Pharmacy Council requirements",
+           "Pharmacy labs"
+          ],
+          "kpi": [],
+          "type": "department"
          },
          {
           "t": "Lab and Library Department",
@@ -7726,20 +7913,48 @@
           ],
           "note": "Not mentioned in the proposal; kept as it is",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [
+           "Labs, equipment and consumables",
+           "Library services and records"
+          ],
+          "kpi": [],
+          "type": "department"
          }
         ],
-        "tag": "New"
+        "tag": "New",
+        "resp": [
+         "Heads all academic departments and the academic calendar",
+         "Faculty hiring, workload and quality of teaching",
+         "Accreditation and affiliation: PNC, AHPC, HEC and the university",
+         "Oversees the Registrar and the administrative departments"
+        ],
+        "kpi": [],
+        "type": "position"
        }
       ],
-      "tag": ""
+      "tag": "",
+      "resp": [
+       "Runs the institute within the approved budget",
+       "Leads the VC or Campus Director and, through them, every department",
+       "Reports to the Board every month"
+      ],
+      "kpi": [],
+      "type": "position"
      }
     ],
-    "tag": ""
+    "tag": "",
+    "resp": [
+     "Leads the Board and sets direction with it",
+     "Represents PIHS with regulators, universities and partners",
+     "Approves policy, the budget and senior appointments with the Board"
+    ],
+    "kpi": [],
+    "type": "position"
    }
   },
   "dao": {
-   "n": "Proposed by DAO PropTech Consultants",
+   "n": "Organogram (DAO Proposed)",
    "tree": {
     "t": "Board of Directors",
     "i": "landmark",
@@ -7771,7 +7986,19 @@
           ],
           "note": "Proposed: Fawad Sb as head, with Talha on the accounts, systems and reporting",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [
+           "Ledger, bank reconciliations and month-end close",
+           "Budget, monthly budget against actual and cash flow",
+           "Payments with two signatures; the creditor register",
+           "LMS and ERP, fee vouchers and system access"
+          ],
+          "kpi": [
+           "Books closed by the 10th of each month",
+           "No payment outside the budget",
+           "Fees collected through the bank"
+          ],
+          "type": "department"
          },
          {
           "t": "Administration and HR",
@@ -7784,7 +8011,18 @@
           ],
           "note": "Proposed: Fawad Anjum Sb",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [
+           "Campus operations, procurement, stores, security, maintenance, hostel and transport",
+           "HR: hiring, contracts, attendance and payroll inputs",
+           "Student Affairs, from the second semester (D1)"
+          ],
+          "kpi": [
+           "Posts filled against the approved organogram",
+           "Complaints closed within the set time",
+           "Campus checklists completed daily"
+          ],
+          "type": "department"
          },
          {
           "t": "Marketing and admissions",
@@ -7797,7 +8035,18 @@
           ],
           "note": "Proposed: Najib Sb, advised by Fawad Nayyar Sb",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [
+           "Brand, digital channels and content",
+           "Outreach, events and the ambassador programme",
+           "Admissions to the second semester (D1), through the CRM"
+          ],
+          "kpi": [
+           "Leads, applications and confirmed admissions each month",
+           "Cost per enrolled student",
+           "Response to every enquiry within a day"
+          ],
+          "type": "department"
          },
          {
           "t": "Academics",
@@ -7809,7 +8058,18 @@
           ],
           "note": "Proposed: Muzaffar Sb as Dean",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [
+           "Heads of department and faculty",
+           "Academic calendar, timetables and attendance",
+           "Quality (QEC) and programme approvals"
+          ],
+          "kpi": [
+           "Classes held against the timetable",
+           "Faculty against PNMC and HEC norms",
+           "Pass rates by programme"
+          ],
+          "type": "department"
          },
          {
           "t": "Examinations",
@@ -7820,7 +8080,16 @@
           ],
           "note": "Proposed: Controller of Examinations, from inside or hired from outside",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [
+           "Exam registration, eligibility and conduct to the exam manual",
+           "Results and records, kept apart from teaching"
+          ],
+          "kpi": [
+           "Results on the published date",
+           "No eligibility exceptions without a record"
+          ],
+          "type": "department"
          },
          {
           "t": "Clinical affairs",
@@ -7831,13 +8100,31 @@
           ],
           "note": "Proposed: Sarwar Sb, clinical work only",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [
+           "Clinical placements and hospital rotations",
+           "Clinical hours against PNMC requirements"
+          ],
+          "kpi": [
+           "Clinical hours completed by every student"
+          ],
+          "type": "department"
          }
         ],
-        "tag": ""
+        "tag": "",
+        "resp": [
+         "The heads below meet weekly and report to the Board monthly. The Board names one of them to chair it."
+        ],
+        "kpi": [],
+        "type": "committee"
        }
       ],
-      "tag": ""
+      "tag": "",
+      "resp": [
+       "Advisory and non-executive: regulators, universities and outside relationships. No authority over finance or day-to-day decisions."
+      ],
+      "kpi": [],
+      "type": "position"
      },
      {
       "t": "Finance committee",
@@ -7846,7 +8133,12 @@
       "posts": [],
       "note": "Budget, two-signature payments, the creditor register",
       "ch": [],
-      "tag": "Committee"
+      "tag": "Committee",
+      "resp": [
+       "Budget, two-signature payments, the creditor register"
+      ],
+      "kpi": [],
+      "type": "committee"
      },
      {
       "t": "Academic and examinations committee",
@@ -7855,7 +8147,12 @@
       "posts": [],
       "note": "Academic calendar, results and appointments",
       "ch": [],
-      "tag": "Committee"
+      "tag": "Committee",
+      "resp": [
+       "Academic calendar, results and appointments"
+      ],
+      "kpi": [],
+      "type": "committee"
      },
      {
       "t": "Discipline and appeals",
@@ -7864,14 +8161,24 @@
       "posts": [],
       "note": "Applies the Code of Conduct",
       "ch": [],
-      "tag": "Committee"
+      "tag": "Committee",
+      "resp": [
+       "Applies the Code of Conduct"
+      ],
+      "kpi": [],
+      "type": "committee"
      }
     ],
-    "tag": ""
+    "tag": "",
+    "resp": [
+     "Approves policy, the budget, the organogram and any spending outside the budget"
+    ],
+    "kpi": [],
+    "type": "position"
    }
   },
   "current": {
-   "n": "As presented on 26 November",
+   "n": "Departments on the payroll, 26 November",
    "tree": {
     "t": "Board of Directors",
     "i": "landmark",
@@ -7907,7 +8214,14 @@
           ],
           "note": "1 on the payroll",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [
+           "Leads the academic block and the heads of department",
+           "Sets the academic calendar and timetables",
+           "Tracks attendance; 75% is required to sit exams"
+          ],
+          "kpi": [],
+          "type": "department"
          },
          {
           "t": "Nursing",
@@ -7922,7 +8236,12 @@
           ],
           "note": "10 on the payroll, 1 open",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [
+           "Teaches the BSN and Post-RN programmes"
+          ],
+          "kpi": [],
+          "type": "department"
          },
          {
           "t": "Allied Health",
@@ -7937,7 +8256,13 @@
           ],
           "note": "15 on the payroll, 5 open",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [
+           "Teaches the Allied Health programmes",
+           "Runs the Allied Health labs"
+          ],
+          "kpi": [],
+          "type": "department"
          },
          {
           "t": "DPT",
@@ -7950,7 +8275,12 @@
           ],
           "note": "5 on the payroll, 7 open",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [
+           "Teaches the Doctor of Physical Therapy programme"
+          ],
+          "kpi": [],
+          "type": "department"
          },
          {
           "t": "Pharm-D",
@@ -7962,7 +8292,12 @@
           ],
           "note": "4 on the payroll, 8 open",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [
+           "Teaches the Doctor of Pharmacy programme"
+          ],
+          "kpi": [],
+          "type": "department"
          },
          {
           "t": "FSc",
@@ -7974,7 +8309,12 @@
           ],
           "note": "2 on the payroll, 3 open",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [
+           "Teaches the FSc programmes"
+          ],
+          "kpi": [],
+          "type": "department"
          },
          {
           "t": "Subject specialists",
@@ -7986,7 +8326,12 @@
           ],
           "note": "4 on the payroll",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [
+           "Teach English and psychology across programmes"
+          ],
+          "kpi": [],
+          "type": "department"
          },
          {
           "t": "Quality (QEC)",
@@ -7997,7 +8342,12 @@
           ],
           "note": "1 on the payroll",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [
+           "Quality assurance and programme self-assessment"
+          ],
+          "kpi": [],
+          "type": "department"
          },
          {
           "t": "Lab and library",
@@ -8008,10 +8358,18 @@
           ],
           "note": "1 on the payroll, 1 open",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [
+           "Runs the library and the lab stock"
+          ],
+          "kpi": [],
+          "type": "department"
          }
         ],
-        "tag": ""
+        "tag": "",
+        "resp": [],
+        "kpi": [],
+        "type": "position"
        },
        {
         "t": "Administration block",
@@ -8039,7 +8397,13 @@
           ],
           "note": "34 on the payroll, 1 open",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [
+           "Operations, procurement, hostel, security, transport and maintenance",
+           "Works to the operations manual: 5 policies, 28 SOPs and 9 checklists"
+          ],
+          "kpi": [],
+          "type": "department"
          },
          {
           "t": "Student affairs",
@@ -8052,7 +8416,13 @@
           ],
           "note": "6 on the payroll",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [
+           "Runs the Student Affairs office and the complaints register",
+           "Applies the Code of Conduct"
+          ],
+          "kpi": [],
+          "type": "department"
          },
          {
           "t": "Admissions",
@@ -8065,7 +8435,13 @@
           ],
           "note": "5 on the payroll, 3 open",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [
+           "Handles enquiries and admissions, tracked in the admissions CRM",
+           "Keeps the student record room"
+          ],
+          "kpi": [],
+          "type": "department"
          },
          {
           "t": "IT",
@@ -8078,7 +8454,13 @@
           ],
           "note": "4 on the payroll",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [
+           "Runs the LMS: enrolment, fee vouchers, defaulter blocks and exam registration",
+           "Official email, CCTV and IT equipment"
+          ],
+          "kpi": [],
+          "type": "department"
          },
          {
           "t": "Finance",
@@ -8091,7 +8473,13 @@
           ],
           "note": "3 on the payroll, 1 open",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [
+           "Keeps the ledger, bank reconciliations and student receivables",
+           "Prepares the budget and financial reports"
+          ],
+          "kpi": [],
+          "type": "department"
          },
          {
           "t": "HR",
@@ -8103,7 +8491,13 @@
           ],
           "note": "2 on the payroll, 2 open",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [
+           "Payroll register with attendance, leave and deductions",
+           "Staff contracts and the HR manual"
+          ],
+          "kpi": [],
+          "type": "department"
          },
          {
           "t": "Examinations",
@@ -8114,16 +8508,30 @@
           ],
           "note": "2 on the payroll, 1 open",
           "ch": [],
-          "tag": ""
+          "tag": "",
+          "resp": [
+           "Exam registration, eligibility and conduct to the exam manual"
+          ],
+          "kpi": [],
+          "type": "department"
          }
         ],
-        "tag": ""
+        "tag": "",
+        "resp": [],
+        "kpi": [],
+        "type": "position"
        }
       ],
-      "tag": ""
+      "tag": "",
+      "resp": [],
+      "kpi": [],
+      "type": "position"
      }
     ],
-    "tag": ""
+    "tag": "",
+    "resp": [],
+    "kpi": [],
+    "type": "position"
    }
   }
  },

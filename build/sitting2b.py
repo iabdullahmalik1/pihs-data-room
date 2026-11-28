@@ -86,44 +86,71 @@ FUND = [{'i': 'calendar-clock', 't': 'Phase the works', 'x': 'Split Rs 44.2M of 
         {'i': 'handshake', 't': 'Bring in funding', 'x': 'Shareholders, a partner or a lender.', 'good': ['Covers the rest'], 'bad': ['Adds debt or dilution']}]
 
 # ------------------------------------------------------------------ 5. organograms (tree format shared with the builder)
-def P(t, *posts, i='user-round', c='', note='', ch=None, tag=''):
-    return {'t': t, 'i': i, 'c': c, 'posts': list(posts), 'note': note, 'ch': ch or [], 'tag': tag}
+def P(t, *posts, i='user-round', c='', note='', ch=None, tag='', resp=None, kpi=None, type='position'):
+    return {'t': t, 'i': i, 'c': c, 'posts': list(posts), 'note': note, 'ch': ch or [], 'tag': tag, 'resp': list(resp or []), 'kpi': list(kpi or []), 'type': type}
 
 ADM_DEPTS = [
-    P('Admin Department', 'Director Admin', i='building-2', c='adm', ch=[
+    P('Admin Department', 'Director Admin', i='building-2', c='adm', type='department', ch=[
         P('Admin Officer', 'Admin Supervisor', 'Security Supervisor', 'Driver Supervisor', 'Sweeper Supervisor', i='shield-check', c='adm'),
         P('Maintenance Officer', 'Electrician', 'Plumber', i='zap', c='adm'),
         P('Procurement Officer', i='clipboard-list', c='adm'), P('Hostel Warden', i='building-2', c='adm'), P('Admin Assistant', i='user-round', c='adm')]),
-    P('IT Department', 'Manager', 'Technician', i='monitor', c='adm'),
-    P('Examinations Department', 'Controller of Examination', 'Compliance Unit', 'Examination Unit', 'Enrollment Unit', 'Computer Operator', 'Office Boy', i='clipboard-check', c='adm'),
-    P('HR Department', 'Manager', 'HR Officer', 'HR Assistant', i='users', c='adm'),
-    P('Admissions Department', 'Director Admission', 'Manager Admission', 'Admission Officer', 'Admission Assistant', 'Office Boy', i='user-plus', c='adm'),
-    P('Student Affairs Department', 'Deputy Manager', 'Office Assistant', 'Computer Operator', i='heart', c='adm'),
-    P('Accounts Department', 'Manager', 'Senior Clerk', 'Junior Clerk', i='banknote', c='adm'),
+    P('IT Department', 'Manager', 'Technician', i='monitor', c='adm', type='department'),
+    P('Examinations Department', 'Controller of Examination', 'Compliance Unit', 'Examination Unit', 'Enrollment Unit', 'Computer Operator', 'Office Boy', i='clipboard-check', c='adm', type='department'),
+    P('HR Department', 'Manager', 'HR Officer', 'HR Assistant', i='users', c='adm', type='department'),
+    P('Admissions Department', 'Director Admission', 'Manager Admission', 'Admission Officer', 'Admission Assistant', 'Office Boy', i='user-plus', c='adm', type='department'),
+    P('Student Affairs Department', 'Deputy Manager', 'Office Assistant', 'Computer Operator', i='heart', c='adm', type='department'),
+    P('Accounts Department', 'Manager', 'Senior Clerk', 'Junior Clerk', i='banknote', c='adm', type='department'),
 ]
 ACAD_DEPTS = [
-    P('Nursing Department', 'Director Nursing', 'VP Nursing', 'Coordinator', 'Assistant Professor', 'Lecturer', 'Demonstrator', 'Trainee', i='heart-pulse', c='acad'),
-    P('DPT Department', 'HOD', 'Coordinator', 'Lecturer', 'Demonstrator', i='activity', c='acad'),
-    P('AHS Department', 'HOD', 'Coordinator', 'Lecturer', 'Demonstrator', i='microscope', c='acad'),
-    P('FSc Department', 'HOD', 'Coordinator', 'Lecturer', 'Demonstrator', i='flask-conical', c='acad'),
-    P('Pharmacy Department', 'HOD', 'Coordinator', 'Lecturer', 'Demonstrator', i='pill', c='acad'),
-    P('Lab and Library Department', 'Lab Incharge', 'Library Incharge', i='library', c='acad'),
+    P('Nursing Department', 'Director Nursing', 'VP Nursing', 'Coordinator', 'Assistant Professor', 'Lecturer', 'Demonstrator', 'Trainee', i='heart-pulse', c='acad', type='department'),
+    P('DPT Department', 'HOD', 'Coordinator', 'Lecturer', 'Demonstrator', i='activity', c='acad', type='department'),
+    P('AHS Department', 'HOD', 'Coordinator', 'Lecturer', 'Demonstrator', i='microscope', c='acad', type='department'),
+    P('FSc Department', 'HOD', 'Coordinator', 'Lecturer', 'Demonstrator', i='flask-conical', c='acad', type='department'),
+    P('Pharmacy Department', 'HOD', 'Coordinator', 'Lecturer', 'Demonstrator', i='pill', c='acad', type='department'),
+    P('Lab and Library Department', 'Lab Incharge', 'Library Incharge', i='library', c='acad', type='department'),
 ]
 EXISTING = P('Chairman', i='crown', c='top', ch=[P('CEO Office', 'Chief Executive Officer (CEO)', i='briefcase', c='exec', ch=[
-    P('Administration block', i='building-2', c='blk', ch=ADM_DEPTS),
-    P('Academic block', 'Dean', 'Principal', i='graduation-cap', c='blk', ch=ACAD_DEPTS)])])
+    P('Administration block', i='building-2', c='blk', type='group', ch=ADM_DEPTS),
+    P('Academic block', 'Dean', 'Principal', i='graduation-cap', c='blk', type='group', ch=ACAD_DEPTS)])])
 
 import copy as _cp
 WAJID = P('Chairman', i='crown', c='top', ch=[P('CEO Office', 'Chief Executive Officer (CEO)', i='briefcase', c='exec', ch=[
     P('VC or Campus Director', note='Heads academics', i='school', c='blk', tag='New', ch=[
         P('Registrar', note='Heads all administrative departments', i='clipboard-list', c='blk', tag='New', ch=_cp.deepcopy(ADM_DEPTS)),
-        P('Department of Nursing and Midwifery', 'Dean Nursing', i='heart-pulse', c='acad', tag='Renamed', note='Was Nursing Department'),
-        P('Department of Rehabilitation Sciences', 'HOD', i='activity', c='acad', tag='Renamed', note='Was DPT Department'),
-        P('Department of Allied Health Sciences', 'HOD (Professor)', i='microscope', c='acad', tag='Changed'),
-        P('Department of Public Health', 'HOD', i='shield-check', c='acad', tag='New'),
-        P('Department of FSc / MTG', 'Coordinator', i='flask-conical', c='acad', tag='Changed', note='Was FSc Department'),
-        P('Pharmacy Department', 'HOD', 'Coordinator', 'Lecturer', 'Demonstrator', i='pill', c='acad', note='Not mentioned in the proposal; kept as it is'),
-        P('Lab and Library Department', 'Lab Incharge', 'Library Incharge', i='library', c='acad', note='Not mentioned in the proposal; kept as it is')])])])
+        P('Department of Nursing and Midwifery', 'Dean Nursing', i='heart-pulse', c='acad', type='department', tag='Renamed', note='Was Nursing Department'),
+        P('Department of Rehabilitation Sciences', 'HOD', i='activity', c='acad', type='department', tag='Renamed', note='Was DPT Department'),
+        P('Department of Allied Health Sciences', 'HOD (Professor)', i='microscope', c='acad', type='department', tag='Changed'),
+        P('Department of Public Health', 'HOD', i='shield-check', c='acad', type='department', tag='New'),
+        P('Department of FSc / MTG', 'Coordinator', i='flask-conical', c='acad', type='department', tag='Changed', note='Was FSc Department'),
+        P('Pharmacy Department', 'HOD', 'Coordinator', 'Lecturer', 'Demonstrator', i='pill', c='acad', type='department', note='Not mentioned in the proposal; kept as it is'),
+        P('Lab and Library Department', 'Lab Incharge', 'Library Incharge', i='library', c='acad', type='department', note='Not mentioned in the proposal; kept as it is')])])])
+# Responsibilities drafted for discussion (the proposal names posts, not duties); shown as drafts on the page and editable in the builder.
+RESP = {
+    'Chairman': ['Leads the Board and sets direction with it', 'Represents PIHS with regulators, universities and partners', 'Approves policy, the budget and senior appointments with the Board'],
+    'CEO Office': ['Runs the institute within the approved budget', 'Leads the VC or Campus Director and, through them, every department', 'Reports to the Board every month'],
+    'VC or Campus Director': ['Heads all academic departments and the academic calendar', 'Faculty hiring, workload and quality of teaching', 'Accreditation and affiliation: PNC, AHPC, HEC and the university', 'Oversees the Registrar and the administrative departments'],
+    'Registrar': ['Heads every administrative department', 'Student records, registration and enrolment', 'Policies, notices and the minutes of statutory committees', 'Coordinates admissions, examinations, HR and accounts'],
+    'Admin Department': ['Campus operations, security, transport and cleaning', 'Maintenance, procurement and stores', 'Hostel and visitor management'],
+    'IT Department': ['LMS, ERP and the admissions CRM', 'Network, devices and system access', 'Data backups and IT support'],
+    'Examinations Department': ['Examination schedules, papers and conduct', 'Results, transcripts and enrolment records', 'Compliance with the university and councils'],
+    'HR Department': ['Hiring, contracts and inductions', 'Attendance, leave and payroll inputs', 'Staff records and HR policy'],
+    'Admissions Department': ['Enquiries, applications and merit lists', 'Admission files and the CRM', 'First year with each student, to the second semester'],
+    'Student Affairs Department': ['Student welfare, counselling and complaints', 'Discipline cases under the Code of Conduct', 'Societies, events and career support'],
+    'Accounts Department': ['Fees collected through the bank', 'Payments with two signatures, within the budget', 'Ledgers, bank reconciliations and the monthly close'],
+    'Department of Nursing and Midwifery': ['BSN, Post-RN and midwifery programmes', 'Clinical placements and supervision', 'PNC requirements and inspections'],
+    'Department of Rehabilitation Sciences': ['DPT and rehabilitation programmes', 'Clinical rotations and patient practice', 'Curriculum and faculty for the department'],
+    'Department of Allied Health Sciences': ['Allied health programmes and their labs', 'AHPC requirements and inspections', 'Research led at Professor level'],
+    'Department of Public Health': ['New programmes in public health', 'Community health work and camps', 'Research and partnerships'],
+    'Department of FSc / MTG': ['FSc and MTG classes and timetables', 'Attendance and results', 'Progression of students into degree programmes'],
+    'Pharmacy Department': ['Pharm-D programme', 'Pharmacy Council requirements', 'Pharmacy labs'],
+    'Lab and Library Department': ['Labs, equipment and consumables', 'Library services and records'],
+}
+def _resp(n):
+    if n['t'] in RESP and not n['resp']:
+        n['resp'] = list(RESP[n['t']])
+    for c in n['ch']:
+        _resp(c)
+_resp(WAJID)
 WAJID_CHANGES = [('school', 'VC or Campus Director', 'Heads academics'), ('clipboard-list', 'Registrar', 'Heads all admin departments'),
                  ('heart-pulse', 'Nursing and Midwifery', 'Headed by a Dean Nursing'), ('activity', 'Rehabilitation Sciences', 'Was DPT; headed by an HOD'),
                  ('microscope', 'Allied Health Sciences', 'HOD at Professor level'), ('shield-check', 'Public Health', 'New department; HOD'),
@@ -131,13 +158,13 @@ WAJID_CHANGES = [('school', 'VC or Campus Director', 'Heads academics'), ('clipb
 
 def _dao_tree():
     o = S.ORGP
-    heads = [P(h['t'], *[f"{u}: {x}" for u, x in h['units']], i=h['i'], c='acad' if h['k'] in ('acad', 'exam', 'clin') else 'adm', note=h['h']) for h in o['heads']]
-    return P(o['board']['t'], i=o['board']['i'], c='top', ch=[
-        P(o['chair']['t'], note=o['chair']['h'], i=o['chair']['i'], c='exec', ch=[P(o['mc']['t'], i=o['mc']['i'], c='blk', ch=heads)])] +
-        [P(t, note=x, i=i, c='side', tag='Committee') for t, x, i in o['committees']])
+    heads = [P(h['t'], *[f"{u}: {x}" for u, x in h['units']], i=h['i'], c='acad' if h['k'] in ('acad', 'exam', 'clin') else 'adm', note=h['h'], resp=h['r'], kpi=h['kpi'], type='department') for h in o['heads']]
+    return P(o['board']['t'], i=o['board']['i'], c='top', resp=[o['board']['s']], ch=[
+        P(o['chair']['t'], note=o['chair']['h'], i=o['chair']['i'], c='exec', resp=[o['chair']['s']], ch=[P(o['mc']['t'], i=o['mc']['i'], c='blk', resp=[o['mc']['s']], type='committee', ch=heads)])] +
+        [P(t, note=x, i=i, c='side', tag='Committee', resp=[x], type='committee') for t, x, i in o['committees']])
 
-ORGS = {'existing': {'n': 'Existing organogram', 'tree': EXISTING}, 'wajid': {'n': "Proposed by Wajid Sb", 'tree': WAJID},
-        'dao': {'n': 'Proposed by DAO PropTech Consultants', 'tree': _dao_tree()}}
+ORGS = {'existing': {'n': 'Organogram (Old)', 'tree': EXISTING}, 'wajid': {'n': 'Organogram (Wajid Sb Proposed)', 'tree': WAJID},
+        'dao': {'n': 'Organogram (DAO Proposed)', 'tree': _dao_tree()}}
 
 # ------------------------------------------------------------------ 6. marketing landscape
 PL = ['facebook', 'instagram', 'tiktok', 'youtube', 'linkedin', 'google', 'whatsapp', 'portal', 'outreach', 'amb']
@@ -298,19 +325,21 @@ def patch(sections):
             s.update(n)
         if s['id'] == 's2-people':
             b = s['blocks']
-            # Wajid Sb's proposal first, then the existing organogram and the builder; the DAO proposal and the 26 November organogram stay as they were.
-            b.insert(1, {'t': 'otree', 'h': 'Organogram proposed by Wajid Sb', 'sub': 'For Board approval', 'org': 'wajid', 'changes': WAJID_CHANGES,
-                         'read': 'Read as: the Registrar reports to the VC and heads every administrative department. Pharmacy and Lab and Library were not in the list and are kept as they are.'})
-            b.insert(2, {'t': 'otree', 'h': 'Existing organogram', 'sub': 'Administration and academic blocks', 'org': 'existing', 'doc': 'org-existing'})
-            b.insert(3, {'t': 'builder'})
+            # order: Organogram (Old), Organogram (Wajid Sb Proposed), Organogram (DAO Proposed), Create organogram; then the existing tables
+            dao = next(x for x in b if x['t'] == 'orgp'); b.remove(dao)
+            dao['h'], dao['sub'] = 'Organogram (DAO Proposed)', 'Proposed earlier by DAO PropTech Consultants'
+            b[1:1] = [{'t': 'otree', 'h': 'Organogram (Old)', 'sub': 'As it stands: administration and academic blocks', 'org': 'existing', 'doc': 'org-existing', 'old': True},
+                      {'t': 'odoc', 'h': 'Organogram (Wajid Sb Proposed)', 'sub': 'For Board approval', 'org': 'wajid', 'changes': WAJID_CHANGES,
+                       'read': 'Read as: the Registrar reports to the VC and heads every administrative department. Pharmacy and Lab and Library were not in the list and are kept as they are. Responsibilities are drafts for discussion.',
+                       'leaf': {'t': 'Academic departments', 'x': 'Report to the VC or Campus Director', 'i': 'graduation-cap'}},
+                      dao, {'t': 'builder'}]
             for blk in b:
                 if blk['t'] == 'await':
                     for a in blk['items']:
                         if a['k'] == 's2p-view':
                             a.update(t='Organogram as proposed by Wajid Sb', st='in')
-            s['lede'] = "Wajid Sb's proposed organogram for approval, the existing structure, and the roles and reporting lines."
+                if blk['t'] == 'orgcur':
+                    blk['h'] = 'Departments and posts on the payroll, 26 November'
+            s['lede'] = "The old organogram, Wajid Sb's proposal for approval, the DAO proposal, and a builder to create any structure."
             s['docs'] = ['org-existing'] + s['docs']
-            for blk in b:   # the DAO proposal keeps its content; its label now tells it apart from Wajid Sb's proposal
-                if blk['t'] == 'orgp':
-                    blk['h'], blk['sub'] = 'Organogram proposed by DAO PropTech Consultants', 'For comparison'
     return sections

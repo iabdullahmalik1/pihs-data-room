@@ -1,5 +1,5 @@
 {
- "built": "2026-11-28T13:42",
+ "built": "2026-11-28T14:05",
  "parties": {
   "pihs": {
    "name": "PIHS",
@@ -2696,7 +2696,7 @@
    "kind": "Sitting II, agenda item 5",
    "date": "2026-11-28",
    "access": "board",
-   "summary": "Wajid Sb's proposed organogram for approval, the existing structure, and the roles and reporting lines.",
+   "summary": "The old organogram, Wajid Sb's proposal for approval, the DAO proposal, and a builder to create any structure.",
    "topics": [
     "governance"
    ],
@@ -2705,18 +2705,18 @@
      "name": "PIHS Board Meeting 28 Nov 2026, 05 Organisation.pdf",
      "label": "Section paper (PDF)",
      "ext": "pdf",
-     "size": "1.4 MB",
+     "size": "2.0 MB",
      "url": "files/board-s2-people/PIHS Board Meeting 28 Nov 2026, 05 Organisation.pdf",
      "view": {
       "type": "pdf",
       "url": "files/board-s2-people/PIHS Board Meeting 28 Nov 2026, 05 Organisation.pdf",
-      "pages": 9
+      "pages": 10
      }
     }
    ],
    "sections": [],
    "thumb": "derived/board-s2-people/thumb.webp",
-   "pages": 9,
+   "pages": 10,
    "sheets": 0,
    "collection": false,
    "cat": "board",
@@ -2807,7 +2807,7 @@
      "name": "PIHS Board Meeting 28 Nov 2026, 08 Way forward.pdf",
      "label": "Section paper (PDF)",
      "ext": "pdf",
-     "size": "577.1 KB",
+     "size": "469.9 KB",
      "url": "files/board-s2-options/PIHS Board Meeting 28 Nov 2026, 08 Way forward.pdf",
      "view": {
       "type": "pdf",
