@@ -1,5 +1,5 @@
 /* PIHS data room: renderers for the board sections and the meeting notes. Plain functions that return HTML. */
-import { ICONS } from './icons.js?v=202611281058';
+import { ICONS } from './icons.js?v=202611281330';
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS['circle'] || ''}</svg>`;
@@ -39,6 +39,10 @@ const R = {
     return `<section class="flow">${b.items.map((f, k) => `<div class="flw"><span class="flwi">${ic(f.i)}</span><div><b>${esc(f.t)}</b><span>${esc(f.x)}</span><em class="num">${f.items[0] === f.items[1] ? `Item ${f.items[0]}` : `Items ${f.items[0]} to ${f.items[1]}`}</em></div></div>`).join('')}</section>`;
   },
   lead(b) { return `<section class="lead"><p>${esc(b.x)}</p></section>`; },
+  launch(b) {
+    return `<a class="card full launch" href="${esc(b.href)}"><div class="lt"><span class="lk">${ic('map', 's')}${esc(b.k)}</span><h3>${esc(b.h)}</h3><p>${esc(b.x)}</p><span class="lgo">Open the interactive research ${ic('arrow-right', 's')}</span></div>
+      <div class="ls">${b.stats.map(([v, l]) => `<div><b class="num">${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div></a>`;
+  },
   review(b) {
     return card(null, `<div class="rv"><div class="rvh"><span></span><span class="g">${ic('circle-check', 's')}What worked</span><span class="r">${ic('circle-x', 's')}What did not work</span></div>
       ${b.items.map(r => `<div class="rvr"><div class="rva">${ic(r.i)}<b>${esc(r.a)}</b></div><p class="g"><i>${ic('circle-check', 's')}What worked</i>${esc(r.w)}</p><p class="r"><i>${ic('circle-x', 's')}What did not work</i>${esc(r.n)}</p></div>`).join('')}</div>`, { cls: 'full flush' });

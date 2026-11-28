@@ -4745,6 +4745,31 @@
      "x": "Approve parallel due diligence to protect current students and revenue while finding the most viable route to independent degree-awarding authority. No binding commitment at this stage."
     },
     {
+     "t": "launch",
+     "href": "landscape/",
+     "k": "Research for this item, 28 Nov 2026",
+     "h": "Future of education and the PIHS landscape",
+     "x": "How education is changing worldwide and in Pakistan, an interactive map of 40 competitors, possible partners and benchmarks, a programme matrix, an earnings calculator and a suggested two-arm structure.",
+     "stats": [
+      [
+       "762,499",
+       "Pakistanis registered for jobs abroad in 2025"
+      ],
+      [
+       "-11.8%",
+       "University enrolment, 2020-21 to 2023-24"
+      ],
+      [
+       "40",
+       "Players profiled on the map"
+      ],
+      [
+       "10",
+       "Programme lines scored"
+      ]
+     ]
+    },
+    {
      "t": "table",
      "h": "The four routes",
      "cols": [
