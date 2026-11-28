@@ -21,6 +21,8 @@
   "manual-admin": "Administration manual",
   "manual-admissions": "Admissions manuals",
   "options-brief": "Decision brief",
+  "accounts-review-28nov": "Accounts review",
+  "org-existing": "Existing organogram",
   "options-paper": "Decision paper",
   "landscape-research": "Landscape research"
  },
@@ -53,7 +55,7 @@
    "k": "people",
    "n": "People and payroll",
    "i": "users",
-   "d": "Payroll, open posts and new inductions."
+   "d": "Payroll, open posts, new inductions and the organogram."
   },
   {
    "k": "premises",
@@ -3155,108 +3157,150 @@
    "nav": "Opening",
    "i": "history",
    "title": "Opening: the 26 November decisions",
-   "lede": "Read back the eleven decisions of the first sitting, see where each is taken up today, and sign the notes.",
+   "lede": "What the first sitting decided, and where each decision comes up today.",
    "docs": [
     "notes-26nov"
    ],
    "blocks": [
     {
-     "t": "kpis",
+     "t": "sigs",
      "items": [
-      {
-       "v": "11",
-       "l": "Decisions on 26 November"
-      },
-      {
-       "v": "38",
-       "l": "Actions, by department"
-      },
-      {
-       "v": "15",
-       "l": "Items carried to today"
-      },
-      {
-       "v": "8",
-       "l": "Signatures on the notes"
-      }
-     ]
-    },
-    {
-     "t": "table",
-     "h": "Decisions of 26 November and where each stands",
-     "cols": [
-      "",
-      "Decision",
-      "Today"
-     ],
-     "rows": [
       [
-       "D1",
-       "Admissions owns each student to the second semester; Student Affairs takes over from then.",
-       "Built into the organogram, item 5"
+       "Wajid",
+       true
       ],
       [
-       "D2",
-       "The Board and the CEO recommend; they do not execute.",
-       "Built into the roles, item 5"
+       "Talha",
+       true
       ],
       [
-       "D3",
-       "Policies are re-checked and listed for signature.",
-       "Listed for approval, item 7"
+       "Fawad A.",
+       true
       ],
       [
-       "D4",
-       "Discretionary finance decisions end, and every liability is documented.",
-       "Controls, item 4; register, item 3"
+       "Fawad",
+       true
       ],
       [
-       "D5",
-       "Finance releases nothing outside the approved budget without the Board.",
-       "Controls, item 4"
+       "Jawad",
+       false
       ],
       [
-       "D6",
-       "A creditor register in a set format: name, when taken, period, amount returned and terms.",
-       "Format and status, item 3"
+       "Najib",
+       false
       ],
       [
-       "D7",
-       "Amir (Finance Manager) and Yasir are called in on liabilities and loans.",
-       "Item 3"
+       "Fahad",
+       false
       ],
       [
-       "D8",
-       "A decision matrix on the four university and affiliation options.",
-       "Decision brief and paper, item 8"
-      ],
-      [
-       "D9",
-       "Research on the future of education comes to the Board.",
-       "Landscape research, item 8"
-      ],
-      [
-       "D10",
-       "The notes are circulated and signed.",
-       "For signature at this item"
-      ],
-      [
-       "D11",
-       "The fee standardisation claim is shown in data.",
-       "Awaited, item 2"
+       "Finance team",
+       false
       ]
      ],
-     "doc": "notes-26nov",
-     "cls": "dec"
+     "doc": "notes-26nov"
     },
     {
-     "t": "await",
-     "h": "To complete at this item",
+     "t": "decs",
      "items": [
       {
-       "k": "s2o-sign",
-       "t": "Signed copy of the notes of 26 November",
-       "from": "All signatories"
+       "id": "D1",
+       "i": "user-plus",
+       "t": "First year with Admissions",
+       "x": "Admissions looks after each student until the second semester. Student Affairs takes over after that.",
+       "n": 5,
+       "st": "today",
+       "s": "s2-people"
+      },
+      {
+       "id": "D2",
+       "i": "scale",
+       "t": "Board and CEO advise",
+       "x": "The Board and the CEO give recommendations. The team carries them out.",
+       "n": 5,
+       "st": "today",
+       "s": "s2-people"
+      },
+      {
+       "id": "D3",
+       "i": "file-text",
+       "t": "Policies checked again",
+       "x": "Every policy is checked again and brought for signature.",
+       "n": 7,
+       "st": "today",
+       "s": "s2-policies"
+      },
+      {
+       "id": "D4",
+       "i": "lock",
+       "t": "No one-person money decisions",
+       "x": "Money decisions are no longer made by one person. Every liability is written down.",
+       "n": 3,
+       "st": "today",
+       "s": "s2-loans"
+      },
+      {
+       "id": "D5",
+       "i": "wallet",
+       "t": "Spend only what is approved",
+       "x": "Nothing is paid outside the approved budget without the Board.",
+       "n": 4,
+       "st": "today",
+       "s": "s2-budget"
+      },
+      {
+       "id": "D6",
+       "i": "clipboard-list",
+       "t": "One list of lenders",
+       "x": "Every lender goes on one register: who, when, how much, what is repaid and on what terms.",
+       "n": 3,
+       "st": "today",
+       "s": "s2-loans"
+      },
+      {
+       "id": "D7",
+       "i": "users",
+       "t": "Finance team on the loans",
+       "x": "Amir and Yasir join the work on loans and liabilities.",
+       "n": 3,
+       "st": "today",
+       "s": "s2-loans"
+      },
+      {
+       "id": "D8",
+       "i": "git-fork",
+       "t": "University options side by side",
+       "x": "The four routes are scored against the same factors.",
+       "n": 8,
+       "st": "today",
+       "s": "s2-options"
+      },
+      {
+       "id": "D9",
+       "i": "search",
+       "t": "Research on the future",
+       "x": "Research on the future of education comes to the Board.",
+       "n": 8,
+       "st": "today",
+       "s": "s2-options"
+      },
+      {
+       "id": "D10",
+       "i": "pen-line",
+       "t": "Notes signed",
+       "x": "The notes of 26 November are signed by everyone listed.",
+       "n": 1,
+       "st": "part",
+       "s": "s2-opening"
+      },
+      {
+       "id": "D11",
+       "i": "chart-column",
+       "t": "Fee claim in figures",
+       "x": "The fee standardisation claim is shown in data.",
+       "n": 2,
+       "st": "wait",
+       "s": "s2-accounts"
       }
      ]
     }
@@ -3270,150 +3314,180 @@
    "nav": "Accounts adjustments",
    "i": "book-open",
    "title": "Accounts FY 2025-26: the adjustments of 28 November",
-   "lede": "Entries agreed with Wajid Sb on his drawings and loan account, and loans brought forward from before July 2025, posted to the accounts workbook for the Board's approval.",
+   "lede": "Finance Office review of the owner and loan accounts: 156 entries, proposed for approval.",
    "docs": [
-    "annual-accounts-fy26",
-    "wajid-statement-fy26"
+    "accounts-review-28nov",
+    "wajid-statement-fy26",
+    "annual-accounts-fy26"
    ],
    "blocks": [
     {
-     "t": "kpis",
+     "t": "tiles",
      "items": [
-      {
-       "v": "Rs 89.9M",
-       "l": "Surplus, was Rs 92.6M"
-      },
-      {
-       "v": "Rs 19.0M",
-       "l": "Wajid Sb drawings, was Rs 26.7M"
-      },
-      {
-       "v": "Rs 19.4M",
-       "l": "Owed to Wajid Sb, was Rs 15.2M"
-      },
-      {
-       "v": "Rs 73.6M",
-       "l": "Old loans brought onto the books",
-       "tone": "red"
-      }
-     ],
-     "note": "56 entries in four groups: J1 drawings reclassified (33 lines), J2 loan account reclassified (16 lines), J3 the D1 reversal (1 line) and K1 loans brought forward (6 lines). Expenses rise by Rs 2.67M; everything else moves between balance sheet accounts."
+      [
+       "trending-down",
+       "Rs 87.2M",
+       "Surplus",
+       "was Rs 92.6M",
+       ""
+      ],
+      [
+       "wallet",
+       "Rs 22.4M",
+       "Wajid Sb drawings",
+       "was Rs 26.7M",
+       ""
+      ],
+      [
+       "banknote",
+       "Rs 19.4M",
+       "Owed to Wajid Sb",
+       "was Rs 15.2M",
+       ""
+      ],
+      [
+       "landmark",
+       "Rs 160.7M",
+       "Loans from before July 2025",
+       "now on the books",
+       "red"
+      ],
+      [
+       "search",
+       "Rs 21.3M",
+       "Soneri payments to trace",
+       "new",
+       "red"
+      ],
+      [
+       "scale",
+       "(Rs 126.5M)",
+       "Equity",
+       "was Rs 36.2M",
+       "red"
+      ]
+     ]
     },
     {
      "t": "ba",
-     "h": "Before and after the 28 November entries",
+     "h": "Before and after",
      "unit": "Rs M",
      "items": [
       [
        "Surplus for the year",
        92.59,
-       89.93
+       87.16
       ],
       [
        "Wajid Sb drawings",
        26.67,
-       19.01
+       22.43
       ],
       [
        "All drawings",
        41.98,
-       34.62
+       38.71
       ],
       [
-       "Owed to Wajid Sb on his loan account",
+       "Owed to Wajid Sb",
        15.22,
        19.41
       ],
       [
-       "Loan accounts in credit (owed by PIHS)",
+       "Loans owed by PIHS",
        18.6,
-       59.84
+       153.03
       ],
       [
        "Loan accounts in debit",
        56.67,
-       34.1
+       33.36
       ],
       [
        "Total liabilities",
        49.2,
-       90.44
+       183.63
       ],
       [
-       "Total equity",
+       "Equity",
        36.23,
-       -32.57
+       -126.51
       ]
      ],
-     "doc": "annual-accounts-fy26"
+     "doc": "accounts-review-28nov"
     },
     {
-     "t": "recon",
+     "t": "wf",
      "w": "half",
      "h": "Wajid Sb drawings",
      "unit": "Rs M",
-     "rows": [
+     "items": [
       [
-       "Wajid Sb drawings as listed",
+       "Listed",
        26.67,
        "open"
       ],
       [
-       "Less: moved to the accounts below (J1)",
+       "To named accounts and expenses",
        -13.81,
-       "less"
+       "step"
       ],
       [
-       "Add: car instalment moved from the loan account (J2)",
+       "Car instalment",
        1.15,
-       "add"
+       "step"
       ],
       [
-       "Add: Rs 5.0M paid to Dr Wajid, no longer a loan to PMC (J3)",
+       "D1 payment to Dr Wajid",
        5.0,
-       "add"
+       "step"
       ],
       [
-       "Wajid Sb drawings after the entries",
-       19.01,
+       "PMC and PGH costs from Others",
+       3.42,
+       "step"
+      ],
+      [
+       "After",
+       22.43,
        "total"
       ]
      ],
      "doc": "wajid-statement-fy26"
     },
     {
-     "t": "recon",
+     "t": "wf",
      "w": "half",
-     "h": "Owed to Wajid Sb on his loan account",
+     "h": "Owed to Wajid Sb",
      "unit": "Rs M",
-     "rows": [
+     "items": [
       [
-       "Owed to Wajid Sb as listed",
+       "Listed",
        15.22,
        "open"
       ],
       [
-       "Add: payments to Iftikhari / Dr Ashraf taken off his account",
+       "Iftikhari / Dr Ashraf",
        1.7,
-       "add"
+       "step"
       ],
       [
-       "Add: car instalment moved to drawings",
+       "Car instalment",
        1.15,
-       "add"
+       "step"
       ],
       [
-       "Add: University of Sargodha and other compliance payments moved to expenses",
+       "Expenses",
        0.84,
-       "add"
+       "step"
       ],
       [
-       "Add: payment moved to other loans",
+       "Other loans",
        0.5,
-       "add"
+       "step"
       ],
       [
-       "Owed to Wajid Sb after the entries",
+       "After",
        19.41,
        "total"
       ]
@@ -3421,154 +3495,185 @@
      "doc": "wajid-statement-fy26"
     },
     {
-     "t": "hbars",
-     "h": "Where the Rs 13.8M taken out of drawings went",
-     "unit": "Rs M",
+     "t": "groups",
+     "h": "The 156 entries",
      "items": [
       [
-       "Soneri transfers, to be investigated",
-       10.78
+       "J1",
+       "wallet",
+       "Out of Wajid Sb drawings",
+       33,
+       13.81
       ],
       [
-       "Miscellaneous expenses",
-       1.37
+       "J2",
+       "banknote",
+       "Out of his loan account",
+       16,
+       4.19
       ],
       [
-       "Iftikhari / Dr Ashraf",
-       0.48
+       "J3",
+       "gavel",
+       "D1 reversed",
+       1,
+       5.0
       ],
       [
-       "Marketing and promotion",
-       0.45
+       "K1",
+       "landmark",
+       "Loan balances at 1 July 2025",
+       14,
+       160.88
       ],
       [
-       "Aiman Iqbal NUST fee",
-       0.43
+       "K2",
+       "receipt",
+       "Loan accounts charged to expense",
+       2,
+       2.0
       ],
       [
-       "Najeeb Sb drawings",
-       0.3
+       "K3",
+       "layers",
+       "Out of the Others account",
+       90,
+       21.2
       ]
      ]
     },
     {
-     "t": "table",
-     "h": "Loans brought forward from before July 2025",
-     "sub": "Rs M",
-     "cols": [
-      "Lender",
-      "Brought forward",
-      "Ledger before",
-      "Ledger after",
-      "Basis given"
-     ],
-     "rows": [
+     "t": "lenders",
+     "h": "Loans at 1 July 2025, now on the books",
+     "items": [
+      [
+       "Afreen Khan",
+       75.3,
+       75.0
+      ],
       [
        "Izaz Hussain and Shoukat (G-Hope)",
-       "28.10",
-       "10.30 Dr",
-       "17.80 Cr",
-       "Investment in the canteen during the Palestinian students' stay"
+       28.1,
+       17.8
       ],
       [
        "Atta Ullah",
-       "25.09",
-       "21.39 Dr",
-       "3.70 Cr",
-       "Taken when PIHS was set up in 2020"
+       25.09,
+       3.7
       ],
       [
        "Waqas Ajmal",
-       "18.00",
-       "4.30 Dr",
-       "13.70 Cr",
-       "Rs 18M at set-up in 2020, per Wajid Sb"
+       18.0,
+       13.5
+      ],
+      [
+       "Malik Misbah",
+       8.0,
+       6.2
       ],
       [
        "Nizam Sb",
-       "2.00",
-       "0.46 Cr",
-       "2.46 Cr",
-       "Rs 2,457,500 outstanding, per Yasir Sb"
+       2.0,
+       2.46
+      ],
+      [
+       "Khalid",
+       1.6,
+       0.5
+      ],
+      [
+       "Ahmad Khan Afridi",
+       0.85,
+       0.04
+      ],
+      [
+       "Musawwar Abbasi",
+       0.8,
+       0.4
       ],
       [
        "Mukammil Shah",
-       "0.46",
-       "0.46 Dr",
-       "Nil",
-       "Nothing outstanding, per Wajid Sb"
+       0.46,
+       0
       ],
       [
-       "Imran Café",
-       "Settled",
-       "0.15 Cr",
-       "Nil",
-       "Settled before July 2025"
+       "Zeeshan",
+       0.29,
+       0
+      ],
+      [
+       "Qari Muhammad Anas",
+       0.22,
+       0
+      ],
+      [
+       "Jehangir Khan",
+       0.02,
+       0
       ]
      ],
-     "foot": [
-      "Net brought forward",
-      "73.65",
-      "",
-      "",
-      "Other side: opening accumulated fund"
-     ]
+     "doc": "accounts-review-28nov"
     },
     {
-     "t": "ilist",
-     "tone": "bad",
-     "h": "For the Board's decision before these entries are final",
+     "t": "flags",
+     "h": "For the Board",
      "items": [
       [
        "gavel",
-       "Entry J3 reverses the Board's 11 November decision on D1. The Rs 5.0M paid to Dr Wajid moves from a loan to PMC into his drawings. This needs the Board's approval today."
+       "D1 reversed",
+       "Rs 5.0M to Dr Wajid moves from a PMC loan to his drawings. Needs Board approval."
       ],
       [
        "trending-down",
-       "Bringing the old loans onto the books turns equity negative: total equity moves from Rs 36.2M to (Rs 32.6M), so the books now show PIHS owing more than it holds."
+       "Equity below zero",
+       "Loans of Rs 160.7M from before July 2025 take equity to (Rs 126.5M)."
       ],
       [
        "search",
-       "Rs 13.4M now sits in three accounts that still have to be explained: Soneri transfers Rs 10.8M, Iftikhari / Dr Ashraf Rs 2.2M and the NUST fee Rs 0.4M."
-      ],
-      [
-       "scale",
-       "Waqas Ajmal: the ledger now shows Rs 13.7M owed, while the handwritten list of 26 November reads Rs 65 to 75 lakh. The creditor register has to settle which is right."
+       "Soneri Rs 21.3M",
+       "Payments out mirror Rs 21.2M of facility money booked as loans. Net Rs 0.13M."
       ],
       [
        "file-text",
-       "Atta Ullah: the note on the entry says Rs 18M was originally due, but the amount posted is Rs 25.09M (Rs 23.89M plus Rs 1.2M). The Finance Office to confirm."
+       "Atta Ullah",
+       "Note says Rs 18M was due; entry is Rs 25.09M."
+      ],
+      [
+       "user-round",
+       "Ahmad Khan Afridi",
+       "Marked settled; Rs 40,000 still owed."
+      ],
+      [
+       "layers",
+       "Rs 213,568 twice",
+       "In both lists. Confirm it is two payments."
       ]
      ]
     },
     {
      "t": "await",
-     "h": "Still to come from the Finance Office",
+     "h": "Still to come",
      "items": [
       {
-       "k": "s2a-soneri",
-       "t": "Soneri bank moves marked on the loan account sheet but not yet in the entries (seven lines)",
-       "from": "Finance Office"
-      },
-      {
-       "k": "s2a-bazai",
-       "t": "Loan return to Senator Naseebullah Bazai on the loan account: the other side of the entry",
-       "from": "Finance Office"
-      },
-      {
-       "k": "s2a-postrn",
-       "t": "Post-RN fee receipts used for payments: the details",
-       "from": "Finance Office"
-      },
-      {
        "k": "s2a-fees",
-       "t": "Fee standardisation data, to show the claim in figures (D11)",
-       "from": "Finance Office"
+       "t": "Fee standardisation data (D11)",
+       "from": "Finance Office",
+       "st": "",
+       "doc": ""
       },
       {
        "k": "s2a-prior",
-       "t": "Treatment of the profit or loss of past years and the FY 2024-25 closing balance sheet",
-       "from": "Finance Office"
+       "t": "FY 2024-25 balance sheet and past years' profit or loss",
+       "from": "Finance Office",
+       "st": "",
+       "doc": ""
+      },
+      {
+       "k": "s2a-postrn",
+       "t": "Post-RN fee receipts used for payments",
+       "from": "Finance Office",
+       "st": "",
+       "doc": ""
       }
      ]
     }
@@ -3582,51 +3687,73 @@
    "nav": "Loans and creditors",
    "i": "scale",
    "title": "Loans and creditors: what PIHS owes and how to settle it",
-   "lede": "Three lists of what PIHS owes do not yet agree. The creditor register settles them line by line; the Board then chooses how each lender is paid.",
+   "lede": "What PIHS owes, by lender, from the books and the two lists.",
    "docs": [
     "wajid-liabilities",
-    "annual-accounts-fy26"
+    "accounts-review-28nov"
    ],
    "blocks": [
     {
-     "t": "kpis",
+     "t": "tiles",
      "items": [
-      {
-       "v": "Rs 59.8M",
-       "l": "Owed on the ledger after 28 Nov"
-      },
-      {
-       "v": "Rs 150.3M+",
-       "l": "On the handwritten list, four names blank",
-       "tone": "red"
-      },
-      {
-       "v": "Rs 75.0M",
-       "l": "Largest single lender, handwritten list"
-      },
-      {
-       "v": "Rs 107.2M",
-       "l": "Repaid, printed list"
-      }
+      [
+       "landmark",
+       "Rs 153.0M",
+       "Owed on the books",
+       "after the 28 Nov entries",
+       "red"
+      ],
+      [
+       "user-round",
+       "Rs 75.0M",
+       "Largest lender",
+       "Afreen Khan",
+       ""
+      ],
+      [
+       "pen-line",
+       "Rs 150.3M+",
+       "Handwritten list",
+       "4 names blank",
+       ""
+      ],
+      [
+       "printer",
+       "Rs 107.2M",
+       "Printed list",
+       "already repaid",
+       ""
+      ]
      ]
     },
     {
-     "t": "hbars",
-     "w": "half",
-     "h": "Owed on the ledger, after the 28 November entries",
+     "t": "stack",
+     "h": "Owed on the books, by lender",
      "unit": "Rs M",
      "items": [
+      [
+       "Afreen Khan",
+       75.0
+      ],
       [
        "Wajid Sb",
        19.41
       ],
       [
-       "Izaz Hussain and Shoukat (G-Hope)",
+       "Izaz (G-Hope)",
        17.8
       ],
       [
        "Waqas Ajmal",
-       13.7
+       13.5
+      ],
+      [
+       "Others account",
+       11.25
+      ],
+      [
+       "Malik Misbah",
+       6.2
       ],
       [
        "Atta Ullah",
@@ -3637,55 +3764,224 @@
        2.46
       ],
       [
-       "PIHS Hostel",
-       1.18
-      ],
-      [
-       "Najeeb Sb",
-       0.98
-      ],
-      [
-       "Ikram Sb",
-       0.45
+       "Eight smaller",
+       3.71
       ]
-     ]
+     ],
+     "doc": "accounts-review-28nov"
     },
     {
-     "t": "hbars",
-     "w": "half",
-     "h": "Handwritten list of 26 November",
+     "t": "match",
+     "h": "Three sources, lender by lender",
      "unit": "Rs M",
-     "items": [
+     "cols": [
+      "On the books",
+      "Handwritten",
+      "Printed (repaid)"
+     ],
+     "rows": [
       [
-       "Afreen Khan, ex MNA",
-       75.0
+       "Afreen Khan",
+       "75.00",
+       "75.0",
+       "5.20",
+       "same"
       ],
       [
-       "Naseer",
-       40.0
-      ],
-      [
-       "Iftikhar",
-       17.5
+       "Waqas Ajmal",
+       "13.50",
+       "6.5 to 7.5",
+       "8.80",
+       "diff"
       ],
       [
        "Malik Misbah",
-       7.6
+       "6.20",
+       "7.6",
+       "",
+       "diff"
       ],
       [
-       "Waqas Ajmal (Rs 6.5M to 7.5M)",
-       7.0
+       "Iftikhar / Dr Ashraf",
+       "3.98 paid out",
+       "17.5",
+       "5.90",
+       "diff"
+      ],
+      [
+       "Atta Ullah",
+       "3.70",
+       "",
+       "27.90",
+       "diff"
+      ],
+      [
+       "Izaz (G-Hope)",
+       "17.80",
+       "",
+       "",
+       "one"
+      ],
+      [
+       "Wajid Sb",
+       "19.41",
+       "",
+       "",
+       "one"
+      ],
+      [
+       "Naseer",
+       "",
+       "40.0",
+       "",
+       "one"
       ],
       [
        "Col Tufail",
-       3.7
+       "",
+       "3.7",
+       "",
+       "one"
+      ],
+      [
+       "Akhtar Jan",
+       "",
+       "",
+       "4.02 due",
+       "one"
+      ],
+      [
+       "Syed Jan",
+       "",
+       "",
+       "14.50",
+       "one"
+      ],
+      [
+       "Babar Motors and Omar Akbar",
+       "4.76 paid out",
+       "",
+       "7.60",
+       "diff"
+      ],
+      [
+       "Al-Khidmat",
+       "",
+       "",
+       "6.35",
+       "one"
+      ],
+      [
+       "Umar and Ramez; Shams and Madiha; Haji Iqbal",
+       "",
+       "no amount",
+       "",
+       "one"
       ]
      ]
     },
     {
-     "t": "note",
-     "tone": "warn",
-     "x": "The ledger, the handwritten list and the printed list do not agree, and only two names (Afreen Khan and Waqas Ajmal) appear on more than one. No lender should be paid, or offered shares, until its line in the register is agreed with the evidence."
+     "t": "lists",
+     "printed": [
+      [
+       "Akhtar Jan (Waziristan)",
+       30.98,
+       4.02
+      ],
+      [
+       "Atta Ullah",
+       27.9,
+       0
+      ],
+      [
+       "Syed Jan",
+       14.5,
+       0
+      ],
+      [
+       "Waqas Ajmal",
+       8.8,
+       0
+      ],
+      [
+       "Al-Khidmat",
+       6.35,
+       0
+      ],
+      [
+       "Ashraf Ali",
+       5.9,
+       0
+      ],
+      [
+       "Afreen Khan (Farooqi)",
+       5.2,
+       0
+      ],
+      [
+       "Omar Akbar",
+       4.02,
+       0
+      ],
+      [
+       "Babar Motors",
+       3.58,
+       0
+      ]
+     ],
+     "hand": [
+      [
+       "Afreen Khan, ex MNA",
+       75.0,
+       ""
+      ],
+      [
+       "Naseer",
+       40.0,
+       ""
+      ],
+      [
+       "Iftikhar",
+       17.5,
+       ""
+      ],
+      [
+       "Malik Misbah",
+       7.6,
+       ""
+      ],
+      [
+       "Waqas Ajmal",
+       7.0,
+       "6.5 to 7.5"
+      ],
+      [
+       "Col Tufail",
+       3.7,
+       ""
+      ],
+      [
+       "Umar and Ramez",
+       0,
+       "no amount"
+      ],
+      [
+       "Shams and Madiha",
+       0,
+       "no amount"
+      ],
+      [
+       "Haji Iqbal, tuition fee",
+       0,
+       "no amount"
+      ]
+     ],
+     "doc": "wajid-liabilities",
+     "scans": [
+      "assets/scans/liab-printed.webp",
+      "assets/scans/liab-hand.webp"
+     ],
+     "handTotal": "Rs 150.3M to 151.3M"
     },
     {
      "t": "opts",
@@ -3693,50 +3989,47 @@
      "items": [
       {
        "i": "banknote",
-       "t": "Pay out from new money",
-       "x": "Raise outside funding and repay lenders in full.",
+       "t": "Pay from new money",
+       "x": "Outside funding repays lenders in full.",
        "good": [
-        "Clears the books and ends the pressure from lenders",
-        "Keeps the shareholding as it is"
+        "Clean books",
+        "Shareholding unchanged"
        ],
        "bad": [
-        "The budget already needs Rs 69.5M this year",
-        "Only realistic for the smaller balances"
+        "Budget already needs Rs 69.5M"
        ]
       },
       {
        "i": "layers",
        "t": "Convert to shares",
-       "x": "Settle part of the debt through 20% to 30% of the shares, as raised on 26 November.",
+       "x": "20% to 30% of the shares, as raised on 26 Nov.",
        "good": [
-        "No cash leaves PIHS",
-        "Ties the largest lenders to the institute's success"
+        "No cash out",
+        "Lenders share the upside"
        ],
        "bad": [
-        "Dilutes the present shareholders",
-        "Needs an agreed valuation; the landscape paper gives Rs 12.6, 24.2 or 49.4 crore depending on the case",
-        "Lenders may not want a minority stake"
+        "Dilution",
+        "Needs an agreed value"
        ]
       },
       {
        "i": "calendar-check",
-       "t": "Roll forward on a schedule",
-       "x": "Agree a written repayment schedule with each lender.",
+       "t": "Repay on a schedule",
+       "x": "Written dates agreed with each lender.",
        "good": [
-        "Keeps control and cash in PIHS this year",
-        "Every lender gets a date in writing"
+        "Cash stays in PIHS",
+        "Clear dates"
        ],
        "bad": [
-        "The budget shows no surplus until FY 2027-28 (Rs 7.2M projected)",
-        "Each lender has to agree"
+        "No surplus until FY 2027-28"
        ]
       }
      ],
-     "rec": "Complete the register first. Then offer shares only to the largest lenders and only at a valuation the Board approves, and put the rest on written schedules. Nothing is paid outside the budget (D5)."
+     "rec": "Agree each line of the register first. Shares only for the largest lenders at an approved value; schedules for the rest."
     },
     {
      "t": "chips",
-     "h": "Creditor register: the columns agreed on 26 November (D6)",
+     "h": "Creditor register columns (D6)",
      "items": [
       "Lender",
       "When taken",
@@ -3748,8 +4041,7 @@
       "Evidence",
       "Per books",
       "Difference"
-     ],
-     "note": "One line per lender, largest first. Where no record exists, the amount is taken from memory as a range and marked for confirmation."
+     ]
     },
     {
      "t": "await",
@@ -3758,12 +4050,16 @@
       {
        "k": "s2l-register",
        "t": "Creditor register in the agreed format",
-       "from": "Amir (Finance Manager) and Yasir"
+       "from": "Amir and Yasir",
+       "st": "",
+       "doc": ""
       },
       {
        "k": "s2l-feelist",
        "t": "Fee list: cheque, cash and enrolled students",
-       "from": "Finance Office"
+       "from": "Finance Office",
+       "st": "",
+       "doc": ""
       }
      ]
     }
@@ -3777,97 +4073,273 @@
    "nav": "Budget and controls",
    "i": "calculator",
    "title": "Budget FY 2026-27: funding the gap and the controls",
-   "lede": "The budget shows an operating shortfall of about Rs 2.5 crore and about Rs 4.4 crore of capital works. The Board approves the budget and how the gap is funded, and the controls on spending start today.",
+   "lede": "FY 2026-27 from the consolidated budget, with every department's working.",
    "docs": [
     "budget-fy27"
    ],
    "blocks": [
     {
-     "t": "kpis",
+     "t": "tiles",
      "items": [
-      {
-       "v": "(Rs 25.3M)",
-       "l": "Operating result",
-       "tone": "red"
-      },
-      {
-       "v": "Rs 44.2M",
-       "l": "Capital works"
-      },
-      {
-       "v": "Rs 69.5M",
-       "l": "Funding needed",
-       "tone": "red"
-      },
-      {
-       "v": "Rs 248.7M",
-       "l": "Net revenue"
-      }
-     ]
-    },
-    {
-     "t": "recon",
-     "w": "half",
-     "h": "What has to be funded this year",
-     "unit": "Rs M",
-     "doc": "budget-fy27",
-     "rows": [
       [
-       "Net revenue",
-       248.7,
-       "open"
+       "trending-up",
+       "Rs 248.7M",
+       "Revenue",
+       "",
+       ""
       ],
       [
-       "Less: operating costs",
-       -274.0,
-       "less"
+       "receipt",
+       "Rs 274.0M",
+       "Running costs",
+       "",
+       ""
       ],
       [
-       "Operating result",
-       -25.3,
-       "total"
+       "trending-down",
+       "(Rs 25.3M)",
+       "Result",
+       "",
+       "red"
       ],
       [
-       "Add: capital works",
-       -44.2,
-       "less"
+       "building-2",
+       "Rs 44.2M",
+       "Capital works",
+       "",
+       ""
       ],
       [
+       "wallet",
+       "Rs 69.5M",
        "Funding needed",
-       -69.5,
-       "total"
+       "",
+       "red"
       ]
      ]
     },
     {
-     "t": "ilist",
+     "t": "wf",
      "w": "half",
-     "h": "Controls on spending from today",
-     "tone": "good",
+     "h": "From revenue to funding",
+     "unit": "Rs M",
+     "items": [
+      [
+       "Revenue",
+       248.68,
+       "open"
+      ],
+      [
+       "Running costs",
+       -274.01,
+       "step"
+      ],
+      [
+       "Result",
+       -25.33,
+       "total"
+      ],
+      [
+       "Capital works",
+       -44.16,
+       "step"
+      ],
+      [
+       "Funding needed",
+       -69.48,
+       "total"
+      ]
+     ],
+     "doc": "budget-fy27"
+    },
+    {
+     "t": "wf",
+     "w": "half",
+     "h": "What turned a surplus into a gap",
+     "unit": "Rs M",
+     "items": [
+      [
+       "Budget as submitted",
+       2.67,
+       "open"
+      ],
+      [
+       "Marketing raised to 10% of revenue",
+       -16.0,
+       "step"
+      ],
+      [
+       "Gifts, donations and legal",
+       -12.0,
+       "step"
+      ],
+      [
+       "Budget now",
+       -25.33,
+       "total"
+      ]
+     ],
+     "doc": "budget-fy27"
+    },
+    {
+     "t": "donut",
+     "w": "half",
+     "h": "Running costs",
+     "unit": "Rs M",
+     "items": [
+      [
+       "Salaries",
+       96.36
+      ],
+      [
+       "Rent",
+       55.44
+      ],
+      [
+       "Marketing",
+       23.3
+      ],
+      [
+       "Accreditation and QA",
+       21.21
+      ],
+      [
+       "Building upkeep",
+       16.31
+      ],
+      [
+       "Utilities and internet",
+       15.34
+      ],
+      [
+       "Gifts, donations and legal",
+       12.0
+      ],
+      [
+       "Everything else",
+       34.05
+      ]
+     ]
+    },
+    {
+     "t": "hbars",
+     "w": "half",
+     "h": "Capital works",
+     "unit": "Rs M",
+     "items": [
+      [
+       "Civil works",
+       24.62
+      ],
+      [
+       "IT equipment",
+       12.65
+      ],
+      [
+       "Lab equipment",
+       6.23
+      ],
+      [
+       "Renovation",
+       0.5
+      ],
+      [
+       "Vehicles",
+       0.16
+      ]
+     ],
+     "dp": 2
+    },
+    {
+     "t": "hbars",
+     "h": "Submitted by each department",
+     "unit": "Rs M",
+     "items": [
+      [
+       "HR and payroll",
+       98.06
+      ],
+      [
+       "Building works",
+       39.81
+      ],
+      [
+       "Administration",
+       31.29
+      ],
+      [
+       "Examinations",
+       22.66
+      ],
+      [
+       "IT",
+       15.7
+      ],
+      [
+       "Admissions",
+       11.37
+      ],
+      [
+       "Academics",
+       9.21
+      ],
+      [
+       "Labs",
+       6.63
+      ],
+      [
+       "Allied Health",
+       5.01
+      ],
+      [
+       "Nursing",
+       3.0
+      ],
+      [
+       "Pharm-D",
+       0.6
+      ],
+      [
+       "DPT",
+       0.6
+      ]
+     ],
+     "dp": 2,
+     "doc": "budget-fy27"
+    },
+    {
+     "t": "ctiles",
+     "h": "Controls from today",
      "items": [
       [
        "gavel",
-       "The Board approves the budget. Any spending outside it is approved by the Board before any debit or credit is made."
+       "Board approves",
+       "Nothing outside the budget without the Board"
       ],
       [
        "pen-line",
-       "A finance committee, and two signatures on every payment."
+       "Two signatures",
+       "On every payment"
       ],
       [
        "landmark",
-       "Fees are received in the bank and payments are made from the bank; cash is for petty items only."
+       "Bank only",
+       "Fees in, payments out; cash for petty items"
       ],
       [
        "chart-column",
-       "The Finance Office reports budget against actual to the Board every month."
+       "Monthly report",
+       "Budget against actual to the Board"
       ],
       [
        "zap",
-       "Urgent items that cannot wait go to an emergency meeting of the Board, recorded in writing."
+       "Urgent items",
+       "Emergency Board meeting, recorded"
       ],
       [
-       "file-text",
-       "Every liability and loan is written into the creditor register before it is paid."
+       "clipboard-list",
+       "Register first",
+       "Every loan written down before it is paid"
       ]
      ]
     },
@@ -3877,58 +4349,64 @@
      "items": [
       {
        "i": "calendar-clock",
-       "t": "Phase the capital works",
-       "x": "Split the Rs 44M of capital spending into what is needed this year and what can wait.",
+       "t": "Phase the works",
+       "x": "Split Rs 44.2M of capital works into now and later.",
        "good": [
-        "Cuts this year's need straight away"
+        "Cuts this year at once"
        ],
        "bad": [
-        "Some works support inspections and student numbers"
+        "Some works support inspections"
        ]
       },
       {
        "i": "wallet",
        "t": "Collect what is billed",
-       "x": "The budget expects a quarter of gross fees to go uncollected.",
+       "x": "A quarter of gross fees is expected to go uncollected.",
        "good": [
-        "Every 5 points of collection is worth about Rs 18M on Rs 364.9M of gross fees"
+        "Each 5 points is about Rs 18M"
        ],
        "bad": [
-        "Needs bank-only collection and follow-up through Student Affairs"
+        "Needs bank-only collection"
        ]
       },
       {
        "i": "handshake",
        "t": "Bring in funding",
-       "x": "Shareholder funding, a partner or a lender, on terms the Board approves.",
+       "x": "Shareholders, a partner or a lender.",
        "good": [
-        "Covers what phasing and collection cannot"
+        "Covers the rest"
        ],
        "bad": [
-        "Adds to what PIHS already owes, or dilutes ownership"
+        "Adds debt or dilution"
        ]
       }
      ],
-     "rec": "Use all three in this order: phase the works, collect what is billed, then fund the remainder on terms the Board approves."
+     "rec": "Phase the works, collect what is billed, then fund the rest on terms the Board approves."
     },
     {
      "t": "await",
-     "h": "Awaited",
+     "h": "Status",
      "items": [
       {
        "k": "s2b-consol",
-       "t": "Consolidated budget sheet with the working of each department and section",
-       "from": "Finance Office"
+       "t": "Consolidated budget with every department's working (Final budget with COA)",
+       "from": "Finance Office",
+       "st": "in",
+       "doc": "budget-fy27"
       },
       {
        "k": "s2b-committee",
        "t": "Finance committee members and the two signatories",
-       "from": "Board"
+       "from": "Board",
+       "st": "",
+       "doc": ""
       },
       {
        "k": "s2b-payroll",
-       "t": "Payroll plan for the year, against the approved organogram",
-       "from": "HR and Finance Office"
+       "t": "Payroll plan against the approved organogram",
+       "from": "HR and Finance Office",
+       "st": "",
+       "doc": ""
       }
      ]
     }
@@ -3942,8 +4420,9 @@
    "nav": "Organisation",
    "i": "network",
    "title": "Organisation: roles, reporting lines and the organogram",
-   "lede": "Who does what, who reports to whom and when, and the posts to add. The Board recommends and approves; the heads run the institute.",
+   "lede": "Wajid Sb's proposed organogram for approval, the existing structure, and the roles and reporting lines.",
    "docs": [
+    "org-existing",
     "payroll-oct26",
     "hr-vacancies-nov26"
    ],
@@ -3951,6 +4430,60 @@
     {
      "t": "lead",
      "x": "One owner for every function, one line of reporting for every head, and nothing spent outside the budget without the Board."
+    },
+    {
+     "t": "otree",
+     "h": "Organogram proposed by Wajid Sb",
+     "sub": "For Board approval",
+     "org": "wajid",
+     "changes": [
+      [
+       "school",
+       "VC or Campus Director",
+       "Heads academics"
+      ],
+      [
+       "clipboard-list",
+       "Registrar",
+       "Heads all admin departments"
+      ],
+      [
+       "heart-pulse",
+       "Nursing and Midwifery",
+       "Headed by a Dean Nursing"
+      ],
+      [
+       "activity",
+       "Rehabilitation Sciences",
+       "Was DPT; headed by an HOD"
+      ],
+      [
+       "microscope",
+       "Allied Health Sciences",
+       "HOD at Professor level"
+      ],
+      [
+       "shield-check",
+       "Public Health",
+       "New department; HOD"
+      ],
+      [
+       "flask-conical",
+       "FSc / MTG",
+       "Headed by a coordinator"
+      ]
+     ],
+     "read": "Read as: the Registrar reports to the VC and heads every administrative department. Pharmacy and Lab and Library were not in the list and are kept as they are."
+    },
+    {
+     "t": "otree",
+     "h": "Existing organogram",
+     "sub": "Administration and academic blocks",
+     "org": "existing",
+     "doc": "org-existing"
+    },
+    {
+     "t": "builder"
     },
     {
      "t": "orgp",
@@ -4142,7 +4675,9 @@
         ]
        }
       ]
-     }
+     },
+     "h": "Organogram proposed by DAO PropTech Consultants",
+     "sub": "For comparison"
     },
     {
      "t": "table",
@@ -4373,8 +4908,9 @@
       },
       {
        "k": "s2p-view",
-       "t": "The organogram as discussed with Wajid Sb",
-       "from": "Talha"
+       "t": "Organogram as proposed by Wajid Sb",
+       "from": "Talha",
+       "st": "in"
       },
       {
        "k": "s2p-continuity",
@@ -4393,7 +4929,7 @@
    "nav": "Marketing",
    "i": "megaphone",
    "title": "Marketing and admissions: rebuilding the intake",
-   "lede": "Rebuild trust first, then reach. The landscape and plan, the ambassador programme and its SOP.",
+   "lede": "Who does marketing well, what works, and the channels and teams PIHS needs.",
    "docs": [
     "marketing-plan",
     "ambassador-proposal",
@@ -4401,30 +4937,25 @@
    ],
    "blocks": [
     {
-     "t": "kpis",
-     "items": [
-      {
-       "v": "1.9%",
-       "l": "Marketing as % of revenue, FY 2025-26",
-       "tone": "red"
-      },
-      {
-       "v": "Rs 0.7M",
-       "l": "Spent in Q1 of Rs 6.4M budgeted",
-       "tone": "red"
-      },
-      {
-       "v": "Rs 23.3M",
-       "l": "Marketing budget FY 2026-27"
-      },
-      {
-       "v": "4",
-       "l": "On-campus digital team proposed"
-      }
-     ]
+     "t": "mktmap"
     },
     {
-     "t": "mktplan"
+     "t": "chmatrix"
+    },
+    {
+     "t": "working"
+    },
+    {
+     "t": "mstage"
+    },
+    {
+     "t": "mchannels"
+    },
+    {
+     "t": "mteams"
+    },
+    {
+     "t": "feecard"
     },
     {
      "t": "ilist",
@@ -4434,23 +4965,23 @@
      "items": [
       [
        "id-card",
-       "Each ambassador is registered with Admissions and gets a referral code."
+       "Registered with Admissions; referral code each."
       ],
       [
        "graduation-cap",
-       "Training on the programmes, the fees and what may not be promised."
+       "Trained on programmes and what may not be promised."
       ],
       [
        "badge-check",
-       "Commission for each confirmed admission, paid after the student pays."
+       "Commission after the student pays."
       ],
       [
        "trending-up",
-       "Levels: Bronze (1 to 4 admissions), Silver (5 to 9), Gold (10 or more) and Elite."
+       "Bronze, Silver, Gold and Elite levels."
       ],
       [
        "shield-check",
-       "No fee collection by ambassadors and no discount promises."
+       "No fee collection, no discount promises."
       ]
      ]
     },
@@ -4462,15 +4993,15 @@
      "items": [
       [
        "calculator",
-       "Set the commission per admission inside the marketing budget."
+       "Commission set inside the marketing budget."
       ],
       [
        "monitor",
-       "Track every referral code in the admissions CRM."
+       "Every code tracked in the CRM."
       ],
       [
        "users",
-       "Name the coordinator and the approval of each payout."
+       "A named coordinator approves payouts."
       ]
      ]
     },
@@ -4480,13 +5011,17 @@
      "items": [
       {
        "k": "s2m-report",
-       "t": "First marketing report (on the 26 November list)",
-       "from": "Najib Sb"
+       "t": "First marketing report",
+       "from": "Najib Sb",
+       "st": "",
+       "doc": ""
       },
       {
        "k": "s2m-costs",
-       "t": "Marketing cost heads: monthly and yearly budgets for the team, digital, outreach and the ambassador programme",
-       "from": "Najib Sb"
+       "t": "Marketing cost heads, monthly and yearly",
+       "from": "Najib Sb",
+       "st": "",
+       "doc": ""
       }
      ]
     }
@@ -5730,215 +6265,1883 @@
   }
  },
  "mkt": {
-  "comp": {
-   "cols": [
-    "College",
-    "BSN tuition a semester",
-    "Teaching hospital",
-    "Degree from",
-    "Spring 2027 cycle"
+  "types": [
+   [
+    "pihs",
+    "PIHS"
    ],
-   "rows": [
-    [
-     "Shifa College of Nursing",
-     "Rs 165,000",
-     "Shifa International",
-     "Shifa Tameer-e-Millat University",
-     "Applications closed 26 Sep; test in Oct"
+   [
+    "college",
+    "Health sciences college"
+   ],
+   [
+    "uni",
+    "University"
+   ],
+   [
+    "digital",
+    "Digital benchmark"
+   ]
+  ],
+  "map": {
+   "W": 640,
+   "H": 580,
+   "pak": "M515.3 12.5h0M429.4 25h0M441.7 25h0M453.9 25h0M466.2 25h0M478.5 25h0M490.7 25h0M503 25h0M515.3 25h0M527.5 25h0M539.8 25h0M552.1 25h0M404.9 37.6h0M417.1 37.6h0M429.4 37.6h0M441.7 37.6h0M453.9 37.6h0M466.2 37.6h0M478.5 37.6h0M490.7 37.6h0M503 37.6h0M515.3 37.6h0M527.5 37.6h0M539.8 37.6h0M552.1 37.6h0M392.6 50.1h0M404.9 50.1h0M417.1 50.1h0M429.4 50.1h0M441.7 50.1h0M453.9 50.1h0M466.2 50.1h0M478.5 50.1h0M490.7 50.1h0M503 50.1h0M515.3 50.1h0M527.5 50.1h0M539.8 50.1h0M552.1 50.1h0M404.9 62.6h0M417.1 62.6h0M429.4 62.6h0M441.7 62.6h0M453.9 62.6h0M466.2 62.6h0M478.5 62.6h0M490.7 62.6h0M503 62.6h0M515.3 62.6h0M527.5 62.6h0M539.8 62.6h0M552.1 62.6h0M564.3 62.6h0M576.6 62.6h0M404.9 75.1h0M417.1 75.1h0M429.4 75.1h0M441.7 75.1h0M453.9 75.1h0M466.2 75.1h0M478.5 75.1h0M490.7 75.1h0M503 75.1h0M515.3 75.1h0M527.5 75.1h0M539.8 75.1h0M552.1 75.1h0M564.3 75.1h0M576.6 75.1h0M588.9 75.1h0M404.9 87.6h0M417.1 87.6h0M429.4 87.6h0M441.7 87.6h0M453.9 87.6h0M466.2 87.6h0M478.5 87.6h0M490.7 87.6h0M503 87.6h0M515.3 87.6h0M527.5 87.6h0M539.8 87.6h0M552.1 87.6h0M564.3 87.6h0M576.6 87.6h0M588.9 87.6h0M404.9 100.1h0M417.1 100.1h0M429.4 100.1h0M441.7 100.1h0M453.9 100.1h0M466.2 100.1h0M478.5 100.1h0M490.7 100.1h0M503 100.1h0M515.3 100.1h0M527.5 100.1h0M539.8 100.1h0M552.1 100.1h0M564.3 100.1h0M576.6 100.1h0M588.9 100.1h0M392.6 112.7h0M404.9 112.7h0M417.1 112.7h0M429.4 112.7h0M441.7 112.7h0M453.9 112.7h0M466.2 112.7h0M478.5 112.7h0M539.8 112.7h0M552.1 112.7h0M392.6 125.2h0M404.9 125.2h0M417.1 125.2h0M429.4 125.2h0M441.7 125.2h0M453.9 125.2h0M466.2 125.2h0M478.5 125.2h0M343.5 137.7h0M380.3 137.7h0M392.6 137.7h0M404.9 137.7h0M417.1 137.7h0M429.4 137.7h0M441.7 137.7h0M453.9 137.7h0M466.2 137.7h0M478.5 137.7h0M490.7 137.7h0M355.8 150.2h0M368.1 150.2h0M380.3 150.2h0M392.6 150.2h0M404.9 150.2h0M417.1 150.2h0M429.4 150.2h0M441.7 150.2h0M453.9 150.2h0M466.2 150.2h0M478.5 150.2h0M355.8 162.7h0M368.1 162.7h0M380.3 162.7h0M392.6 162.7h0M404.9 162.7h0M417.1 162.7h0M429.4 162.7h0M441.7 162.7h0M453.9 162.7h0M466.2 162.7h0M478.5 162.7h0M490.7 162.7h0M343.5 175.3h0M355.8 175.3h0M368.1 175.3h0M380.3 175.3h0M392.6 175.3h0M404.9 175.3h0M417.1 175.3h0M429.4 175.3h0M441.7 175.3h0M453.9 175.3h0M466.2 175.3h0M478.5 175.3h0M490.7 175.3h0M331.2 187.8h0M343.5 187.8h0M355.8 187.8h0M368.1 187.8h0M380.3 187.8h0M392.6 187.8h0M404.9 187.8h0M417.1 187.8h0M429.4 187.8h0M441.7 187.8h0M453.9 187.8h0M466.2 187.8h0M478.5 187.8h0M490.7 187.8h0M331.2 200.3h0M343.5 200.3h0M355.8 200.3h0M368.1 200.3h0M380.3 200.3h0M392.6 200.3h0M404.9 200.3h0M417.1 200.3h0M429.4 200.3h0M441.7 200.3h0M453.9 200.3h0M466.2 200.3h0M478.5 200.3h0M490.7 200.3h0M503 200.3h0M319 212.8h0M331.2 212.8h0M343.5 212.8h0M355.8 212.8h0M368.1 212.8h0M380.3 212.8h0M392.6 212.8h0M404.9 212.8h0M417.1 212.8h0M429.4 212.8h0M441.7 212.8h0M453.9 212.8h0M466.2 212.8h0M478.5 212.8h0M490.7 212.8h0M503 212.8h0M515.3 212.8h0M527.5 212.8h0M319 225.3h0M331.2 225.3h0M343.5 225.3h0M355.8 225.3h0M368.1 225.3h0M380.3 225.3h0M392.6 225.3h0M404.9 225.3h0M417.1 225.3h0M429.4 225.3h0M441.7 225.3h0M453.9 225.3h0M466.2 225.3h0M478.5 225.3h0M490.7 225.3h0M503 225.3h0M269.9 237.9h0M282.2 237.9h0M294.4 237.9h0M306.7 237.9h0M319 237.9h0M331.2 237.9h0M343.5 237.9h0M355.8 237.9h0M368.1 237.9h0M380.3 237.9h0M392.6 237.9h0M404.9 237.9h0M417.1 237.9h0M429.4 237.9h0M441.7 237.9h0M453.9 237.9h0M466.2 237.9h0M478.5 237.9h0M490.7 237.9h0M503 237.9h0M269.9 250.4h0M282.2 250.4h0M294.4 250.4h0M306.7 250.4h0M319 250.4h0M331.2 250.4h0M343.5 250.4h0M355.8 250.4h0M368.1 250.4h0M380.3 250.4h0M392.6 250.4h0M404.9 250.4h0M417.1 250.4h0M429.4 250.4h0M441.7 250.4h0M453.9 250.4h0M466.2 250.4h0M478.5 250.4h0M490.7 250.4h0M503 250.4h0M233.1 262.9h0M245.4 262.9h0M257.6 262.9h0M269.9 262.9h0M282.2 262.9h0M294.4 262.9h0M306.7 262.9h0M319 262.9h0M331.2 262.9h0M343.5 262.9h0M355.8 262.9h0M368.1 262.9h0M380.3 262.9h0M392.6 262.9h0M404.9 262.9h0M417.1 262.9h0M429.4 262.9h0M441.7 262.9h0M453.9 262.9h0M466.2 262.9h0M478.5 262.9h0M490.7 262.9h0M503 262.9h0M220.8 275.4h0M233.1 275.4h0M245.4 275.4h0M257.6 275.4h0M269.9 275.4h0M282.2 275.4h0M294.4 275.4h0M306.7 275.4h0M319 275.4h0M331.2 275.4h0M343.5 275.4h0M355.8 275.4h0M368.1 275.4h0M380.3 275.4h0M392.6 275.4h0M404.9 275.4h0M417.1 275.4h0M429.4 275.4h0M441.7 275.4h0M453.9 275.4h0M466.2 275.4h0M478.5 275.4h0M490.7 275.4h0M220.8 287.9h0M233.1 287.9h0M245.4 287.9h0M257.6 287.9h0M269.9 287.9h0M282.2 287.9h0M294.4 287.9h0M306.7 287.9h0M319 287.9h0M331.2 287.9h0M343.5 287.9h0M355.8 287.9h0M368.1 287.9h0M380.3 287.9h0M392.6 287.9h0M404.9 287.9h0M417.1 287.9h0M429.4 287.9h0M441.7 287.9h0M453.9 287.9h0M466.2 287.9h0M478.5 287.9h0M220.8 300.4h0M233.1 300.4h0M245.4 300.4h0M257.6 300.4h0M269.9 300.4h0M282.2 300.4h0M294.4 300.4h0M306.7 300.4h0M319 300.4h0M331.2 300.4h0M343.5 300.4h0M355.8 300.4h0M368.1 300.4h0M380.3 300.4h0M392.6 300.4h0M404.9 300.4h0M417.1 300.4h0M429.4 300.4h0M441.7 300.4h0M453.9 300.4h0M466.2 300.4h0M478.5 300.4h0M208.6 313h0M220.8 313h0M233.1 313h0M245.4 313h0M257.6 313h0M269.9 313h0M282.2 313h0M294.4 313h0M306.7 313h0M319 313h0M331.2 313h0M343.5 313h0M355.8 313h0M368.1 313h0M380.3 313h0M392.6 313h0M404.9 313h0M417.1 313h0M429.4 313h0M441.7 313h0M453.9 313h0M36.8 325.5h0M49.1 325.5h0M61.3 325.5h0M147.2 325.5h0M159.5 325.5h0M171.8 325.5h0M184 325.5h0M196.3 325.5h0M208.6 325.5h0M220.8 325.5h0M233.1 325.5h0M245.4 325.5h0M257.6 325.5h0M269.9 325.5h0M282.2 325.5h0M294.4 325.5h0M306.7 325.5h0M319 325.5h0M331.2 325.5h0M343.5 325.5h0M355.8 325.5h0M368.1 325.5h0M380.3 325.5h0M392.6 325.5h0M404.9 325.5h0M417.1 325.5h0M429.4 325.5h0M441.7 325.5h0M453.9 325.5h0M36.8 338h0M49.1 338h0M61.3 338h0M73.6 338h0M85.9 338h0M98.1 338h0M110.4 338h0M122.7 338h0M135 338h0M147.2 338h0M159.5 338h0M171.8 338h0M184 338h0M196.3 338h0M208.6 338h0M220.8 338h0M233.1 338h0M245.4 338h0M257.6 338h0M269.9 338h0M282.2 338h0M294.4 338h0M306.7 338h0M319 338h0M331.2 338h0M343.5 338h0M355.8 338h0M368.1 338h0M380.3 338h0M392.6 338h0M404.9 338h0M417.1 338h0M429.4 338h0M441.7 338h0M49.1 350.5h0M61.3 350.5h0M73.6 350.5h0M85.9 350.5h0M98.1 350.5h0M110.4 350.5h0M122.7 350.5h0M135 350.5h0M147.2 350.5h0M159.5 350.5h0M171.8 350.5h0M184 350.5h0M196.3 350.5h0M208.6 350.5h0M220.8 350.5h0M233.1 350.5h0M245.4 350.5h0M257.6 350.5h0M269.9 350.5h0M282.2 350.5h0M294.4 350.5h0M306.7 350.5h0M319 350.5h0M331.2 350.5h0M343.5 350.5h0M355.8 350.5h0M368.1 350.5h0M380.3 350.5h0M392.6 350.5h0M404.9 350.5h0M417.1 350.5h0M429.4 350.5h0M61.3 363h0M73.6 363h0M85.9 363h0M98.1 363h0M110.4 363h0M122.7 363h0M135 363h0M147.2 363h0M159.5 363h0M171.8 363h0M184 363h0M196.3 363h0M208.6 363h0M220.8 363h0M233.1 363h0M245.4 363h0M257.6 363h0M269.9 363h0M282.2 363h0M294.4 363h0M306.7 363h0M319 363h0M331.2 363h0M343.5 363h0M355.8 363h0M368.1 363h0M380.3 363h0M392.6 363h0M404.9 363h0M417.1 363h0M85.9 375.6h0M98.1 375.6h0M110.4 375.6h0M122.7 375.6h0M135 375.6h0M147.2 375.6h0M159.5 375.6h0M171.8 375.6h0M184 375.6h0M196.3 375.6h0M208.6 375.6h0M220.8 375.6h0M233.1 375.6h0M245.4 375.6h0M257.6 375.6h0M269.9 375.6h0M282.2 375.6h0M294.4 375.6h0M306.7 375.6h0M319 375.6h0M331.2 375.6h0M343.5 375.6h0M355.8 375.6h0M368.1 375.6h0M380.3 375.6h0M392.6 375.6h0M404.9 375.6h0M417.1 375.6h0M85.9 388.1h0M98.1 388.1h0M110.4 388.1h0M122.7 388.1h0M135 388.1h0M147.2 388.1h0M159.5 388.1h0M171.8 388.1h0M184 388.1h0M196.3 388.1h0M208.6 388.1h0M220.8 388.1h0M233.1 388.1h0M245.4 388.1h0M257.6 388.1h0M269.9 388.1h0M282.2 388.1h0M294.4 388.1h0M306.7 388.1h0M319 388.1h0M331.2 388.1h0M343.5 388.1h0M355.8 388.1h0M368.1 388.1h0M380.3 388.1h0M392.6 388.1h0M404.9 388.1h0M98.1 400.6h0M110.4 400.6h0M122.7 400.6h0M135 400.6h0M147.2 400.6h0M159.5 400.6h0M171.8 400.6h0M184 400.6h0M196.3 400.6h0M208.6 400.6h0M220.8 400.6h0M233.1 400.6h0M245.4 400.6h0M257.6 400.6h0M269.9 400.6h0M282.2 400.6h0M294.4 400.6h0M306.7 400.6h0M319 400.6h0M331.2 400.6h0M343.5 400.6h0M85.9 413.1h0M98.1 413.1h0M110.4 413.1h0M122.7 413.1h0M135 413.1h0M147.2 413.1h0M159.5 413.1h0M171.8 413.1h0M184 413.1h0M196.3 413.1h0M208.6 413.1h0M220.8 413.1h0M233.1 413.1h0M245.4 413.1h0M257.6 413.1h0M269.9 413.1h0M282.2 413.1h0M294.4 413.1h0M306.7 413.1h0M319 413.1h0M331.2 413.1h0M110.4 425.6h0M122.7 425.6h0M135 425.6h0M147.2 425.6h0M159.5 425.6h0M171.8 425.6h0M184 425.6h0M196.3 425.6h0M208.6 425.6h0M220.8 425.6h0M233.1 425.6h0M245.4 425.6h0M257.6 425.6h0M269.9 425.6h0M282.2 425.6h0M294.4 425.6h0M306.7 425.6h0M319 425.6h0M110.4 438.2h0M122.7 438.2h0M135 438.2h0M147.2 438.2h0M159.5 438.2h0M171.8 438.2h0M184 438.2h0M196.3 438.2h0M208.6 438.2h0M220.8 438.2h0M233.1 438.2h0M245.4 438.2h0M257.6 438.2h0M269.9 438.2h0M282.2 438.2h0M294.4 438.2h0M306.7 438.2h0M319 438.2h0M73.6 450.7h0M85.9 450.7h0M98.1 450.7h0M110.4 450.7h0M122.7 450.7h0M135 450.7h0M147.2 450.7h0M159.5 450.7h0M171.8 450.7h0M184 450.7h0M196.3 450.7h0M208.6 450.7h0M220.8 450.7h0M233.1 450.7h0M245.4 450.7h0M257.6 450.7h0M269.9 450.7h0M282.2 450.7h0M294.4 450.7h0M306.7 450.7h0M319 450.7h0M331.2 450.7h0M343.5 450.7h0M61.3 463.2h0M73.6 463.2h0M85.9 463.2h0M98.1 463.2h0M110.4 463.2h0M122.7 463.2h0M135 463.2h0M147.2 463.2h0M159.5 463.2h0M171.8 463.2h0M184 463.2h0M196.3 463.2h0M208.6 463.2h0M220.8 463.2h0M233.1 463.2h0M245.4 463.2h0M257.6 463.2h0M269.9 463.2h0M282.2 463.2h0M294.4 463.2h0M306.7 463.2h0M319 463.2h0M331.2 463.2h0M343.5 463.2h0M49.1 475.7h0M61.3 475.7h0M73.6 475.7h0M85.9 475.7h0M98.1 475.7h0M110.4 475.7h0M122.7 475.7h0M135 475.7h0M147.2 475.7h0M159.5 475.7h0M171.8 475.7h0M184 475.7h0M196.3 475.7h0M208.6 475.7h0M220.8 475.7h0M233.1 475.7h0M245.4 475.7h0M257.6 475.7h0M269.9 475.7h0M282.2 475.7h0M294.4 475.7h0M306.7 475.7h0M319 475.7h0M331.2 475.7h0M343.5 475.7h0M49.1 488.2h0M61.3 488.2h0M73.6 488.2h0M85.9 488.2h0M98.1 488.2h0M110.4 488.2h0M122.7 488.2h0M135 488.2h0M147.2 488.2h0M159.5 488.2h0M171.8 488.2h0M184 488.2h0M196.3 488.2h0M208.6 488.2h0M220.8 488.2h0M233.1 488.2h0M245.4 488.2h0M257.6 488.2h0M269.9 488.2h0M282.2 488.2h0M294.4 488.2h0M306.7 488.2h0M319 488.2h0M331.2 488.2h0M343.5 488.2h0M355.8 488.2h0M368.1 488.2h0M49.1 500.7h0M61.3 500.7h0M73.6 500.7h0M85.9 500.7h0M98.1 500.7h0M110.4 500.7h0M147.2 500.7h0M233.1 500.7h0M245.4 500.7h0M257.6 500.7h0M269.9 500.7h0M282.2 500.7h0M294.4 500.7h0M306.7 500.7h0M319 500.7h0M331.2 500.7h0M343.5 500.7h0M355.8 500.7h0M368.1 500.7h0M233.1 513.3h0M245.4 513.3h0M257.6 513.3h0M269.9 513.3h0M282.2 513.3h0M294.4 513.3h0M306.7 513.3h0M319 513.3h0M331.2 513.3h0M343.5 513.3h0M355.8 513.3h0M368.1 513.3h0M245.4 525.8h0M257.6 525.8h0M269.9 525.8h0M282.2 525.8h0M294.4 525.8h0M306.7 525.8h0M319 525.8h0M331.2 525.8h0M343.5 525.8h0M355.8 525.8h0M368.1 525.8h0M380.3 525.8h0M257.6 538.3h0M269.9 538.3h0M282.2 538.3h0M294.4 538.3h0M306.7 538.3h0M319 538.3h0M331.2 538.3h0M343.5 538.3h0M355.8 538.3h0M368.1 538.3h0M380.3 538.3h0M257.6 550.8h0M269.9 550.8h0M282.2 550.8h0M294.4 550.8h0",
+   "land": "M0 0h0M12.3 0h0M24.5 0h0M36.8 0h0M49.1 0h0M61.3 0h0M73.6 0h0M85.9 0h0M98.1 0h0M110.4 0h0M122.7 0h0M135 0h0M147.2 0h0M159.5 0h0M171.8 0h0M184 0h0M196.3 0h0M208.6 0h0M220.8 0h0M233.1 0h0M245.4 0h0M257.6 0h0M269.9 0h0M282.2 0h0M294.4 0h0M306.7 0h0M319 0h0M331.2 0h0M343.5 0h0M355.8 0h0M368.1 0h0M380.3 0h0M392.6 0h0M404.9 0h0M417.1 0h0M429.4 0h0M441.7 0h0M453.9 0h0M466.2 0h0M478.5 0h0M490.7 0h0M503 0h0M515.3 0h0M527.5 0h0M539.8 0h0M552.1 0h0M564.3 0h0M576.6 0h0M588.9 0h0M601.2 0h0M613.4 0h0M625.7 0h0M638 0h0M0 12.5h0M12.3 12.5h0M24.5 12.5h0M36.8 12.5h0M49.1 12.5h0M61.3 12.5h0M73.6 12.5h0M85.9 12.5h0M98.1 12.5h0M110.4 12.5h0M122.7 12.5h0M135 12.5h0M147.2 12.5h0M159.5 12.5h0M171.8 12.5h0M184 12.5h0M196.3 12.5h0M208.6 12.5h0M220.8 12.5h0M233.1 12.5h0M245.4 12.5h0M257.6 12.5h0M269.9 12.5h0M282.2 12.5h0M294.4 12.5h0M306.7 12.5h0M319 12.5h0M331.2 12.5h0M343.5 12.5h0M355.8 12.5h0M368.1 12.5h0M380.3 12.5h0M392.6 12.5h0M404.9 12.5h0M417.1 12.5h0M429.4 12.5h0M441.7 12.5h0M453.9 12.5h0M466.2 12.5h0M478.5 12.5h0M490.7 12.5h0M503 12.5h0M527.5 12.5h0M539.8 12.5h0M552.1 12.5h0M564.3 12.5h0M576.6 12.5h0M588.9 12.5h0M601.2 12.5h0M613.4 12.5h0M625.7 12.5h0M638 12.5h0M0 25h0M12.3 25h0M24.5 25h0M36.8 25h0M49.1 25h0M61.3 25h0M73.6 25h0M85.9 25h0M98.1 25h0M110.4 25h0M122.7 25h0M135 25h0M147.2 25h0M159.5 25h0M171.8 25h0M184 25h0M196.3 25h0M208.6 25h0M220.8 25h0M233.1 25h0M245.4 25h0M257.6 25h0M269.9 25h0M282.2 25h0M294.4 25h0M306.7 25h0M319 25h0M331.2 25h0M343.5 25h0M355.8 25h0M368.1 25h0M380.3 25h0M392.6 25h0M404.9 25h0M417.1 25h0M564.3 25h0M576.6 25h0M588.9 25h0M601.2 25h0M613.4 25h0M625.7 25h0M638 25h0M0 37.6h0M12.3 37.6h0M24.5 37.6h0M36.8 37.6h0M49.1 37.6h0M61.3 37.6h0M73.6 37.6h0M85.9 37.6h0M98.1 37.6h0M110.4 37.6h0M122.7 37.6h0M135 37.6h0M147.2 37.6h0M159.5 37.6h0M171.8 37.6h0M184 37.6h0M196.3 37.6h0M208.6 37.6h0M220.8 37.6h0M233.1 37.6h0M245.4 37.6h0M257.6 37.6h0M269.9 37.6h0M282.2 37.6h0M294.4 37.6h0M306.7 37.6h0M319 37.6h0M331.2 37.6h0M343.5 37.6h0M355.8 37.6h0M368.1 37.6h0M380.3 37.6h0M392.6 37.6h0M564.3 37.6h0M576.6 37.6h0M588.9 37.6h0M601.2 37.6h0M613.4 37.6h0M625.7 37.6h0M638 37.6h0M0 50.1h0M12.3 50.1h0M24.5 50.1h0M36.8 50.1h0M49.1 50.1h0M61.3 50.1h0M73.6 50.1h0M85.9 50.1h0M98.1 50.1h0M110.4 50.1h0M122.7 50.1h0M135 50.1h0M147.2 50.1h0M159.5 50.1h0M171.8 50.1h0M184 50.1h0M196.3 50.1h0M208.6 50.1h0M220.8 50.1h0M233.1 50.1h0M245.4 50.1h0M257.6 50.1h0M269.9 50.1h0M282.2 50.1h0M294.4 50.1h0M306.7 50.1h0M319 50.1h0M331.2 50.1h0M343.5 50.1h0M355.8 50.1h0M368.1 50.1h0M380.3 50.1h0M564.3 50.1h0M576.6 50.1h0M588.9 50.1h0M601.2 50.1h0M613.4 50.1h0M625.7 50.1h0M638 50.1h0M0 62.6h0M12.3 62.6h0M24.5 62.6h0M36.8 62.6h0M49.1 62.6h0M61.3 62.6h0M73.6 62.6h0M85.9 62.6h0M98.1 62.6h0M110.4 62.6h0M122.7 62.6h0M135 62.6h0M147.2 62.6h0M159.5 62.6h0M171.8 62.6h0M184 62.6h0M196.3 62.6h0M208.6 62.6h0M220.8 62.6h0M233.1 62.6h0M245.4 62.6h0M257.6 62.6h0M269.9 62.6h0M282.2 62.6h0M294.4 62.6h0M306.7 62.6h0M319 62.6h0M331.2 62.6h0M343.5 62.6h0M355.8 62.6h0M368.1 62.6h0M380.3 62.6h0M392.6 62.6h0M588.9 62.6h0M601.2 62.6h0M613.4 62.6h0M625.7 62.6h0M638 62.6h0M0 75.1h0M12.3 75.1h0M24.5 75.1h0M36.8 75.1h0M49.1 75.1h0M61.3 75.1h0M73.6 75.1h0M85.9 75.1h0M98.1 75.1h0M110.4 75.1h0M122.7 75.1h0M135 75.1h0M147.2 75.1h0M159.5 75.1h0M171.8 75.1h0M184 75.1h0M196.3 75.1h0M208.6 75.1h0M220.8 75.1h0M233.1 75.1h0M245.4 75.1h0M257.6 75.1h0M269.9 75.1h0M282.2 75.1h0M294.4 75.1h0M306.7 75.1h0M319 75.1h0M331.2 75.1h0M343.5 75.1h0M355.8 75.1h0M368.1 75.1h0M380.3 75.1h0M392.6 75.1h0M601.2 75.1h0M613.4 75.1h0M625.7 75.1h0M638 75.1h0M0 87.6h0M12.3 87.6h0M24.5 87.6h0M36.8 87.6h0M49.1 87.6h0M61.3 87.6h0M73.6 87.6h0M85.9 87.6h0M98.1 87.6h0M110.4 87.6h0M122.7 87.6h0M135 87.6h0M147.2 87.6h0M159.5 87.6h0M171.8 87.6h0M184 87.6h0M196.3 87.6h0M208.6 87.6h0M220.8 87.6h0M233.1 87.6h0M245.4 87.6h0M257.6 87.6h0M269.9 87.6h0M282.2 87.6h0M294.4 87.6h0M306.7 87.6h0M319 87.6h0M331.2 87.6h0M343.5 87.6h0M355.8 87.6h0M368.1 87.6h0M380.3 87.6h0M392.6 87.6h0M601.2 87.6h0M613.4 87.6h0M625.7 87.6h0M638 87.6h0M0 100.1h0M12.3 100.1h0M24.5 100.1h0M36.8 100.1h0M49.1 100.1h0M61.3 100.1h0M73.6 100.1h0M85.9 100.1h0M98.1 100.1h0M110.4 100.1h0M122.7 100.1h0M135 100.1h0M147.2 100.1h0M159.5 100.1h0M171.8 100.1h0M184 100.1h0M196.3 100.1h0M208.6 100.1h0M220.8 100.1h0M233.1 100.1h0M245.4 100.1h0M257.6 100.1h0M269.9 100.1h0M282.2 100.1h0M294.4 100.1h0M306.7 100.1h0M319 100.1h0M331.2 100.1h0M343.5 100.1h0M355.8 100.1h0M368.1 100.1h0M380.3 100.1h0M392.6 100.1h0M601.2 100.1h0M613.4 100.1h0M625.7 100.1h0M638 100.1h0M0 112.7h0M12.3 112.7h0M24.5 112.7h0M36.8 112.7h0M49.1 112.7h0M61.3 112.7h0M73.6 112.7h0M85.9 112.7h0M98.1 112.7h0M110.4 112.7h0M122.7 112.7h0M135 112.7h0M147.2 112.7h0M159.5 112.7h0M171.8 112.7h0M184 112.7h0M196.3 112.7h0M208.6 112.7h0M220.8 112.7h0M233.1 112.7h0M245.4 112.7h0M257.6 112.7h0M269.9 112.7h0M282.2 112.7h0M294.4 112.7h0M306.7 112.7h0M319 112.7h0M331.2 112.7h0M343.5 112.7h0M355.8 112.7h0M368.1 112.7h0M380.3 112.7h0M490.7 112.7h0M503 112.7h0M515.3 112.7h0M527.5 112.7h0M564.3 112.7h0M576.6 112.7h0M588.9 112.7h0M601.2 112.7h0M613.4 112.7h0M625.7 112.7h0M638 112.7h0M0 125.2h0M12.3 125.2h0M24.5 125.2h0M36.8 125.2h0M49.1 125.2h0M61.3 125.2h0M73.6 125.2h0M85.9 125.2h0M98.1 125.2h0M110.4 125.2h0M122.7 125.2h0M135 125.2h0M147.2 125.2h0M159.5 125.2h0M171.8 125.2h0M184 125.2h0M196.3 125.2h0M208.6 125.2h0M220.8 125.2h0M233.1 125.2h0M245.4 125.2h0M257.6 125.2h0M269.9 125.2h0M282.2 125.2h0M294.4 125.2h0M306.7 125.2h0M319 125.2h0M331.2 125.2h0M343.5 125.2h0M355.8 125.2h0M368.1 125.2h0M380.3 125.2h0M490.7 125.2h0M503 125.2h0M515.3 125.2h0M527.5 125.2h0M539.8 125.2h0M552.1 125.2h0M564.3 125.2h0M576.6 125.2h0M588.9 125.2h0M601.2 125.2h0M613.4 125.2h0M625.7 125.2h0M638 125.2h0M0 137.7h0M12.3 137.7h0M24.5 137.7h0M36.8 137.7h0M49.1 137.7h0M61.3 137.7h0M73.6 137.7h0M85.9 137.7h0M98.1 137.7h0M110.4 137.7h0M122.7 137.7h0M135 137.7h0M147.2 137.7h0M159.5 137.7h0M171.8 137.7h0M184 137.7h0M196.3 137.7h0M208.6 137.7h0M220.8 137.7h0M233.1 137.7h0M245.4 137.7h0M257.6 137.7h0M269.9 137.7h0M282.2 137.7h0M294.4 137.7h0M306.7 137.7h0M319 137.7h0M331.2 137.7h0M355.8 137.7h0M368.1 137.7h0M503 137.7h0M515.3 137.7h0M527.5 137.7h0M539.8 137.7h0M552.1 137.7h0M564.3 137.7h0M576.6 137.7h0M588.9 137.7h0M601.2 137.7h0M613.4 137.7h0M625.7 137.7h0M638 137.7h0M0 150.2h0M12.3 150.2h0M24.5 150.2h0M36.8 150.2h0M49.1 150.2h0M61.3 150.2h0M73.6 150.2h0M85.9 150.2h0M98.1 150.2h0M110.4 150.2h0M122.7 150.2h0M135 150.2h0M147.2 150.2h0M159.5 150.2h0M171.8 150.2h0M184 150.2h0M196.3 150.2h0M208.6 150.2h0M220.8 150.2h0M233.1 150.2h0M245.4 150.2h0M257.6 150.2h0M269.9 150.2h0M282.2 150.2h0M294.4 150.2h0M306.7 150.2h0M319 150.2h0M331.2 150.2h0M343.5 150.2h0M490.7 150.2h0M503 150.2h0M515.3 150.2h0M527.5 150.2h0M539.8 150.2h0M552.1 150.2h0M564.3 150.2h0M576.6 150.2h0M588.9 150.2h0M601.2 150.2h0M613.4 150.2h0M625.7 150.2h0M638 150.2h0M0 162.7h0M12.3 162.7h0M24.5 162.7h0M36.8 162.7h0M49.1 162.7h0M61.3 162.7h0M73.6 162.7h0M85.9 162.7h0M98.1 162.7h0M110.4 162.7h0M122.7 162.7h0M135 162.7h0M147.2 162.7h0M159.5 162.7h0M171.8 162.7h0M184 162.7h0M196.3 162.7h0M208.6 162.7h0M220.8 162.7h0M233.1 162.7h0M245.4 162.7h0M257.6 162.7h0M269.9 162.7h0M282.2 162.7h0M294.4 162.7h0M306.7 162.7h0M319 162.7h0M331.2 162.7h0M343.5 162.7h0M503 162.7h0M515.3 162.7h0M527.5 162.7h0M539.8 162.7h0M552.1 162.7h0M564.3 162.7h0M576.6 162.7h0M588.9 162.7h0M601.2 162.7h0M613.4 162.7h0M625.7 162.7h0M638 162.7h0M0 175.3h0M12.3 175.3h0M24.5 175.3h0M36.8 175.3h0M49.1 175.3h0M61.3 175.3h0M73.6 175.3h0M85.9 175.3h0M98.1 175.3h0M110.4 175.3h0M122.7 175.3h0M135 175.3h0M147.2 175.3h0M159.5 175.3h0M171.8 175.3h0M184 175.3h0M196.3 175.3h0M208.6 175.3h0M220.8 175.3h0M233.1 175.3h0M245.4 175.3h0M257.6 175.3h0M269.9 175.3h0M282.2 175.3h0M294.4 175.3h0M306.7 175.3h0M319 175.3h0M331.2 175.3h0M503 175.3h0M515.3 175.3h0M527.5 175.3h0M539.8 175.3h0M552.1 175.3h0M564.3 175.3h0M576.6 175.3h0M588.9 175.3h0M601.2 175.3h0M613.4 175.3h0M625.7 175.3h0M638 175.3h0M0 187.8h0M12.3 187.8h0M24.5 187.8h0M36.8 187.8h0M49.1 187.8h0M61.3 187.8h0M73.6 187.8h0M85.9 187.8h0M98.1 187.8h0M110.4 187.8h0M122.7 187.8h0M135 187.8h0M147.2 187.8h0M159.5 187.8h0M171.8 187.8h0M184 187.8h0M196.3 187.8h0M208.6 187.8h0M220.8 187.8h0M233.1 187.8h0M245.4 187.8h0M257.6 187.8h0M269.9 187.8h0M282.2 187.8h0M294.4 187.8h0M306.7 187.8h0M319 187.8h0M503 187.8h0M515.3 187.8h0M527.5 187.8h0M539.8 187.8h0M552.1 187.8h0M564.3 187.8h0M576.6 187.8h0M588.9 187.8h0M601.2 187.8h0M613.4 187.8h0M625.7 187.8h0M638 187.8h0M0 200.3h0M12.3 200.3h0M24.5 200.3h0M36.8 200.3h0M49.1 200.3h0M61.3 200.3h0M73.6 200.3h0M85.9 200.3h0M98.1 200.3h0M110.4 200.3h0M122.7 200.3h0M135 200.3h0M147.2 200.3h0M159.5 200.3h0M171.8 200.3h0M184 200.3h0M196.3 200.3h0M208.6 200.3h0M220.8 200.3h0M233.1 200.3h0M245.4 200.3h0M257.6 200.3h0M269.9 200.3h0M282.2 200.3h0M294.4 200.3h0M306.7 200.3h0M319 200.3h0M515.3 200.3h0M527.5 200.3h0M539.8 200.3h0M552.1 200.3h0M564.3 200.3h0M576.6 200.3h0M588.9 200.3h0M601.2 200.3h0M613.4 200.3h0M625.7 200.3h0M638 200.3h0M0 212.8h0M12.3 212.8h0M24.5 212.8h0M36.8 212.8h0M49.1 212.8h0M61.3 212.8h0M73.6 212.8h0M85.9 212.8h0M98.1 212.8h0M110.4 212.8h0M122.7 212.8h0M135 212.8h0M147.2 212.8h0M159.5 212.8h0M171.8 212.8h0M184 212.8h0M196.3 212.8h0M208.6 212.8h0M220.8 212.8h0M233.1 212.8h0M245.4 212.8h0M257.6 212.8h0M269.9 212.8h0M282.2 212.8h0M294.4 212.8h0M306.7 212.8h0M539.8 212.8h0M552.1 212.8h0M564.3 212.8h0M576.6 212.8h0M588.9 212.8h0M601.2 212.8h0M613.4 212.8h0M625.7 212.8h0M638 212.8h0M0 225.3h0M12.3 225.3h0M24.5 225.3h0M36.8 225.3h0M49.1 225.3h0M61.3 225.3h0M73.6 225.3h0M85.9 225.3h0M98.1 225.3h0M110.4 225.3h0M122.7 225.3h0M135 225.3h0M147.2 225.3h0M159.5 225.3h0M171.8 225.3h0M184 225.3h0M196.3 225.3h0M208.6 225.3h0M220.8 225.3h0M233.1 225.3h0M245.4 225.3h0M257.6 225.3h0M269.9 225.3h0M282.2 225.3h0M294.4 225.3h0M306.7 225.3h0M515.3 225.3h0M527.5 225.3h0M539.8 225.3h0M552.1 225.3h0M564.3 225.3h0M576.6 225.3h0M588.9 225.3h0M601.2 225.3h0M613.4 225.3h0M625.7 225.3h0M638 225.3h0M0 237.9h0M12.3 237.9h0M24.5 237.9h0M36.8 237.9h0M49.1 237.9h0M61.3 237.9h0M73.6 237.9h0M85.9 237.9h0M98.1 237.9h0M110.4 237.9h0M122.7 237.9h0M135 237.9h0M147.2 237.9h0M159.5 237.9h0M171.8 237.9h0M184 237.9h0M196.3 237.9h0M208.6 237.9h0M220.8 237.9h0M233.1 237.9h0M245.4 237.9h0M257.6 237.9h0M515.3 237.9h0M527.5 237.9h0M539.8 237.9h0M552.1 237.9h0M564.3 237.9h0M576.6 237.9h0M588.9 237.9h0M601.2 237.9h0M613.4 237.9h0M625.7 237.9h0M638 237.9h0M0 250.4h0M12.3 250.4h0M24.5 250.4h0M36.8 250.4h0M49.1 250.4h0M61.3 250.4h0M73.6 250.4h0M85.9 250.4h0M98.1 250.4h0M110.4 250.4h0M122.7 250.4h0M135 250.4h0M147.2 250.4h0M159.5 250.4h0M171.8 250.4h0M184 250.4h0M196.3 250.4h0M208.6 250.4h0M220.8 250.4h0M233.1 250.4h0M245.4 250.4h0M257.6 250.4h0M515.3 250.4h0M527.5 250.4h0M539.8 250.4h0M552.1 250.4h0M564.3 250.4h0M576.6 250.4h0M588.9 250.4h0M601.2 250.4h0M613.4 250.4h0M625.7 250.4h0M638 250.4h0M0 262.9h0M12.3 262.9h0M24.5 262.9h0M36.8 262.9h0M49.1 262.9h0M61.3 262.9h0M73.6 262.9h0M85.9 262.9h0M98.1 262.9h0M110.4 262.9h0M122.7 262.9h0M135 262.9h0M147.2 262.9h0M159.5 262.9h0M171.8 262.9h0M184 262.9h0M196.3 262.9h0M208.6 262.9h0M220.8 262.9h0M515.3 262.9h0M527.5 262.9h0M539.8 262.9h0M552.1 262.9h0M564.3 262.9h0M576.6 262.9h0M588.9 262.9h0M601.2 262.9h0M613.4 262.9h0M625.7 262.9h0M638 262.9h0M0 275.4h0M12.3 275.4h0M24.5 275.4h0M36.8 275.4h0M49.1 275.4h0M61.3 275.4h0M73.6 275.4h0M85.9 275.4h0M98.1 275.4h0M110.4 275.4h0M122.7 275.4h0M135 275.4h0M147.2 275.4h0M159.5 275.4h0M171.8 275.4h0M184 275.4h0M196.3 275.4h0M208.6 275.4h0M503 275.4h0M515.3 275.4h0M527.5 275.4h0M539.8 275.4h0M552.1 275.4h0M564.3 275.4h0M576.6 275.4h0M588.9 275.4h0M601.2 275.4h0M613.4 275.4h0M625.7 275.4h0M638 275.4h0M0 287.9h0M12.3 287.9h0M24.5 287.9h0M36.8 287.9h0M49.1 287.9h0M61.3 287.9h0M73.6 287.9h0M85.9 287.9h0M98.1 287.9h0M110.4 287.9h0M122.7 287.9h0M135 287.9h0M147.2 287.9h0M159.5 287.9h0M171.8 287.9h0M184 287.9h0M196.3 287.9h0M208.6 287.9h0M490.7 287.9h0M503 287.9h0M515.3 287.9h0M527.5 287.9h0M539.8 287.9h0M552.1 287.9h0M564.3 287.9h0M576.6 287.9h0M588.9 287.9h0M601.2 287.9h0M613.4 287.9h0M625.7 287.9h0M638 287.9h0M0 300.4h0M12.3 300.4h0M24.5 300.4h0M36.8 300.4h0M49.1 300.4h0M61.3 300.4h0M73.6 300.4h0M85.9 300.4h0M98.1 300.4h0M110.4 300.4h0M122.7 300.4h0M135 300.4h0M147.2 300.4h0M159.5 300.4h0M171.8 300.4h0M184 300.4h0M196.3 300.4h0M208.6 300.4h0M490.7 300.4h0M503 300.4h0M515.3 300.4h0M527.5 300.4h0M539.8 300.4h0M552.1 300.4h0M564.3 300.4h0M576.6 300.4h0M588.9 300.4h0M601.2 300.4h0M613.4 300.4h0M625.7 300.4h0M638 300.4h0M0 313h0M12.3 313h0M24.5 313h0M36.8 313h0M49.1 313h0M61.3 313h0M73.6 313h0M85.9 313h0M98.1 313h0M110.4 313h0M122.7 313h0M135 313h0M147.2 313h0M159.5 313h0M171.8 313h0M184 313h0M196.3 313h0M466.2 313h0M478.5 313h0M490.7 313h0M503 313h0M515.3 313h0M527.5 313h0M539.8 313h0M552.1 313h0M564.3 313h0M576.6 313h0M588.9 313h0M601.2 313h0M613.4 313h0M625.7 313h0M638 313h0M0 325.5h0M12.3 325.5h0M24.5 325.5h0M73.6 325.5h0M85.9 325.5h0M98.1 325.5h0M110.4 325.5h0M122.7 325.5h0M135 325.5h0M466.2 325.5h0M478.5 325.5h0M490.7 325.5h0M503 325.5h0M515.3 325.5h0M527.5 325.5h0M539.8 325.5h0M552.1 325.5h0M564.3 325.5h0M576.6 325.5h0M588.9 325.5h0M601.2 325.5h0M613.4 325.5h0M625.7 325.5h0M638 325.5h0M0 338h0M12.3 338h0M24.5 338h0M453.9 338h0M466.2 338h0M478.5 338h0M490.7 338h0M503 338h0M515.3 338h0M527.5 338h0M539.8 338h0M552.1 338h0M564.3 338h0M576.6 338h0M588.9 338h0M601.2 338h0M613.4 338h0M625.7 338h0M638 338h0M0 350.5h0M12.3 350.5h0M24.5 350.5h0M36.8 350.5h0M441.7 350.5h0M453.9 350.5h0M466.2 350.5h0M478.5 350.5h0M490.7 350.5h0M503 350.5h0M515.3 350.5h0M527.5 350.5h0M539.8 350.5h0M552.1 350.5h0M564.3 350.5h0M576.6 350.5h0M588.9 350.5h0M601.2 350.5h0M613.4 350.5h0M625.7 350.5h0M638 350.5h0M0 363h0M12.3 363h0M24.5 363h0M36.8 363h0M49.1 363h0M429.4 363h0M441.7 363h0M453.9 363h0M466.2 363h0M478.5 363h0M490.7 363h0M503 363h0M515.3 363h0M527.5 363h0M539.8 363h0M552.1 363h0M564.3 363h0M576.6 363h0M588.9 363h0M601.2 363h0M613.4 363h0M625.7 363h0M638 363h0M0 375.6h0M12.3 375.6h0M24.5 375.6h0M36.8 375.6h0M49.1 375.6h0M61.3 375.6h0M73.6 375.6h0M429.4 375.6h0M441.7 375.6h0M453.9 375.6h0M466.2 375.6h0M478.5 375.6h0M490.7 375.6h0M503 375.6h0M515.3 375.6h0M527.5 375.6h0M539.8 375.6h0M552.1 375.6h0M564.3 375.6h0M576.6 375.6h0M588.9 375.6h0M601.2 375.6h0M613.4 375.6h0M625.7 375.6h0M638 375.6h0M0 388.1h0M12.3 388.1h0M24.5 388.1h0M36.8 388.1h0M49.1 388.1h0M61.3 388.1h0M73.6 388.1h0M417.1 388.1h0M429.4 388.1h0M441.7 388.1h0M453.9 388.1h0M466.2 388.1h0M478.5 388.1h0M490.7 388.1h0M503 388.1h0M515.3 388.1h0M527.5 388.1h0M539.8 388.1h0M552.1 388.1h0M564.3 388.1h0M576.6 388.1h0M588.9 388.1h0M601.2 388.1h0M613.4 388.1h0M625.7 388.1h0M638 388.1h0M0 400.6h0M12.3 400.6h0M24.5 400.6h0M36.8 400.6h0M49.1 400.6h0M61.3 400.6h0M73.6 400.6h0M85.9 400.6h0M355.8 400.6h0M368.1 400.6h0M380.3 400.6h0M392.6 400.6h0M404.9 400.6h0M417.1 400.6h0M429.4 400.6h0M441.7 400.6h0M453.9 400.6h0M466.2 400.6h0M478.5 400.6h0M490.7 400.6h0M503 400.6h0M515.3 400.6h0M527.5 400.6h0M539.8 400.6h0M552.1 400.6h0M564.3 400.6h0M576.6 400.6h0M588.9 400.6h0M601.2 400.6h0M613.4 400.6h0M625.7 400.6h0M638 400.6h0M0 413.1h0M12.3 413.1h0M24.5 413.1h0M36.8 413.1h0M49.1 413.1h0M61.3 413.1h0M73.6 413.1h0M343.5 413.1h0M355.8 413.1h0M368.1 413.1h0M380.3 413.1h0M392.6 413.1h0M404.9 413.1h0M417.1 413.1h0M429.4 413.1h0M441.7 413.1h0M453.9 413.1h0M466.2 413.1h0M478.5 413.1h0M490.7 413.1h0M503 413.1h0M515.3 413.1h0M527.5 413.1h0M539.8 413.1h0M552.1 413.1h0M564.3 413.1h0M576.6 413.1h0M588.9 413.1h0M601.2 413.1h0M613.4 413.1h0M625.7 413.1h0M638 413.1h0M0 425.6h0M12.3 425.6h0M24.5 425.6h0M36.8 425.6h0M49.1 425.6h0M61.3 425.6h0M73.6 425.6h0M85.9 425.6h0M98.1 425.6h0M331.2 425.6h0M343.5 425.6h0M355.8 425.6h0M368.1 425.6h0M380.3 425.6h0M392.6 425.6h0M404.9 425.6h0M417.1 425.6h0M429.4 425.6h0M441.7 425.6h0M453.9 425.6h0M466.2 425.6h0M478.5 425.6h0M490.7 425.6h0M503 425.6h0M515.3 425.6h0M527.5 425.6h0M539.8 425.6h0M552.1 425.6h0M564.3 425.6h0M576.6 425.6h0M588.9 425.6h0M601.2 425.6h0M613.4 425.6h0M625.7 425.6h0M638 425.6h0M0 438.2h0M12.3 438.2h0M24.5 438.2h0M36.8 438.2h0M49.1 438.2h0M61.3 438.2h0M73.6 438.2h0M85.9 438.2h0M98.1 438.2h0M331.2 438.2h0M343.5 438.2h0M355.8 438.2h0M368.1 438.2h0M380.3 438.2h0M392.6 438.2h0M404.9 438.2h0M417.1 438.2h0M429.4 438.2h0M441.7 438.2h0M453.9 438.2h0M466.2 438.2h0M478.5 438.2h0M490.7 438.2h0M503 438.2h0M515.3 438.2h0M527.5 438.2h0M539.8 438.2h0M552.1 438.2h0M564.3 438.2h0M576.6 438.2h0M588.9 438.2h0M601.2 438.2h0M613.4 438.2h0M625.7 438.2h0M638 438.2h0M0 450.7h0M12.3 450.7h0M24.5 450.7h0M36.8 450.7h0M49.1 450.7h0M61.3 450.7h0M355.8 450.7h0M368.1 450.7h0M380.3 450.7h0M392.6 450.7h0M404.9 450.7h0M417.1 450.7h0M429.4 450.7h0M441.7 450.7h0M453.9 450.7h0M466.2 450.7h0M478.5 450.7h0M490.7 450.7h0M503 450.7h0M515.3 450.7h0M527.5 450.7h0M539.8 450.7h0M552.1 450.7h0M564.3 450.7h0M576.6 450.7h0M588.9 450.7h0M601.2 450.7h0M613.4 450.7h0M625.7 450.7h0M638 450.7h0M0 463.2h0M12.3 463.2h0M24.5 463.2h0M36.8 463.2h0M49.1 463.2h0M355.8 463.2h0M368.1 463.2h0M380.3 463.2h0M392.6 463.2h0M404.9 463.2h0M417.1 463.2h0M429.4 463.2h0M441.7 463.2h0M453.9 463.2h0M466.2 463.2h0M478.5 463.2h0M490.7 463.2h0M503 463.2h0M515.3 463.2h0M527.5 463.2h0M539.8 463.2h0M552.1 463.2h0M564.3 463.2h0M576.6 463.2h0M588.9 463.2h0M601.2 463.2h0M613.4 463.2h0M625.7 463.2h0M638 463.2h0M0 475.7h0M12.3 475.7h0M24.5 475.7h0M36.8 475.7h0M355.8 475.7h0M368.1 475.7h0M380.3 475.7h0M392.6 475.7h0M404.9 475.7h0M417.1 475.7h0M429.4 475.7h0M441.7 475.7h0M453.9 475.7h0M466.2 475.7h0M478.5 475.7h0M490.7 475.7h0M503 475.7h0M515.3 475.7h0M527.5 475.7h0M539.8 475.7h0M552.1 475.7h0M564.3 475.7h0M576.6 475.7h0M588.9 475.7h0M601.2 475.7h0M613.4 475.7h0M625.7 475.7h0M638 475.7h0M0 488.2h0M12.3 488.2h0M24.5 488.2h0M36.8 488.2h0M380.3 488.2h0M392.6 488.2h0M404.9 488.2h0M417.1 488.2h0M429.4 488.2h0M441.7 488.2h0M453.9 488.2h0M466.2 488.2h0M478.5 488.2h0M490.7 488.2h0M503 488.2h0M515.3 488.2h0M527.5 488.2h0M539.8 488.2h0M552.1 488.2h0M564.3 488.2h0M576.6 488.2h0M588.9 488.2h0M601.2 488.2h0M613.4 488.2h0M625.7 488.2h0M638 488.2h0M12.3 500.7h0M24.5 500.7h0M36.8 500.7h0M380.3 500.7h0M392.6 500.7h0M404.9 500.7h0M417.1 500.7h0M429.4 500.7h0M441.7 500.7h0M453.9 500.7h0M466.2 500.7h0M478.5 500.7h0M490.7 500.7h0M503 500.7h0M515.3 500.7h0M527.5 500.7h0M539.8 500.7h0M552.1 500.7h0M564.3 500.7h0M576.6 500.7h0M588.9 500.7h0M601.2 500.7h0M613.4 500.7h0M625.7 500.7h0M638 500.7h0M380.3 513.3h0M392.6 513.3h0M404.9 513.3h0M417.1 513.3h0M429.4 513.3h0M441.7 513.3h0M453.9 513.3h0M466.2 513.3h0M478.5 513.3h0M490.7 513.3h0M503 513.3h0M515.3 513.3h0M527.5 513.3h0M539.8 513.3h0M552.1 513.3h0M564.3 513.3h0M576.6 513.3h0M588.9 513.3h0M601.2 513.3h0M613.4 513.3h0M625.7 513.3h0M638 513.3h0M392.6 525.8h0M404.9 525.8h0M417.1 525.8h0M429.4 525.8h0M441.7 525.8h0M453.9 525.8h0M466.2 525.8h0M478.5 525.8h0M490.7 525.8h0M503 525.8h0M515.3 525.8h0M527.5 525.8h0M539.8 525.8h0M552.1 525.8h0M564.3 525.8h0M576.6 525.8h0M588.9 525.8h0M601.2 525.8h0M613.4 525.8h0M625.7 525.8h0M638 525.8h0M392.6 538.3h0M404.9 538.3h0M417.1 538.3h0M429.4 538.3h0M441.7 538.3h0M453.9 538.3h0M466.2 538.3h0M478.5 538.3h0M490.7 538.3h0M503 538.3h0M515.3 538.3h0M527.5 538.3h0M539.8 538.3h0M552.1 538.3h0M564.3 538.3h0M576.6 538.3h0M588.9 538.3h0M601.2 538.3h0M613.4 538.3h0M625.7 538.3h0M638 538.3h0M306.7 550.8h0M319 550.8h0M331.2 550.8h0M343.5 550.8h0M355.8 550.8h0M368.1 550.8h0M380.3 550.8h0M392.6 550.8h0M404.9 550.8h0M417.1 550.8h0M429.4 550.8h0M441.7 550.8h0M453.9 550.8h0M466.2 550.8h0M478.5 550.8h0M490.7 550.8h0M503 550.8h0M515.3 550.8h0M527.5 550.8h0M539.8 550.8h0M552.1 550.8h0M564.3 550.8h0M576.6 550.8h0M588.9 550.8h0M601.2 550.8h0M613.4 550.8h0M625.7 550.8h0M638 550.8h0M282.2 563.3h0M294.4 563.3h0M306.7 563.3h0M319 563.3h0M331.2 563.3h0M343.5 563.3h0M355.8 563.3h0M368.1 563.3h0M380.3 563.3h0M392.6 563.3h0M404.9 563.3h0M417.1 563.3h0M429.4 563.3h0M441.7 563.3h0M453.9 563.3h0M466.2 563.3h0M478.5 563.3h0M490.7 563.3h0M503 563.3h0M515.3 563.3h0M527.5 563.3h0M539.8 563.3h0M552.1 563.3h0M564.3 563.3h0M576.6 563.3h0M588.9 563.3h0M601.2 563.3h0M613.4 563.3h0M625.7 563.3h0M638 563.3h0M294.4 575.9h0M306.7 575.9h0M319 575.9h0M331.2 575.9h0M343.5 575.9h0M355.8 575.9h0M368.1 575.9h0M380.3 575.9h0M392.6 575.9h0M404.9 575.9h0M417.1 575.9h0M429.4 575.9h0M441.7 575.9h0M453.9 575.9h0M466.2 575.9h0M478.5 575.9h0M490.7 575.9h0M503 575.9h0M515.3 575.9h0M527.5 575.9h0M539.8 575.9h0M552.1 575.9h0M564.3 575.9h0M576.6 575.9h0M588.9 575.9h0M601.2 575.9h0M613.4 575.9h0M625.7 575.9h0M638 575.9h0",
+   "cities": {
+    "Islamabad": [
+     454.8,
+     150.6
     ],
-    [
-     "Foundation University College of Nursing",
-     "Rs 157,000",
-     "Fauji Foundation Hospital",
-     "Foundation University",
-     "Closed 16 Nov; test 28 Nov"
+    "Lahore": [
+     501.6,
+     239.9
     ],
-    [
-     "Rawal College of Nursing",
-     "Rs 150,000 to 155,000",
-     "Rawal General and Dental",
-     "Affiliated",
-     "Fees published to 2029"
+    "Karachi": [
+     237.7,
+     519.1
     ],
-    [
-     "Riphah College of Nursing",
-     "About Rs 128,000",
-     "Riphah teaching hospitals",
-     "Riphah International University",
-     "60 seats, spring intake"
+    "Peshawar": [
+     402,
+     137.3
     ],
-    [
-     "Smaller private colleges",
-     "Rs 30,000 to 100,000",
-     "Mostly none of their own",
-     "Affiliated",
-     "Rolling"
+    "Quetta": [
+     236.9,
+     297.1
     ],
-    [
-     "PIHS",
-     "About Rs 150,000",
+    "Multan": [
+     398,
+     296.3
+    ]
+   },
+   "inset": {
+    "c": [
+     516,
+     448
+    ],
+    "r": 106,
+    "hub": "Islamabad",
+    "t": "Islamabad and Rawalpindi"
+   }
+  },
+  "inst": [
+   {
+    "id": "pihs",
+    "n": "Prime Institute of Health Sciences",
+    "short": "PIHS",
+    "dom": "pihs.edu.pk",
+    "city": "Islamabad",
+    "seg": [
+     "near",
+     "scale"
+    ],
+    "tier": 2,
+    "x": 14,
+    "y": 30,
+    "pl": {
+     "facebook": 1,
+     "instagram": 1,
+     "tiktok": 0,
+     "youtube": 0,
+     "linkedin": 0,
+     "google": 1,
+     "whatsapp": 1,
+     "portal": 1,
+     "outreach": 0,
+     "amb": 0
+    },
+    "works": [
      "Hospital on site",
-     "SZABMU affiliation",
-     "No campaign in the last window"
+     "Programme range across nursing and allied health"
+    ],
+    "lesson": "Rebuild trust first: real students, answered reviews, written fees.",
+    "me": true,
+    "kind": "Health sciences",
+    "type": "pihs",
+    "mono": "PI",
+    "logo": "assets/logos/pihs.png",
+    "scale": "Mid-size",
+    "mx": 516,
+    "my": 448,
+    "hub": "Islamabad",
+    "ins": true
+   },
+   {
+    "id": "shifa",
+    "n": "Shifa College of Nursing, STMU",
+    "short": "Shifa",
+    "dom": "stmu.edu.pk",
+    "city": "Islamabad",
+    "seg": [
+     "near",
+     "scale"
+    ],
+    "tier": 3,
+    "x": 56,
+    "y": 88,
+    "pl": {
+     "facebook": 2,
+     "instagram": 2,
+     "tiktok": 1,
+     "youtube": 2,
+     "linkedin": 2,
+     "google": 3,
+     "whatsapp": 1,
+     "portal": 3,
+     "outreach": 2,
+     "amb": 1
+    },
+    "works": [
+     "Shifa International Hospital carries the brand",
+     "Publication and media cell, newsletter and campus tour",
+     "Fixed cycles with an entry test"
+    ],
+    "lesson": "Lead with the hospital and the clinical experience.",
+    "me": false,
+    "kind": "Health sciences",
+    "type": "college",
+    "mono": "SH",
+    "logo": "assets/logos/shifa.png",
+    "scale": "Large",
+    "mx": 516.0,
+    "my": 380.0,
+    "hub": "Islamabad",
+    "ins": true
+   },
+   {
+    "id": "riphah",
+    "n": "Riphah International University",
+    "short": "Riphah",
+    "dom": "riphah.edu.pk",
+    "city": "Islamabad",
+    "seg": [
+     "near",
+     "bench"
+    ],
+    "tier": 4,
+    "x": 90,
+    "y": 74,
+    "pl": {
+     "facebook": 3,
+     "instagram": 3,
+     "tiktok": 2,
+     "youtube": 2,
+     "linkedin": 3,
+     "google": 3,
+     "whatsapp": 2,
+     "portal": 3,
+     "outreach": 3,
+     "amb": 2
+    },
+    "works": [
+     "A marketing department with separate digital, outreach and campus branding roles",
+     "Data-driven paid advertising",
+     "Faculty podcast and LinkedIn content"
+    ],
+    "lesson": "Give digital, outreach and brand each an owner, and measure paid ads.",
+    "me": false,
+    "kind": "Health sciences",
+    "type": "uni",
+    "mono": "RI",
+    "logo": "assets/logos/riphah.png",
+    "scale": "Very large",
+    "mx": 574.9,
+    "my": 414.0,
+    "hub": "Islamabad",
+    "ins": true
+   },
+   {
+    "id": "fui",
+    "n": "Foundation University College of Nursing",
+    "short": "Foundation",
+    "dom": "fui.edu.pk",
+    "city": "Rawalpindi",
+    "seg": [
+     "near",
+     "scale"
+    ],
+    "tier": 3,
+    "x": 30,
+    "y": 84,
+    "pl": {
+     "facebook": 2,
+     "instagram": 1,
+     "tiktok": 0,
+     "youtube": 1,
+     "linkedin": 1,
+     "google": 2,
+     "whatsapp": 1,
+     "portal": 3,
+     "outreach": 1,
+     "amb": 0
+    },
+    "works": [
+     "Fauji Foundation Hospital as the teaching hospital",
+     "Paid internships named in the offer",
+     "Entry test and a fixed cycle"
+    ],
+    "lesson": "Name the hospital and the internship in every message.",
+    "me": false,
+    "kind": "Health sciences",
+    "type": "college",
+    "mono": "FUI",
+    "logo": "",
+    "scale": "Large",
+    "mx": 457.1,
+    "my": 414.0,
+    "hub": "Islamabad",
+    "ins": true
+   },
+   {
+    "id": "rawal",
+    "n": "Rawal Institute of Health Sciences",
+    "short": "Rawal",
+    "dom": "rihs.edu.pk",
+    "city": "Islamabad",
+    "seg": [
+     "near",
+     "scale"
+    ],
+    "tier": 2,
+    "x": 40,
+    "y": 66,
+    "pl": {
+     "facebook": 2,
+     "instagram": 1,
+     "tiktok": 1,
+     "youtube": 1,
+     "linkedin": 1,
+     "google": 2,
+     "whatsapp": 1,
+     "portal": 2,
+     "outreach": 1,
+     "amb": 0
+    },
+    "works": [
+     "Own 500-bed general and dental hospital",
+     "Fee schedule published for the whole degree"
+    ],
+    "lesson": "Publish the fees for the whole degree. It removes doubt.",
+    "me": false,
+    "kind": "Health sciences",
+    "type": "college",
+    "mono": "RIHS",
+    "logo": "",
+    "scale": "Mid-size",
+    "mx": 457.1,
+    "my": 482.0,
+    "hub": "Islamabad",
+    "ins": true
+   },
+   {
+    "id": "margalla",
+    "n": "Margalla Institute of Health Sciences",
+    "short": "Margalla",
+    "dom": "margalla.edu.pk",
+    "city": "Rawalpindi",
+    "seg": [
+     "near",
+     "scale"
+    ],
+    "tier": 2,
+    "x": 26,
+    "y": 44,
+    "pl": {
+     "facebook": 1,
+     "instagram": 1,
+     "tiktok": 0,
+     "youtube": 0,
+     "linkedin": 0,
+     "google": 1,
+     "whatsapp": 1,
+     "portal": 3,
+     "outreach": 1,
+     "amb": 0
+    },
+    "works": [
+     "Admission notices on every portal, several times a cycle"
+    ],
+    "lesson": "Portals keep a name visible but do not build trust on their own.",
+    "me": false,
+    "kind": "Health sciences",
+    "type": "college",
+    "mono": "MA",
+    "logo": "assets/logos/margalla.png",
+    "scale": "Mid-size",
+    "mx": 516.0,
+    "my": 516.0,
+    "hub": "Islamabad",
+    "ins": true
+   },
+   {
+    "id": "nwihs",
+    "n": "Northwest Institute of Health Sciences",
+    "short": "Northwest",
+    "dom": "nwihs.edu.pk",
+    "city": "Peshawar",
+    "seg": [
+     "scale",
+     "region"
+    ],
+    "tier": 2,
+    "x": 48,
+    "y": 50,
+    "pl": {
+     "facebook": 2,
+     "instagram": 2,
+     "tiktok": 1,
+     "youtube": 1,
+     "linkedin": 1,
+     "google": 2,
+     "whatsapp": 2,
+     "portal": 3,
+     "outreach": 1,
+     "amb": 0
+    },
+    "works": [
+     "Career-first message for each allied health programme",
+     "Northwest General Hospital and KMU affiliation"
+    ],
+    "lesson": "Sell the career each programme leads to.",
+    "me": false,
+    "kind": "Health sciences",
+    "type": "college",
+    "mono": "NO",
+    "logo": "assets/logos/nwihs.png",
+    "scale": "Mid-size",
+    "mx": 330,
+    "my": 92,
+    "hub": "Peshawar",
+    "ins": false
+   },
+   {
+    "id": "superior",
+    "n": "Superior University",
+    "short": "Superior",
+    "dom": "superior.edu.pk",
+    "city": "Lahore",
+    "seg": [
+     "region",
+     "bench"
+    ],
+    "tier": 4,
+    "x": 93,
+    "y": 54,
+    "pl": {
+     "facebook": 3,
+     "instagram": 3,
+     "tiktok": 3,
+     "youtube": 3,
+     "linkedin": 2,
+     "google": 3,
+     "whatsapp": 2,
+     "portal": 3,
+     "outreach": 3,
+     "amb": 2
+    },
+    "works": [
+     "One promise repeated everywhere: employability",
+     "Active on every platform, including TikTok and Snapchat",
+     "The rector as a public face"
+    ],
+    "lesson": "Pick one promise and repeat it on every channel.",
+    "me": false,
+    "kind": "Health sciences",
+    "type": "uni",
+    "mono": "SU",
+    "logo": "assets/logos/superior.png",
+    "scale": "Very large",
+    "mx": 606,
+    "my": 176,
+    "hub": "Lahore",
+    "ins": false
+   },
+   {
+    "id": "uol",
+    "n": "The University of Lahore",
+    "short": "UOL",
+    "dom": "uol.edu.pk",
+    "city": "Lahore",
+    "seg": [
+     "region",
+     "bench"
+    ],
+    "tier": 4,
+    "x": 86,
+    "y": 62,
+    "pl": {
+     "facebook": 3,
+     "instagram": 3,
+     "tiktok": 2,
+     "youtube": 2,
+     "linkedin": 2,
+     "google": 3,
+     "whatsapp": 2,
+     "portal": 3,
+     "outreach": 3,
+     "amb": 1
+    },
+    "works": [
+     "Breadth of programmes shown on clear programme pages",
+     "Own teaching hospital for nursing and allied health"
+    ],
+    "lesson": "Give every programme its own page and its own story.",
+    "me": false,
+    "kind": "Health sciences",
+    "type": "uni",
+    "mono": "UO",
+    "logo": "assets/logos/uol.png",
+    "scale": "Very large",
+    "mx": 604,
+    "my": 300,
+    "hub": "Lahore",
+    "ins": false
+   },
+   {
+    "id": "aku",
+    "n": "Aga Khan University School of Nursing and Midwifery",
+    "short": "AKU",
+    "dom": "aku.edu",
+    "city": "Karachi",
+    "seg": [
+     "bench"
+    ],
+    "tier": 4,
+    "x": 76,
+    "y": 98,
+    "pl": {
+     "facebook": 3,
+     "instagram": 3,
+     "tiktok": 1,
+     "youtube": 3,
+     "linkedin": 3,
+     "google": 3,
+     "whatsapp": 1,
+     "portal": 1,
+     "outreach": 2,
+     "amb": 1
+    },
+    "works": [
+     "Graduate and nurse-leader stories",
+     "A communications role dedicated to the image of nursing",
+     "Its own school pages, separate from the university"
+    ],
+    "lesson": "Tell graduate stories. They are the proof parents look for.",
+    "me": false,
+    "kind": "Health sciences",
+    "type": "uni",
+    "mono": "AK",
+    "logo": "assets/logos/aku.png",
+    "scale": "Very large",
+    "mx": 150,
+    "my": 468,
+    "hub": "Karachi",
+    "ins": false
+   },
+   {
+    "id": "zu",
+    "n": "Ziauddin University",
+    "short": "Ziauddin",
+    "dom": "zu.edu.pk",
+    "city": "Karachi",
+    "seg": [
+     "region"
+    ],
+    "tier": 3,
+    "x": 56,
+    "y": 72,
+    "pl": {
+     "facebook": 2,
+     "instagram": 2,
+     "tiktok": 1,
+     "youtube": 1,
+     "linkedin": 2,
+     "google": 2,
+     "whatsapp": 1,
+     "portal": 2,
+     "outreach": 2,
+     "amb": 3
+    },
+    "works": [
+     "A student brand ambassador programme with selected ambassadors"
+    ],
+    "lesson": "Make ambassadors the face of the institute, not only a referral code.",
+    "me": false,
+    "kind": "Health sciences",
+    "type": "uni",
+    "mono": "ZI",
+    "logo": "assets/logos/zu.png",
+    "scale": "Large",
+    "mx": 226,
+    "my": 430,
+    "hub": "Karachi",
+    "ins": false
+   },
+   {
+    "id": "szabist",
+    "n": "SZABIST Islamabad",
+    "short": "SZABIST",
+    "dom": "szabist-isb.edu.pk",
+    "city": "Islamabad",
+    "seg": [
+     "near",
+     "bench"
+    ],
+    "tier": 3,
+    "x": 64,
+    "y": 52,
+    "pl": {
+     "facebook": 2,
+     "instagram": 3,
+     "tiktok": 1,
+     "youtube": 1,
+     "linkedin": 2,
+     "google": 2,
+     "whatsapp": 1,
+     "portal": 2,
+     "outreach": 2,
+     "amb": 1
+    },
+    "works": [
+     "Student-centred Instagram content grew its following several times over"
+    ],
+    "lesson": "Plan content around what students care about, not notices.",
+    "me": false,
+    "kind": "Digital case",
+    "type": "digital",
+    "mono": "SZ",
+    "logo": "",
+    "scale": "Large",
+    "mx": 574.9,
+    "my": 482.0,
+    "hub": "Islamabad",
+    "ins": true
+   },
+   {
+    "id": "habib",
+    "n": "Habib University",
+    "short": "Habib",
+    "dom": "habib.edu.pk",
+    "city": "Karachi",
+    "seg": [
+     "bench"
+    ],
+    "tier": 3,
+    "x": 70,
+    "y": 76,
+    "pl": {
+     "facebook": 2,
+     "instagram": 3,
+     "tiktok": 3,
+     "youtube": 2,
+     "linkedin": 2,
+     "google": 2,
+     "whatsapp": 1,
+     "portal": 1,
+     "outreach": 2,
+     "amb": 1
+    },
+    "works": [
+     "Short video with students, faculty, alumni and parents",
+     "Reels and TikTok cut from longer interviews",
+     "Meta and TikTok ads tied to admissions"
+    ],
+    "lesson": "Film testimonials once, cut them into many short videos.",
+    "me": false,
+    "kind": "Digital case",
+    "type": "digital",
+    "mono": "HA",
+    "logo": "assets/logos/habib.png",
+    "scale": "Large",
+    "mx": 318,
+    "my": 478,
+    "hub": "Karachi",
+    "ins": false
+   }
+  ],
+  "pl": [
+   "facebook",
+   "instagram",
+   "tiktok",
+   "youtube",
+   "linkedin",
+   "google",
+   "whatsapp",
+   "portal",
+   "outreach",
+   "amb"
+  ],
+  "pln": {
+   "facebook": "Facebook",
+   "instagram": "Instagram",
+   "tiktok": "TikTok",
+   "youtube": "YouTube",
+   "linkedin": "LinkedIn",
+   "google": "Google and reviews",
+   "whatsapp": "WhatsApp",
+   "portal": "Admission portals",
+   "outreach": "Outreach and events",
+   "amb": "Ambassadors"
+  },
+  "working": [
+   [
+    "video",
+    "Short video with real people",
+    "Reels and TikTok built from student, faculty and alumni interviews.",
+    [
+     "habib",
+     "szabist",
+     "superior"
     ]
    ],
-   "note": "Islamabad has 36 nursing colleges. Fees are the published first-year tuition, before admission and other charges."
-  },
-  "stage": [
    [
-    "smartphone",
-    "Social media pages are thin and irregular, and recent posts are AI-made images rather than real students and staff."
-   ],
-   [
-    "star",
-    "Google and community reviews are poor, and none are answered. The main admissions portal lists no reviews, no phone number and no notice since 2025."
+    "heart-pulse",
+    "The hospital as proof",
+    "Every strong competitor leads with its teaching hospital.",
+    [
+     "shifa",
+     "fui",
+     "rawal",
+     "aku"
+    ]
    ],
    [
     "users",
-    "Students talk about the fee standardisation strike and the refunds, so word of mouth works against PIHS."
+    "Marketing with owners",
+    "Separate digital, outreach and brand roles, each measured.",
+    [
+     "riphah"
+    ]
    ],
    [
-    "calendar-clock",
-    "No marketing ran in the April to July 2026 window; Rs 0.7M of the Rs 6.4M first-quarter budget was spent."
+    "id-card",
+    "Students as ambassadors",
+    "Selected students represent the institute in public.",
+    [
+     "zu"
+    ]
+   ],
+   [
+    "file-text",
+    "Written fees and dates",
+    "Fees for the whole degree and fixed admission cycles.",
+    [
+     "rawal",
+     "shifa",
+     "fui"
+    ]
+   ],
+   [
+    "graduation-cap",
+    "Useful content",
+    "Exam preparation videos on TikTok reached millions of students.",
+    []
+   ]
+  ],
+  "channels": [
+   [
+    "Digital",
+    "reels",
+    "Instagram and Facebook Reels",
+    "Weekly short videos with students, labs and the hospital.",
+    [
+     "instagram",
+     "facebook"
+    ],
+    "",
+    1
+   ],
+   [
+    "Digital",
+    "tiktok",
+    "TikTok and YouTube Shorts",
+    "Day-in-the-life clips, career explainers and entry-test tips.",
+    [
+     "tiktok",
+     "youtube"
+    ],
+    "",
+    0
+   ],
+   [
+    "Digital",
+    "google",
+    "Google profile and reviews",
+    "Claim the profile, keep it current, answer every review.",
+    [
+     "google",
+     "googlemaps"
+    ],
+    "",
+    1
+   ],
+   [
+    "Digital",
+    "ads",
+    "Search and social ads",
+    "Lead forms that go straight into the CRM, measured per lead.",
+    [
+     "googleads",
+     "meta"
+    ],
+    "",
+    0
+   ],
+   [
+    "Digital",
+    "wa",
+    "WhatsApp channel and business line",
+    "Admission updates, reminders and one-to-one replies.",
+    [
+     "whatsapp"
+    ],
+    "",
+    1
+   ],
+   [
+    "Digital",
+    "li",
+    "LinkedIn",
+    "Faculty, partners, hospital and employer news.",
+    [
+     "linkedin"
+    ],
+    "",
+    0
+   ],
+   [
+    "Community",
+    "creators",
+    "Student creators",
+    "Students film their own content; approved before posting.",
+    [],
+    "camera",
+    0
+   ],
+   [
+    "Community",
+    "amb",
+    "Ambassador referrals",
+    "Referral codes for students and alumni; paid after the student pays.",
+    [],
+    "id-card",
+    0
+   ],
+   [
+    "Community",
+    "alumni",
+    "Alumni stories",
+    "Where graduates work, in Pakistan and overseas.",
+    [],
+    "badge-check",
+    0
+   ],
+   [
+    "Community",
+    "parents",
+    "Parent sessions in Urdu",
+    "Short sessions and videos that answer what parents ask.",
+    [],
+    "users",
+    0
+   ],
+   [
+    "Community",
+    "camps",
+    "Health camps and awareness drives",
+    "Students serve nearby areas; the institute is seen doing good.",
+    [],
+    "heart-pulse",
+    0
+   ],
+   [
+    "On the ground",
+    "schools",
+    "School and college visits",
+    "FSc colleges and schools on the routes into Islamabad.",
+    [],
+    "school",
+    0
+   ],
+   [
+    "On the ground",
+    "open",
+    "Open days and campus tours",
+    "Every intake, with the hospital in the tour.",
+    [],
+    "calendar-check",
+    0
+   ],
+   [
+    "On the ground",
+    "portals",
+    "Admission portals",
+    "Current notices with the phone number and the fee.",
+    [],
+    "globe",
+    1
+   ],
+   [
+    "On the ground",
+    "print",
+    "Banners and print",
+    "Route banners and leaflets for visits and events.",
+    [],
+    "printer",
+    1
+   ],
+   [
+    "On the ground",
+    "partners",
+    "Hospital and employer partners",
+    "Named placement and hiring partners in every campaign.",
+    [],
+    "handshake",
+    0
+   ]
+  ],
+  "teams": [
+   [
+    "smartphone",
+    "Digital and content team",
+    "Social media, video, design, ads and the website. Based on campus."
+   ],
+   [
+    "school",
+    "Outreach and partnerships team",
+    "Schools and colleges, events, hospitals and employers."
+   ],
+   [
+    "user-plus",
+    "Admissions and CRM team",
+    "Every enquiry logged, answered and followed up."
+   ],
+   [
+    "id-card",
+    "Ambassadors and student creators",
+    "A managed network of students and alumni."
+   ],
+   [
+    "message-circle",
+    "Reviews and community",
+    "Answers reviews and complaints, with Student Affairs."
+   ]
+  ],
+  "stage": [
+   [
+    "smartphone",
+    "Social media",
+    "Thin and irregular; recent posts are AI-made images."
+   ],
+   [
+    "star",
+    "Reviews",
+    "Poor on Google and in the community, and unanswered."
+   ],
+   [
+    "users",
+    "Word of mouth",
+    "Students talk about the strike and the refunds."
+   ],
+   [
+    "globe",
+    "Portals",
+    "Listing out of date, with no phone number."
    ]
   ],
   "rebuild": [
    [
     "heart",
-    "Fix what students complain about first: fees made clear, complaints closed on time, classes held to the timetable."
+    "Fix the causes",
+    "Clear fees, complaints closed, classes on time."
    ],
    [
     "camera",
-    "Show real people: students, faculty, labs and the hospital. No AI-made posts."
+    "Real people only",
+    "Students, faculty, labs and the hospital."
    ],
    [
     "message-circle",
-    "Answer every review and comment in public within two days, the good and the bad."
+    "Answer in public",
+    "Every review and comment, within two days."
    ],
    [
     "badge-check",
-    "Prove outcomes: pass rates, clinical placements, licences and jobs, including overseas nursing."
+    "Prove outcomes",
+    "Placements, licences and jobs."
    ],
    [
     "file-text",
-    "Publish fees, scholarships and the refund policy in one place, so nothing is promised that is not written."
+    "Write it down",
+    "Fees, scholarships and refunds in one place."
    ]
   ],
-  "channels": [
+  "fees": "Fees are close to the established colleges, so price is not a reason to choose PIHS. The case has to rest on trust, the hospital and outcomes.",
+  "segs": [
    [
-    "smartphone",
-    "Social media, reactivated",
-    "Instagram, Facebook, TikTok and YouTube, with a weekly plan. Short video first."
+    "all",
+    "All"
    ],
    [
-    "camera",
-    "Students as creators",
-    "Students film their day, labs and clinicals; small monthly prizes, approved before posting."
+    "near",
+    "Islamabad and Rawalpindi"
    ],
    [
-    "id-card",
-    "Ambassador programme",
-    "Referral codes for students and alumni, commission after the student pays."
+    "scale",
+    "Same scale"
    ],
    [
-    "printer",
-    "Physical outreach",
-    "Visits to FSc colleges and schools, banners on the routes in, and admission desks at events."
+    "region",
+    "Regional"
    ],
    [
-    "calendar-check",
-    "Open days and health camps",
-    "Campus open days each intake, and free health camps run by students in nearby areas."
-   ],
-   [
-    "search",
-    "Search and portals",
-    "Google business profile, the website and the admissions portals kept current, with the fee and the phone number."
-   ],
-   [
-    "message-circle",
-    "WhatsApp and the CRM",
-    "Every enquiry logged and answered within a day, followed up in five steps."
-   ],
-   [
-    "handshake",
-    "Hospitals and employers",
-    "Placement and hiring partners named in every campaign; the overseas nursing pathway."
-   ]
-  ],
-  "targets": {
-   "cols": [
-    "FY 2026-27",
-    "Conservative",
-    "Base",
-    "Target"
-   ],
-   "rows": [
-    [
-     "New students admitted (budget assumes 530)",
-     "400",
-     "530",
-     "600"
-    ],
-    [
-     "Leads logged in the CRM",
-     "3,300",
-     "4,400",
-     "5,000"
-    ],
-    [
-     "Applications completed",
-     "800",
-     "1,060",
-     "1,200"
-    ],
-    [
-     "Admissions through ambassadors",
-     "10%",
-     "15%",
-     "20%"
-    ],
-    [
-     "Marketing cost per new student",
-     "Rs 58,000",
-     "Rs 44,000",
-     "Rs 39,000"
-    ],
-    [
-     "New Google reviews, every one answered",
-     "60",
-     "100",
-     "150"
-    ]
-   ],
-   "note": "Leads and applications assume 12% of leads and half of completed applications become admissions; the CRM replaces these with actual rates after the spring intake. Cost per student uses the Rs 23.3M marketing budget."
-  },
-  "mix": [
-   [
-    "BSN",
-    150
-   ],
-   [
-    "FSc and diploma",
-    150
-   ],
-   [
-    "Post-RN",
-    100
-   ],
-   [
-    "Allied Health",
-    50
-   ],
-   [
-    "DPT",
-    40
-   ],
-   [
-    "Pharm-D (40 needed to keep the affiliation)",
-    40
+    "bench",
+    "Benchmarks"
    ]
   ]
+ },
+ "orgs": {
+  "existing": {
+   "n": "Existing organogram",
+   "tree": {
+    "t": "Chairman",
+    "i": "crown",
+    "c": "top",
+    "posts": [],
+    "note": "",
+    "ch": [
+     {
+      "t": "CEO Office",
+      "i": "briefcase",
+      "c": "exec",
+      "posts": [
+       "Chief Executive Officer (CEO)"
+      ],
+      "note": "",
+      "ch": [
+       {
+        "t": "Administration block",
+        "i": "building-2",
+        "c": "blk",
+        "posts": [],
+        "note": "",
+        "ch": [
+         {
+          "t": "Admin Department",
+          "i": "building-2",
+          "c": "adm",
+          "posts": [
+           "Director Admin"
+          ],
+          "note": "",
+          "ch": [
+           {
+            "t": "Admin Officer",
+            "i": "shield-check",
+            "c": "adm",
+            "posts": [
+             "Admin Supervisor",
+             "Security Supervisor",
+             "Driver Supervisor",
+             "Sweeper Supervisor"
+            ],
+            "note": "",
+            "ch": [],
+            "tag": ""
+           },
+           {
+            "t": "Maintenance Officer",
+            "i": "zap",
+            "c": "adm",
+            "posts": [
+             "Electrician",
+             "Plumber"
+            ],
+            "note": "",
+            "ch": [],
+            "tag": ""
+           },
+           {
+            "t": "Procurement Officer",
+            "i": "clipboard-list",
+            "c": "adm",
+            "posts": [],
+            "note": "",
+            "ch": [],
+            "tag": ""
+           },
+           {
+            "t": "Hostel Warden",
+            "i": "building-2",
+            "c": "adm",
+            "posts": [],
+            "note": "",
+            "ch": [],
+            "tag": ""
+           },
+           {
+            "t": "Admin Assistant",
+            "i": "user-round",
+            "c": "adm",
+            "posts": [],
+            "note": "",
+            "ch": [],
+            "tag": ""
+           }
+          ],
+          "tag": ""
+         },
+         {
+          "t": "IT Department",
+          "i": "monitor",
+          "c": "adm",
+          "posts": [
+           "Manager",
+           "Technician"
+          ],
+          "note": "",
+          "ch": [],
+          "tag": ""
+         },
+         {
+          "t": "Examinations Department",
+          "i": "clipboard-check",
+          "c": "adm",
+          "posts": [
+           "Controller of Examination",
+           "Compliance Unit",
+           "Examination Unit",
+           "Enrollment Unit",
+           "Computer Operator",
+           "Office Boy"
+          ],
+          "note": "",
+          "ch": [],
+          "tag": ""
+         },
+         {
+          "t": "HR Department",
+          "i": "users",
+          "c": "adm",
+          "posts": [
+           "Manager",
+           "HR Officer",
+           "HR Assistant"
+          ],
+          "note": "",
+          "ch": [],
+          "tag": ""
+         },
+         {
+          "t": "Admissions Department",
+          "i": "user-plus",
+          "c": "adm",
+          "posts": [
+           "Director Admission",
+           "Manager Admission",
+           "Admission Officer",
+           "Admission Assistant",
+           "Office Boy"
+          ],
+          "note": "",
+          "ch": [],
+          "tag": ""
+         },
+         {
+          "t": "Student Affairs Department",
+          "i": "heart",
+          "c": "adm",
+          "posts": [
+           "Deputy Manager",
+           "Office Assistant",
+           "Computer Operator"
+          ],
+          "note": "",
+          "ch": [],
+          "tag": ""
+         },
+         {
+          "t": "Accounts Department",
+          "i": "banknote",
+          "c": "adm",
+          "posts": [
+           "Manager",
+           "Senior Clerk",
+           "Junior Clerk"
+          ],
+          "note": "",
+          "ch": [],
+          "tag": ""
+         }
+        ],
+        "tag": ""
+       },
+       {
+        "t": "Academic block",
+        "i": "graduation-cap",
+        "c": "blk",
+        "posts": [
+         "Dean",
+         "Principal"
+        ],
+        "note": "",
+        "ch": [
+         {
+          "t": "Nursing Department",
+          "i": "heart-pulse",
+          "c": "acad",
+          "posts": [
+           "Director Nursing",
+           "VP Nursing",
+           "Coordinator",
+           "Assistant Professor",
+           "Lecturer",
+           "Demonstrator",
+           "Trainee"
+          ],
+          "note": "",
+          "ch": [],
+          "tag": ""
+         },
+         {
+          "t": "DPT Department",
+          "i": "activity",
+          "c": "acad",
+          "posts": [
+           "HOD",
+           "Coordinator",
+           "Lecturer",
+           "Demonstrator"
+          ],
+          "note": "",
+          "ch": [],
+          "tag": ""
+         },
+         {
+          "t": "AHS Department",
+          "i": "microscope",
+          "c": "acad",
+          "posts": [
+           "HOD",
+           "Coordinator",
+           "Lecturer",
+           "Demonstrator"
+          ],
+          "note": "",
+          "ch": [],
+          "tag": ""
+         },
+         {
+          "t": "FSc Department",
+          "i": "flask-conical",
+          "c": "acad",
+          "posts": [
+           "HOD",
+           "Coordinator",
+           "Lecturer",
+           "Demonstrator"
+          ],
+          "note": "",
+          "ch": [],
+          "tag": ""
+         },
+         {
+          "t": "Pharmacy Department",
+          "i": "pill",
+          "c": "acad",
+          "posts": [
+           "HOD",
+           "Coordinator",
+           "Lecturer",
+           "Demonstrator"
+          ],
+          "note": "",
+          "ch": [],
+          "tag": ""
+         },
+         {
+          "t": "Lab and Library Department",
+          "i": "library",
+          "c": "acad",
+          "posts": [
+           "Lab Incharge",
+           "Library Incharge"
+          ],
+          "note": "",
+          "ch": [],
+          "tag": ""
+         }
+        ],
+        "tag": ""
+       }
+      ],
+      "tag": ""
+     }
+    ],
+    "tag": ""
+   }
+  },
+  "wajid": {
+   "n": "Proposed by Wajid Sb",
+   "tree": {
+    "t": "Chairman",
+    "i": "crown",
+    "c": "top",
+    "posts": [],
+    "note": "",
+    "ch": [
+     {
+      "t": "CEO Office",
+      "i": "briefcase",
+      "c": "exec",
+      "posts": [
+       "Chief Executive Officer (CEO)"
+      ],
+      "note": "",
+      "ch": [
+       {
+        "t": "VC or Campus Director",
+        "i": "school",
+        "c": "blk",
+        "posts": [],
+        "note": "Heads academics",
+        "ch": [
+         {
+          "t": "Registrar",
+          "i": "clipboard-list",
+          "c": "blk",
+          "posts": [],
+          "note": "Heads all administrative departments",
+          "ch": [
+           {
+            "t": "Admin Department",
+            "i": "building-2",
+            "c": "adm",
+            "posts": [
+             "Director Admin"
+            ],
+            "note": "",
+            "ch": [
+             {
+              "t": "Admin Officer",
+              "i": "shield-check",
+              "c": "adm",
+              "posts": [
+               "Admin Supervisor",
+               "Security Supervisor",
+               "Driver Supervisor",
+               "Sweeper Supervisor"
+              ],
+              "note": "",
+              "ch": [],
+              "tag": ""
+             },
+             {
+              "t": "Maintenance Officer",
+              "i": "zap",
+              "c": "adm",
+              "posts": [
+               "Electrician",
+               "Plumber"
+              ],
+              "note": "",
+              "ch": [],
+              "tag": ""
+             },
+             {
+              "t": "Procurement Officer",
+              "i": "clipboard-list",
+              "c": "adm",
+              "posts": [],
+              "note": "",
+              "ch": [],
+              "tag": ""
+             },
+             {
+              "t": "Hostel Warden",
+              "i": "building-2",
+              "c": "adm",
+              "posts": [],
+              "note": "",
+              "ch": [],
+              "tag": ""
+             },
+             {
+              "t": "Admin Assistant",
+              "i": "user-round",
+              "c": "adm",
+              "posts": [],
+              "note": "",
+              "ch": [],
+              "tag": ""
+             }
+            ],
+            "tag": ""
+           },
+           {
+            "t": "IT Department",
+            "i": "monitor",
+            "c": "adm",
+            "posts": [
+             "Manager",
+             "Technician"
+            ],
+            "note": "",
+            "ch": [],
+            "tag": ""
+           },
+           {
+            "t": "Examinations Department",
+            "i": "clipboard-check",
+            "c": "adm",
+            "posts": [
+             "Controller of Examination",
+             "Compliance Unit",
+             "Examination Unit",
+             "Enrollment Unit",
+             "Computer Operator",
+             "Office Boy"
+            ],
+            "note": "",
+            "ch": [],
+            "tag": ""
+           },
+           {
+            "t": "HR Department",
+            "i": "users",
+            "c": "adm",
+            "posts": [
+             "Manager",
+             "HR Officer",
+             "HR Assistant"
+            ],
+            "note": "",
+            "ch": [],
+            "tag": ""
+           },
+           {
+            "t": "Admissions Department",
+            "i": "user-plus",
+            "c": "adm",
+            "posts": [
+             "Director Admission",
+             "Manager Admission",
+             "Admission Officer",
+             "Admission Assistant",
+             "Office Boy"
+            ],
+            "note": "",
+            "ch": [],
+            "tag": ""
+           },
+           {
+            "t": "Student Affairs Department",
+            "i": "heart",
+            "c": "adm",
+            "posts": [
+             "Deputy Manager",
+             "Office Assistant",
+             "Computer Operator"
+            ],
+            "note": "",
+            "ch": [],
+            "tag": ""
+           },
+           {
+            "t": "Accounts Department",
+            "i": "banknote",
+            "c": "adm",
+            "posts": [
+             "Manager",
+             "Senior Clerk",
+             "Junior Clerk"
+            ],
+            "note": "",
+            "ch": [],
+            "tag": ""
+           }
+          ],
+          "tag": "New"
+         },
+         {
+          "t": "Department of Nursing and Midwifery",
+          "i": "heart-pulse",
+          "c": "acad",
+          "posts": [
+           "Dean Nursing"
+          ],
+          "note": "Was Nursing Department",
+          "ch": [],
+          "tag": "Renamed"
+         },
+         {
+          "t": "Department of Rehabilitation Sciences",
+          "i": "activity",
+          "c": "acad",
+          "posts": [
+           "HOD"
+          ],
+          "note": "Was DPT Department",
+          "ch": [],
+          "tag": "Renamed"
+         },
+         {
+          "t": "Department of Allied Health Sciences",
+          "i": "microscope",
+          "c": "acad",
+          "posts": [
+           "HOD (Professor)"
+          ],
+          "note": "",
+          "ch": [],
+          "tag": "Changed"
+         },
+         {
+          "t": "Department of Public Health",
+          "i": "shield-check",
+          "c": "acad",
+          "posts": [
+           "HOD"
+          ],
+          "note": "",
+          "ch": [],
+          "tag": "New"
+         },
+         {
+          "t": "Department of FSc / MTG",
+          "i": "flask-conical",
+          "c": "acad",
+          "posts": [
+           "Coordinator"
+          ],
+          "note": "Was FSc Department",
+          "ch": [],
+          "tag": "Changed"
+         },
+         {
+          "t": "Pharmacy Department",
+          "i": "pill",
+          "c": "acad",
+          "posts": [
+           "HOD",
+           "Coordinator",
+           "Lecturer",
+           "Demonstrator"
+          ],
+          "note": "Not mentioned in the proposal; kept as it is",
+          "ch": [],
+          "tag": ""
+         },
+         {
+          "t": "Lab and Library Department",
+          "i": "library",
+          "c": "acad",
+          "posts": [
+           "Lab Incharge",
+           "Library Incharge"
+          ],
+          "note": "Not mentioned in the proposal; kept as it is",
+          "ch": [],
+          "tag": ""
+         }
+        ],
+        "tag": "New"
+       }
+      ],
+      "tag": ""
+     }
+    ],
+    "tag": ""
+   }
+  },
+  "dao": {
+   "n": "Proposed by DAO PropTech Consultants",
+   "tree": {
+    "t": "Board of Directors",
+    "i": "landmark",
+    "c": "top",
+    "posts": [],
+    "note": "",
+    "ch": [
+     {
+      "t": "Chairman of the Board",
+      "i": "crown",
+      "c": "exec",
+      "posts": [],
+      "note": "Proposed: Wajid Sb",
+      "ch": [
+       {
+        "t": "Management committee",
+        "i": "users",
+        "c": "blk",
+        "posts": [],
+        "note": "",
+        "ch": [
+         {
+          "t": "Finance and IT",
+          "i": "banknote",
+          "c": "adm",
+          "posts": [
+           "Finance: Finance Manager (Amir)",
+           "IT: IT Manager"
+          ],
+          "note": "Proposed: Fawad Sb as head, with Talha on the accounts, systems and reporting",
+          "ch": [],
+          "tag": ""
+         },
+         {
+          "t": "Administration and HR",
+          "i": "building-2",
+          "c": "adm",
+          "posts": [
+           "Administration: Head of Administration",
+           "HR: HR Manager",
+           "Student Affairs: Head of Student Affairs"
+          ],
+          "note": "Proposed: Fawad Anjum Sb",
+          "ch": [],
+          "tag": ""
+         },
+         {
+          "t": "Marketing and admissions",
+          "i": "megaphone",
+          "c": "adm",
+          "posts": [
+           "Digital marketing: On-campus team of 4",
+           "Outreach: Outreach officers and the ambassador lead",
+           "Admissions: Admissions Manager"
+          ],
+          "note": "Proposed: Najib Sb, advised by Fawad Nayyar Sb",
+          "ch": [],
+          "tag": ""
+         },
+         {
+          "t": "Academics",
+          "i": "graduation-cap",
+          "c": "acad",
+          "posts": [
+           "Departments: Nursing, Allied Health, DPT, Pharm-D, FSc",
+           "Quality: QEC"
+          ],
+          "note": "Proposed: Muzaffar Sb as Dean",
+          "ch": [],
+          "tag": ""
+         },
+         {
+          "t": "Examinations",
+          "i": "clipboard-check",
+          "c": "acad",
+          "posts": [
+           "Exam office: Controller and exam staff"
+          ],
+          "note": "Proposed: Controller of Examinations, from inside or hired from outside",
+          "ch": [],
+          "tag": ""
+         },
+         {
+          "t": "Clinical affairs",
+          "i": "heart-pulse",
+          "c": "acad",
+          "posts": [
+           "Clinical: Placements and rotations"
+          ],
+          "note": "Proposed: Sarwar Sb, clinical work only",
+          "ch": [],
+          "tag": ""
+         }
+        ],
+        "tag": ""
+       }
+      ],
+      "tag": ""
+     },
+     {
+      "t": "Finance committee",
+      "i": "wallet",
+      "c": "side",
+      "posts": [],
+      "note": "Budget, two-signature payments, the creditor register",
+      "ch": [],
+      "tag": "Committee"
+     },
+     {
+      "t": "Academic and examinations committee",
+      "i": "graduation-cap",
+      "c": "side",
+      "posts": [],
+      "note": "Academic calendar, results and appointments",
+      "ch": [],
+      "tag": "Committee"
+     },
+     {
+      "t": "Discipline and appeals",
+      "i": "scale",
+      "c": "side",
+      "posts": [],
+      "note": "Applies the Code of Conduct",
+      "ch": [],
+      "tag": "Committee"
+     }
+    ],
+    "tag": ""
+   }
+  },
+  "current": {
+   "n": "As presented on 26 November",
+   "tree": {
+    "t": "Board of Directors",
+    "i": "landmark",
+    "c": "top",
+    "posts": [],
+    "note": "Approves policy, the budget and the organogram",
+    "ch": [
+     {
+      "t": "Executive",
+      "i": "briefcase",
+      "c": "exec",
+      "posts": [
+       "Chairman",
+       "Principal",
+       "Managing Director",
+       "Examination Director"
+      ],
+      "note": "",
+      "ch": [
+       {
+        "t": "Academic block",
+        "i": "graduation-cap",
+        "c": "blk",
+        "posts": [],
+        "note": "Led by the Dean",
+        "ch": [
+         {
+          "t": "Dean",
+          "i": "graduation-cap",
+          "c": "acad",
+          "posts": [
+           "Dean"
+          ],
+          "note": "1 on the payroll",
+          "ch": [],
+          "tag": ""
+         },
+         {
+          "t": "Nursing",
+          "i": "heart-pulse",
+          "c": "acad",
+          "posts": [
+           "Assistant Professor",
+           "Lecturer (5)",
+           "Demonstrator",
+           "Visiting Faculty",
+           "Trainee Intern (2)"
+          ],
+          "note": "10 on the payroll, 1 open",
+          "ch": [],
+          "tag": ""
+         },
+         {
+          "t": "Allied Health",
+          "i": "microscope",
+          "c": "acad",
+          "posts": [
+           "Head of Department",
+           "Assistant Professor",
+           "Lecturer (6)",
+           "Demonstrator (6)",
+           "Lab Incharge"
+          ],
+          "note": "15 on the payroll, 5 open",
+          "ch": [],
+          "tag": ""
+         },
+         {
+          "t": "DPT",
+          "i": "activity",
+          "c": "acad",
+          "posts": [
+           "Head of Department",
+           "Lecturer (3)",
+           "Demonstrator"
+          ],
+          "note": "5 on the payroll, 7 open",
+          "ch": [],
+          "tag": ""
+         },
+         {
+          "t": "Pharm-D",
+          "i": "pill",
+          "c": "acad",
+          "posts": [
+           "Assistant Professor",
+           "Lecturer (3)"
+          ],
+          "note": "4 on the payroll, 8 open",
+          "ch": [],
+          "tag": ""
+         },
+         {
+          "t": "FSc",
+          "i": "flask-conical",
+          "c": "acad",
+          "posts": [
+           "Head of FSc",
+           "Demonstrator"
+          ],
+          "note": "2 on the payroll, 3 open",
+          "ch": [],
+          "tag": ""
+         },
+         {
+          "t": "Subject specialists",
+          "i": "book-open",
+          "c": "acad",
+          "posts": [
+           "Lecturer, English (3)",
+           "Lecturer, Psychology"
+          ],
+          "note": "4 on the payroll",
+          "ch": [],
+          "tag": ""
+         },
+         {
+          "t": "Quality (QEC)",
+          "i": "badge-check",
+          "c": "acad",
+          "posts": [
+           "Assistant Director"
+          ],
+          "note": "1 on the payroll",
+          "ch": [],
+          "tag": ""
+         },
+         {
+          "t": "Lab and library",
+          "i": "library",
+          "c": "acad",
+          "posts": [
+           "Library Incharge"
+          ],
+          "note": "1 on the payroll, 1 open",
+          "ch": [],
+          "tag": ""
+         }
+        ],
+        "tag": ""
+       },
+       {
+        "t": "Administration block",
+        "i": "building-2",
+        "c": "blk",
+        "posts": [],
+        "note": "Led by the Director Admin",
+        "ch": [
+         {
+          "t": "Administration and support",
+          "i": "building-2",
+          "c": "adm",
+          "posts": [
+           "Director Admin",
+           "Admin Supervisor",
+           "Admin Officer",
+           "Corporate Secretary",
+           "Office Assistant (2)",
+           "Procurement Assistant",
+           "Girls Hostel Warden",
+           "Maintenance staff (5)",
+           "Office boys and cleaners (17)",
+           "Security, driver and transport (3)",
+           "Imam"
+          ],
+          "note": "34 on the payroll, 1 open",
+          "ch": [],
+          "tag": ""
+         },
+         {
+          "t": "Student affairs",
+          "i": "users",
+          "c": "adm",
+          "posts": [
+           "Deputy Manager, Student Affairs and Compliance",
+           "Office Assistant (3)",
+           "Trainee Intern (2)"
+          ],
+          "note": "6 on the payroll",
+          "ch": [],
+          "tag": ""
+         },
+         {
+          "t": "Admissions",
+          "i": "user-plus",
+          "c": "adm",
+          "posts": [
+           "Admission Assistant (3)",
+           "Computer Operator",
+           "Record Room Incharge"
+          ],
+          "note": "5 on the payroll, 3 open",
+          "ch": [],
+          "tag": ""
+         },
+         {
+          "t": "IT",
+          "i": "monitor",
+          "c": "adm",
+          "posts": [
+           "IT Manager",
+           "IT Technician (2)",
+           "Demonstrator"
+          ],
+          "note": "4 on the payroll",
+          "ch": [],
+          "tag": ""
+         },
+         {
+          "t": "Finance",
+          "i": "banknote",
+          "c": "adm",
+          "posts": [
+           "Finance Manager",
+           "Senior Finance Assistant",
+           "Junior Finance Assistant"
+          ],
+          "note": "3 on the payroll, 1 open",
+          "ch": [],
+          "tag": ""
+         },
+         {
+          "t": "HR",
+          "i": "id-card",
+          "c": "adm",
+          "posts": [
+           "HR Manager",
+           "HR Officer"
+          ],
+          "note": "2 on the payroll, 2 open",
+          "ch": [],
+          "tag": ""
+         },
+         {
+          "t": "Examinations",
+          "i": "clipboard-check",
+          "c": "adm",
+          "posts": [
+           "Exam Office Assistant (2)"
+          ],
+          "note": "2 on the payroll, 1 open",
+          "ch": [],
+          "tag": ""
+         }
+        ],
+        "tag": ""
+       }
+      ],
+      "tag": ""
+     }
+    ],
+    "tag": ""
+   }
+  }
  },
  "meeting": {
   "title": "Board meeting",

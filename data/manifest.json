@@ -1,5 +1,5 @@
 {
- "built": "2026-11-28T13:30",
+ "built": "2026-11-28T13:42",
  "parties": {
   "pihs": {
    "name": "PIHS",
@@ -153,7 +153,7 @@
    "date": "2026-11-25",
    "period": "Jul 2026 to Jun 2029",
    "access": "board",
-   "summary": "Net revenue Rs 248.7M against operating costs of Rs 274.0M gives a deficit of Rs 25.3M, and Rs 69.5M of funding is needed after capex. Q1 cash results and a projection to FY 2028-29.",
+   "summary": "The consolidated budget, with every department's working linked to the Final budget with COA: revenue Rs 248.7M, running costs Rs 274.0M, a result of (Rs 25.3M), capital works of Rs 44.2M and Rs 69.5M of funding needed. Q1 cash results and a projection to FY 2028-29.",
    "topics": [
     "budget",
     "revenue",
@@ -208,63 +208,25 @@
        }
       ]
      }
-    },
-    {
-     "name": "PIHS Budget FY2026-27 Projection Q1 Variance (earlier version).xlsx",
-     "label": "Earlier version",
-     "ext": "xlsx",
-     "size": "222.9 KB",
-     "url": "files/budget-fy27/PIHS Budget FY2026-27 Projection Q1 Variance (earlier version).xlsx",
-     "view": {
-      "type": "sheet",
-      "sheets": [
-       {
-        "name": "Final budget with COA",
-        "rows": 212,
-        "cols": 16,
-        "url": "derived/budget-fy27/f1/s15.json"
-       },
-       {
-        "name": "Projection FY27-FY29",
-        "rows": 89,
-        "cols": 9,
-        "url": "derived/budget-fy27/f1/s17.json"
-       },
-       {
-        "name": "Assumptions",
-        "rows": 34,
-        "cols": 6,
-        "url": "derived/budget-fy27/f1/s18.json"
-       },
-       {
-        "name": "Cohort Model",
-        "rows": 48,
-        "cols": 21,
-        "url": "derived/budget-fy27/f1/s19.json"
-       },
-       {
-        "name": "Q1 Variance",
-        "rows": 42,
-        "cols": 10,
-        "url": "derived/budget-fy27/f1/s20.json"
-       },
-       {
-        "name": "Q1 Actuals",
-        "rows": 47,
-        "cols": 7,
-        "url": "derived/budget-fy27/f1/s21.json"
-       },
-       {
-        "name": "Q1 Map",
-        "rows": 86,
-        "cols": 6,
-        "url": "derived/budget-fy27/f1/s22.json"
-       }
-      ]
-     }
     }
    ],
    "sections": [
+    {
+     "sheet": "Final budget with COA",
+     "label": "Final budget with COA: running costs and capital works",
+     "topics": [
+      "budget"
+     ],
+     "file": 0
+    },
+    {
+     "sheet": "Budget FY2026-27 - Accounts",
+     "label": "Consolidated budget by department",
+     "topics": [
+      "budget"
+     ],
+     "file": 0
+    },
     {
      "sheet": "Budget Review",
      "label": "Budget review",
@@ -311,7 +273,7 @@
    ],
    "thumb": "derived/budget-fy27/thumb.webp",
    "pages": 0,
-   "sheets": 13,
+   "sheets": 6,
    "collection": false,
    "cat": "budget"
   },
@@ -358,36 +320,25 @@
    "title": "Annual accounts FY 2025-26",
    "party": "ft",
    "by": "Finance Office",
-   "kind": "Management accounts",
-   "date": "2026-11-11",
+   "kind": "Accounts workbook",
+   "date": "2026-11-28",
    "period": "Jul 2025 to Jun 2026",
    "access": "board",
-   "summary": "Revenue Rs 263.8M and cash of Rs 1.39M at 30 June 2026. The report shows the 22 adjustments approved on 11 Nov 2026 (surplus Rs 92.6M). The workbook also carries the entries of 28 Nov 2026 on drawings, the owner loan account and loans brought forward, proposed for approval: surplus Rs 89.9M.",
+   "summary": "Revenue Rs 263.8M. The workbook carries the 22 adjustments of 11 Nov and the 156 review entries of 28 Nov proposed for approval: surplus Rs 87.2M, Wajid Sb drawings Rs 22.4M, Rs 19.4M owed to him, and Rs 160.7M of loans from before July 2025 brought onto the books. Matches the Finance Office review workbook.",
    "topics": [
     "revenue",
     "rent",
     "owner",
     "cash",
-    "students"
+    "students",
+    "books"
    ],
    "files": [
     {
-     "name": "PIHS Annual Accounts FY2025-26.pdf",
-     "label": "Report (PDF), 11 Nov",
-     "ext": "pdf",
-     "size": "1.3 MB",
-     "url": "files/annual-accounts-fy26/PIHS Annual Accounts FY2025-26.pdf",
-     "view": {
-      "type": "pdf",
-      "url": "files/annual-accounts-fy26/PIHS Annual Accounts FY2025-26.pdf",
-      "pages": 17
-     }
-    },
-    {
      "name": "PIHS Annual Accounts FY2025-26.xlsx",
-     "label": "Workbook, with the 28 Nov entries",
+     "label": "Workbook, with the 28 Nov review entries",
      "ext": "xlsx",
-     "size": "759.2 KB",
+     "size": "766.8 KB",
      "url": "files/annual-accounts-fy26/PIHS Annual Accounts FY2025-26.xlsx",
      "view": {
       "type": "sheet",
@@ -396,121 +347,107 @@
         "name": "Summary",
         "rows": 32,
         "cols": 4,
-        "url": "derived/annual-accounts-fy26/f1/s0.json"
+        "url": "derived/annual-accounts-fy26/f0/s0.json"
        },
        {
         "name": "Income Statement",
         "rows": 37,
         "cols": 5,
-        "url": "derived/annual-accounts-fy26/f1/s1.json"
+        "url": "derived/annual-accounts-fy26/f0/s1.json"
        },
        {
         "name": "Balance Sheet",
         "rows": 32,
         "cols": 3,
-        "url": "derived/annual-accounts-fy26/f1/s2.json"
+        "url": "derived/annual-accounts-fy26/f0/s2.json"
        },
        {
         "name": "Cash Flow",
         "rows": 48,
         "cols": 3,
-        "url": "derived/annual-accounts-fy26/f1/s3.json"
+        "url": "derived/annual-accounts-fy26/f0/s3.json"
        },
        {
         "name": "Use of Funds",
         "rows": 23,
         "cols": 3,
-        "url": "derived/annual-accounts-fy26/f1/s4.json"
+        "url": "derived/annual-accounts-fy26/f0/s4.json"
        },
        {
         "name": "Monthly P&L",
         "rows": 31,
         "cols": 15,
-        "url": "derived/annual-accounts-fy26/f1/s5.json"
+        "url": "derived/annual-accounts-fy26/f0/s5.json"
        },
        {
         "name": "Monthly Cash",
         "rows": 13,
         "cols": 14,
-        "url": "derived/annual-accounts-fy26/f1/s6.json"
+        "url": "derived/annual-accounts-fy26/f0/s6.json"
        },
        {
         "name": "Adjusting Entries",
-        "rows": 145,
+        "rows": 245,
         "cols": 12,
-        "url": "derived/annual-accounts-fy26/f1/s7.json"
+        "url": "derived/annual-accounts-fy26/f0/s7.json"
        },
        {
         "name": "Adjusted TB",
-        "rows": 149,
+        "rows": 151,
         "cols": 9,
-        "url": "derived/annual-accounts-fy26/f1/s8.json"
+        "url": "derived/annual-accounts-fy26/f0/s8.json"
        },
        {
         "name": "Fixed Assets",
         "rows": 101,
         "cols": 8,
-        "url": "derived/annual-accounts-fy26/f1/s9.json"
+        "url": "derived/annual-accounts-fy26/f0/s9.json"
        },
        {
         "name": "Loans & Drawings",
-        "rows": 44,
+        "rows": 46,
         "cols": 5,
-        "url": "derived/annual-accounts-fy26/f1/s10.json"
+        "url": "derived/annual-accounts-fy26/f0/s10.json"
        },
        {
         "name": "Spring 2026 Billing",
         "rows": 778,
         "cols": 8,
-        "url": "derived/annual-accounts-fy26/f1/s11.json"
+        "url": "derived/annual-accounts-fy26/f0/s11.json"
        },
        {
         "name": "Receivables Ageing",
         "rows": 509,
         "cols": 9,
-        "url": "derived/annual-accounts-fy26/f1/s12.json"
+        "url": "derived/annual-accounts-fy26/f0/s12.json"
        },
        {
         "name": "Suspense Detail",
         "rows": 65,
         "cols": 11,
-        "url": "derived/annual-accounts-fy26/f1/s13.json"
+        "url": "derived/annual-accounts-fy26/f0/s13.json"
        },
        {
         "name": "Cash Ledger",
         "rows": 8343,
         "cols": 11,
-        "url": "derived/annual-accounts-fy26/f1/s14.json"
+        "url": "derived/annual-accounts-fy26/f0/s14.json"
        }
       ]
-     }
-    },
-    {
-     "name": "PIHS Annual Accounts FY2025-26.docx",
-     "label": "Report (Word), 11 Nov",
-     "ext": "docx",
-     "size": "920.6 KB",
-     "url": "files/annual-accounts-fy26/PIHS Annual Accounts FY2025-26.docx",
-     "view": {
-      "type": "pdf",
-      "url": "derived/annual-accounts-fy26/PIHS Annual Accounts FY2025-26.pdf",
-      "pages": 18,
-      "converted": true
      }
     }
    ],
    "sections": [
     {
-     "page": 1,
+     "sheet": "Summary",
      "label": "Summary",
      "topics": [
-      "revenue",
-      "governance"
+      "revenue"
      ],
      "file": 0
     },
     {
-     "page": 2,
+     "sheet": "Income Statement",
      "label": "Income statement",
      "topics": [
       "revenue"
@@ -518,41 +455,7 @@
      "file": 0
     },
     {
-     "page": 3,
-     "label": "Surplus and prior-year items",
-     "topics": [
-      "revenue"
-     ],
-     "file": 0
-    },
-    {
-     "page": 4,
-     "label": "Revenue by semester and month",
-     "topics": [
-      "revenue",
-      "students"
-     ],
-     "file": 0
-    },
-    {
-     "page": 5,
-     "label": "Collections and expenses",
-     "topics": [
-      "cash"
-     ],
-     "file": 0
-    },
-    {
-     "page": 6,
-     "label": "Monthly costs and payroll growth",
-     "topics": [
-      "people",
-      "rent"
-     ],
-     "file": 0
-    },
-    {
-     "page": 7,
+     "sheet": "Balance Sheet",
      "label": "Balance sheet",
      "topics": [
       "owner"
@@ -560,15 +463,7 @@
      "file": 0
     },
     {
-     "page": 8,
-     "label": "Liabilities: rent payable and creditors",
-     "topics": [
-      "rent"
-     ],
-     "file": 0
-    },
-    {
-     "page": 9,
+     "sheet": "Cash Flow",
      "label": "Cash flow statement",
      "topics": [
       "cash"
@@ -576,132 +471,65 @@
      "file": 0
     },
     {
-     "page": 10,
-     "label": "Investing and financing flows",
-     "topics": [
-      "cash",
-      "owner"
-     ],
-     "file": 0
-    },
-    {
-     "page": 11,
-     "label": "Use of funds",
-     "topics": [
-      "owner",
-      "cash"
-     ],
-     "file": 0
-    },
-    {
-     "page": 12,
-     "label": "Monthly cash",
-     "topics": [
-      "cash"
-     ],
-     "file": 0
-    },
-    {
-     "page": 13,
-     "label": "Drawings by director",
-     "topics": [
-      "owner"
-     ],
-     "file": 0
-    },
-    {
-     "page": 14,
-     "label": "Loan account: Wajid Sb",
-     "topics": [
-      "owner"
-     ],
-     "file": 0
-    },
-    {
-     "page": 15,
-     "label": "Loan accounts at 30 June 2026",
-     "topics": [
-      "owner"
-     ],
-     "file": 0
-    },
-    {
-     "page": 16,
-     "label": "Receivables and student billing",
-     "topics": [
-      "students"
-     ],
-     "file": 0
-    },
-    {
-     "page": 17,
-     "label": "Notes: borrowings, rent, prior-year items",
-     "topics": [
-      "rent",
-      "owner"
-     ],
-     "file": 0
-    },
-    {
      "sheet": "Monthly P&L",
-     "file": 1,
      "label": "Monthly P&L",
      "topics": [
       "revenue"
-     ]
+     ],
+     "file": 0
     },
     {
      "sheet": "Adjusting Entries",
-     "file": 1,
-     "label": "Board adjusting entries",
+     "label": "Adjusting entries, 11 and 28 Nov",
      "topics": [
       "books",
       "governance"
-     ]
+     ],
+     "file": 0
     },
     {
      "sheet": "Adjusted TB",
-     "file": 1,
      "label": "Adjusted trial balance",
      "topics": [
       "books"
-     ]
+     ],
+     "file": 0
     },
     {
      "sheet": "Loans & Drawings",
-     "file": 1,
      "label": "Loans and drawings",
      "topics": [
       "owner"
-     ]
+     ],
+     "file": 0
     },
     {
      "sheet": "Spring 2026 Billing",
-     "file": 1,
      "label": "Spring 2026 billing",
      "topics": [
       "students"
-     ]
+     ],
+     "file": 0
     },
     {
      "sheet": "Receivables Ageing",
-     "file": 1,
      "label": "Receivables ageing",
      "topics": [
       "students"
-     ]
+     ],
+     "file": 0
     },
     {
      "sheet": "Cash Ledger",
-     "file": 1,
      "label": "Cash ledger",
      "topics": [
       "cash"
-     ]
+     ],
+     "file": 0
     }
    ],
    "thumb": "derived/annual-accounts-fy26/thumb.webp",
-   "pages": 17,
+   "pages": 0,
    "sheets": 15,
    "collection": false,
    "cat": "finance"
@@ -715,7 +543,7 @@
    "date": "2026-11-28",
    "period": "Jul 2025 to Jun 2026",
    "access": "restricted",
-   "summary": "Line-by-line drawings and the loan account, reviewed with Wajid Sb. Updated 28 Nov 2026 with the Finance Office adjusting entries: drawings of Rs 26.7M become Rs 19.0M and the balance owed to him of Rs 15.2M becomes Rs 19.4M. Also lists the loans brought forward from before July 2025.",
+   "summary": "Line-by-line drawings and the loan account, reviewed with Wajid Sb, with all 156 entries of 28 Nov 2026: drawings of Rs 26.7M become Rs 22.4M and the balance owed to him of Rs 15.2M becomes Rs 19.4M. Also lists the loans brought forward from before July 2025.",
    "topics": [
     "owner"
    ],
@@ -724,7 +552,7 @@
      "name": "PIHS Wajid Sb Drawings and Loan Statement FY2025-26.xlsx",
      "label": "Workbook, updated 28 Nov",
      "ext": "xlsx",
-     "size": "102.2 KB",
+     "size": "110.4 KB",
      "url": "files/wajid-statement-fy26/PIHS Wajid Sb Drawings and Loan Statement FY2025-26.xlsx",
      "view": {
       "type": "sheet",
@@ -736,34 +564,40 @@
         "url": "derived/wajid-statement-fy26/f0/s0.json"
        },
        {
+        "name": "Cons. adj. entries",
+        "rows": 157,
+        "cols": 6,
+        "url": "derived/wajid-statement-fy26/f0/s1.json"
+       },
+       {
         "name": "Drawings",
         "rows": 322,
         "cols": 20,
-        "url": "derived/wajid-statement-fy26/f0/s1.json"
+        "url": "derived/wajid-statement-fy26/f0/s2.json"
        },
        {
         "name": "Loan Account",
         "rows": 57,
         "cols": 20,
-        "url": "derived/wajid-statement-fy26/f0/s2.json"
+        "url": "derived/wajid-statement-fy26/f0/s3.json"
        },
        {
         "name": "Other Entries",
         "rows": 384,
         "cols": 13,
-        "url": "derived/wajid-statement-fy26/f0/s3.json"
+        "url": "derived/wajid-statement-fy26/f0/s4.json"
        },
        {
         "name": "Adj. Entries for Loan Accounts",
-        "rows": 7,
+        "rows": 107,
         "cols": 6,
-        "url": "derived/wajid-statement-fy26/f0/s4.json"
+        "url": "derived/wajid-statement-fy26/f0/s5.json"
        },
        {
         "name": "Adj. Entries Required to be inc",
         "rows": 51,
         "cols": 5,
-        "url": "derived/wajid-statement-fy26/f0/s5.json"
+        "url": "derived/wajid-statement-fy26/f0/s6.json"
        }
       ]
      }
@@ -775,6 +609,15 @@
      "label": "Summary, before and after the adjustments",
      "topics": [
       "owner"
+     ],
+     "file": 0
+    },
+    {
+     "sheet": "Cons. adj. entries",
+     "label": "All 156 entries",
+     "topics": [
+      "owner",
+      "books"
      ],
      "file": 0
     },
@@ -823,7 +666,7 @@
    ],
    "thumb": "derived/wajid-statement-fy26/thumb.webp",
    "pages": 0,
-   "sheets": 6,
+   "sheets": 7,
    "collection": false,
    "cat": "finance"
   },
@@ -1398,13 +1241,25 @@
    "kind": "Meeting notes for signature",
    "date": "2026-11-26",
    "access": "board",
-   "summary": "Sitting I: proposals, structure, the eleven decisions, 38 actions by department, the items carried to 28 November, the reconciliation format and the signature box.",
+   "summary": "Sitting I: proposals, structure, the eleven decisions, 38 actions by department, the items carried to 28 November, the reconciliation format and the signature box. The signed copy carries the signatures of Wajid Sb, Talha, Fawad Anjum Sb and Fawad Sb.",
    "topics": [
     "governance",
     "grievances",
     "owner"
    ],
    "files": [
+    {
+     "name": "PIHS Board Meeting Notes 26 Nov 2026, Signed.pdf",
+     "label": "Signed copy (PDF), 4 of 8 signatures",
+     "ext": "pdf",
+     "size": "3.5 MB",
+     "url": "files/notes-26nov/PIHS Board Meeting Notes 26 Nov 2026, Signed.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/notes-26nov/PIHS Board Meeting Notes 26 Nov 2026, Signed.pdf",
+      "pages": 8
+     }
+    },
     {
      "name": "PIHS Board Meeting Notes 26 Nov 2026.pdf",
      "label": "Notes (PDF)",
@@ -1420,10 +1275,220 @@
    ],
    "sections": [],
    "thumb": "derived/notes-26nov/thumb.webp",
-   "pages": 8,
+   "pages": 16,
    "sheets": 0,
    "collection": false,
    "cat": "meetings"
+  },
+  {
+   "id": "accounts-review-28nov",
+   "title": "Annual accounts FY 2025-26, revised for the owner review",
+   "party": "ft",
+   "by": "Finance Office",
+   "kind": "Revised accounts, for approval",
+   "date": "2026-11-28",
+   "period": "Jul 2025 to Jun 2026",
+   "access": "restricted",
+   "summary": "The Finance Office statements after the 156 review entries: surplus Rs 87.2M, drawings Rs 38.7M (Wajid Sb Rs 22.4M), Rs 19.4M owed to Wajid Sb, loans owed by PIHS of Rs 153.0M and equity of (Rs 126.5M). Reconciled to the accounts workbook to the rupee.",
+   "topics": [
+    "owner",
+    "books",
+    "revenue"
+   ],
+   "files": [
+    {
+     "name": "PIHS Annual Accounts FY2025-26, Revised for Owner Review.xlsx",
+     "label": "Workbook (Excel)",
+     "ext": "xlsx",
+     "size": "62.3 KB",
+     "url": "files/accounts-review-28nov/PIHS Annual Accounts FY2025-26, Revised for Owner Review.xlsx",
+     "view": {
+      "type": "sheet",
+      "sheets": [
+       {
+        "name": "Summary",
+        "rows": 55,
+        "cols": 5,
+        "url": "derived/accounts-review-28nov/f0/s0.json"
+       },
+       {
+        "name": "Income Statement",
+        "rows": 35,
+        "cols": 6,
+        "url": "derived/accounts-review-28nov/f0/s1.json"
+       },
+       {
+        "name": "Balance Sheet",
+        "rows": 32,
+        "cols": 5,
+        "url": "derived/accounts-review-28nov/f0/s2.json"
+       },
+       {
+        "name": "Cash Flow",
+        "rows": 39,
+        "cols": 5,
+        "url": "derived/accounts-review-28nov/f0/s3.json"
+       },
+       {
+        "name": "Drawings",
+        "rows": 16,
+        "cols": 8,
+        "url": "derived/accounts-review-28nov/f0/s4.json"
+       },
+       {
+        "name": "Loan Accounts",
+        "rows": 40,
+        "cols": 10,
+        "url": "derived/accounts-review-28nov/f0/s5.json"
+       },
+       {
+        "name": "Wajid Sb",
+        "rows": 140,
+        "cols": 9,
+        "url": "derived/accounts-review-28nov/f0/s6.json"
+       },
+       {
+        "name": "Review Entries",
+        "rows": 164,
+        "cols": 19,
+        "url": "derived/accounts-review-28nov/f0/s7.json"
+       },
+       {
+        "name": "Board Entries",
+        "rows": 30,
+        "cols": 8,
+        "url": "derived/accounts-review-28nov/f0/s8.json"
+       }
+      ]
+     }
+    }
+   ],
+   "sections": [
+    {
+     "sheet": "Summary",
+     "label": "Summary",
+     "topics": [
+      "revenue"
+     ],
+     "file": 0
+    },
+    {
+     "sheet": "Income Statement",
+     "label": "Income statement",
+     "topics": [
+      "revenue"
+     ],
+     "file": 0
+    },
+    {
+     "sheet": "Balance Sheet",
+     "label": "Balance sheet",
+     "topics": [
+      "owner"
+     ],
+     "file": 0
+    },
+    {
+     "sheet": "Cash Flow",
+     "label": "Cash flow",
+     "topics": [
+      "cash"
+     ],
+     "file": 0
+    },
+    {
+     "sheet": "Drawings",
+     "label": "Drawings",
+     "topics": [
+      "owner"
+     ],
+     "file": 0
+    },
+    {
+     "sheet": "Loan Accounts",
+     "label": "Loan accounts",
+     "topics": [
+      "owner"
+     ],
+     "file": 0
+    },
+    {
+     "sheet": "Wajid Sb",
+     "label": "Wajid Sb",
+     "topics": [
+      "owner"
+     ],
+     "file": 0
+    },
+    {
+     "sheet": "Review Entries",
+     "label": "Review entries",
+     "topics": [
+      "books"
+     ],
+     "file": 0
+    },
+    {
+     "sheet": "Board Entries",
+     "label": "Board entries",
+     "topics": [
+      "books",
+      "governance"
+     ],
+     "file": 0
+    }
+   ],
+   "thumb": "derived/accounts-review-28nov/thumb.webp",
+   "pages": 0,
+   "sheets": 9,
+   "collection": false,
+   "cat": "finance"
+  },
+  {
+   "id": "org-existing",
+   "title": "Existing organogram: administration and academic blocks",
+   "party": "pihs",
+   "by": "PIHS",
+   "kind": "Organogram",
+   "date": "2026-11-28",
+   "access": "board",
+   "summary": "The organogram as it stands: Chairman, CEO Office, the seven administrative departments, and the Dean or Principal with Nursing, DPT, AHS, FSc, Pharmacy, and Lab and Library.",
+   "topics": [
+    "governance",
+    "people"
+   ],
+   "files": [
+    {
+     "name": "PIHS Organogram, Academic Block.pdf",
+     "label": "PIHS Organogram, Academic Block",
+     "ext": "pdf",
+     "size": "357.0 KB",
+     "url": "files/org-existing/PIHS Organogram, Academic Block.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/org-existing/PIHS Organogram, Academic Block.pdf",
+      "pages": 1
+     }
+    },
+    {
+     "name": "PIHS Organogram, Administration Block.pdf",
+     "label": "PIHS Organogram, Administration Block",
+     "ext": "pdf",
+     "size": "401.9 KB",
+     "url": "files/org-existing/PIHS Organogram, Administration Block.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/org-existing/PIHS Organogram, Administration Block.pdf",
+      "pages": 1
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/org-existing/thumb.webp",
+   "pages": 2,
+   "sheets": 0,
+   "collection": false,
+   "cat": "people"
   },
   {
    "id": "options-brief",
@@ -1535,7 +1600,7 @@
    "date": "2026-11-28",
    "period": "FY 2026-27",
    "access": "board",
-   "summary": "Competitors and fees, where PIHS stands, what rebuilds trust, the channels, the team for each, targets for FY 2026-27 and how the plan is carried out.",
+   "summary": "Who markets well among nearby colleges, institutes of the same scale, regional universities and national benchmarks, channel by channel; what is working for them; where PIHS stands; how trust is rebuilt; the channels proposed and the teams required. Fees are one point.",
    "topics": [
     "students",
     "budget"
@@ -1545,18 +1610,18 @@
      "name": "PIHS Marketing Landscape and Plan FY2026-27.pdf",
      "label": "Paper (PDF)",
      "ext": "pdf",
-     "size": "321.3 KB",
+     "size": "615.4 KB",
      "url": "files/marketing-plan/PIHS Marketing Landscape and Plan FY2026-27.pdf",
      "view": {
       "type": "pdf",
       "url": "files/marketing-plan/PIHS Marketing Landscape and Plan FY2026-27.pdf",
-      "pages": 4
+      "pages": 5
      }
     }
    ],
    "sections": [],
    "thumb": "derived/marketing-plan/thumb.webp",
-   "pages": 4,
+   "pages": 5,
    "sheets": 0,
    "collection": false,
    "cat": "marketing"
@@ -2495,7 +2560,7 @@
    "kind": "Sitting II, agenda item 1",
    "date": "2026-11-28",
    "access": "board",
-   "summary": "Read back the eleven decisions of the first sitting, see where each is taken up today, and sign the notes.",
+   "summary": "What the first sitting decided, and where each decision comes up today.",
    "topics": [
     "governance"
    ],
@@ -2504,7 +2569,7 @@
      "name": "PIHS Board Meeting 28 Nov 2026, 01 Opening.pdf",
      "label": "Section paper (PDF)",
      "ext": "pdf",
-     "size": "369.5 KB",
+     "size": "446.6 KB",
      "url": "files/board-s2-opening/PIHS Board Meeting 28 Nov 2026, 01 Opening.pdf",
      "view": {
       "type": "pdf",
@@ -2529,7 +2594,7 @@
    "kind": "Sitting II, agenda item 2",
    "date": "2026-11-28",
    "access": "board",
-   "summary": "Entries agreed with Wajid Sb on his drawings and loan account, and loans brought forward from before July 2025, posted to the accounts workbook for the Board's approval.",
+   "summary": "Finance Office review of the owner and loan accounts: 156 entries, proposed for approval.",
    "topics": [
     "governance"
    ],
@@ -2538,7 +2603,7 @@
      "name": "PIHS Board Meeting 28 Nov 2026, 02 Accounts adjustments.pdf",
      "label": "Section paper (PDF)",
      "ext": "pdf",
-     "size": "500.2 KB",
+     "size": "522.3 KB",
      "url": "files/board-s2-accounts/PIHS Board Meeting 28 Nov 2026, 02 Accounts adjustments.pdf",
      "view": {
       "type": "pdf",
@@ -2563,7 +2628,7 @@
    "kind": "Sitting II, agenda item 3",
    "date": "2026-11-28",
    "access": "board",
-   "summary": "Three lists of what PIHS owes do not yet agree. The creditor register settles them line by line; the Board then chooses how each lender is paid.",
+   "summary": "What PIHS owes, by lender, from the books and the two lists.",
    "topics": [
     "governance"
    ],
@@ -2572,7 +2637,7 @@
      "name": "PIHS Board Meeting 28 Nov 2026, 03 Loans and creditors.pdf",
      "label": "Section paper (PDF)",
      "ext": "pdf",
-     "size": "464.8 KB",
+     "size": "1.0 MB",
      "url": "files/board-s2-loans/PIHS Board Meeting 28 Nov 2026, 03 Loans and creditors.pdf",
      "view": {
       "type": "pdf",
@@ -2597,7 +2662,7 @@
    "kind": "Sitting II, agenda item 4",
    "date": "2026-11-28",
    "access": "board",
-   "summary": "The budget shows an operating shortfall of about Rs 2.5 crore and about Rs 4.4 crore of capital works. The Board approves the budget and how the gap is funded, and the controls on spending start today.",
+   "summary": "FY 2026-27 from the consolidated budget, with every department's working.",
    "topics": [
     "governance"
    ],
@@ -2606,7 +2671,7 @@
      "name": "PIHS Board Meeting 28 Nov 2026, 04 Budget and controls.pdf",
      "label": "Section paper (PDF)",
      "ext": "pdf",
-     "size": "427.5 KB",
+     "size": "499.2 KB",
      "url": "files/board-s2-budget/PIHS Board Meeting 28 Nov 2026, 04 Budget and controls.pdf",
      "view": {
       "type": "pdf",
@@ -2631,7 +2696,7 @@
    "kind": "Sitting II, agenda item 5",
    "date": "2026-11-28",
    "access": "board",
-   "summary": "Who does what, who reports to whom and when, and the posts to add. The Board recommends and approves; the heads run the institute.",
+   "summary": "Wajid Sb's proposed organogram for approval, the existing structure, and the roles and reporting lines.",
    "topics": [
     "governance"
    ],
@@ -2640,18 +2705,18 @@
      "name": "PIHS Board Meeting 28 Nov 2026, 05 Organisation.pdf",
      "label": "Section paper (PDF)",
      "ext": "pdf",
-     "size": "882.3 KB",
+     "size": "1.4 MB",
      "url": "files/board-s2-people/PIHS Board Meeting 28 Nov 2026, 05 Organisation.pdf",
      "view": {
       "type": "pdf",
       "url": "files/board-s2-people/PIHS Board Meeting 28 Nov 2026, 05 Organisation.pdf",
-      "pages": 7
+      "pages": 9
      }
     }
    ],
    "sections": [],
    "thumb": "derived/board-s2-people/thumb.webp",
-   "pages": 7,
+   "pages": 9,
    "sheets": 0,
    "collection": false,
    "cat": "board",
@@ -2665,7 +2730,7 @@
    "kind": "Sitting II, agenda item 6",
    "date": "2026-11-28",
    "access": "board",
-   "summary": "Rebuild trust first, then reach. The landscape and plan, the ambassador programme and its SOP.",
+   "summary": "Who does marketing well, what works, and the channels and teams PIHS needs.",
    "topics": [
     "governance"
    ],
@@ -2674,18 +2739,18 @@
      "name": "PIHS Board Meeting 28 Nov 2026, 06 Marketing.pdf",
      "label": "Section paper (PDF)",
      "ext": "pdf",
-     "size": "496.9 KB",
+     "size": "1.1 MB",
      "url": "files/board-s2-marketing/PIHS Board Meeting 28 Nov 2026, 06 Marketing.pdf",
      "view": {
       "type": "pdf",
       "url": "files/board-s2-marketing/PIHS Board Meeting 28 Nov 2026, 06 Marketing.pdf",
-      "pages": 3
+      "pages": 5
      }
     }
    ],
    "sections": [],
    "thumb": "derived/board-s2-marketing/thumb.webp",
-   "pages": 3,
+   "pages": 5,
    "sheets": 0,
    "collection": false,
    "cat": "board",
@@ -2742,7 +2807,7 @@
      "name": "PIHS Board Meeting 28 Nov 2026, 08 Way forward.pdf",
      "label": "Section paper (PDF)",
      "ext": "pdf",
-     "size": "469.9 KB",
+     "size": "577.1 KB",
      "url": "files/board-s2-options/PIHS Board Meeting 28 Nov 2026, 08 Way forward.pdf",
      "view": {
       "type": "pdf",

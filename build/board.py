@@ -5,6 +5,7 @@ import json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import delivery as Dv
 import sitting2 as S2
+import sitting2b as S2B
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -14,7 +15,7 @@ CATS = [
     {'k': 'meetings', 'n': 'Meetings', 'i': 'message-square', 'd': 'Notes of the meetings held before the board.'},
     {'k': 'finance', 'n': 'Accounts and finance', 'i': 'banknote', 'd': 'Annual accounts, funds report and working files.'},
     {'k': 'budget', 'n': 'Budget', 'i': 'calculator', 'd': 'Budget FY 2026-27 with the projection to FY 2028-29.'},
-    {'k': 'people', 'n': 'People and payroll', 'i': 'users', 'd': 'Payroll, open posts and new inductions.'},
+    {'k': 'people', 'n': 'People and payroll', 'i': 'users', 'd': 'Payroll, open posts, new inductions and the organogram.'},
     {'k': 'premises', 'n': 'Premises and lease', 'i': 'building-2', 'd': 'Affidavit and lease agreement for Nayyer Complex.'},
     {'k': 'reports', 'n': 'Management reports', 'i': 'clipboard-list', 'd': 'Reports to the Chairman and outside reviews.'},
     {'k': 'marketing', 'n': 'Marketing and admissions', 'i': 'megaphone', 'd': 'The marketing landscape and plan, and the ambassador programme.'},
@@ -435,7 +436,7 @@ SECTIONS = [
 # both sittings: sitting I sections carry 'sit': 's1'; sitting II sections come from sitting2.py
 for s in SECTIONS:
     s.setdefault('sit', 's1')
-SECTIONS += S2.SECTIONS
+SECTIONS += S2B.patch(S2.SECTIONS)
 SITTINGS = [
     {'id': 's1', 'n': 'Sitting I', 'date': '2026-11-26', 'home': 'agenda', 'agenda': AGENDA, 'flow': FLOW, 'x': 'The year in review, the accounts, a business review, matters raised by both sides and the year ahead.'},
     {'id': 's2', 'n': 'Sitting II', 'date': S2.DATE, 'home': 's2-agenda', 'agenda': S2.AGENDA, 'flow': S2.FLOW, 'x': 'The accounts adjustments, creditors, the budget gap, the organisation, marketing, manuals for approval and the way forward.'},
@@ -449,15 +450,24 @@ for st in SITTINGS:
             s.setdefault('n', _num.get(s['id']))
 assert all(s['n'] is not None for s in SECTIONS)
 
+def cur_tree():
+    """The 26 November organogram in the tree format shared with the organogram builder."""
+    nodes = org_nodes()
+    dept = lambda d, c: S2B.P(d['n'], *[f"{t} ({n})" if n > 1 else t for t, n in d.get('p', [])], i=d.get('i', 'users'), c=c,
+                               note=f"{d['s']} on the payroll" + (f", {d['o']} open" if d.get('o') else ''))
+    blocks = [S2B.P(b['t'], note=b['s'], i=b['i'], c='blk', ch=[dept(d, b['k']) for d in nodes.get(b['k'], [])]) for b in ORG['blocks']]
+    return S2B.P(ORG['top']['t'], note=ORG['top']['s'], i=ORG['top']['i'], c='top', ch=[S2B.P('Executive', *[t for t, _ in ORG['exec']], i='briefcase', c='exec', ch=blocks)])
+
+
 SHORT = {'exec-delivery-brief': 'Delivery brief', 'annual-accounts-fy26': 'Annual accounts', 'funds-report-jul-oct26': 'Funds report', 'budget-fy27': 'Budget workbook',
          'notes-23nov': 'Notes, 23 Nov', 'notes-24nov': 'Notes, 24 Nov', 'payroll-oct26': 'Payroll', 'hr-vacancies-nov26': 'Open posts', 'hr-inductions': 'Inductions',
          'affidavit-feb2026': 'Affidavit', 'wajid-liabilities': 'Loans and liabilities', 'lease-pmdc-2026': 'Medical college lease'}
 
 SHORT.update({'notes-26nov': 'Notes, 26 Nov', 'wajid-statement-fy26': 'Owner statement', 'marketing-plan': 'Marketing plan', 'ambassador-proposal': 'Ambassador proposal',
               'ambassador-sop': 'Ambassador SOP', 'manual-conduct': 'Code of Conduct', 'manual-admin': 'Administration manual', 'manual-admissions': 'Admissions manuals',
-              'options-brief': 'Decision brief', 'options-paper': 'Decision paper', 'landscape-research': 'Landscape research'})
+              'options-brief': 'Decision brief', 'accounts-review-28nov': 'Accounts review', 'org-existing': 'Existing organogram', 'options-paper': 'Decision paper', 'landscape-research': 'Landscape research'})
 OUT = {'short': SHORT, 'cats': CATS, 'events': EVENTS, 'agenda': S2.AGENDA, 'flow': S2.FLOW, 'sections': SECTIONS, 'sittings': SITTINGS,
-       'orgcur': {'org': ORG, 'nodes': org_nodes()}, 'mkt': S2.MKT,
+       'orgcur': {'org': ORG, 'nodes': org_nodes()}, 'mkt': S2B.MKT, 'orgs': {**S2B.ORGS, 'current': {'n': 'As presented on 26 November', 'tree': cur_tree()}},
        'meeting': {'title': 'Board meeting', 'date': S2.DATE, 'sit': 's2', 'sub': 'Prime Institute of Health Sciences', 'limit': 'Under 3 hours'}}
 
 if __name__ == '__main__':

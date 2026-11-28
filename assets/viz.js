@@ -1,5 +1,6 @@
 /* PIHS data room: renderers for the board sections and the meeting notes. Plain functions that return HTML. */
-import { ICONS } from './icons.js?v=202611281330';
+import { ICONS } from './icons.js?v=202611281342';
+import { BRANDS } from './brands.js?v=202611281342';
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS['circle'] || ''}</svg>`;
@@ -214,7 +215,11 @@ const R = {
       <ul class="leg row"><li><i class="b"></i>Before</li><li><i class="a"></i>After the 28 November entries</li><li><i class="ng"></i>Below zero</li></ul>`, { sub: b.unit, doc: b.doc, cls: 'full' });
   },
   await(b) {
-    return card(null, `<header class="gh s-aw"><span class="awi">${ic('hourglass', 's')}</span><h3>${esc(b.h || 'Awaited')}</h3><span class="cnt">${b.items.length}</span></header><ul class="ilist aw">${b.items.map(a => `<li data-g="${a.k}"><span class="ii">${ic('inbox')}</span><span class="gt"><b>${esc(a.t)}</b><small>From ${esc(a.from)}<i class="awt">Awaited</i></small></span>${!C?.print ? `<button class="gadd" type="button" data-gadd="${a.k}" aria-label="Add when received">${ic('upload', 's')}</button><div class="gres" data-gres="${a.k}"></div>` : ''}</li>`).join('')}</ul>`, { cls: 'flush full awcard' });
+    const open = b.items.filter(a => a.st !== 'in').length;
+    const li = a => a.st === 'in'
+      ? `<li class="rcv"><span class="ii">${ic('circle-check')}</span><span class="gt"><b>${esc(a.t)}</b><small>From ${esc(a.from)}<i class="awt in">Received</i></small></span>${a.doc && C?.docTitle(a.doc) ? `<a class="gadd" href="${docHref(a.doc)}" aria-label="Open">${ic('file-text', 's')}</a>` : ''}</li>`
+      : `<li data-g="${a.k}"><span class="ii">${ic('inbox')}</span><span class="gt"><b>${esc(a.t)}</b><small>From ${esc(a.from)}<i class="awt">Awaited</i></small></span>${!C?.print ? `<button class="gadd" type="button" data-gadd="${a.k}" aria-label="Add when received">${ic('upload', 's')}</button><div class="gres" data-gres="${a.k}"></div>` : ''}</li>`;
+    return card(null, `<header class="gh s-aw"><span class="awi">${ic(open ? 'hourglass' : 'circle-check', 's')}</span><h3>${esc(b.h || 'Awaited')}</h3><span class="cnt">${open}</span></header><ul class="ilist aw">${b.items.map(li).join('')}</ul>`, { cls: 'flush full awcard' });
   },
   opts(b) {
     return card(b.h, `<div class="opts">${b.items.map((o, k) => `<div class="opt"><div class="oph"><span class="opi">${ic(o.i)}</span><div><small>Option ${String.fromCharCode(65 + k)}</small><b>${esc(o.t)}</b></div></div><p>${esc(o.x)}</p>
@@ -230,7 +235,7 @@ const R = {
       <div class="ohb"><h5>${ic('list-checks', 's')}Owns</h5><ul>${h.r.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
         <h5>${ic('network', 's')}Teams</h5><ul class="ohu">${h.units.map(([u, x]) => `<li><b>${esc(u)}</b><span>${esc(x)}</span></li>`).join('')}</ul>
         <h5>${ic('target', 's')}Measured by</h5><ul>${h.kpi.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div></details>`;
-    return card('Proposed organogram', `<div class="orgp">
+    return card(b.h || 'Proposed organogram', `<div class="orgp">
       <div class="otop"><span class="oti">${ic(o.board.i)}</span><div><b>${esc(o.board.t)}</b><span>${esc(o.board.s)}</span></div></div>
       <div class="ocom">${o.committees.map(([t, x, i]) => `<div class="oc"><span class="oci">${ic(i, 's')}</span><div><b>${esc(t)}</b><small>${esc(x)}</small></div></div>`).join('')}</div>
       <div class="oline"></div>
@@ -239,7 +244,7 @@ const R = {
       <div class="omc"><span class="oxi">${ic(o.mc.i, 's')}</span><div><b>${esc(o.mc.t)}</b><small>${esc(o.mc.s)}</small></div></div>
       <div class="oline"></div>
       <div class="oheads">${o.heads.map(head).join('')}</div></div>
-      <p class="fine">Open each head to see what it owns, its teams and how it is measured. Names are proposals to confirm.</p>`, { cls: 'full', sub: 'For approval' });
+      <p class="fine">Open each head to see what it owns, its teams and how it is measured. Names are proposals to confirm.</p>`, { cls: 'full', sub: b.sub || 'For approval' });
   },
   orgcur(b, data) {
     return R.org({ org: data.orgcur.org, nodes: data.orgcur.nodes }).replace('<h3>Organisation</h3>', '<h3>Current organogram</h3>').replace('>Current structure<', '>As presented on 26 November<');
@@ -321,6 +326,174 @@ const R = {
   },
 };
 
+/* ------------------------------------------------------------------ sitting II, visual sections (28 November) */
+const fM = v => v < 0 ? `(${n2(-v)})` : n2(v);
+const bi = (k, cls = '') => { const b = BRANDS[k]; if (!b) return ''; const dark = b.c === '#000000';
+  return `<svg class="bi ${cls}" viewBox="0 0 24 24" role="img" aria-label="${esc(b.t)}"><path fill="${dark ? 'currentColor' : b.c}" d="${b.p}"/></svg>`; };
+const PLI = { portal: 'globe', outreach: 'school', amb: 'id-card' };
+const plIcon = k => BRANDS[k] ? bi(k) : ic(PLI[k] || 'circle');
+const logo = (x, cls = '') => x.logo ? `<span class="lg ${cls}"><img src="${x.logo}" alt="" onerror="this.parentNode.classList.add('mono');this.parentNode.textContent='${esc(x.mono)}'"></span>`
+  : `<span class="lg mono ${cls}">${esc(x.mono)}</span>`;
+const STAT = { today: ['Taken up today', 'ok'], part: ['Partly done', 'pt'], wait: ['Awaited', 'aw'] };
+const LVL = ['None', 'Light', 'Active', 'Strong'];
+const meter = v => `<span class="mtr l${v}" aria-label="${LVL[v]}"><i></i><i></i><i></i></span>`;
+
+Object.assign(R, {
+  sigs(b) {
+    const n = b.items.length, done = b.items.filter(x => x[1]).length, C0 = 2 * Math.PI * 26;
+    return card(null, `<div class="sigs"><div class="sgh"><span class="sgr"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="rt" cx="32" cy="32" r="26"/><circle class="rvl" cx="32" cy="32" r="26" style="stroke-dasharray:${(done / n * C0).toFixed(1)} ${C0.toFixed(1)}"/></svg><b class="num">${done}/${n}</b></span>
+      <div><h3>Notes of 26 November</h3><p>${done} of ${n} signatures</p></div></div>
+      <ul class="sgl">${b.items.map(([nm, ok]) => `<li class="${ok ? 'ok' : ''}"><span class="sga">${esc(nm.replace(/[^A-Za-z ]/g, '').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase())}</span><b>${esc(nm)}</b><small>${ic(ok ? 'circle-check' : 'pen-line', 's')}${ok ? 'Signed' : 'To sign'}</small></li>`).join('')}</ul></div>`, { cls: 'full sigcard', doc: b.doc });
+  },
+  decs(b) {
+    const cnt = k => b.items.filter(d => d.st === k).length;
+    const f = `<div class="seg decf" role="group" aria-label="Filter decisions"><button type="button" data-df="" aria-pressed="true">All <em class="num">${b.items.length}</em></button>${Object.keys(STAT).filter(cnt).map(k => `<button type="button" data-df="${k}" aria-pressed="false"><i class="dt ${STAT[k][1]}"></i>${STAT[k][0]} <em class="num">${cnt(k)}</em></button>`).join('')}</div>`;
+    return card('Decisions of 26 November', `${C?.print ? '' : f}<div class="decs">${b.items.map(d => `<article class="dec ${STAT[d.st][1]}" data-st="${d.st}">
+      <header><span class="dci">${ic(d.i)}</span><span class="dcn num">${esc(d.id)}</span><span class="dcs ${STAT[d.st][1]}">${STAT[d.st][0]}</span></header>
+      <h4>${esc(d.t)}</h4><p>${esc(d.x)}</p>${d.s ? `<a class="dca" href="#/board/${d.s}">${ic('arrow-right', 's')}Agenda item ${d.n}</a>` : ''}</article>`).join('')}</div>`, { cls: 'full', sub: `${b.items.length} decisions` });
+  },
+  tiles(b) {
+    return `<section class="tiles">${b.items.map(([i, v, l, sub, tone]) => `<div class="tile ${tone || ''}"><span class="tli">${ic(i)}</span><b class="num">${esc(v)}</b><span>${esc(l)}</span>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`).join('')}</section>`;
+  },
+  wf(b) {
+    let run = 0;
+    const rows = b.items.map(([l, v, k]) => { let a = 0, z = v; if (k === 'step') { a = run; z = run + v; } run = z; return { l, v, k, a, z }; });
+    const all = rows.flatMap(r => [r.a, r.z]), lo = Math.min(0, ...all), hi = Math.max(0, ...all), sp = hi - lo || 1, P = x => ((x - lo) / sp * 100).toFixed(2);
+    const body = rows.map((r, j) => { const cls = r.k === 'step' ? (r.v < 0 ? 'dn' : 'up') : (r.z < 0 ? 'neg' : 'tot');
+      const next = rows[j + 1], lk = next && next.k === 'step' ? `<b class="wlk" style="left:${P(r.z)}%"></b>` : '';
+      return `<div class="wfr ${r.k}"><span class="wfl">${esc(r.l)}</span><span class="wft">${lo < 0 ? `<b class="wz" style="left:${P(0)}%"></b>` : ''}<i class="${cls}" style="left:${P(Math.min(r.a, r.z))}%;width:${Math.max(.6, Math.abs(r.z - r.a) / sp * 100).toFixed(2)}%"></i>${lk}</span><em class="num ${cls}">${r.k === 'step' ? (r.v > 0 ? '+' : '−') + n2(Math.abs(r.v)) : fM(r.v)}</em></div>`; }).join('');
+    return card(b.h, `<div class="wf">${body}</div>`, { sub: b.unit, doc: b.doc });
+  },
+  groups(b) {
+    const tot = b.items.reduce((a, x) => a + x[3], 0);
+    return card(b.h, `<div class="gbar">${b.items.map((x, k) => `<i class="g${k}" style="flex:${x[3]}" title="${esc(x[0])}: ${x[3]}"></i>`).join('')}</div>
+      <div class="grps">${b.items.map(([c, i, t, n, amt], k) => `<div class="grp g${k}"><span class="gpi">${ic(i)}</span><span class="gpc num">${esc(c)}</span><b>${esc(t)}</b><span class="gpn"><em class="num">${n}</em> ${n === 1 ? 'entry' : 'entries'}</span><span class="gpa num">Rs ${n2(amt)}M</span></div>`).join('')}</div>`, { cls: 'full', sub: `${tot} entries` });
+  },
+  lenders(b) {
+    const mx = Math.max(...b.items.map(x => x[1]));
+    return card(b.h, `<div class="lnd">${b.items.map(([l, o, now]) => `<div class="lnr"><span class="lnl">${esc(l)}</span><span class="lnt"><i class="o" style="width:${(o / mx * 100).toFixed(1)}%"></i><i class="n" style="width:${(now / mx * 100).toFixed(1)}%"></i></span><em class="num">${n2(o)}<small>${now ? n2(now) + ' now' : 'repaid'}</small></em></div>`).join('')}</div>
+      <ul class="leg row"><li><i class="lo"></i>At 1 July 2025</li><li><i class="ln"></i>Owed now</li></ul>`, { cls: 'full', sub: `Rs M, total ${n2(b.items.reduce((a, x) => a + x[1], 0))}`, doc: b.doc });
+  },
+  flags(b) {
+    return card(b.h, `<div class="flg">${b.items.map(([i, t, x]) => `<div class="fl"><span class="fli">${ic(i)}</span><b>${esc(t)}</b><small>${esc(x)}</small></div>`).join('')}</div>`, { cls: 'full', sub: `${b.items.length} points` });
+  },
+  stack(b) {
+    const tot = b.items.reduce((a, x) => a + x[1], 0);
+    return card(b.h, `<div class="stk2">${b.items.map(([l, v], k) => `<i class="s${k}" style="flex:${v}" title="${esc(l)}"><span>${v / tot > .07 ? esc(l.split(' ')[0]) : ''}</span></i>`).join('')}</div>
+      <ul class="sleg">${b.items.map(([l, v], k) => `<li><i class="s${k}"></i><span>${esc(l)}</span><em class="num">${n2(v)}</em><small class="num">${Math.round(v / tot * 100)}%</small></li>`).join('')}</ul>`, { cls: 'full', sub: `Rs M, total ${n2(tot)}`, doc: b.doc });
+  },
+  match(b) {
+    const ST = { same: ['Books and list agree', 'ok', 'circle-check'], diff: ['Amounts differ', 'pt', 'triangle-alert'], one: ['On one source only', 'aw', 'circle-help'] };
+    const cnt = k => b.rows.filter(r => r[4] === k).length, hi = ['landmark', 'pen-line', 'printer'];
+    const f = C?.print ? '' : `<div class="seg decf" role="group"><button type="button" data-mf="" aria-pressed="true">All <em class="num">${b.rows.length}</em></button>${Object.keys(ST).map(k => `<button type="button" data-mf="${k}" aria-pressed="false"><i class="dt ${ST[k][1]}"></i>${ST[k][0]} <em class="num">${cnt(k)}</em></button>`).join('')}</div>`;
+    return card(b.h, `${f}<div class="tw"><table class="mtx"><thead><tr><th>Lender</th>${b.cols.map((c, i) => `<th class="r"><span>${ic(hi[i], 's')}${esc(c)}</span></th>`).join('')}<th></th></tr></thead>
+      <tbody>${b.rows.map(r => `<tr data-ms="${r[4]}"><td>${esc(r[0])}</td>${[1, 2, 3].map(i => `<td class="r num">${r[i] ? esc(r[i]) : '<span class="nil">·</span>'}</td>`).join('')}<td><span class="mst ${ST[r[4]][1]}" title="${ST[r[4]][0]}">${ic(ST[r[4]][2], 's')}</span></td></tr>`).join('')}</tbody></table></div>`, { cls: 'full', sub: b.unit });
+  },
+  lists(b) {
+    const mxP = Math.max(...b.printed.map(x => x[1] + x[2])), mxH = Math.max(...b.hand.map(x => x[1]));
+    const totP = b.printed.reduce((a, x) => a + x[1], 0), pend = b.printed.reduce((a, x) => a + x[2], 0), totH = b.hand.reduce((a, x) => a + x[1], 0);
+    const scan = (src, t) => `<a class="scan" href="${docHref(b.doc)}" title="Open the original sheet"><img src="${src}" alt="${esc(t)}"><span>${ic('scan', 's')}Original</span></a>`;
+    const p = `<div class="lst"><header><span class="lsi">${ic('printer')}</span><div><h4>Printed list</h4><small>Repaid to lenders</small></div><b class="num">Rs ${n2(totP)}M</b></header>
+      <div class="lsb">${scan(b.scans[0], 'Printed list, original')}<div class="lsr">${b.printed.map(([l, v, pd]) => `<div class="lr"><span>${esc(l)}</span><span class="ltk"><i style="width:${(v / mxP * 100).toFixed(1)}%"></i>${pd ? `<i class="pd" style="width:${(pd / mxP * 100).toFixed(1)}%"></i>` : ''}</span><em class="num">${n2(v)}${pd ? `<small>${n2(pd)} due</small>` : ''}</em></div>`).join('')}</div></div>
+      <ul class="leg row"><li><i class="lp"></i>Paid</li><li><i class="lpd"></i>Still due, Rs ${n2(pend)}M</li></ul></div>`;
+    const h = `<div class="lst hand"><header><span class="lsi">${ic('pen-line')}</span><div><h4>Handwritten list</h4><small>Liabilities on PIHS, 26 November</small></div><b class="num">${esc(b.handTotal || `Rs ${n1(totH)}M`)}</b></header>
+      <div class="lsb">${scan(b.scans[1], 'Handwritten list, original')}<div class="lsr">${b.hand.map(([l, v, note]) => `<div class="lr"><span>${esc(l)}</span>${v ? `<span class="ltk"><i style="width:${(v / mxH * 100).toFixed(1)}%"></i></span><em class="num">${n1(v)}${note ? `<small>${esc(note)}</small>` : ''}</em>` : `<span class="ltk na"><s>${esc(note)}</s></span><em></em>`}</div>`).join('')}</div></div></div>`;
+    return card('The two lists of 26 November', `<div class="lsts">${p}${h}</div>`, { cls: 'full', sub: 'Rs M', doc: b.doc });
+  },
+  donut(b) {
+    const tot = b.items.reduce((a, x) => a + x[1], 0), r = 64, C0 = 2 * Math.PI * r; let off = 0;
+    const segs = b.items.map(([l, v], k) => { const len = v / tot * C0, s = `<circle class="dn d${k}" data-dk="${k}" cx="90" cy="90" r="${r}" style="stroke-dasharray:${(len - 1.5).toFixed(2)} ${C0.toFixed(2)};stroke-dashoffset:${(-off).toFixed(2)}"/>`; off += len; return s; }).join('');
+    return card(b.h, `<div class="dnut"><svg viewBox="0 0 180 180" role="img" aria-label="${esc(b.h)}"><g transform="rotate(-90 90 90)">${segs}</g><text x="90" y="86" class="dnv num" text-anchor="middle">${n1(tot)}</text><text x="90" y="104" class="dnl" text-anchor="middle">${esc(b.unit)}</text></svg>
+      <ul class="dleg">${b.items.map(([l, v], k) => `<li data-dk="${k}"><i class="d${k}"></i><span>${esc(l)}</span><em class="num">${n1(v)}</em><small class="num">${Math.round(v / tot * 100)}%</small></li>`).join('')}</ul></div>`, { sub: b.unit, doc: b.doc });
+  },
+  ctiles(b) {
+    return card(b.h, `<div class="ctl">${b.items.map(([i, t, x]) => `<div class="ctr"><span class="cti">${ic(i)}</span><b>${esc(t)}</b><small>${esc(x)}</small></div>`).join('')}</div>`, { cls: 'full' });
+  },
+
+  /* organograms */
+  otree(b, data) {
+    const o = data.orgs[b.org], t = o.tree;
+    const leaf = n => !n.ch.length;
+    const box = n => `<div class="onode c-${n.c || 'x'}"><span class="oni">${ic(n.i || 'user-round', 's')}</span><div class="onb"><b>${esc(n.t)}</b>${n.tag ? `<em class="otg ${n.tag.toLowerCase()}">${esc(n.tag)}</em>` : ''}${n.note ? `<small>${esc(n.note)}</small>` : ''}${n.posts.length ? `<em class="opc">${n.posts.length} ${n.posts.length === 1 ? 'post' : 'posts'}</em><ul>${n.posts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}</div></div>`;
+    const kids = n => { if (!n.ch.length) return '';
+      const lv = n.ch.filter(leaf), nl = n.ch.filter(c => !leaf(c));
+      if (!nl.length) return `<ul class="ostk">${n.ch.map(c => `<li>${box(c)}</li>`).join('')}</ul>`;
+      const cols = [...nl.map(c => `<li>${tree(c)}</li>`), ...(lv.length >= 3 ? [`<li class="og"><ul class="ostk">${lv.map(c => `<li>${box(c)}</li>`).join('')}</ul></li>`] : lv.map(c => `<li>${tree(c)}</li>`))];
+      return `<ul class="orow${cols.length === 1 ? ' one' : ''}">${cols.join('')}</ul>`; };
+    const tree = n => `${box(n)}${kids(n)}`;
+    const out = n => `<li><span class="oo c-${n.c || 'x'}">${ic(n.i || 'user-round', 's')}<b>${esc(n.t)}</b>${n.tag ? `<em class="otg ${n.tag.toLowerCase()}">${esc(n.tag)}</em>` : ''}</span>${n.posts.length || n.note ? `<small>${esc([n.note, n.posts.join(', ')].filter(Boolean).join(' · '))}</small>` : ''}${n.ch.length ? `<ul>${n.ch.map(out).join('')}</ul>` : ''}</li>`;
+    const ch = b.changes ? `<div class="ochg">${b.changes.map(([i, t, x]) => `<div class="oc2"><span>${ic(i, 's')}</span><b>${esc(t)}</b><small>${esc(x)}</small></div>`).join('')}</div>` : '';
+    const tools = C?.print ? '' : `<div class="otools"><div class="seg sm"><button type="button" data-ov="chart" aria-pressed="false">${ic('network', 's')}Chart</button><button type="button" data-ov="list" aria-pressed="false">${ic('list-tree', 's')}List</button></div>
+      <button type="button" class="opt2" data-op aria-pressed="false">${ic('list', 's')}Posts</button><div class="ozm"><button type="button" data-oz="-1" aria-label="Zoom out">${ic('zoom-out', 's')}</button><button type="button" data-oz="0" aria-label="Fit">${ic('maximize', 's')}</button><button type="button" data-oz="1" aria-label="Zoom in">${ic('zoom-in', 's')}</button></div>
+      <a class="obld" href="orgbuilder.html#t=${b.org}">${ic('pencil', 's')}Edit in the builder</a></div>`;
+    return card(b.h, `${ch}${b.read ? `<p class="oread">${ic('info', 's')}<span>${esc(b.read)}</span></p>` : ''}${tools}
+      <div class="otw" data-ozw><div class="otc" data-otc><div class="otree">${tree(t)}</div></div></div><ul class="ool">${out(t)}</ul>`, { cls: 'full ocard' + (b.changes ? ' prop' : ''), sub: b.sub, doc: b.doc });
+  },
+  builder() {
+    if (C?.print) return '';
+    const T = [['existing', 'Existing', 'building-2'], ['wajid', 'Wajid Sb proposal', 'badge-check'], ['dao', 'DAO proposal', 'network'], ['current', '26 November', 'history'], ['blank', 'Blank page', 'plus']];
+    return `<section class="card full bld"><div class="bldh"><span class="bldi">${ic('workflow')}</span><div><h3>Organogram builder</h3><p>Start from any structure or a blank page, change every box, line and colour, and print it to PDF.</p></div>
+      <a class="btn pri" href="orgbuilder.html">${ic('square-pen', 's')}Open the builder</a></div><div class="bldt">${T.map(([k, t, i]) => `<a href="orgbuilder.html#t=${k}">${ic(i, 's')}${esc(t)}</a>`).join('')}</div></section>`;
+  },
+
+  /* marketing */
+  mktmap(b, data) {
+    const m = data.mkt, M = m.map, X = v => (v / M.W * 100).toFixed(2) + '%', Y = v => (v / M.H * 100).toFixed(2) + '%';
+    const hubs = [...new Set(m.inst.map(x => x.hub))];
+    const I = M.inset, ic0 = M.cities[I.hub];
+    const lines = m.inst.filter(x => x.hub !== I.hub).map(x => { const c = M.cities[x.hub]; return `<line x1="${c[0]}" y1="${c[1]}" x2="${x.mx}" y2="${x.my}" class="ml"/>`; }).join('');
+    const ang = Math.atan2(I.c[1] - ic0[1], I.c[0] - ic0[0]), ex = I.c[0] - I.r * Math.cos(ang), ey = I.c[1] - I.r * Math.sin(ang);
+    const inset = `<g class="mins"><line x1="${ic0[0]}" y1="${ic0[1]}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" class="mil"/><circle cx="${I.c[0]}" cy="${I.c[1]}" r="${I.r}" class="mic"/><circle cx="${I.c[0]}" cy="${I.c[1]}" r="${I.r - 38}" class="mir"/>
+      <text x="${I.c[0]}" y="${I.c[1] + I.r + 18}" class="mct" text-anchor="middle">${esc(I.t)}</text></g>`;
+    const cities = hubs.map(h => { const c = M.cities[h]; return `<g class="mc"><circle cx="${c[0]}" cy="${c[1]}" r="9" class="mcr"/><circle cx="${c[0]}" cy="${c[1]}" r="3.6" class="mcd"/><text x="${c[0] + 8}" y="${c[1] + 22}" class="mct">${esc(h)}</text></g>`; }).join('') + inset;
+    const pins = m.inst.map(x => `<button type="button" class="pin t-${x.type}${x.me ? ' me' : ''}${x.ins ? ' ins' : ''}" title="${esc(x.n)}" data-mi="${x.id}" data-segs="${x.seg.join(' ')}" aria-pressed="${x.me}" style="--mx:${X(x.mx)};--my:${Y(x.my)};--px:${(6 + x.x * .88).toFixed(1)}%;--py:${(94 - x.y * .86).toFixed(1)}%;--s:${x.tier}">${logo(x)}<span class="pnm">${esc(x.short)}</span></button>`).join('');
+    const ttl = x => m.types.find(t => t[0] === x.type)[1];
+    const pl = x => m.pl.map(k => `<li>${plIcon(k)}<span>${esc(m.pln[k])}</span>${meter(x.pl[k])}<small>${LVL[x.pl[k]]}</small></li>`).join('');
+    const det = m.inst.map(x => `<article class="mkd" data-md="${x.id}" ${x.me ? '' : 'hidden'}><header>${logo(x, 'xl')}<div><h4>${esc(x.n)}</h4><p>${ic('map-pin', 's')}${esc(x.city)}</p></div></header>
+      <div class="mkpr"><span class="mkpill t-${x.type}"><i></i>${esc(ttl(x))}</span><span class="mkpill sc">${ic('building-2', 's')}${esc(x.scale)}</span></div>
+      <div class="mkbox y"><h5>${ic('sparkles', 's')}${x.me ? 'What PIHS has' : 'What works for them'}</h5><ul>${x.works.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>
+      <div class="mkbox g"><h5>${ic('copy', 's')}${x.me ? 'First step' : 'What PIHS takes from it'}</h5><p>${esc(x.lesson)}</p></div>
+      <div class="mkpl"><h5>Channels</h5><ul>${pl(x)}</ul></div></article>`).join('');
+    const seg = C?.print ? '' : `<div class="seg mseg" role="group" aria-label="Show">${m.segs.map(([k, t], i) => `<button type="button" data-mseg="${k}" aria-pressed="${i === 0}">${esc(t)}</button>`).join('')}</div>`;
+    const view = C?.print ? '' : `<div class="seg sm mview"><button type="button" data-mview="map" aria-pressed="true">${ic('map', 's')}On the map</button><button type="button" data-mview="plot" aria-pressed="false">${ic('chart-column', 's')}Reach and trust</button></div>`;
+    return `<section class="card full mk" data-mk><header class="mkh"><div><span class="eyebrow">${ic('globe', 's')}The landscape</span><h3>Who markets well, and what PIHS can take from it</h3><p>Nearby colleges, institutes of the same scale, regional universities and national benchmarks. Select any logo.</p></div>${view}</header>${seg}
+      <div class="mkb"><div class="mks" data-view="map"><svg class="mkmap" viewBox="0 0 ${M.W} ${M.H}" aria-hidden="true"><path class="dln" d="${M.land}"/><path class="dpk" d="${M.pak}"/><g class="mlines">${lines}</g>${cities}</svg>
+        <div class="mkplot" aria-hidden="true"><span class="q q1">Strong on both</span><span class="q q2">Trusted, quieter online</span><span class="q q3">Building both</span><span class="q q4">Visible online, less proof</span><span class="ax ax-x">Digital reach ${ic('arrow-right', 's')}</span><span class="ax ax-y">Trust signals ${ic('arrow-up', 's')}</span></div>${pins}</div>
+        <aside class="mkp">${det}</aside></div>
+      <ul class="mkleg">${m.types.map(([k, t]) => `<li><i class="t-${k}"></i>${esc(t)}</li>`).join('')}<li class="fine">Assessed from public pages and admission notices, November 2026</li></ul></section>`;
+  },
+  chmatrix(b, data) {
+    const m = data.mkt, rows = [...m.inst].sort((a, c) => (c.me - a.me) || (Object.values(c.pl).reduce((s, v) => s + v, 0) - Object.values(a.pl).reduce((s, v) => s + v, 0)));
+    return card('Where each one shows up', `<div class="tw"><table class="chm"><thead><tr><th></th>${m.pl.map(k => `<th title="${esc(m.pln[k])}"><span class="chh">${plIcon(k)}<small>${esc(m.pln[k].split(' ')[0])}</small></span></th>`).join('')}</tr></thead>
+      <tbody>${rows.map(x => `<tr class="${x.me ? 'me' : ''}" data-mi="${x.id}"><td><span class="chnm">${logo(x, 'sm')}<b>${esc(x.short)}</b></span></td>${m.pl.map(k => `<td>${meter(x.pl[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+      <ul class="leg row mlv">${[1, 2, 3].map(v => `<li>${meter(v)}${LVL[v]}</li>`).join('')}<li><span class="mtr l0"><i></i><i></i><i></i></span>Not seen</li></ul>`, { cls: 'full', sub: 'Channel by channel' });
+  },
+  working(b, data) {
+    const m = data.mkt, by = Object.fromEntries(m.inst.map(x => [x.id, x]));
+    return card('What is working for others', `<div class="wkg">${m.working.map(([i, t, x, ids]) => `<div class="wk"><span class="wki">${ic(i)}</span><b>${esc(t)}</b><small>${esc(x)}</small>
+      <span class="wkl">${ids.length ? ids.map(id => `<button type="button" data-mi="${id}" title="${esc(by[id].n)}">${logo(by[id], 'sm')}</button>`).join('') : `<em>Seen nationally</em>`}</span></div>`).join('')}</div>`, { cls: 'full', sub: `${m.working.length} patterns` });
+  },
+  mstage(b, data) {
+    const m = data.mkt;
+    return `<section class="card full mstg"><div class="msa"><h3>${ic('triangle-alert', 's')}Where PIHS stands</h3><div class="msg">${m.stage.map(([i, t, x]) => `<div class="ms bad"><span>${ic(i)}</span><b>${esc(t)}</b><small>${esc(x)}</small></div>`).join('')}</div></div>
+      <div class="msb"><h3>${ic('heart', 's')}Rebuild trust first</h3><ol class="msp">${m.rebuild.map(([i, t, x], k) => `<li><span class="msn num">${k + 1}</span><span class="msi">${ic(i, 's')}</span><b>${esc(t)}</b><small>${esc(x)}</small></li>`).join('')}</ol></div></section>`;
+  },
+  mchannels(b, data) {
+    const m = data.mkt, groups = [...new Set(m.channels.map(c => c[0]))], GI = { Digital: 'smartphone', Community: 'users', 'On the ground': 'map-pin' };
+    const NOW = ['New for PIHS', 'Weak today', 'Some today'];
+    const cardC = ([g, k, t, x, brands, li, now]) => `<div class="chc"><span class="chi">${brands.length ? brands.map(x => bi(x)).join('') : ic(li)}</span><b>${esc(t)}</b><small>${esc(x)}</small><em class="cnow n${now}">${NOW[now]}</em></div>`;
+    const panels = groups.map((g, i) => `<div class="tpanel" data-p="${i}" ${i && !C?.print ? 'hidden' : ''}>${C?.print ? `<h4 class="chg2">${ic(GI[g], 's')}${esc(g)}</h4>` : ''}<div class="chgrid">${m.channels.filter(c => c[0] === g).map(cardC).join('')}</div></div>`).join('');
+    return `<section class="card full mch" data-tabs><header class="ch"><h3>Channels proposed</h3><span class="chs">${m.channels.length} channels</span></header>
+      ${C?.print ? '' : `<div class="seg" role="tablist">${groups.map((g, i) => `<button role="tab" type="button" aria-pressed="${i === 0}" data-t="${i}">${ic(GI[g], 's')}${esc(g)} <em class="num">${m.channels.filter(c => c[0] === g).length}</em></button>`).join('')}</div>`}${panels}</section>`;
+  },
+  mteams(b, data) {
+    return card('Teams required', `<div class="tmg">${data.mkt.teams.map(([i, t, x]) => `<div class="tm2"><span class="tmi">${ic(i)}</span><b>${esc(t)}</b><small>${esc(x)}</small></div>`).join('')}</div>`, { cls: 'full', sub: `${data.mkt.teams.length} teams` });
+  },
+  feecard(b, data) {
+    return `<section class="card full fee"><span class="fei">${ic('wallet')}</span><div><h3>Fees</h3><p>${esc(data.mkt.fees)}</p></div></section>`;
+  },
+});
+
 export function agendaTable(data, sit) {
   const secs = Object.fromEntries(data.sections.map(s => [s.id, s]));
   const st = (data.sittings || []).find(x => x.id === (sit || data.meeting.sit)), agenda = st ? st.agenda : data.agenda;
@@ -349,4 +522,40 @@ export function wire(root) {
       rows.forEach(r => { r.hidden = !!f && r.dataset.s !== f; if (f && !r.hidden) r.open = rows.filter(x => x.dataset.s === f).length === 1; });
     });
   });
+
+  /* sitting II: filters, donut legend, organogram view and zoom, marketing landscape */
+  const filt = (attr, rowSel, key) => root.querySelectorAll(`[${attr}]`).forEach(btn => btn.onclick = () => {
+    const c = btn.closest('.card'), v = btn.getAttribute(attr);
+    c.querySelectorAll(`[${attr}]`).forEach(x => x.setAttribute('aria-pressed', String(x === btn)));
+    c.querySelectorAll(rowSel).forEach(r => r.hidden = !!v && r.dataset[key] !== v);
+  });
+  filt('data-df', '.dec', 'st'); filt('data-mf', 'tr[data-ms]', 'ms');
+  root.querySelectorAll('.dleg li[data-dk]').forEach(li => {
+    const svg = li.closest('.dnut').querySelector('svg'), on = x => { svg.classList.toggle('hov', x); li.closest('.dleg').classList.toggle('hov', x);
+      svg.querySelectorAll('.dn').forEach(c => c.classList.toggle('on', x && c.dataset.dk === li.dataset.dk)); li.classList.toggle('on', x); };
+    li.onmouseenter = () => on(true); li.onmouseleave = () => on(false);
+  });
+  const fit = w => { const c = w.querySelector('[data-otc]'); if (!w.clientWidth) return; c.style.zoom = 1; const z = Math.min(1, (w.clientWidth - 8) / c.scrollWidth); c.style.zoom = z.toFixed(3); };
+  root.querySelectorAll('[data-ozw]').forEach(fit);
+  root.querySelectorAll('[data-ov]').forEach(btn => btn.onclick = () => { const c = btn.closest('.ocard'); c.dataset.view = btn.dataset.ov;
+    c.querySelectorAll('[data-ov]').forEach(x => x.setAttribute('aria-pressed', String(x === btn))); const w = c.querySelector('[data-ozw]'); if (btn.dataset.ov === 'chart') fit(w); });
+  root.querySelectorAll('[data-op]').forEach(btn => btn.onclick = () => { const c = btn.closest('.ocard'), w = c.querySelector('[data-ozw]'), on = !w.classList.contains('posts');
+    w.classList.toggle('posts', on); btn.setAttribute('aria-pressed', String(on)); fit(w); });
+  root.querySelectorAll('[data-oz]').forEach(btn => btn.onclick = () => { const c = btn.closest('.ocard'), w = c.querySelector('[data-ozw]'), t = w.querySelector('[data-otc]');
+    if (c.dataset.view !== 'chart') { c.dataset.view = 'chart'; c.querySelectorAll('[data-ov]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.ov === 'chart'))); }
+    const d = +btn.dataset.oz; if (!d) return fit(w); t.style.zoom = Math.max(.3, Math.min(1.6, (+t.style.zoom || 1) + d * .15)).toFixed(3); });
+  if (!window.__ofit) { window.__ofit = 1; let tm; addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(() => document.querySelectorAll('[data-ozw]').forEach(fit), 150); }); }
+  root.querySelectorAll('[data-mk]').forEach(mk => {
+    const stage = mk.querySelector('.mks');
+    mk.querySelectorAll('[data-mview]').forEach(btn => btn.onclick = () => { stage.dataset.view = btn.dataset.mview; mk.querySelectorAll('[data-mview]').forEach(x => x.setAttribute('aria-pressed', String(x === btn))); });
+    mk.querySelectorAll('[data-mseg]').forEach(btn => btn.onclick = () => { const v = btn.dataset.mseg; mk.querySelectorAll('[data-mseg]').forEach(x => x.setAttribute('aria-pressed', String(x === btn)));
+      mk.querySelectorAll('.pin').forEach(p => p.classList.toggle('dim', v !== 'all' && !p.dataset.segs.split(' ').includes(v))); });
+  });
+  root.querySelectorAll('[data-mi]').forEach(el => el.addEventListener('click', () => {
+    const mk = root.querySelector('[data-mk]'); if (!mk) return; const id = el.dataset.mi;
+    mk.querySelectorAll('.pin').forEach(p => p.setAttribute('aria-pressed', String(p.dataset.mi === id)));
+    mk.querySelectorAll('.mkd').forEach(d => d.hidden = d.dataset.md !== id);
+    if (!el.closest('[data-mk]')) mk.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    else if (innerWidth < 900) mk.querySelector('.mkp').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }));
 }
