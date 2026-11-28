@@ -1,8 +1,8 @@
 /* PIHS Data Room. Home: categories, the board meeting, the timeline of events and systems.
    Board meeting: one section at a time, with the agenda as a table that also opens as a pop-up.
    Every document opens in a page with its files, sections and pages, and in the original viewer. */
-import { ICONS } from './icons.js?v=202611281342';
-import { renderBlocks, wire, setCtx, agendaTable } from './viz.js?v=202611281342';
+import { ICONS } from './icons.js?v=202611281357';
+import { renderBlocks, wire, setCtx, agendaTable } from './viz.js?v=202611281357';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -183,7 +183,8 @@ function renderBoard(id, keepScroll) {
   const pdf = S.byId[s.pdf]?.files[0];
   const prev = secs[i - 1], next = secs[i + 1];
   const body = renderBlocks(s.blocks, { ...B, meetings: S.meet.meetings, sides: S.meet.sides });
-  const tabs = docs.length ? `<nav class="stabs" aria-label="Views of this item"><a href="#/board/${s.id}" data-tab="">${ic('chart-column', 's')}<span>Overview</span></a>${docs.map(d => `<a href="#/board/${s.id}?doc=${d}" data-tab="${d}">${ic(KIND_ICON(S.byId[d]), 's')}<span>${esc(CTX.docShort(d))}</span></a>`).join('')}</nav>` : '';
+  const pages = s.pages || [];
+  const tabs = docs.length || pages.length ? `<nav class="stabs" aria-label="Views of this item"><a href="#/board/${s.id}" data-tab="">${ic('chart-column', 's')}<span>Overview</span></a>${pages.map(p => `<a href="#/board/${s.id}?doc=${p.id}" data-tab="${p.id}" class="pg">${ic(p.i || 'globe', 's')}<span>${esc(p.t)}</span></a>`).join('')}${docs.map(d => `<a href="#/board/${s.id}?doc=${d}" data-tab="${d}">${ic(KIND_ICON(S.byId[d]), 's')}<span>${esc(CTX.docShort(d))}</span></a>`).join('')}</nav>` : '';
   const html = `<div class="bhead"><div class="bt"><a class="back" href="#/">${ic('arrow-left', 's')}Data room</a><h1>Board meeting<span>${esc(st.n)}, ${esc(fmtDate(st.date))}</span></h1></div>
       <div class="bact">${sw}<button class="btn sm" data-agenda>${ic('clipboard-list', 's')}Agenda</button></div></div>
     <div class="blay"><nav class="bside" aria-label="Agenda items">${side}</nav>
@@ -191,7 +192,7 @@ function renderBoard(id, keepScroll) {
         <header class="shead">${s.n ? `<span class="sn num">${s.n}</span>` : `<span class="sn">${ic(s.i)}</span>`}<div><h2>${esc(s.title)}</h2><p>${esc(s.lede)}</p></div>${pdf ? `<a class="pdfb" href="${encodeURI(pdf.url)}" download="${esc(pdf.name)}" aria-label="Download this item as PDF">${ic('download', 's')}<span>PDF</span></a>` : ''}</header>
         ${tabs}
         <div class="spanel" data-panel=""><div class="sgrid">${body}</div></div>
-        ${docs.map(d => `<div class="spanel" data-panel="${d}" hidden></div>`).join('')}
+        ${pages.map(p => `<div class="spanel" data-panel="${p.id}" hidden></div>`).join('')}${docs.map(d => `<div class="spanel" data-panel="${d}" hidden></div>`).join('')}
         <nav class="pn">${prev ? `<a href="#/board/${prev.id}" class="p">${ic('arrow-left', 's')}<span><small>${prev.n ? `Item ${prev.n}` : 'Back to'}</small>${esc(prev.nav)}</span></a>` : '<span></span>'}${next ? `<a href="#/board/${next.id}" class="n"><span><small>Item ${next.n}</small>${esc(next.nav)}</span>${ic('arrow-right', 's')}</a>` : '<span></span>'}</nav>
       </main></div>`;
   const shell = $('#board');
@@ -203,13 +204,20 @@ function renderBoard(id, keepScroll) {
   S.tabOf = null;
   $('#bmain').focus({ preventScroll: true });
 }
+/* a section can carry an interactive page of its own, shown in a frame inside the section */
+function inlinePage(p, pg) {
+  const full = pg.src.replace(/[?&]embed=1/, '');
+  p.innerHTML = `<div class="xpage"><div class="xbar"><span class="xt">${ic(pg.i || 'globe', 's')}<span><b>${esc(pg.t)}</b><small>${esc(pg.x || '')}</small></span></span><a class="btn sm" href="${esc(full)}" target="_blank" rel="noopener">${ic('external-link', 's')}<span>Full screen</span></a></div>
+    <iframe src="${esc(pg.src)}" title="${esc(pg.t)}" loading="lazy"></iframe></div>`;
+}
 function showTab(doc) {
   const m = $('#bmain'), s = S.secById[S.curSec]; if (!m || !s) return;
-  if (doc && !s.docs.includes(doc)) doc = '';
+  const page = (s.pages || []).find(p => p.id === doc);
+  if (doc && !page && !s.docs.includes(doc)) doc = '';
   const changed = S.tabOf !== null && S.tabOf !== doc; S.tabOf = doc;
   $$('.stabs a', m).forEach(a => { if (a.dataset.tab === doc) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   $$('.spanel', m).forEach(p => { p.hidden = p.dataset.panel !== doc; });
-  if (doc) { const p = $(`.spanel[data-panel="${doc}"]`, m); if (!p.dataset.ready) { p.dataset.ready = '1'; inlineDoc(p, S.byId[doc]); } }
+  if (doc) { const p = $(`.spanel[data-panel="${doc}"]`, m); if (!p.dataset.ready) { p.dataset.ready = '1'; if (page) inlinePage(p, page); else inlineDoc(p, S.byId[doc]); } if (page && changed) $('.stabs', m)?.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
   const t = $('.stabs', m);
   if (t) { t.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); if (changed && t.getBoundingClientRect().top < 60) t.scrollIntoView({ block: 'start' }); }
 }

@@ -43,7 +43,7 @@ window.DATA = (() => {
       struct: 'Foundation and listed hospital behind a chartered university. Training, CPD and degrees under one name.',
       threat: 'Shows that a hospital brand plus short courses can fill a degree funnel. PIHS has a hospital too and does not yet use it this way.',
       src: ['shifalist', 'mktpaper'] },
-    { id: 'fush', n: 'Foundation University School of Health Sciences', s: 'Foundation (FUSH)', d: 'fui.edu.pk', t: 'C', v: ['health', 'skills', 'uk'], r: 'pk', city: 'Islamabad, DHA Phase I', lat: 33.53, lon: 73.13,
+    { id: 'fush', n: 'Foundation University School of Health Sciences', s: 'Foundation', d: 'fui.edu.pk', t: 'C', v: ['health', 'skills', 'uk'], r: 'pk', city: 'Islamabad, DHA Phase I', lat: 33.53, lon: 73.13,
       what: 'Health sciences school of Foundation University, backed by the Fauji Foundation and its teaching hospital.',
       scale: 'Medical, dental, physical therapy, nursing (since 1979) and allied health colleges. The allied health college opened in 2025.',
       rev: 'Not published. Part of the Fauji Foundation group, a charitable trust.',
@@ -121,7 +121,7 @@ window.DATA = (() => {
         sustain: 'Medium. A young university can change direction. Tie the agreement to minimum terms and an exit clause.',
         suggest: 'Five-year campus agreement, revenue share on tuition, PIHS keeps hostel and skills income, joint quality committee.', fit: 4 },
       src: ['iuht', 'iuhtisb', 'research27'] },
-    { id: 'fzu', n: 'Federal Ziauddin University', s: 'Federal Ziauddin', d: 'zu.edu.pk', t: 'P', v: ['health'], r: 'pk', city: 'Islamabad', lat: 33.71, lon: 73.04,
+    { id: 'fzu', n: 'Federal Ziauddin University', s: 'Ziauddin', d: 'zu.edu.pk', t: 'P', v: ['health'], r: 'pk', city: 'Islamabad', lat: 33.71, lon: 73.04,
       what: 'Islamabad charter linked to the Ziauddin group of Karachi; its governing body was formed in February 2026.',
       scale: 'Early stage in Islamabad. The Ziauddin group runs a university and hospitals in Karachi.',
       rev: 'Not published.',
@@ -146,7 +146,7 @@ window.DATA = (() => {
         gap: 'Entry test pass rates of 10 to 20 percent cut PIHS intakes in 2026. Test preparation is part of the fix.',
         sustain: 'Stable but limiting. It does not grow PIHS.', suggest: 'Renew now, and run entry test preparation (see the programme matrix).', fit: 3 },
       src: ['szabmu', 'research27'] },
-    { id: 'vu', n: 'Virtual University of Pakistan', s: 'Virtual University', d: 'vu.edu.pk', t: 'P', v: ['online', 'digital'], r: 'pk', city: 'Lahore', lat: 31.52, lon: 74.35,
+    { id: 'vu', n: 'Virtual University of Pakistan', s: 'VU', d: 'vu.edu.pk', t: 'P', v: ['online', 'digital'], r: 'pk', city: 'Lahore', lat: 31.52, lon: 74.35,
       what: 'Public distance university that reaches students through a network of campuses, many run by private partners.',
       scale: '214,171 active students and 210+ campuses.',
       rev: 'Public.',
@@ -406,6 +406,53 @@ window.DATA = (() => {
       lesson: 'Distance learning is where Pakistani enrolment grows. Campus enrolment is falling.', src: ['pes'] },
   ];
 
+
+  /* Scale: [shown text, number used for sorting]. Revenue numbers are in US$ million at about Rs 281 and ₹85 to the dollar. Blank means not published. */
+  const M = {
+    pihs: { stu: ['About 2,000 (1,600 own, 400 sponsored)', 2000], rev: ['Rs 263.8M (FY2025-26)', 0.94], sites: ['1 campus, 800 hostel beds', 1], prog: ['6 (BSN, AHS, Pharm-D, DPT, Public Health, FSc)', 6], hosp: ['Medical college hospital, about 350 staff', 1] },
+    riphah: { sites: ['7 campuses in 4 cities, plus a college network', 7], hosp: ['Trust-owned teaching hospitals in Rawalpindi', 1], prog: ['Medicine to management, across 4 cities', 0], est: ['2002', 2002] },
+    stmu: { hosp: ['Shifa International Hospital, Islamabad', 1], prog: ['MBBS, BSN, allied, Pharm-D, MPH, CPD', 0], est: ['2012', 2012] },
+    fush: { sites: ['5 health colleges, DHA Phase I', 5], hosp: ['Fauji Foundation Hospital, Rawalpindi', 1], prog: ['MBBS, BDS, DPT, BSN, 4 allied BS, certificates', 0], est: ['2002 (nursing since 1979)', 2002] },
+    nums: { sites: ['9 medical, 5 dental, 8 nursing, 5 allied colleges', 27], hosp: ['63 teaching hospitals', 63], staff: ['201 to 500 at the university', 350], prog: ['MBBS, BDS, BSN, 5 allied, postgraduate', 0], est: ['2015', 2015] },
+    bahria: { stu: ['21,000+ (whole university)', 21000], sites: ['7 campuses in 3 cities', 7], prog: ['130+', 130], est: ['Health campus 2024', 2024] },
+    ibadat: { sites: ['5 faculties', 1], prog: ['17+', 17], est: ['2021', 2021] },
+    hbs: { stu: ['625 seats a year', 625], hosp: ['HBS General Hospital', 1], prog: ['11', 11] },
+    imdc: { stu: ['960+ (500 MBBS, 200 BDS, 260 allied and nursing)', 960], staff: ['240+ faculty', 240], hosp: ['Akbar Niazi Teaching Hospital', 1], prog: ['6 plus dental postgraduate', 6], est: ['2007', 2007] },
+    hsa: { sites: ['4 schools', 1], est: ['2018', 2018] },
+    iuht: { area: ['64,000 sq ft', 64000], sites: ['Islamabad; Sialkot opening', 2], prog: ['4 degree programmes', 4], est: ['2024', 2024] },
+    fzu: { est: ['2026 (governing body)', 2026] },
+    szabmu: { stu: ['450 seats a year at its own colleges', 450], hosp: ['PIMS', 1], sites: ['6 constituent institutes', 6], est: ['2013', 2013] },
+    vu: { stu: ['214,171', 214171], sites: ['210+ campuses', 210], est: ['2002', 2002] },
+    aha: { sites: ['24 training centres in Pakistan', 24], rev: ['BLS about Rs 16,000 a learner', 0] },
+    oet: { sites: ['4 test cities in Pakistan', 4], prog: ['12 professions', 12], rev: ['Prep about Rs 30,000 a month', 0] },
+    carecloud: { staff: ['3,650 (3,300 offshore)', 3650], rev: ['$120.5M (2025)', 120.5], sites: ['Rawalpindi, Islamabad, Karachi, AJK, Sri Lanka', 5], est: ['1999', 1999] },
+    pearson: { sites: ['About 12 centres in Islamabad and Rawalpindi', 12], prog: ['16+ subjects', 16] },
+    uol: { stu: ['7,000+ in Pakistan; 17,000+ graduates', 7000], sites: ['17 centres, 38 locations', 17], prog: ['CS, AI, law, business, accounting', 0], est: ['In Pakistan since 1996', 1996] },
+    coursera: { stu: ['197M learners; 290M with Udemy', 197000000], rev: ['$757.5M (2025)', 757.5], est: ['2012', 2012] },
+    digiskills: { stu: ['5.5M+ trainings; PIAIC 17,000+', 5500000] },
+    smit: { stu: ['200,000+ trained', 200000], prog: ['80+ courses', 80], est: ['2013', 2013] },
+    navttc: { stu: ['131,417 trained in FY2025', 131417] },
+    oec: { stu: ['762,499 national registrations, 2025', 762499] },
+    japan: { stu: ['2 JFT test takers in Pakistan vs 18,967 in Indonesia', 2] },
+    nmc: { rev: ['Band 5 pay £32,073', 0] },
+    homecare: { rev: ['Market: $41.6B remittances, FY2026', 0] },
+    aku: { stu: ['591 BScN in Pakistan; 5,436 nursing alumni', 591], prog: ['BScN, Post RN, MScN, PhD', 4], hosp: ['Aga Khan University Hospital', 1], est: ['1980', 1980] },
+    pw: { stu: ['4.46M paid users', 4460000], rev: ['₹2,887 crore, about $340M (FY2025)', 340], sites: ['303 offline centres', 303], est: ['2020', 2020] },
+    upgrad: { rev: ['₹1,569 crore, about $185M (FY2025)', 185], est: ['2015', 2015] },
+    asu: { stu: ['200,000+ (119,300 online)', 200000] },
+    wgu: { stu: ['190,000+', 190000], rev: ['$1.62B (FY2025)', 1620], est: ['1997', 1997] },
+    duolingo: { stu: ['52.7M daily users; 12.2M paying', 52700000], rev: ['$1,037.6M (2025)', 1037.6], staff: ['850+', 850], est: ['2011', 2011] },
+    minerva: { est: ['2012', 2012] },
+    twou: { rev: ['Chapter 11, $945M of debt (2024)', 0] },
+    byjus: { rev: ['Peak value about $22B (2022)', 0] },
+    maqsad: { stu: ['4M+ downloads; 45,000+ paid', 45000] },
+    taleemabad: { stu: ['1.6M users; Sabaq 5M', 1600000] },
+    aiou: { stu: ['1M+', 1000000], sites: ['56 regional campuses', 56], est: ['1974', 1974] },
+  };
+  const MK = [['stu', 'Students, learners or users', 'users'], ['rev', 'Revenue or price', 'coins'], ['area', 'Campus area', 'building'], ['sites', 'Campuses and centres', 'map'], ['prog', 'Programmes', 'book'], ['hosp', 'Hospitals', 'heart'], ['staff', 'Staff', 'users'], ['est', 'Founded', 'clock']];
+  E.forEach(e => { e.m = M[e.id] || {}; });
+  const PIHS = { id: 'pihs', n: 'Prime Institute of Health Sciences', s: 'PIHS', t: 'H', city: 'Islamabad', m: M.pihs };
+
   /* Programme lines PIHS could open with partners. Scores 1 to 5: demand, fit with PIHS, speed to launch, light capital, regulatory ease, margin. */
   const LINES = [
     { id: 'careers', k: 'Global health careers centre', v: 'path', s: [5, 5, 5, 5, 4, 4], who: ['oet', 'nmc', 'takamol', 'oec'],
@@ -521,5 +568,5 @@ window.DATA = (() => {
     abroad: [['2025', 762499], ['Jan to Oct 2026', 476238]],
   };
 
-  return { V, T, R, E, LINES, CRIT, PRESETS, CALC, SRC, FIG };
+  return { M, MK, PIHS, V, T, R, E, LINES, CRIT, PRESETS, CALC, SRC, FIG };
 })();

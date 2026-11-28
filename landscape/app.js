@@ -39,6 +39,7 @@
     layers: '<path d="m12.83 2.18 8.58 3.9a1 1 0 0 1 0 1.83l-8.58 3.9a2 2 0 0 1-1.66 0L2.6 7.91a1 1 0 0 1 0-1.83l8.58-3.9a2 2 0 0 1 1.66 0Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65M22 12.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
     grad: '<path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0zM22 10v6M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
     chev: '<path d="m6 9 6 6 6-6"/>',
+    up: '<path d="m18 15-6-6-6 6"/>',
     calc: '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M16 14v4M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/>',
     home: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
     bot: '<path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/>',
@@ -145,8 +146,8 @@
       <div class="pins" id="pins"></div><div class="holo" id="holo"></div><div class="pop" id="pop" aria-hidden="true"></div>
       <div class="mleg">${Object.values(D.T).map(t => `<span style="--c:${t.c}"><i></i>${esc(t.k)}</span>`).join('')}<span style="--c:#24D3C6"><i style="border-radius:2px"></i>Lines run from PIHS to possible partners</span></div>
       <div class="seg mmode" id="mapMode"><button data-v="type">By type</button><button data-v="map">On the map</button></div></div>
-    <div class="listhd"><h3 id="listTitle">All players</h3><label class="search">${ic('search')}<input id="q" type="search" placeholder="Search by name, city or course…" aria-label="Search the landscape"></label></div>
-    <div class="plist" id="plist"></div></div></section>`;
+    <div class="listhd"><div class="lh"><h3 id="listTitle">All players</h3><div class="seg sm" id="viewSeg"><button data-v="cards" class="on">Profiles</button><button data-v="scale">Compare scale</button></div></div><label class="search">${ic('search')}<input id="q" type="search" placeholder="Search by name, city or course…" aria-label="Search the landscape"></label></div>
+    <div class="plist" id="plist"></div><div class="stab" id="stab" hidden></div></div></section>`;
 
   const verticals = () => `<section class="sec" id="verticals"><div class="wrap">${head('Verticals', 'layers', 'Every vertical, not only health', 'The question we were asked is wider than nursing: what could PIHS launch in its space with a partner, in any field. Each vertical below shows who is in it and how it fits PIHS.')}
     <div class="grid g3">${Object.entries(D.V).map(([k, v]) => { const es = D.E.filter(e => e.v.includes(k)); const ln = D.LINES.find(l => l.v === k);
@@ -222,11 +223,16 @@
   /* tickers */
   $$('[data-tick]').forEach(el => { const end = +el.dataset.tick; if (RM) return; const t0 = performance.now(), d = 1600; const step = t => { const p = Math.min((t - t0) / d, 1); el.textContent = nf.format(Math.round(end * (1 - Math.pow(2, -10 * p)))); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); });
 
-  /* theme */
+  /* embedded in the data room: the room's header is used, and the room's theme is followed */
   const root = document.documentElement;
+  const EMBED = /[?&]embed=1/.test(location.search) || window.self !== window.top;
+  if (EMBED) root.classList.add('embed');
   const setTheme = t => { root.dataset.theme = t; $('#theme').innerHTML = ic(t === 'dark' ? 'sun' : 'moon'); $('meta[name=theme-color]').content = t === 'dark' ? '#0B0812' : '#FFFFFF'; try { localStorage.setItem('pihs-theme', t); } catch (e) { } };
   let saved = null; try { saved = localStorage.getItem('pihs-theme'); } catch (e) { }
-  setTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  let pr = null; try { pr = window.parent !== window ? window.parent.document.documentElement : null; } catch (e) { pr = null; }
+  const fromParent = () => { const t = pr && pr.dataset.theme; return t === 'dark' || t === 'light' ? t : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); };
+  if (pr) { setTheme(fromParent()); new MutationObserver(() => setTheme(fromParent())).observe(pr, { attributes: true, attributeFilter: ['data-theme'] }); }
+  else setTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
   $('#theme').addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
 
   /* ---------- hero particle network ---------- */
@@ -250,12 +256,15 @@
   /* ---------- sheet ---------- */
   const sheet = $('#sheet'), scrim = $('#scrim'); let lastFocus = null;
   const SRCS = e => (e.src || []).map(k => D.SRC[k]).filter(Boolean);
+  const scaleTiles = e => { const ks = D.MK.filter(([k]) => e.m && e.m[k]);
+    return `<div class="blk"><div class="k">${ic('layers')}Scale</div>${ks.length ? `<div class="stiles">${ks.map(([k, l, i]) => `<div><span>${ic(i)}${l}</span><b>${esc(e.m[k][0])}</b></div>`).join('')}</div>` : '<p class="fine">Scale figures are not published.</p>'}</div>`; };
   const openP = id => {
     const e = byId[id]; if (!e) return; const t = D.T[e.t]; lastFocus = document.activeElement;
     const fact = (k, v) => v ? `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>` : '';
     sheet.innerHTML = `<div class="shd">${logo(e, 54)}<div><h3 id="sheetTitle">${esc(e.n)}</h3><span>${esc(e.city)}</span></div><button class="iconbtn x" id="sx" aria-label="Close">${ic('x')}</button></div>
       <div class="sbody"><div class="chips"><span class="tag" style="--c:${t.c}"><i></i>${t.k}</span>${e.v.map(v => `<span class="tag" style="--c:${D.V[v].c}"><i></i>${esc(D.V[v].k)}</span>`).join('')}</div>
       <div class="blk"><div class="k">${ic('info')}What it does</div><p>${esc(e.what)}</p></div>
+      ${scaleTiles(e)}
       <dl class="facts">${fact('Scale', e.scale)}${fact('Revenue', e.rev)}${fact('Courses', e.courses)}${fact('Marketing', e.mkt)}${fact('Structure', e.struct)}</dl>
       ${e.threat ? `<div class="blk w"><div class="k">${ic('swords')}What it means for PIHS</div><p>${esc(e.threat)}</p></div>` : ''}
       ${e.lesson ? `<div class="blk g"><div class="k">${ic('spark')}The lesson</div><p>${esc(e.lesson)}</p></div>` : ''}
@@ -351,9 +360,25 @@
     const order = { P: 0, C: 1, B: 2 };
     es.sort((a, b) => order[a.t] - order[b.t] || ((b.p?.fit || 0) - (a.p?.fit || 0)));
     $('#listTitle').textContent = `${es.length} ${es.length === 1 ? 'player' : 'players'}${region !== 'all' ? ' in ' + D.R.find(x => x.id === region).k : ''}`;
+    $('#plist').hidden = view !== 'cards'; $('#stab').hidden = view !== 'scale';
+    if (view === 'scale') { scaleTable(es); return; }
     $('#plist').innerHTML = es.length ? es.map((e, i) => `<button class="pcard" style="--i:${Math.min(i, 20)}" data-p="${e.id}"><div class="hd">${logo(e, 40)}<div><b>${esc(e.n)}</b><span>${esc(e.city)}</span></div></div><p>${esc(e.what)}</p>
       <div class="tags"><span class="tag" style="--c:${D.T[e.t].c}"><i></i>${D.T[e.t].k}</span>${e.p ? `<span class="tag">Fit ${e.p.fit} of 5</span>` : ''}${e.v.slice(0, 2).map(v => `<span class="tag" style="--c:${D.V[v].c}"><i></i>${esc(D.V[v].k)}</span>`).join('')}</div></button>`).join('') : `<div class="empty">No players match. Clear the search or filters.</div>`;
   };
+  let view = 'cards', sortK = 'stu', sortD = -1;
+  const SCOLS = [['stu', 'Students, learners or users'], ['rev', 'Revenue or price'], ['sites', 'Campuses and centres'], ['hosp', 'Hospitals'], ['prog', 'Programmes'], ['est', 'Founded']];
+  const scaleTable = es => {
+    const rows = [D.PIHS, ...es].map(e => ({ e, v: k => (e.m && e.m[k]) || null }));
+    const head = rows.shift();
+    rows.sort((a, b) => { const x = a.v(sortK), y = b.v(sortK); if (!x && !y) return 0; if (!x) return 1; if (!y) return -1; return (x[1] - y[1]) * sortD; });
+    const cell = (r, k) => { const v = r.v(k); return `<td data-l="${SCOLS.find(c => c[0] === k)[1]}">${v ? esc(v[0]) : '<span class="np">Not published</span>'}</td>`; };
+    const row = (r, cls) => `<tr class="${cls}"><th scope="row">${r.e.t === 'H' ? `<span class="logo" style="--s:30px"><img src="${'../assets/brand/pihs-seal-96.png'}" alt="" style="opacity:1;width:100%;height:100%"></span>` : logo(r.e, 30)}<span><b>${esc(r.e.n)}</b><small>${r.e.t === 'H' ? 'Reference: PIHS today' : esc(D.T[r.e.t].k)}</small></span></th>${SCOLS.map(([k]) => cell(r, k)).join('')}</tr>`;
+    $('#stab').innerHTML = `<div class="tscroll"><table class="stbl"><thead><tr><th scope="col">Player</th>${SCOLS.map(([k, l]) => `<th scope="col"><button data-sort="${k}" aria-sort="${sortK === k ? (sortD < 0 ? 'descending' : 'ascending') : 'none'}">${l}${sortK === k ? ic('chev', sortD < 0 ? '' : 'up') : ''}</button></th>`).join('')}</tr></thead>
+      <tbody>${row(head, 'ref')}${rows.map(r => row(r, r.e.id === head.e.id ? 'ref' : '')).join('')}</tbody></table></div><p class="fine dark">Figures as published by each player or reported in filings; revenue is ordered in US dollars. Blank cells are not published. Select a row for the full profile.</p>`;
+    $$('#stab [data-sort]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.sort; if (sortK === k) sortD *= -1; else { sortK = k; sortD = -1; } list(); }));
+    $$('#stab tbody tr:not(.ref)').forEach((tr, i) => { const id = rows[i].e.id; tr.tabIndex = 0; tr.addEventListener('click', () => openP(id)); tr.addEventListener('keydown', ev => { if (ev.key === 'Enter') openP(id); }); });
+  };
+  $$('#viewSeg button').forEach(b => b.addEventListener('click', () => { view = b.dataset.v; $$('#viewSeg button').forEach(x => x.classList.toggle('on', x === b)); list(); }));
   $$('#regionSeg button').forEach(b => b.addEventListener('click', () => zoom(b.dataset.v)));
   $$('#mapMode button').forEach(b => b.addEventListener('click', () => { mode = b.dataset.v; holo(); place(); }));
   $$('.chipf').forEach(b => b.addEventListener('click', () => { const k = b.dataset.type; if (types.has(k) && types.size > 1) types.delete(k); else types.add(k);
