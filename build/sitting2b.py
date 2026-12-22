@@ -295,7 +295,7 @@ NEW = {
                             {'t': 'opts', 'h': 'How lenders could be settled', 'items': SETTLE, 'rec': 'Agree each line of the register first. Shares only for the largest lenders at an approved value; schedules for the rest.'},
                             {'t': 'chips', 'h': 'Creditor register columns (D6)', 'items': S.REGISTER_COLS},
                             {'t': 'await', 'h': 'Awaited', 'items': [AW('s2l-register', 'Creditor register in the agreed format', 'Amir and Yasir'),
-                                                                     AW('s2l-feelist', 'Fee list: cheque, cash and enrolled students', 'Finance Office')]}]},
+                                                                     AW('s2l-feelist', 'Fee list: cheque, cash and enrolled students', 'Finance Office'), AW('s2l-terms', 'Terms of each loan: date, period, cost and security', 'Finance Office')]}]},
     's2-budget': {'lede': 'FY 2026-27 from the consolidated budget, with every department\'s working.', 'docs': ['budget-fy27'],
                   'blocks': [{'t': 'tiles', 'items': TILES_BUD},
                              {'t': 'wf', 'w': 'half', 'h': 'From revenue to funding', 'unit': 'Rs M', 'items': WF_BUD, 'doc': 'budget-fy27'},

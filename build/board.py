@@ -41,6 +41,8 @@ EVENTS = [
     {'d': '2026-11-24', 't': 'Management working session', 's': 'Accounts, governance and the board agenda.', 'k': 'meetings', 'doc': 'notes-24nov'},
     {'d': '2026-11-26', 't': 'Board meeting, sitting I', 's': 'The year in review, the accounts, matters raised and the year ahead.', 'k': 'board', 'link': '#/board/agenda', 'doc': 'notes-26nov'},
     {'d': '2026-11-28', 't': 'Board meeting, sitting II', 's': 'Accounts adjustments, creditors, budget, organisation, marketing, manuals and the way forward.', 'k': 'board', 'now': True},
+    {'d': '2026-11-30', 't': 'Follow-up sitting', 's': 'Degree route: the two affiliating universities compared.', 'k': 'board', 'link': '#/board/s2-options'},
+    {'d': '2026-12-04', 't': 'Meeting on accounts and rent', 's': 'Loan records, the rent schedule and the use of the premises.', 'k': 'board', 'link': '#/board/rent'},
     {'d': '2027-12-31', 't': 'Rental discount ends', 's': 'The settlement through shareholding covers the discount to this date.', 'k': 'premises', 'doc': 'affidavit-feb2026'},
     {'d': '2028-01-01', 't': 'Medical college rent steps up', 's': 'Rs 42.5 lakh a month under the lease.', 'k': 'premises', 'doc': 'lease-pmdc-2026'},
     {'d': '2029-01-01', 't': '8% a year from here', 's': 'Annual increase applies until the lease ends.', 'k': 'premises', 'doc': 'lease-pmdc-2026'},
@@ -412,7 +414,11 @@ SECTIONS = [
                 {'t': 'paid', 'h': 'Rent paid against rent due, PIHS', 'unit': 'Rs M', 'items': [
                     {'l': 'FY 2025-26', 'due': 50.45, 'paid': 40.7}, {'l': 'July to October 2026', 'due': 17.6, 'paid': 11.63}],
                  'note': 'Rent owed at 30 June 2026 was Rs 19.5M.'},
-                {'t': 'share', 'h': 'Rent as a share of revenue', 'items': [('FY 2025-26, PIHS', 19.1), ('FY 2026-27 budget', 22.3)], 'band': [10, 20]}]},
+                {'t': 'share', 'h': 'Rent as a share of revenue', 'items': [('FY 2025-26, PIHS', 19.1), ('FY 2026-27 budget', 22.3)], 'band': [10, 20]},
+                {'t': 'await', 'h': 'Awaited', 'items': [
+                    {'k': 's1r-proposal', 't': 'Rent and occupancy proposal, signed', 'from': 'PIHS', 'st': '', 'doc': ''},
+                    {'k': 's1r-boq', 't': 'Bill of quantities for building works, at cost when built', 'from': 'PIHS', 'st': '', 'doc': ''},
+                    {'k': 's1r-lease', 't': 'Lease agreement for the PIHS half of the space', 'from': 'PIHS', 'st': '', 'doc': ''}]}]},
     {'id': 'budget', 'nav': 'Budget FY 2026-27', 'i': 'calculator', 'title': 'Budget FY 2026-27 and the year ahead', 'lede': 'This year\'s budget, the first quarter against it, and the projection to FY 2028-29.',
      'docs': D('budget-fy27'),
      'blocks': [{'t': 'kpis', 'items': [{'v': 'Rs 248.7M', 'l': 'Net revenue'}, {'v': 'Rs 274.0M', 'l': 'Operating costs'},

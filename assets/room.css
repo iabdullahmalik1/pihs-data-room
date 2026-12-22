@@ -1681,3 +1681,10 @@ body.print .odcols.n2{grid-template-columns:1fr 1fr}
 .mdl{width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 1px rgba(20,10,40,.08);flex:none;transition:transform .15s}
 .mdl:hover{transform:translateY(-2px)}
 .mdl img{width:80%;height:80%;object-fit:contain}.mdl span{font-weight:750;font-size:14px;color:#452974}
+
+/* Home: papers awaited */
+.awhome{border:1px solid var(--line);border-radius:20px;background:var(--goldsoft);padding:18px 20px}
+.awhome p{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px;color:var(--ink2)}.awhome p b{color:var(--ink)}
+.awhome>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.awhome a{display:inline-flex;gap:8px;align-items:center;min-height:40px;padding:0 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600}
+.awhome a:hover{border-color:var(--pihs)}.awhome a i{font-style:normal;color:var(--goldink)}

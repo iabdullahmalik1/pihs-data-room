@@ -1,8 +1,8 @@
 /* PIHS Data Room. Home: categories, the board meeting, the timeline of events and systems.
    Board meeting: one section at a time, with the agenda as a table that also opens as a pop-up.
    Every document opens in a page with its files, sections and pages, and in the original viewer. */
-import { ICONS } from './icons.js?v=202611281450';
-import { renderBlocks, wire, setCtx, agendaTable } from './viz.js?v=202611281450';
+import { ICONS } from './icons.js?v=202612220014';
+import { renderBlocks, wire, setCtx, agendaTable } from './viz.js?v=202612220014';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -121,8 +121,11 @@ const catDocs = k => S.docs.filter(d => d.cat === k);
 function renderHome() {
   const B = S.board, M = B.meeting;
   const cats = B.cats.map(c => { const ds = catDocs(c.k); return `<a class="cat ${c.k}" href="${c.k === 'board' ? '#/board' : '#/c/' + c.k}"><span class="cic">${ic(c.i)}</span><span class="cn">${esc(c.n)}</span><span class="cd">${esc(c.d)}</span><span class="cc num">${ds.length} document${ds.length === 1 ? '' : 's'}${ic('chevron-right', 's')}</span></a>`; }).join('');
-  const ev = B.events.map(e => `<a class="ev ${e.now ? 'now' : ''} ${e.d > M.date ? 'fut' : ''}" href="${e.now ? '#/board' : e.doc ? '#/d/' + e.doc : '#/board/background'}"><span class="evd num">${esc(fmtDate(e.d))}</span><b>${esc(e.t)}</b><span>${esc(e.s)}</span></a>`).join('');
+  const ev = B.events.map(e => `<a class="ev ${e.now ? 'now' : ''} ${e.d > new Date().toISOString().slice(0, 10) ? 'fut' : ''}" href="${e.now ? '#/board' : e.link && !e.doc ? e.link : e.doc ? '#/d/' + e.doc : '#/board/background'}"><span class="evd num">${esc(fmtDate(e.d))}</span><b>${esc(e.t)}</b><span>${esc(e.s)}</span></a>`).join('');
   const links = S.links.map(l => l.u ? `<a class="sys" href="${esc(l.u)}" target="_blank" rel="noopener">${ic(l.i)}<span><b>${esc(l.t)}</b><small>${esc(l.d)}</small></span>${ic('external-link', 's')}</a>` : `<span class="sys off">${ic(l.i)}<span><b>${esc(l.t)}</b><small>Link to be added</small></span></span>`).join('');
+  const aw = B.sections.map(x => [x, (x.blocks || []).filter(b => b.t === 'await').flatMap(b => b.items).filter(a => a.st !== 'in')]).filter(x => x[1].length);
+  const awN = aw.reduce((n, x) => n + x[1].length, 0);
+  const awaited = awN ? `<h2 class="sh">Papers awaited</h2><div class="awhome" role="status"><p>${ic('hourglass')}<b>${awN} papers are still to come.</b> Open a section to see the list or add one.</p><div>${aw.map(([x, a]) => `<a href="#/board/${x.id}"><span>${esc(x.nav)}</span><i class="num">${a.length}</i></a>`).join('')}</div></div>` : '';
   const nowIdx = B.events.findIndex(e => e.now);
   $('#app').innerHTML = `
   <section class="hero" id="top"><canvas id="live" aria-hidden="true"></canvas>
@@ -140,6 +143,7 @@ function renderHome() {
       <div class="fr"><span class="btn light">${ic('arrow-right')}Open the meeting</span><button class="btn ghost" data-agenda>${ic('clipboard-list')}Agenda</button></div>
     </a>
     ${(B.sittings || []).filter(x => x.id !== curSit().id).map(x => `<a class="feature sm" href="#/board/${x.home}"><div class="fl"><span class="fe">${ic('history', 's')}${esc(longDate(x.date))}<i class="fsit">${esc(x.n)}</i></span><b>${esc(x.x)}</b></div><span class="fgo">${ic('arrow-right', 's')}<span>Open ${esc(x.n)}</span></span></a>`).join('')}
+    ${awaited}
     <h2 class="sh">Documents by category</h2>
     <div class="cats">${cats}</div>
     <h2 class="sh">Timeline of events</h2>

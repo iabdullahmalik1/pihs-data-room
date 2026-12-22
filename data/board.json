@@ -195,6 +195,20 @@
    "now": true
   },
   {
+   "d": "2026-11-30",
+   "t": "Follow-up sitting",
+   "s": "Degree route: the two affiliating universities compared.",
+   "k": "board",
+   "link": "#/board/s2-options"
+  },
+  {
+   "d": "2026-12-04",
+   "t": "Meeting on accounts and rent",
+   "s": "Loan records, the rent schedule and the use of the premises.",
+   "k": "board",
+   "link": "#/board/rent"
+  },
+  {
    "d": "2027-12-31",
    "t": "Rental discount ends",
    "s": "The settlement through shareholding covers the discount to this date.",
@@ -2780,6 +2794,33 @@
       10,
       20
      ]
+    },
+    {
+     "t": "await",
+     "h": "Awaited",
+     "items": [
+      {
+       "k": "s1r-proposal",
+       "t": "Rent and occupancy proposal, signed",
+       "from": "PIHS",
+       "st": "",
+       "doc": ""
+      },
+      {
+       "k": "s1r-boq",
+       "t": "Bill of quantities for building works, at cost when built",
+       "from": "PIHS",
+       "st": "",
+       "doc": ""
+      },
+      {
+       "k": "s1r-lease",
+       "t": "Lease agreement for the PIHS half of the space",
+       "from": "PIHS",
+       "st": "",
+       "doc": ""
+      }
+     ]
     }
    ],
    "sit": "s1",
@@ -4057,6 +4098,13 @@
       {
        "k": "s2l-feelist",
        "t": "Fee list: cheque, cash and enrolled students",
+       "from": "Finance Office",
+       "st": "",
+       "doc": ""
+      },
+      {
+       "k": "s2l-terms",
+       "t": "Terms of each loan: date, period, cost and security",
        "from": "Finance Office",
        "st": "",
        "doc": ""
