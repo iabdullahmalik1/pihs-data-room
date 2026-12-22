@@ -230,14 +230,14 @@
   {
    "d": "2026-12-22",
    "t": "Iqbal Sb's proposal received",
-   "s": "Dues, the bank loan, rent and partnership.",
+   "s": "Dues, the bank loan, rent, e-stamp papers and partnership.",
    "k": "landlords",
    "doc": "ll-proposal-22dec"
   },
   {
    "d": "2026-12-23",
    "t": "Meeting on the hospital and medical college",
-   "s": "Ten items, with a joint check and a gate date.",
+   "s": "6 PM, Nayyer Complex. Eleven items, with a joint check and a gate date.",
    "k": "landlords",
    "now": true
   },
@@ -6146,7 +6146,7 @@
    "nav": "Agenda",
    "i": "clipboard-list",
    "title": "Agenda",
-   "lede": "Ten items, two hours and ten minutes. It brings together the points sent by Iqbal Sb on 22 December and the points the other parties need to settle.",
+   "lede": "6 PM at Nayyer Complex. Eleven items, two hours and fifteen minutes. It brings together the points sent by Iqbal Sb on 22 December and the points the other parties need to settle.",
    "docs": [
     "ll-agenda-23dec"
    ],
@@ -6178,7 +6178,7 @@
        "x": "PMDC, the partnership and the route to work on.",
        "items": [
         7,
-        9
+        10
        ]
       }
      ]
@@ -6241,6 +6241,13 @@
        "doc": ""
       },
       {
+       "k": "ll-w-draw",
+       "t": "Building drawings and cost sheets",
+       "from": "Iqbal Sb",
+       "st": "",
+       "doc": ""
+      },
+      {
        "k": "ll-w-pay",
        "t": "Payment records for both ledgers",
        "from": "Wajid Sb",
@@ -6258,6 +6265,20 @@
        "k": "ll-w-pmdc",
        "t": "PMDC letters and the inspection result",
        "from": "Wajid Sb",
+       "st": "",
+       "doc": ""
+      },
+      {
+       "k": "ll-w-equip",
+       "t": "List of hospital equipment",
+       "from": "Wajid Sb",
+       "st": "",
+       "doc": ""
+      },
+      {
+       "k": "ll-w-draw2",
+       "t": "Drawings of Nayyer Complex",
+       "from": "N Capital",
        "st": "",
        "doc": ""
       },
@@ -6775,6 +6796,32 @@
        "Property, dues, rent or money, listed and valued the same way"
       ]
      ]
+    },
+    {
+     "t": "ctiles",
+     "h": "A joint board as the group grows",
+     "items": [
+      [
+       "file-text",
+       "January",
+       "Monthly cash report to all sides"
+      ],
+      [
+       "pen-line",
+       "January",
+       "Two signatures on large payments"
+      ],
+      [
+       "users",
+       "March",
+       "Board with a seat for each side"
+      ],
+      [
+       "trending-up",
+       "After approval",
+       "Seat for new capital, chief executive on contract"
+      ]
+     ]
     }
    ]
   },
@@ -6785,7 +6832,7 @@
    "nav": "Ways forward",
    "i": "route",
    "title": "Ways forward and a gate date",
-   "lede": "Four routes to talk through. No route is agreed.",
+   "lede": "Five routes to talk through. No route is agreed.",
    "docs": [],
    "blocks": [
     {
@@ -6831,6 +6878,18 @@
        ]
       },
       {
+       "i": "graduation-cap",
+       "t": "University and medical college together",
+       "x": "Health sciences and MBBS under one board, with own degrees later.",
+       "good": [
+        "Shared faculty, hospital and campus",
+        "SZABMU first, own degrees in parallel"
+       ],
+       "bad": [
+        "Needs HEC clearance and more time"
+       ]
+      },
+      {
        "i": "arrow-right-left",
        "t": "Planned handback",
        "x": "The buildings return to the owner if approval does not come by an agreed date.",
@@ -6844,8 +6903,116 @@
      ]
     },
     {
+     "t": "table",
+     "h": "What follows from each answer",
+     "cols": [
+      "Answer",
+      "Next steps"
+     ],
+     "rows": [
+      [
+       "We agree on steps",
+       "Joint check signed by 8 January, two agreements by 15 January, then the first bank payment"
+      ],
+      [
+       "Payment only",
+       "Total fixed by the joint check, schedule set from the accounts, security agreed"
+      ],
+      [
+       "Shares",
+       "Accounts opened, outside valuation, written consent of the present holders"
+      ],
+      [
+       "PMDC approves",
+       "New capital invited, agreed dues or rent convert to shares"
+      ],
+      [
+       "PMDC needs more time",
+       "Rent and schedule continue, the gate date is reviewed once"
+      ],
+      [
+       "No agreement yet",
+       "Present rent continues, a 90-day pause, and a second meeting with a mediator all sides accept"
+      ]
+     ]
+    },
+    {
      "t": "note",
      "x": "A gate date is a day fixed in advance on which the parties decide between going ahead and handing back."
+    }
+   ]
+  },
+  {
+   "id": "ll-stamp",
+   "n": 10,
+   "sit": "s3",
+   "nav": "Agreements",
+   "i": "pen-line",
+   "title": "Two agreements on e-stamp paper",
+   "lede": "Asked for by Iqbal Sb on 22 December. The points to settle before the papers are bought.",
+   "docs": [
+    "ll-proposal-22dec"
+   ],
+   "blocks": [
+    {
+     "t": "table",
+     "h": "What each agreement covers",
+     "cols": [
+      "Revised rental agreement",
+      "Payment schedule agreement"
+     ],
+     "rows": [
+      [
+       "Owner and tenant, by legal name",
+       "Amount from the signed joint check"
+      ],
+      [
+       "Each building and its measured area",
+       "What goes to the bank, and when"
+      ],
+      [
+       "Rate, yearly step and payment date",
+       "Monthly amount for the balance"
+      ],
+      [
+       "Term. PMDC looks for 33 years",
+       "Security for the payments"
+      ],
+      [
+       "Repairs, utilities and tax on rent",
+       "What follows a missed payment"
+      ],
+      [
+       "What replaces the earlier agreement",
+       "Final receipt after the last payment"
+      ]
+     ]
+    },
+    {
+     "t": "ctiles",
+     "h": "How e-stamps work in Islamabad",
+     "items": [
+      [
+       "globe",
+       "Online only",
+       "E-stamps replaced stamp paper in February 2026"
+      ],
+      [
+       "users",
+       "Names printed",
+       "Both parties are named on the stamp"
+      ],
+      [
+       "landmark",
+       "Registration",
+       "A lease of more than one year is registered with the sub-registrar"
+      ],
+      [
+       "gavel",
+       "Lawyers",
+       "Each side has the text read before signing"
+      ]
+     ]
     }
    ]
   }
@@ -7092,7 +7259,7 @@
    "id": "s3",
    "n": "Hospital buildings",
    "title": "Meeting on the hospital and medical college",
-   "limit": "Ten items, two hours and ten minutes",
+   "limit": "Eleven items, two hours and fifteen minutes",
    "date": "2026-12-23",
    "home": "ll-agenda",
    "agenda": [
@@ -7161,6 +7328,12 @@
      "docs": []
     },
     {
+     "t": "Agreements on e-stamp paper: rent and payment schedule",
+     "by": "All, 5 minutes",
+     "s": "ll-stamp",
+     "docs": []
+    },
+    {
      "t": "Close: read back what was agreed, with names and dates",
      "by": "N Capital, 5 minutes",
      "s": null,
@@ -7192,11 +7365,11 @@
      "x": "PMDC, the partnership and the route to work on.",
      "items": [
       7,
-      9
+      10
      ]
     }
    ],
-   "x": "The statements from Iqbal Sb, the bank loan, the rent from January, PMDC and the way forward."
+   "x": "6 PM, Nayyer Complex. The statements, the bank loan, rent from January, PMDC, the way forward and two agreements."
   }
  ],
  "orgcur": {
@@ -10023,6 +10196,6 @@
   "date": "2026-12-23",
   "sit": "s3",
   "sub": "Prime Institute of Health Sciences",
-  "limit": "Ten items, two hours and ten minutes"
+  "limit": "Eleven items, two hours and fifteen minutes"
  }
 }

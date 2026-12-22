@@ -1,5 +1,5 @@
 {
- "built": "2026-12-22T10:08",
+ "built": "2026-12-22T21:02",
  "parties": {
   "pihs": {
    "name": "PIHS",
@@ -2224,7 +2224,7 @@
    "kind": "Agenda",
    "date": "2026-12-23",
    "access": "board",
-   "summary": "Ten items with times, where each point from Iqbal Sb is taken, and the papers each side brings.",
+   "summary": "Eleven items with times, where each point from Iqbal Sb is taken, and the papers each side brings.",
    "topics": [
     "rent"
    ],
@@ -2233,7 +2233,7 @@
      "name": "Meeting Agenda 23 Dec 2026.pdf",
      "label": "PDF",
      "ext": "pdf",
-     "size": "323.7 KB",
+     "size": "325.3 KB",
      "url": "files/ll-agenda-23dec/Meeting Agenda 23 Dec 2026.pdf",
      "view": {
       "type": "pdf",
@@ -2290,7 +2290,7 @@
    "kind": "Proposal",
    "date": "2026-12-22",
    "access": "board",
-   "summary": "Pending dues, the bank loan, the balance in six months, rent of Rs 50 a sq ft in advance, and a partnership in PIHS, PGH and PMC.",
+   "summary": "Pending dues, the bank loan, the balance in six months, rent of Rs 50 a sq ft in advance, two e-stamp papers, and a partnership in PIHS, PGH and PMC.",
    "topics": [
     "rent"
    ],
@@ -2299,7 +2299,7 @@
      "name": "Iqbal Sb Proposal 22 Dec 2026.pdf",
      "label": "PDF",
      "ext": "pdf",
-     "size": "303.9 KB",
+     "size": "305.0 KB",
      "url": "files/ll-proposal-22dec/Iqbal Sb Proposal 22 Dec 2026.pdf",
      "view": {
       "type": "pdf",
@@ -2446,7 +2446,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 17
+   "order": 18
   },
   {
    "id": "board-background",
@@ -2480,7 +2480,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 18
+   "order": 19
   },
   {
    "id": "board-review",
@@ -2514,7 +2514,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 19
+   "order": 20
   },
   {
    "id": "board-accounts",
@@ -2548,7 +2548,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 20
+   "order": 21
   },
   {
    "id": "board-business",
@@ -2582,7 +2582,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 21
+   "order": 22
   },
   {
    "id": "board-matters",
@@ -2616,7 +2616,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 22
+   "order": 23
   },
   {
    "id": "board-people",
@@ -2650,7 +2650,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 23
+   "order": 24
   },
   {
    "id": "board-rent",
@@ -2684,7 +2684,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 24
+   "order": 25
   },
   {
    "id": "board-budget",
@@ -2718,7 +2718,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 25
+   "order": 26
   },
   {
    "id": "board-s2-agenda",
