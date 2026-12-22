@@ -40,7 +40,7 @@ EVENTS = [
     {'d': '2026-11-23', 't': 'Meeting with the PIHS side', 's': 'Premises visit and discussion.', 'k': 'meetings', 'doc': 'notes-23nov'},
     {'d': '2026-11-24', 't': 'Management working session', 's': 'Accounts, governance and the board agenda.', 'k': 'meetings', 'doc': 'notes-24nov'},
     {'d': '2026-11-26', 't': 'Board meeting, sitting I', 's': 'The year in review, the accounts, matters raised and the year ahead.', 'k': 'board', 'link': '#/board/agenda', 'doc': 'notes-26nov'},
-    {'d': '2026-11-28', 't': 'Board meeting, sitting II', 's': 'Accounts adjustments, creditors, budget, organisation, marketing, manuals and the way forward.', 'k': 'board', 'now': True},
+    {'d': '2026-11-28', 't': 'Board meeting, sitting II', 's': 'Accounts adjustments, creditors, budget, organisation, marketing, manuals and the way forward.', 'k': 'board', 'link': '#/board/s2-agenda'},
     {'d': '2026-11-30', 't': 'Follow-up sitting', 's': 'Degree route: the two affiliating universities compared.', 'k': 'board', 'link': '#/board/s2-options'},
     {'d': '2026-12-04', 't': 'Meeting on accounts and rent', 's': 'Loan records, the rent schedule and the use of the premises.', 'k': 'board', 'link': '#/board/rent'},
     {'d': '2027-12-31', 't': 'Rental discount ends', 's': 'The settlement through shareholding covers the discount to this date.', 'k': 'premises', 'doc': 'affidavit-feb2026'},
@@ -444,16 +444,23 @@ SECTIONS = [
 for s in SECTIONS:
     s.setdefault('sit', 's1')
 SECTIONS += S2B.patch(S2.SECTIONS)
+import landlords as LL
+SECTIONS += LL.SECTIONS
+CATS.insert(1, LL.CAT)
+for _e in EVENTS: _e.pop('now', None)
+EVENTS = sorted(EVENTS + LL.EVENTS, key=lambda e: e['d'])
 SITTINGS = [
     {'id': 's1', 'n': 'Sitting I', 'date': '2026-11-26', 'home': 'agenda', 'agenda': AGENDA, 'flow': FLOW, 'x': 'The year in review, the accounts, a business review, matters raised by both sides and the year ahead.'},
     {'id': 's2', 'n': 'Sitting II', 'date': S2.DATE, 'home': 's2-agenda', 'agenda': S2.AGENDA, 'flow': S2.FLOW, 'x': 'The accounts adjustments, creditors, the budget gap, the organisation, marketing, manuals for approval and the way forward.'},
+    LL.SITTING,
 ]
 # section papers listed in the Board meeting category (each prints to a PDF); numbers follow each sitting's agenda
 for st in SITTINGS:
     _num = {a['s']: k + 1 for k, a in enumerate(st['agenda']) if a['s']}
     for s in SECTIONS:
         if s['sit'] == st['id']:
-            s['pdf'] = f"board-{s['id']}"
+            if st['id'] != 's3':
+                s['pdf'] = f"board-{s['id']}"
             s.setdefault('n', _num.get(s['id']))
 assert all(s['n'] is not None for s in SECTIONS)
 
@@ -473,9 +480,10 @@ SHORT = {'exec-delivery-brief': 'Delivery brief', 'annual-accounts-fy26': 'Annua
 SHORT.update({'notes-26nov': 'Notes, 26 Nov', 'wajid-statement-fy26': 'Owner statement', 'marketing-plan': 'Marketing plan', 'ambassador-proposal': 'Ambassador proposal',
               'ambassador-sop': 'Ambassador SOP', 'manual-conduct': 'Code of Conduct', 'manual-admin': 'Administration manual', 'manual-admissions': 'Admissions manuals',
               'options-brief': 'Decision brief', 'accounts-review-28nov': 'Accounts review', 'org-existing': 'Existing organogram', 'options-paper': 'Decision paper', 'landscape-research': 'Landscape research'})
+SHORT.update(LL.SHORT)
 OUT = {'short': SHORT, 'cats': CATS, 'events': EVENTS, 'agenda': S2.AGENDA, 'flow': S2.FLOW, 'sections': SECTIONS, 'sittings': SITTINGS,
        'orgcur': {'org': ORG, 'nodes': org_nodes()}, 'mkt': S2B.MKT, 'orgs': {**S2B.ORGS, 'current': {'n': 'Departments on the payroll, 26 November', 'tree': cur_tree()}},
-       'meeting': {'title': 'Board meeting', 'date': S2.DATE, 'sit': 's2', 'sub': 'Prime Institute of Health Sciences', 'limit': 'Under 3 hours'}}
+       'meeting': {'title': LL.SITTING['title'], 'date': LL.DATE, 'sit': 's3', 'sub': 'Prime Institute of Health Sciences', 'limit': LL.SITTING['limit']}}
 
 if __name__ == '__main__':
     (ROOT / 'data' / 'board.json').write_text(json.dumps(OUT, ensure_ascii=False, indent=1))

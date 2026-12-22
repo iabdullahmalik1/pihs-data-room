@@ -28,6 +28,7 @@ TOPICS = [
 PARTIES = {
     'pihs': {'name': 'PIHS', 'long': 'Prime Institute of Health Sciences'},
     'ft': {'name': 'Management side', 'long': 'Management team, Finance Office and advisers'},
+    'll': {'name': 'Iqbal Sb', 'long': 'Owner of hospital Buildings 1 and 2'},
     'dao': {'name': 'Board papers', 'long': 'Prepared by DAO PropTech Consultants'},
 }
 
@@ -547,6 +548,8 @@ NEW_DOCS += [
      'summary': 'ADM-00 to ADM-07 (policy and operations manual, SOP book, desk and applicant guides, form, register and merit workbook) and SFA-01 to SFA-06 (scholarship and financial aid manual, guides, forms and register).',
      'topics': ['students', 'governance'], 'files': _ls('manual-admissions'), 'sections': []},
 ]
+import landlords as _LL
+NEW_DOCS += _LL.DOCS
 CAT = {'notes-23nov': 'meetings', 'notes-24nov': 'meetings', 'budget-fy27': 'budget', 'funds-report-jul-oct26': 'finance', 'annual-accounts-fy26': 'finance',
        'wajid-statement-fy26': 'finance', 'je-tb-working-a3': 'finance', 'exec-delivery-brief': 'reports', 'ncapital-performance-review': 'reports'}
 _by = {d['id']: d for d in DOCS + NEW_DOCS}
@@ -556,6 +559,6 @@ for _k, _v in CAT.items():
 # advisory strategy (marked not for circulation to the PIHS side) stay out.
 ROOM_SET = list(CAT) + ['wajid-liabilities', 'payroll-oct26', 'hr-vacancies-nov26', 'hr-inductions', 'affidavit-feb2026', 'lease-pmdc-2026',
                         'notes-26nov', 'accounts-review-28nov', 'org-existing', 'options-brief', 'options-paper', 'landscape-research', 'marketing-plan', 'ambassador-proposal', 'ambassador-sop',
-                        'manual-conduct', 'manual-admin', 'manual-admissions'] + [f"board-{s['id']}" for s in _B['sections']]
+                        'manual-conduct', 'manual-admin', 'manual-admissions'] + [d['id'] for d in _LL.DOCS] + [f"board-{s['id']}" for s in _B['sections'] if s.get('sit') != 's3']
 DOCS = [_by[i] for i in ROOM_SET]
 IMPORT = {k: v for k, v in IMPORT.items() if k.split('/')[0] in ROOM_SET}

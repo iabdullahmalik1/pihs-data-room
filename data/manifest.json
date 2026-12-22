@@ -1,5 +1,5 @@
 {
- "built": "2026-11-28T14:50",
+ "built": "2026-12-22T10:08",
  "parties": {
   "pihs": {
    "name": "PIHS",
@@ -8,6 +8,10 @@
   "ft": {
    "name": "Management side",
    "long": "Management team, Finance Office and advisers"
+  },
+  "ll": {
+   "name": "Iqbal Sb",
+   "long": "Owner of hospital Buildings 1 and 2"
   },
   "dao": {
    "name": "Board papers",
@@ -2213,6 +2217,204 @@
    "cat": "policies"
   },
   {
+   "id": "ll-agenda-23dec",
+   "title": "Agenda, 23 December 2026",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Agenda",
+   "date": "2026-12-23",
+   "access": "board",
+   "summary": "Ten items with times, where each point from Iqbal Sb is taken, and the papers each side brings.",
+   "topics": [
+    "rent"
+   ],
+   "files": [
+    {
+     "name": "Meeting Agenda 23 Dec 2026.pdf",
+     "label": "PDF",
+     "ext": "pdf",
+     "size": "323.7 KB",
+     "url": "files/ll-agenda-23dec/Meeting Agenda 23 Dec 2026.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/ll-agenda-23dec/Meeting Agenda 23 Dec 2026.pdf",
+      "pages": 2
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/ll-agenda-23dec/thumb.webp",
+   "pages": 2,
+   "sheets": 0,
+   "collection": false,
+   "cat": "landlords"
+  },
+  {
+   "id": "ll-worksheet",
+   "title": "Worksheet for the joint check",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Worksheet",
+   "date": "2026-12-23",
+   "access": "board",
+   "summary": "What the ledgers show by period and by building, with thirteen points to confirm and space for the agreed answers.",
+   "topics": [
+    "rent"
+   ],
+   "files": [
+    {
+     "name": "Joint Check Worksheet 23 Dec 2026.pdf",
+     "label": "PDF",
+     "ext": "pdf",
+     "size": "328.2 KB",
+     "url": "files/ll-worksheet/Joint Check Worksheet 23 Dec 2026.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/ll-worksheet/Joint Check Worksheet 23 Dec 2026.pdf",
+      "pages": 2
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/ll-worksheet/thumb.webp",
+   "pages": 2,
+   "sheets": 0,
+   "collection": false,
+   "cat": "landlords"
+  },
+  {
+   "id": "ll-proposal-22dec",
+   "title": "Proposal of Ch. Muhammad Iqbal Sb",
+   "party": "ll",
+   "by": "Iqbal Sb",
+   "kind": "Proposal",
+   "date": "2026-12-22",
+   "access": "board",
+   "summary": "Pending dues, the bank loan, the balance in six months, rent of Rs 50 a sq ft in advance, and a partnership in PIHS, PGH and PMC.",
+   "topics": [
+    "rent"
+   ],
+   "files": [
+    {
+     "name": "Iqbal Sb Proposal 22 Dec 2026.pdf",
+     "label": "PDF",
+     "ext": "pdf",
+     "size": "303.9 KB",
+     "url": "files/ll-proposal-22dec/Iqbal Sb Proposal 22 Dec 2026.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/ll-proposal-22dec/Iqbal Sb Proposal 22 Dec 2026.pdf",
+      "pages": 1
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/ll-proposal-22dec/thumb.webp",
+   "pages": 1,
+   "sheets": 0,
+   "collection": false,
+   "cat": "landlords"
+  },
+  {
+   "id": "ll-rental-ledger",
+   "title": "Rental ledger, Buildings 1 and 2",
+   "party": "ll",
+   "by": "Iqbal Sb",
+   "kind": "Ledger",
+   "date": "2026-12-21",
+   "access": "board",
+   "summary": "Rent billed and received from February 2022 to December 2026. Closing balance Rs 77.70M. Unsigned.",
+   "topics": [
+    "rent"
+   ],
+   "files": [
+    {
+     "name": "Iqbal Sb Rental Ledger Buildings 1 and 2, 21 Dec 2026.pdf",
+     "label": "PDF",
+     "ext": "pdf",
+     "size": "192.2 KB",
+     "url": "files/ll-rental-ledger/Iqbal Sb Rental Ledger Buildings 1 and 2, 21 Dec 2026.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/ll-rental-ledger/Iqbal Sb Rental Ledger Buildings 1 and 2, 21 Dec 2026.pdf",
+      "pages": 4
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/ll-rental-ledger/thumb.webp",
+   "pages": 4,
+   "sheets": 0,
+   "collection": false,
+   "cat": "landlords"
+  },
+  {
+   "id": "ll-civil-ledger",
+   "title": "Civil work ledger, Building 1",
+   "party": "ll",
+   "by": "Iqbal Sb",
+   "kind": "Ledger",
+   "date": "2026-12-21",
+   "access": "board",
+   "summary": "Nineteen entries from April 2022 to December 2026. Balance Rs 83.68M. Unsigned.",
+   "topics": [
+    "rent"
+   ],
+   "files": [
+    {
+     "name": "Iqbal Sb Civil Work Ledger Building 1, 21 Dec 2026.pdf",
+     "label": "PDF",
+     "ext": "pdf",
+     "size": "116.5 KB",
+     "url": "files/ll-civil-ledger/Iqbal Sb Civil Work Ledger Building 1, 21 Dec 2026.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/ll-civil-ledger/Iqbal Sb Civil Work Ledger Building 1, 21 Dec 2026.pdf",
+      "pages": 1
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/ll-civil-ledger/thumb.webp",
+   "pages": 1,
+   "sheets": 0,
+   "collection": false,
+   "cat": "landlords"
+  },
+  {
+   "id": "ll-summary",
+   "title": "Summary of the outstanding amount",
+   "party": "ll",
+   "by": "Iqbal Sb",
+   "kind": "Statement",
+   "date": "2026-12-21",
+   "access": "board",
+   "summary": "Civil work and rent together: Rs 161.38M. Unsigned.",
+   "topics": [
+    "rent"
+   ],
+   "files": [
+    {
+     "name": "Iqbal Sb Summary of Outstanding Amount, 21 Dec 2026.pdf",
+     "label": "PDF",
+     "ext": "pdf",
+     "size": "75.2 KB",
+     "url": "files/ll-summary/Iqbal Sb Summary of Outstanding Amount, 21 Dec 2026.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/ll-summary/Iqbal Sb Summary of Outstanding Amount, 21 Dec 2026.pdf",
+      "pages": 1
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/ll-summary/thumb.webp",
+   "pages": 1,
+   "sheets": 0,
+   "collection": false,
+   "cat": "landlords"
+  },
+  {
    "id": "board-agenda",
    "title": "Sitting I: agenda",
    "party": "dao",
@@ -2244,7 +2446,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 9
+   "order": 17
   },
   {
    "id": "board-background",
@@ -2278,7 +2480,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 10
+   "order": 18
   },
   {
    "id": "board-review",
@@ -2312,7 +2514,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 11
+   "order": 19
   },
   {
    "id": "board-accounts",
@@ -2346,7 +2548,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 12
+   "order": 20
   },
   {
    "id": "board-business",
@@ -2380,7 +2582,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 13
+   "order": 21
   },
   {
    "id": "board-matters",
@@ -2414,7 +2616,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 14
+   "order": 22
   },
   {
    "id": "board-people",
@@ -2448,7 +2650,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 15
+   "order": 23
   },
   {
    "id": "board-rent",
@@ -2482,7 +2684,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 16
+   "order": 24
   },
   {
    "id": "board-budget",
@@ -2516,7 +2718,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 17
+   "order": 25
   },
   {
    "id": "board-s2-agenda",

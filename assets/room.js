@@ -1,8 +1,8 @@
 /* PIHS Data Room. Home: categories, the board meeting, the timeline of events and systems.
    Board meeting: one section at a time, with the agenda as a table that also opens as a pop-up.
    Every document opens in a page with its files, sections and pages, and in the original viewer. */
-import { ICONS } from './icons.js?v=202612220014';
-import { renderBlocks, wire, setCtx, agendaTable } from './viz.js?v=202612220014';
+import { ICONS } from './icons.js?v=202612221010';
+import { renderBlocks, wire, setCtx, agendaTable } from './viz.js?v=202612221010';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -58,7 +58,7 @@ function chrome() {
   $('#agd-x').onclick = () => dlg.close();
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   $$('#agd-body a', dlg).forEach(a => a.addEventListener('click', () => dlg.close()));
-  document.addEventListener('click', e => { const t = e.target.closest('[data-agenda]'); if (t) { e.preventDefault(); dlg.showModal(); } });
+  document.addEventListener('click', e => { const t = e.target.closest('[data-agenda]'); if (t) { e.preventDefault(); const st = sitOf(S.secById[S.curSec]?.sit) || curSit(), on = location.hash.startsWith('#/board') ? st : curSit(); $('#agd-body').innerHTML = agendaTable(S.board, on.id); $('#agd .ppk').textContent = `${on.title || 'Board meeting'}, ${longDate(on.date)}`; $$('#agd-body a', dlg).forEach(a => a.addEventListener('click', () => dlg.close())); dlg.showModal(); } });
   addEventListener('scroll', () => $('#nav').classList.toggle('s', scrollY > 4), { passive: true });
   live();
 }
@@ -125,7 +125,7 @@ function renderHome() {
   const links = S.links.map(l => l.u ? `<a class="sys" href="${esc(l.u)}" target="_blank" rel="noopener">${ic(l.i)}<span><b>${esc(l.t)}</b><small>${esc(l.d)}</small></span>${ic('external-link', 's')}</a>` : `<span class="sys off">${ic(l.i)}<span><b>${esc(l.t)}</b><small>Link to be added</small></span></span>`).join('');
   const aw = B.sections.map(x => [x, (x.blocks || []).filter(b => b.t === 'await').flatMap(b => b.items).filter(a => a.st !== 'in')]).filter(x => x[1].length);
   const awN = aw.reduce((n, x) => n + x[1].length, 0);
-  const awaited = awN ? `<h2 class="sh">Papers awaited</h2><div class="awhome" role="status"><p>${ic('hourglass')}<b>${awN} papers are still to come.</b> Open a section to see the list or add one.</p><div>${aw.map(([x, a]) => `<a href="#/board/${x.id}"><span>${esc(x.nav)}</span><i class="num">${a.length}</i></a>`).join('')}</div></div>` : '';
+  const awaited = awN ? `<h2 class="sh">Papers awaited</h2><div class="awhome" role="status"><p>${ic('hourglass')}<b>${awN} papers are still to come.</b> Open a section to see the list or add one.</p><div>${aw.map(([x, a]) => `<a href="#/board/${x.id}"><span>${esc(x.nav === 'Agenda' ? sitOf(x.sit).n : x.nav)}</span><i class="num">${a.length}</i></a>`).join('')}</div></div>` : '';
   const nowIdx = B.events.findIndex(e => e.now);
   $('#app').innerHTML = `
   <section class="hero" id="top"><canvas id="live" aria-hidden="true"></canvas>
@@ -138,8 +138,8 @@ function renderHome() {
   </section>
   <div class="wrap">
     <a class="feature" href="#/board/${curSit().home}">
-      <div class="fl"><span class="fe">${ic('presentation', 's')}${esc(longDate(M.date))}<i class="fsit">${esc(curSit().n)}</i></span><h2>Board meeting</h2>
-        <p>Nine items, under three hours: ${esc(curSit().x.charAt(0).toLowerCase() + curSit().x.slice(1))}</p></div>
+      <div class="fl"><span class="fe">${ic('presentation', 's')}${esc(longDate(M.date))}<i class="fsit">${esc(curSit().n)}</i></span><h2>${esc(curSit().title || 'Board meeting')}</h2>
+        <p>${esc(curSit().limit || 'Nine items, under three hours')}. ${esc(curSit().x)}</p></div>
       <div class="fr"><span class="btn light">${ic('arrow-right')}Open the meeting</span><button class="btn ghost" data-agenda>${ic('clipboard-list')}Agenda</button></div>
     </a>
     ${(B.sittings || []).filter(x => x.id !== curSit().id).map(x => `<a class="feature sm" href="#/board/${x.home}"><div class="fl"><span class="fe">${ic('history', 's')}${esc(longDate(x.date))}<i class="fsit">${esc(x.n)}</i></span><b>${esc(x.x)}</b></div><span class="fgo">${ic('arrow-right', 's')}<span>Open ${esc(x.n)}</span></span></a>`).join('')}
@@ -189,7 +189,7 @@ function renderBoard(id, keepScroll) {
   const body = renderBlocks(s.blocks, { ...B, meetings: S.meet.meetings, sides: S.meet.sides });
   const pages = s.pages || [];
   const tabs = docs.length || pages.length ? `<nav class="stabs" aria-label="Views of this item"><a href="#/board/${s.id}" data-tab="">${ic('chart-column', 's')}<span>Overview</span></a>${pages.map(p => `<a href="#/board/${s.id}?doc=${p.id}" data-tab="${p.id}" class="pg">${ic(p.i || 'globe', 's')}<span>${esc(p.t)}</span></a>`).join('')}${docs.map(d => `<a href="#/board/${s.id}?doc=${d}" data-tab="${d}">${ic(KIND_ICON(S.byId[d]), 's')}<span>${esc(CTX.docShort(d))}</span></a>`).join('')}</nav>` : '';
-  const html = `<div class="bhead"><div class="bt"><a class="back" href="#/">${ic('arrow-left', 's')}Data room</a><h1>Board meeting<span>${esc(st.n)}, ${esc(fmtDate(st.date))}</span></h1></div>
+  const html = `<div class="bhead"><div class="bt"><a class="back" href="#/">${ic('arrow-left', 's')}Data room</a><h1>${esc(st.title || 'Board meeting')}<span>${esc(st.n)}, ${esc(fmtDate(st.date))}</span></h1></div>
       <div class="bact">${sw}<button class="btn sm" data-agenda>${ic('clipboard-list', 's')}Agenda</button></div></div>
     <div class="blay"><nav class="bside" aria-label="Agenda items">${side}</nav>
       <main class="bmain" id="bmain" tabindex="-1">
@@ -399,7 +399,7 @@ function printView(id) {
   let title, lede, body, kicker;
   if (id.startsWith('board-')) {
     const s = S.secById[id.slice(6)]; const st = sitOf(s.sit) || curSit();
-    kicker = `Board meeting, ${st.n}, ${fmtDate(st.date)}${s.n ? ` · Agenda item ${s.n}` : ''}`; title = s.title; lede = s.lede;
+    kicker = `${st.title || 'Board meeting'}, ${st.n}, ${fmtDate(st.date)}${s.n ? ` · Agenda item ${s.n}` : ''}`; title = s.title; lede = s.lede;
     body = renderBlocks(s.blocks, data);
     const docs = s.docs.filter(d => S.byId[d]).map(d => `<li>${esc(S.byId[d].title)}<span>${esc(S.byId[d].kind)}, ${esc(fmtDate(S.byId[d].date))}</span></li>`).join('');
     if (docs) body += `<section class="card full"><header class="ch"><h3>Documents for this item</h3></header><ul class="plist">${docs}</ul></section>`;

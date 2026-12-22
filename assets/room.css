@@ -1688,3 +1688,6 @@ body.print .odcols.n2{grid-template-columns:1fr 1fr}
 .awhome>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .awhome a{display:inline-flex;gap:8px;align-items:center;min-height:40px;padding:0 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600}
 .awhome a:hover{border-color:var(--pihs)}.awhome a i{font-style:normal;color:var(--goldink)}
+
+/* Iqbal Sb documents */
+.hit .hi.ll{background:var(--goldsoft);color:var(--goldink)}.dot.ll{background:var(--goldink)}

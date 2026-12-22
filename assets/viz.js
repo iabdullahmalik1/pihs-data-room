@@ -1,6 +1,6 @@
 /* PIHS data room: renderers for the board sections and the meeting notes. Plain functions that return HTML. */
-import { ICONS } from './icons.js?v=202612220014';
-import { BRANDS } from './brands.js?v=202612220014';
+import { ICONS } from './icons.js?v=202612221010';
+import { BRANDS } from './brands.js?v=202612221010';
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS['circle'] || ''}</svg>`;
@@ -547,7 +547,7 @@ export function agendaTable(data, sit) {
     return `<tr class="${s ? 'go' : ''}"><td class="an num">${k + 1}</td><td class="at">${title}<span class="ab">${esc(a.by)}</span></td><td class="ad">${docs}</td></tr>`;
   }).join('');
   return `<div class="agenda"><table class="atbl"><thead><tr><th>#</th><th>Item</th><th>Documents</th></tr></thead><tbody>${rows}</tbody></table>
-    <p class="atot">${ic('clock', 's')}<span>${st ? `${esc(st.n)}, ${esc(fmtDate(st.date))}. ` : ''}${agenda.length} items, to finish in under three hours</span></p></div>`;
+    <p class="atot">${ic('clock', 's')}<span>${st ? `${esc(st.n)}, ${esc(fmtDate(st.date))}. ` : ''}${st?.limit ? esc(st.limit) : `${agenda.length} items, to finish in under three hours`}</span></p></div>`;
 }
 
 export function renderBlocks(blocks, data) {
