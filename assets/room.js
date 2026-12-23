@@ -1,9 +1,9 @@
 /* PIHS Data Room. Home: categories, the board meeting, the timeline of events and systems.
    Board meeting: one section at a time, with the agenda as a table that also opens as a pop-up.
    Every document opens in a page with its files, sections and pages, and in the original viewer. */
-import { ICONS } from './icons.js?v=202612231230';
-import * as P from './papers.js?v=202612231230';
-import { renderBlocks, wire, setCtx, agendaTable } from './viz.js?v=202612231230';
+import { ICONS } from './icons.js?v=202612231242';
+import * as P from './papers.js?v=202612231242';
+import { renderBlocks, wire, setCtx, agendaTable } from './viz.js?v=202612231242';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -60,6 +60,7 @@ function chrome() {
   $('#agd-x').onclick = () => dlg.close();
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   $$('#agd-body a', dlg).forEach(a => a.addEventListener('click', () => dlg.close()));
+  document.addEventListener('click', e => { const t = e.target.closest('[data-go]'); if (t) { e.preventDefault(); go(t.dataset.go); } });
   document.addEventListener('click', e => { const t = e.target.closest('[data-agenda]'); if (t) { e.preventDefault(); const st = sitOf(S.secById[S.curSec]?.sit) || curSit(), on = location.hash.startsWith('#/board') ? st : curSit(); $('#agd-body').innerHTML = agendaTable(S.board, on.id); $('#agd .ppk').textContent = `${on.title || 'Board meeting'}, ${longDate(on.date)}`; $$('#agd-body a', dlg).forEach(a => a.addEventListener('click', () => dlg.close())); wire($('#agd-body')); dlg.showModal(); } });
   addEventListener('scroll', () => $('#nav').classList.toggle('s', scrollY > 4), { passive: true });
   live();
@@ -89,7 +90,7 @@ function parseHash() {
 function go(hash, replace = false) { if (replace) history.replaceState(null, '', hash); else history.pushState(null, '', hash); route(); }
 window.addEventListener('popstate', route);
 window.addEventListener('hashchange', route);
-const ALIAS = { timeline: 'background', worked: 'review', notworked: 'business', grievances: 'matters' };
+const ALIAS = { 'st-aim': 'st-agenda', 'st-sides': 'st-agenda', 'st-map': 'st-agenda', 'st-gates': 'st-agenda', 'st-run': 'st-agenda', 'st-days': 'st-agenda', timeline: 'background', worked: 'review', notworked: 'business', grievances: 'matters' };
 function route() {
   const { parts, q } = parseHash();
   const top = parts[0] || '';
@@ -145,7 +146,7 @@ function renderHome() {
     <a class="feature" href="#/board/${curSit().home}">
       <div class="fl"><span class="fe">${ic('presentation', 's')}${esc(longDate(M.date))}<i class="fsit">${esc(curSit().n)}</i></span><h2>${esc(curSit().title || 'Board meeting')}</h2>
         <p>${esc(curSit().limit || 'Nine items, under three hours')}. ${esc(curSit().x)}</p></div>
-      <div class="fr"><span class="btn light">${ic('arrow-right')}Open the meeting</span><button class="btn ghost" data-agenda>${ic('clipboard-list')}Agenda</button></div>
+      <div class="fr"><span class="btn light">${ic('arrow-right')}Open the meeting</span>${curSit().hub ? `<button class="btn ghost" data-go="#/d/${curSit().hub.agenda}">${ic('clipboard-list')}Agenda</button>` : `<button class="btn ghost" data-agenda>${ic('clipboard-list')}Agenda</button>`}</div>
     </a>
     <div class="fx2"><a class="feature sm" href="#/p"><div class="fl"><span class="fe">${ic('folder', 's')}Papers${P.unlocked() ? '' : '<i class="fsit">Private</i>'}</span><b>Valuation, live model, position paper and workstreams</b></div><span class="fgo">${ic(P.unlocked() ? 'arrow-right' : 'key-round', 's')}<span>Open</span></span></a>
       <a class="feature sm" href="#/m"><div class="fl"><span class="fe">${ic('calendar-check', 's')}Meetings</span><b>What each meeting achieved, and what is still to do</b></div><span class="fgo">${ic('arrow-right', 's')}<span>Open</span></span></a></div>
@@ -187,17 +188,18 @@ function renderCat(k) {
 function renderBoard(id, keepScroll) {
   const B = S.board, s = S.secById[id] || S.secById[curSit().home], st = sitOf(s.sit) || curSit(), secs = B.sections.filter(x => (x.sit || 's1') === st.id && (!st.tracks || x.trk === s.trk)), i = secs.indexOf(s);
   S.curSec = s.id;
+  if (st.hub && s.id === st.home) return renderHub(st, s);
   const num = x => x.n ? `<span class="sbn num">${x.n}</span>` : `<span class="sbn">${ic(x.i, 's')}</span>`;
-  const sw = (B.sittings || []).length > 1 ? `<nav class="sitsw" aria-label="Sittings">${B.sittings.map(x => `<a href="#/board/${x.home}" class="${x.id === st.id ? 'on' : ''}" ${x.id === st.id ? 'aria-current="page"' : ''}><b>${esc(x.n)}</b><span>${esc(fmtDate(x.date))}</span></a>`).join('')}</nav>` : '';
+  const sw = !st.tracks && (B.sittings || []).length > 1 ? `<nav class="sitsw" aria-label="Sittings">${B.sittings.filter(x => !x.tracks).map(x => `<a href="#/board/${x.home}" class="${x.id === st.id ? 'on' : ''}" ${x.id === st.id ? 'aria-current="page"' : ''}><b>${esc(x.n)}</b><span>${esc(fmtDate(x.date))}</span></a>`).join('')}</nav>` : '';
   const side = secs.map(x => `<a href="#/board/${x.id}" class="${x.id === s.id ? 'on' : ''}" ${x.id === s.id ? 'aria-current="page"' : ''}>${num(x)}<span>${esc(x.nav)}</span></a>`).join('');
-  const trk = st.tracks ? `<div class="trw"><span class="trh">Agenda</span><nav class="trs" aria-label="Choose an agenda">${st.tracks.map(t => `<a href="#/board/${t.home}" ${t.k === s.trk ? 'aria-current="true"' : ''}>${ic(t.i)}<span><b>${esc(t.n)}</b><small>${esc(t.x)}</small></span></a>`).join('')}${P.unlocked() ? `<a href="#/p">${ic('folder')}<span><b>Valuation and papers</b><small>The live model, valuation and position paper</small></span></a>` : ''}</nav></div>` : '';
+  const trk = st.tracks ? `<div class="trw"><nav class="trs" aria-label="Choose a set of topics">${st.tracks.map(t => `<a href="#/board/${t.home}" ${t.k === s.trk ? 'aria-current="true"' : ''}>${ic(t.i)}<span><b>${esc(t.n)}</b><small>${esc(t.x)}</small></span></a>`).join('')}</nav></div>` : '';
   const docs = s.docs.filter(d => S.byId[d]);
   const pdf = S.byId[s.pdf]?.files[0];
   const prev = secs[i - 1], next = secs[i + 1];
   const body = renderBlocks(s.blocks, { ...B, meetings: S.meet.meetings, sides: S.meet.sides });
   const pages = s.pages || [];
   const tabs = docs.length || pages.length ? `<nav class="stabs" aria-label="Views of this item"><a href="#/board/${s.id}" data-tab="">${ic('chart-column', 's')}<span>Overview</span></a>${pages.map(p => `<a href="#/board/${s.id}?doc=${p.id}" data-tab="${p.id}" class="pg">${ic(p.i || 'globe', 's')}<span>${esc(p.t)}</span></a>`).join('')}${docs.map(d => `<a href="#/board/${s.id}?doc=${d}" data-tab="${d}">${ic(KIND_ICON(S.byId[d]), 's')}<span>${esc(CTX.docShort(d))}</span></a>`).join('')}</nav>` : '';
-  const html = `<div class="bhead"><div class="bt"><a class="back" href="#/">${ic('arrow-left', 's')}Data room</a><h1>${esc(st.title || 'Board meeting')}<span>${esc(st.n)}, ${esc(fmtDate(st.date))}</span></h1></div>
+  const html = `<div class="bhead"><div class="bt"><a class="back" href="${st.hub ? `#/board/${st.home}` : '#/'}">${ic('arrow-left', 's')}${st.hub ? 'Agenda and documents' : 'Data room'}</a><h1>${esc(st.title || 'Board meeting')}<span>${esc(st.n)}, ${esc(fmtDate(st.date))}</span></h1></div>
       <div class="bact">${sw}${st.tracks ? '' : `<button class="btn sm" data-agenda>${ic('clipboard-list', 's')}Agenda</button>`}</div></div>
     ${trk}
     <div class="blay"><nav class="bside" aria-label="Agenda items">${side}</nav>
@@ -218,6 +220,65 @@ function renderBoard(id, keepScroll) {
   S.tabOf = null;
   $('#bmain').focus({ preventScroll: true });
 }
+/* the page of the meeting: the agenda as a PDF with comments, then each document in a section that opens in place */
+function renderHub(st, s) {
+  const h = st.hub, B = S.board, row = ([k, id, i, t, x]) => `<details class="acc big hbd" data-h="${id}" data-k="${k}"><summary><span class="dic ${id === 'model' ? 'sheet' : ''}">${ic(i)}</span><span><b>${esc(t)}</b><small>${esc(x)}</small></span>${k === 'p' && !P.unlocked() ? `<i class="hlk" title="Opens with the code">${ic('key-round', 's')}</i>` : ''}${ic('chevron-right', 's')}</summary><div class="accb"><div class="hbx"></div></div></details>`;
+  const seen = new Set(), need = B.sections.filter(x => x.sit === st.id).flatMap(x => (x.blocks || []).filter(b => b.t === 'await').flatMap(b => b.items)).filter(a => !seen.has(a.k) && seen.add(a.k));
+  $('#app').innerHTML = `<div class="wrap page hub" id="hub"><a class="back" href="#/">${ic('arrow-left', 's')}Data room</a>
+    <header class="phead"><span class="cic big">${ic('presentation')}</span><div><h1>${esc(st.title)}</h1><p>${esc(s.lede)}</p></div></header>
+    <h2 class="sh">Agenda</h2>${row(['d', h.agenda, 'clipboard-list', 'Agenda', 'PDF, with space for comments']).replace('class="acc big hbd"', 'class="acc big hbd ag" open')}
+    ${h.groups.map(g => `<h2 class="sh">${esc(g.h)}</h2><p class="hsub">${esc(g.x)}</p><div class="hgr">${g.items.filter(x => x[0] === 'p' || S.byId[x[1]]).map(row).join('')}</div>`).join('')}
+    ${need.length ? `<h2 class="sh">Still needed</h2><details class="acc big hbd"><summary><span class="dic">${ic('hourglass')}</span><span><b>Papers still to come</b><small>Who brings each one. Add it here when it is received</small></span><i class="cnt num">${need.length}</i>${ic('chevron-right', 's')}</summary><div class="accb" id="hneed">${renderBlocks([{ t: 'await', h: 'Papers still to come', items: need }], B)}</div></details>` : ''}
+    <h2 class="sh">More</h2><div class="hmore"><a class="drow" href="#/p"><span class="dic">${ic('folder')}</span><span class="dm"><b>Workstream papers</b><span class="dsum">Partnership, property, licences, accounts and agreements, each on its own</span></span><span class="dx">${ic('chevron-right', 's')}</span></a>
+      ${st.tracks.map(t => `<a class="drow" href="#/board/${t.home}"><span class="dic">${ic(t.i)}</span><span class="dm"><b>${esc(t.n)}</b><span class="dsum">${esc(t.x)}</span></span><span class="dx">${ic('chevron-right', 's')}</span></a>`).join('')}</div></div>${footer()}`;
+  const fillRow = d => { if (!d.open || !d.dataset.h || d.dataset.ready) return; d.dataset.ready = '1'; const box = $('.hbx', d), id = d.dataset.h;
+    if (d.dataset.k === 'p') return P.embed(box, id, () => { $$('.hlk').forEach(x => x.remove()); $$('.hbd[data-k=p]').forEach(x => { delete x.dataset.ready; fillRow(x); }); cmtPaint(); });
+    if (d.classList.contains('ag')) { box.innerHTML = '<div></div><section class="cmt" id="cmt"></section>'; inlineDoc(box.firstChild, S.byId[id]); cmtPaint(); } else inlineDoc(box, S.byId[id]); };
+  $$('.hbd').forEach(d => { d.addEventListener('toggle', () => fillRow(d)); fillRow(d); });
+  const nd = $('#hneed'); if (nd) { wire(nd); resPaint(nd); }
+  scrollTo(0, 0);
+}
+function hubOpen(doc) { const d = doc && $(`.hbd[data-h="${CSS.escape(doc)}"]`); if (!d) return; d.open = true; d.scrollIntoView({ block: 'start' }); }
+
+/* comments on the agenda: kept on the device, and shared with everyone in the room once published. Published comments are encrypted with the code. */
+const CM = { path: 'data/comments.json', mine: () => store.get('pihs-cmt', []), all: null };
+async function cmtLoad() {
+  let pub = { rev: 0, items: [] }; try { pub = await fetch(CM.path, { cache: 'no-cache' }).then(r => r.ok ? r.json() : pub); } catch {}
+  const loc = store.get('pihs-cmt-cache', null); const all = CM.all && CM.all.rev > pub.rev ? CM.all : loc && loc.rev > pub.rev ? loc : pub; CM.all = all;
+  if (!P.unlocked()) return { hidden: all.items.length, items: [] };
+  const items = await Promise.all(all.items.map(async x => { try { return { ...JSON.parse(await P.unseal(x.e)), id: x.id, at: x.at, pub: true }; } catch { return null; } }));
+  return { hidden: 0, items: items.filter(Boolean) };
+}
+const cmtText = xs => `Comments on the agenda, 23 December 2026\n\n${xs.map(x => `${x.n}: ${x.t}`).join('\n\n')}`;
+async function cmtPaint(note = '') {
+  const el = $('#cmt'); if (!el) return; const { hidden, items } = await cmtLoad(), ids = new Set(items.map(x => x.id));
+  const mine = CM.mine().filter(x => !ids.has(x.id)), all = [...items, ...mine].sort((a, b) => a.at.localeCompare(b.at)), keep = { n: $('[name=n]', el)?.value ?? store.get('pihs-cmt-name', ''), t: $('[name=t]', el)?.value || '' };
+  el.innerHTML = `<h3>${ic('message-square', 's')}Comments${all.length ? `<i class="cnt num">${all.length}</i>` : ''}</h3>
+    ${hidden ? `<p class="cmh">${ic('key-round', 's')}<span>${hidden} shared comment${hidden > 1 ? 's' : ''}. <button type="button" class="lnk" data-cu>Enter the code to read</button></span></p>` : ''}
+    ${all.length ? `<ul class="cml">${all.map(x => `<li><p><b>${esc(x.n)}</b><small>${esc(fmtDate(x.at.slice(0, 10)))}, ${x.pub ? 'shared' : 'on this device'}</small></p><p class="cmx">${esc(x.t)}</p>${x.pub ? '' : `<span class="cma"><button type="button" class="lnk" data-cp="${x.id}">Publish to the room</button><button type="button" class="lnk" data-cx="${x.id}">Remove</button></span>`}</li>`).join('')}</ul>` : ''}
+    <form class="cmf"><input name="n" maxlength="60" placeholder="Your name" aria-label="Your name" autocomplete="name" required value="${esc(keep.n)}"><textarea name="t" rows="2" maxlength="1500" placeholder="Write a comment" aria-label="Comment" required>${esc(keep.t)}</textarea>
+      <div class="cmb"><button class="btn sm" type="submit">${ic('message-square', 's')}<span>Add comment</span></button>${all.length ? `<button class="btn sm ghost" type="button" data-cs>${ic('external-link', 's')}<span>Send comments</span></button>` : ''}</div></form><p class="cmn" role="status">${esc(note)}</p>`;
+  const f = $('form', el);
+  f.onsubmit = e => { e.preventDefault(); const n = f.n.value.trim(), t = f.t.value.trim(); if (!n || !t) return; const x = { id: Math.random().toString(36).slice(2, 10), n, t, at: new Date().toISOString() };
+    store.set('pihs-cmt-name', n); store.set('pihs-cmt', [...CM.mine(), x]); if (!CM.mine().some(y => y.id === x.id)) { $('.cmn', el).textContent = 'This browser does not allow saving. Copy your comment before you leave.'; return; }
+    f.t.value = ''; if (RES.key() && P.unlocked()) cmtPublish(x.id); else cmtPaint('Saved on this device. Use Send comments to share it.'); };
+  $$('[data-cx]', el).forEach(b => b.onclick = () => { if (!confirm('Remove this comment?')) return; store.set('pihs-cmt', CM.mine().filter(x => x.id !== b.dataset.cx)); cmtPaint(); });
+  $$('[data-cp]', el).forEach(b => b.onclick = () => cmtPublish(b.dataset.cp));
+  const un = $('[data-cu]', el); if (un) un.onclick = () => P.ask(() => { $$('.hlk').forEach(x => x.remove()); $$('.hbd[data-k=p]').forEach(x => { delete x.dataset.ready; x.dispatchEvent(new Event('toggle')); }); cmtPaint(); });
+  const sd = $('[data-cs]', el); if (sd) sd.onclick = async () => { const text = cmtText(all); if (navigator.share) { try { await navigator.share({ text }); } catch {} } else open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener'); };
+}
+async function cmtPublish(id) {
+  if (!P.unlocked()) return P.ask(() => { cmtPublish(id); });
+  if (!RES.key()) return cmtKey(id);
+  const x = CM.mine().find(y => y.id === id); if (!x) return;
+  try { const e = await P.seal(JSON.stringify({ n: x.n, t: x.t })); CM.all = await putJson(CM.path, cur => ({ ...cur, items: [...(cur.items || []).filter(y => y.id !== id), { id, at: x.at, e }] }), 'Add comment'); store.set('pihs-cmt-cache', CM.all); store.set('pihs-cmt', CM.mine().filter(y => y.id !== id)); cmtPaint('Shared with everyone who has the code. It can take a minute to appear for others.'); }
+  catch (er) { cmtPaint(er.message === 'key' ? 'The access key was not accepted. The comment is still saved on this device.' : 'It could not be published. The comment is still saved on this device.'); }
+}
+function cmtKey(id) {
+  let d = $('#rsd'); if (!d) { d = document.createElement('dialog'); d.id = 'rsd'; d.className = 'sheet rsd'; document.body.append(d); }
+  d.innerHTML = `<form method="dialog" class="rsf"><p class="rsq">Publish to the room</p><label class="rsk">${ic('key-round', 's')}<input type="password" name="k" placeholder="GitHub access key" autocomplete="off" aria-label="GitHub access key" required></label><p class="rsh">Needed once on this device. Without it, use Send comments.</p><div class="rsb"><button type="button" class="btn sm ghost" data-close>Cancel</button><button type="submit" class="btn sm">${ic('check', 's')}<span>Publish</span></button></div></form>`;
+  $('[data-close]', d).onclick = () => d.close(); $('form', d).onsubmit = e => { e.preventDefault(); store.set('pihs-gh-key', $('[name=k]', d).value.trim()); d.close(); cmtPublish(id); }; d.showModal();
+}
 /* a section can carry an interactive page of its own, shown in a frame inside the section */
 function inlinePage(p, pg) {
   if (pg.blocks) {   // a view built from the section's own blocks, with a full-screen page of its own
@@ -232,6 +293,7 @@ function inlinePage(p, pg) {
     <iframe src="${esc(pg.src)}" title="${esc(pg.t)}" loading="lazy"></iframe></div>`;
 }
 function showTab(doc) {
+  if ($('#hub')) return hubOpen(doc);
   const m = $('#bmain'), s = S.secById[S.curSec]; if (!m || !s) return;
   const page = (s.pages || []).find(p => p.id === doc);
   if (doc && !page && !s.docs.includes(doc)) doc = '';
@@ -262,14 +324,15 @@ async function gh(path, opt = {}) {
   if (r.status === 401 || r.status === 403) { store.set('pihs-gh-key', ''); throw new Error('key'); }
   return r;
 }
-async function resCommit(change, msg) {   // read the latest file, apply the change, write it back; retry once on a clash
+const resCommit = async (change, msg) => { const n = await putJson(GH.path, change, msg); RES.data = n; store.set('pihs-res-cache', JSON.stringify(n)); return n; };
+async function putJson(path, change, msg) {   // read the latest file, apply the change, write it back; retry once on a clash
   for (let n = 0; n < 2; n++) {
-    const r = await gh(`${GH.path}?ref=${GH.branch}`);
+    const r = await gh(`${path}?ref=${GH.branch}`);
     let cur = { rev: 0, items: [] }, sha;
     if (r.ok) { const j = await r.json(); sha = j.sha; cur = JSON.parse(unb64(j.content)); }
     const next = change(cur); next.rev = (cur.rev || 0) + 1;
-    const w = await gh(GH.path, { method: 'PUT', body: JSON.stringify({ message: msg, content: b64(JSON.stringify(next, null, 1) + '\n'), branch: GH.branch, ...(sha ? { sha } : {}) }) });
-    if (w.ok) { RES.data = next; store.set('pihs-res-cache', JSON.stringify(next)); return next; }
+    const w = await gh(path, { method: 'PUT', body: JSON.stringify({ message: msg, content: b64(JSON.stringify(next, null, 1) + '\n'), branch: GH.branch, ...(sha ? { sha } : {}) }) });
+    if (w.ok) return next;
     if (w.status !== 409 && w.status !== 422) throw new Error('save');
   }
   throw new Error('save');
@@ -317,7 +380,7 @@ function resDialog(key) {
       const doc = file ? await resUpload(file) : null;
       const item = { id: Math.random().toString(36).slice(2, 10), g: key, t, doc, at: new Date().toISOString() };
       await resCommit(cur => ({ ...cur, items: [...(cur.items || []), item] }), `Add note to ${key}`);
-      dlg.close(); resPaint($('#bmain')); toast('Saved');
+      dlg.close(); resPaint($('#bmain') || $('#hneed')); toast('Saved');
     } catch (x) {
       err.hidden = false;
       err.textContent = x.message === 'key' ? 'The access key was not accepted. Check it and try again.' : x.message === 'size' ? 'The document is over 20 MB.' : 'Could not save. Check the connection and try again.';
@@ -333,7 +396,7 @@ async function resRemove(id) {
     const item = (await resLoad()).items.find(x => x.id === id);
     await resCommit(cur => ({ ...cur, items: (cur.items || []).filter(x => x.id !== id) }), 'Remove note');
     if (item?.doc) { try { const r = await gh(`${encodeURI(item.doc.path)}?ref=${GH.branch}`); if (r.ok) { const j = await r.json(); await gh(encodeURI(item.doc.path), { method: 'DELETE', body: JSON.stringify({ message: 'Remove document', sha: j.sha, branch: GH.branch }) }); } } catch {} }
-    resPaint($('#bmain')); toast('Removed');
+    resPaint($('#bmain') || $('#hneed')); toast('Removed');
   } catch (x) { toast(x.message === 'key' ? 'The access key was not accepted' : 'Could not remove'); }
 }
 document.addEventListener('click', e => {

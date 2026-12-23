@@ -7,8 +7,10 @@ const bin = async n => { const r = await fetch(`vault/${n}.bin`, { cache: 'no-ca
 const dec = async (d, key = V.key) => new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.slice(0, 12) }, key, d.slice(12)));
 export const unlocked = () => !!V.idx;
 export const papers = () => V.idx?.papers || [];
-async function load(raw) { V.key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']); V.idx = JSON.parse(new TextDecoder().decode(await dec(await bin('index')))); }
+async function load(raw) { V.key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']); V.idx = JSON.parse(new TextDecoder().decode(await dec(await bin('index')))); }
 export async function resume() { const k = H.store.get('pihs-vault', '') || sessionStorage.getItem('pihs-vault') || ''; if (!k || !globalThis.crypto?.subtle) return false; try { await load(u8(k)); return true; } catch (e) { if (e.message !== 'net' && e.name === 'OperationError') lock(); V.idx = null; return false; } }
+export async function seal(t) { const iv = crypto.getRandomValues(new Uint8Array(12)), c = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, V.key, new TextEncoder().encode(t))), o = new Uint8Array(12 + c.length); o.set(iv); o.set(c, 12); return b64(o); }
+export const unseal = async t => new TextDecoder().decode(await dec(u8(t)));
 export function lock() { V.idx = V.key = null; H.store.set('pihs-vault', ''); try { sessionStorage.removeItem('pihs-vault'); } catch {} }
 async function unlock(code, keep) {
   if (!globalThis.crypto?.subtle) throw new Error('https');
@@ -69,6 +71,16 @@ export function reader(app, id, at) {
   const all = app.querySelector('[data-all]'); all?.addEventListener('click', () => { const o = !ds.every(d => d.open); ds.forEach(d => { d.open = o; }); all.lastElementChild.textContent = o ? 'Close all' : 'Open all'; });
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('[data-j]').forEach(a => a.toggleAttribute('data-on', a.dataset.j === e.target.dataset.i)); }), { rootMargin: '-15% 0px -70% 0px' }); ds.forEach(d => io.observe(d));
   if (at) go(at - 1); else scrollTo(0, 0); return true;
+}
+/* a paper opened inside another page: its sections, or the live model */
+export function embed(box, id, again) {
+  const { ic, esc } = H;
+  if (!unlocked()) { box.innerHTML = `<div class="vlock sm">${ic('key-round')}<b>This paper is private</b><p>It opens with the code, once for all papers on this device.</p><button class="btn sm" data-un>${ic('arrow-right', 's')}<span>Enter the code</span></button></div>`; box.querySelector('[data-un]').onclick = () => ask(again); return; }
+  const p = papers().find(x => x.id === id); if (!p) { box.innerHTML = '<p class="empty">This paper is not available.</p>'; return; }
+  if (p.model) { box.innerHTML = '<div class="iload"><div class="spin"></div>Loading the model…</div>'; dec0().then(m => { box.innerHTML = '<div></div>'; m.mount(box.firstChild, { ic, esc, store: H.store, download: () => file(p.xl, p.n + '.xlsx') }); }).catch(() => { box.innerHTML = '<p class="err">The model could not load. Reload the page.</p>'; }); return; }
+  box.innerHTML = `<div class="pact"><button class="btn sm" data-dl>${ic('download', 's')}<span>Download PDF</span></button><button class="btn sm ghost" data-vw>${ic('external-link', 's')}<span>Open PDF</span></button></div><div class="prb">${p.s.map((s, i) => acc(i, s, false).replace(/ id="s\d+"/, '')).join('')}</div>`;
+  box.querySelector('[data-dl]').onclick = () => file(p.pdf, p.n + '.pdf'); box.querySelector('[data-vw]').onclick = () => file(p.pdf, p.n + '.pdf', true);
+  box.querySelectorAll('.pap').forEach(d => d.addEventListener('toggle', () => { if (d.open) fill(d, p.s[+d.dataset.i], p.css); }));
 }
 let mod; const dec0 = async () => (mod ||= await import(URL.createObjectURL(new Blob([await dec(await bin('model'))], { type: 'text/javascript' }))));
 

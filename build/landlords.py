@@ -5,9 +5,8 @@ AW = lambda key, t, frm: {'k': key, 't': t, 'from': frm, 'st': '', 'doc': ''}
 LED = ['ll-summary', 'll-rental-ledger', 'll-civil-ledger', 'll-bills']
 IQP = 'll-proposal-22dec'
 TRACKS = [
-    {'k': 'start', 'n': 'Starting agenda', 'i': 'flag', 'home': 'st-agenda', 'x': 'Six items for the meeting, with the gates and the next seven days'},
-    {'k': 'ours', 'n': 'Topics in detail', 'i': 'clipboard-list', 'home': 'll-agenda', 'x': 'PMDC, the buildings, working together and the campus'},
-    {'k': 'iq', 'n': "Iqbal Sb's agenda", 'i': 'user-round', 'home': 'll-iq', 'x': 'The points he sent on 22 December, in his order'},
+    {'k': 'ours', 'n': 'Topics for discussion', 'i': 'clipboard-list', 'home': 'll-agenda', 'x': 'PMDC, the buildings, working together and the campus'},
+    {'k': 'iq', 'n': "Iqbal Sb's points", 'i': 'user-round', 'home': 'll-iq', 'x': 'The points he sent on 22 December, in his order'},
 ]
 
 def S(id, trk, n, nav, i, title, lede, docs, blocks, st='open', by=''):
@@ -18,60 +17,7 @@ def S(id, trk, n, nav, i, title, lede, docs, blocks, st='open', by=''):
 GO = ['Yes', 'Not yet', 'Another way']
 SECTIONS = [
     # ------------------------------------------------------------ starting agenda
-    S('st-agenda', 'start', 0, 'Agenda', 'flag', 'Starting agenda', 'We look for the ground where all of us can stand together. What we agree is agreed on conditions, and becomes firm after the checks.', ['st-paper'], [
-        {'t': 'agx', 'k': 'start'},
-        {'t': 'now', 'st': 'info', 'x': 'Wednesday 23 December 2026, 6 PM, Nayyer Complex. One item at a time. Each page opens with what it is about and ends with what we decide.'}]),
-    S('st-aim', 'start', 1, 'Our shared aim', 'flag', 'Our shared aim', 'What we have achieved so far, and what the three sides can build together that nobody can build alone.', [], [
-        {'t': 'prog', 'cols': [
-            ['done', 'Achieved', 'Work we can build on', [
-                ['hospital', 'The hospital is open', 'Emergency, operating theatre and intensive care are in place beside PIHS.', ''],
-                ['file-text', 'The medical college has its lease', 'It was signed in February 2026 for 33 years at Nayyer Complex.', ''],
-                ['users', 'All sides have met', 'On 21 December everyone agreed to write the options down.', '']]],
-            ['go', 'In progress', 'Work with a next date', [
-                ['stethoscope', 'PMDC preparation', 'A practice inspection is expected on 26 or 27 December.', 'll-pmdc'],
-                ['list-checks', 'Checking the papers', 'A worksheet is ready for both accountants.', 'll-check']]],
-            ['open', 'What we can build', 'Only together', [
-                ['graduation-cap', 'A recognised medical college', 'It needs a building, a working hospital and one clean file.', ''],
-                ['building-2', 'A campus in full use', 'Every building has a purpose and a steady income.', 'll-campus']]]]},
-        {'t': 'dec', 'k': 'aim', 'q': 'Do we start from one shared aim?', 'y': 'A working hospital and a recognised medical college on one settled campus.', 'l': 'Each side adds what is missing from the aim, and we read it again at the end.', 'n': 'We go through the points of each side first, and return to the aim.'}], st='open', by='Fawad Sb'),
-    S('st-sides', 'start', 2, 'Each side speaks', 'users', 'Each side speaks', 'What I need, what I can give, and what worries me. Everyone is heard before anything is discussed.', [], [
-        {'t': 'pts', 'h': 'Three questions for each side', 'n': 1, 'x': 'No decision is taken here. The points are written down.', 'items': [
-            ['message-square', 'What do I need?', 'The one or two things without which the plan cannot work for me.'],
-            ['handshake', 'What can I give?', 'Something I can move on, so that the others can move too.'],
-            ['circle-alert', 'What worries me?', 'Said openly now, so that it can be answered in the plan.']]},
-        {'t': 'stand', 'rows': [
-            ['PMDC and the hospital', 'Wants the approval to succeed, and offers his support.', 'Has prepared the college and the hospital. Asks for time to finish.', 'Wants the result known early, so that plans can be made.', 'One shared folder and one list of gaps after the practice inspection.'],
-            ['The amount due', 'Asks for his dues on clear dates, with the bank loan first.', 'Asks that each entry sits with its paper and its building.', 'Asks that the figures are checked before anyone signs.', 'A joint check, then one signed statement and a schedule.'],
-            ['The buildings', 'Keeps the property in his name. Asks for a new rent and rent in advance.', 'Needs a long and settled lease for the approval.', 'Open to a long lease at a discount, with the property kept outside.', 'Property stays with its owner. A long lease goes into the plan.'],
-            ['The partnership', 'Would accept his dues alone, or a share in all three institutions.', 'Open to a partnership in the college and hospital.', 'Open to either road, if the accounts are open to all.', 'Shares follow what each one puts in, valued in one way for all.'],
-            ['How it is run', 'Asks for a voice, so that he is not left outside.', 'Asks for clear targets and room to deliver.', 'Asks for a board, controls and regular reports.', 'A board with a seat for each side. Daily work stays with Wajid Sb and his team.']]}], st='info', by='Iqbal Sb, Wajid Sb and Jawad Sb'),
-    S('st-map', 'start', 3, 'What we can build', 'map', 'What collaboration can create', 'Where the hospital and college can reach together, and where each of us stands if we do not.', ['st-map-pdf'], [
-        {'t': 'cap', 'k': 'map'}], st='info', by='Jawad Sb'),
-    S('st-gates', 'start', 4, 'Six gates', 'key-round', 'The gates to cross', 'One gate at a time. Every answer has a next step, so the talk moves forward whatever is chosen.', [], [
-        {'t': 'dec', 'k': 'g1', 'o': GO, 'q': '1. Shall we work together?', 'y': 'We prepare one joint plan, on conditions.', 'l': 'Each side writes what would make it a yes. We meet on 5 January.', 'n': 'Fair separate agreements with each owner.'},
-        {'t': 'dec', 'k': 'g2', 'o': GO, 'q': '2. One PMDC folder and one list of gaps?', 'y': 'The list reaches everyone two days after the practice inspection.', 'l': 'The principal keeps the folder until a person is named.', 'n': 'Each owner receives a copy of every letter.'},
-        {'t': 'dec', 'k': 'g3', 'o': GO, 'q': '3. A joint check of the account?', 'y': 'Papers by 29 December, first statement on 8 January.', 'l': 'The papers are exchanged now, the names follow.', 'n': 'One outside accountant, accepted by both.'},
-        {'t': 'dec', 'k': 'g4', 'o': GO, 'q': '4. A long lease at a discounted rent?', 'y': 'The lawyer drafts. The bank and the partners are asked.', 'l': 'The lawyer first explains the cost.', 'n': 'A shorter lease with a planned return date.'},
-        {'t': 'dec', 'k': 'g5', 'o': GO, 'q': '5. Partners now, or partners later?', 'y': 'Now: accounts are opened and an outside valuer is named.', 'l': 'Later: the right to join is written now, and the price is set after PMDC.', 'n': 'A lease, security and a seat on the committee.'},
-        {'t': 'dec', 'k': 'g6', 'o': GO, 'q': '6. A board and payment rules from January?', 'y': 'First board meeting and monthly report in January.', 'l': 'Two signatures and bank payments start first.', 'n': 'Each owner receives a monthly report.'},
-        {'t': 'pts', 'h': 'What a yes means', 'items': [
-            ['file-text', 'It is given on conditions', 'Nothing is signed as an agreement or a lease in this meeting.'],
-            ['search', 'The checks make it firm', 'The records are checked by both sides. A lawyer and an outside valuer confirm.'],
-            ['circle-dot', 'Amounts stay open', 'Amounts, shares and rent rates are settled after the checks.']]}], st='open', by='All'),
-    S('st-run', 'start', 5, 'How it will be run', 'shield-check', 'How it will be run', 'A board, clear authority for payments, one set of accounts, and fair reward for the team that delivers.', [], [
-        {'t': 'pts', 'h': 'Rules that can start in January', 'items': [
-            ['users', 'A board with a seat for each side', 'It approves the budget, new loans and new shares. Daily work stays with Wajid Sb and his team.'],
-            ['pen-line', 'Two signatures on payments', 'Large payments carry two names, and all payments go through the bank.'],
-            ['chart-column', 'One page every month', 'Income, costs, dues paid and PMDC progress reach every owner on the same day.'],
-            ['award', 'Reward for results', 'The team earns more when a target is met, such as the approval and the first class.']]}], st='open', by='Jawad Sb and Wajid Sb'),
-    S('st-days', 'start', 6, 'Next seven days', 'calendar-check', 'The next seven days, and the record', 'Records, checks and names. The meeting closes on work to be done, so that what is agreed can be made firm.', ['st-paper'], [
-        {'t': 'steps', 'h': 'The next seven days', 'items': [['Thu 24', 'Note of the meeting shared', 'One person named by each side'], ['Fri 25', 'PMDC folder opened', 'File number and first report placed in it'], ['Sat 26, Sun 27', 'Practice inspection', 'As Wajid Sb has told us'], ['Mon 28', 'List of gaps shared', 'With a person beside each'], ['Tue 29', 'Papers exchanged', 'For the joint check'], ['Wed 30', 'Short check-in', 'Lawyer and valuer agreed']]},
-        {'t': 'pts', 'h': 'Records each side brings', 'items': [
-            ['user-round', 'Iqbal Sb', 'First agreement, bank letter, signed bills, ownership papers and drawings.'],
-            ['heart-pulse', 'Wajid Sb', 'PMDC file, share registers, hospital and college accounts, payment records, bed and staff lists.'],
-            ['building-2', 'Jawad Sb', 'College lease, drawings of Nayyer Complex, ownership papers.'],
-            ['folder', 'Together', 'A lawyer for the leases, an outside valuer and one shared folder.']]},
-        {'t': 'drec', 'h': 'Record of the meeting', 'only': 'start', 'x': 'The answers chosen on each page appear here. Add the person and the date, read it aloud, then sign the printed page. Answers stay on this device until they are copied. It is a note of the discussion and does not bind anyone.'}], st='open', by='Fawad Sb'),
+    S('st-agenda', 'start', 0, 'Agenda', 'flag', 'Agenda and documents', 'Wednesday 23 December 2026, 6 PM, Nayyer Complex.', ['st-paper', 'st-map-pdf', IQP] + LED + ['ll-pmdc-sheet', 'll-ways', 'll-twoagr', 'll-worksheet', 'll-agenda-23dec'], []),
     # ------------------------------------------------------------ our agenda
     S('ll-agenda', 'ours', 0, 'Agenda', 'clipboard-list', 'One campus, one plan', 'A working hospital and medical college on a settled campus, with terms that are fair to everyone in the room.', ['ll-agenda-23dec'], [
         {'t': 'agx', 'k': 'ours'}]),
@@ -207,13 +153,32 @@ SECTIONS = [
 AGENDA = [{'t': s['title'], 'x': s['lede'], 'by': s['_by'], 's': s['id'], 'trk': s['trk'], 'st': s['_st'], 'docs': s['docs']} for s in SECTIONS if s['n']]
 for s in SECTIONS: s.pop('_st'); s.pop('_by')
 FLOW = []
-SITTING = {'id': 's3', 'n': 'Hospital and college', 'title': 'Meeting on the hospital and medical college', 'limit': 'Six items, one record', 'date': DATE, 'home': 'st-agenda', 'agenda': AGENDA, 'flow': FLOW, 'tracks': TRACKS, 'x': "6 PM, Nayyer Complex. The starting agenda, the topics in detail and Iqbal Sb's points."}
+# the page of the meeting: [kind, id, icon, title, line]; kind 'd' is an open document, 'p' a paper that opens with the code
+HUB = {'agenda': 'st-paper', 'groups': [
+    {'h': 'Documents for the meeting', 'x': 'Open a document to read it here, or download it.', 'items': [
+        ['p', 'valuation', 'trending-up', 'Valuation', 'Hospital, medical college and PIHS, with the cases for each side'],
+        ['p', 'model', 'calculator', 'Valuation model', 'The live sheet. Change a number and see the result'],
+        ['p', 'position', 'file-text', 'Position paper', 'Hospital and medical college: where things stand and what is to be decided'],
+        ['d', 'st-map-pdf', 'map', 'Collaboration map', 'One page on what the sides can build together']]},
+    {'h': 'Documents from Iqbal Sb', 'x': 'As received from his side.', 'items': [
+        ['d', 'll-proposal-22dec', 'banknote', 'His proposal', '22 December 2026'],
+        ['d', 'll-summary', 'sigma', 'Summary of the outstanding amount', 'Statement of 21 December 2026'],
+        ['d', 'll-rental-ledger', 'receipt', 'Rental ledger', 'Buildings 1 and 2, statement of 21 December 2026'],
+        ['d', 'll-civil-ledger', 'hospital', 'Civil work ledger', 'Building 1, statement of 21 December 2026'],
+        ['d', 'll-bills', 'file-text', 'Bills of Shaheen Enterprises', '2022 and 2023']]},
+    {'h': 'Working papers', 'x': 'For use during the talk and after it.', 'items': [
+        ['d', 'll-worksheet', 'list-checks', 'Worksheet for the joint check', 'For both accountants'],
+        ['d', 'll-pmdc-sheet', 'clipboard-check', 'What PMDC looks at', 'Steps and checklist'],
+        ['d', 'll-ways', 'handshake', 'Ways to work together', 'Seven arrangements side by side'],
+        ['d', 'll-twoagr', 'pen-line', 'Points for the two agreements', 'Rent and payment schedule'],
+        ['d', 'll-agenda-23dec', 'notebook-pen', 'Record of the meeting', 'Both sets of points, with the page to fill in and sign']]}]}
+SITTING = {'id': 's3', 'n': 'Hospital and college', 'title': 'Meeting on the hospital and medical college', 'limit': 'Agenda and documents', 'date': DATE, 'home': 'st-agenda', 'agenda': AGENDA, 'flow': FLOW, 'tracks': TRACKS, 'hub': HUB, 'x': "6 PM, Nayyer Complex. The agenda, the valuation, the position paper and Iqbal Sb's documents."}
 CAT = {'k': 'landlords', 'n': 'Hospital and college', 'i': 'hospital', 'd': "The meeting of 23 December: both agendas, Iqbal Sb's papers and the working papers."}
 EVENTS = [
     {'d': '2026-12-10', 't': 'Meeting on the use of the premises', 's': 'Short courses and skills training.', 'k': 'landlords', 'link': '#/m'},
     {'d': '2026-12-21', 't': 'Meeting with Iqbal Sb', 's': 'The hospital buildings and the medical college.', 'k': 'landlords', 'doc': 'll-summary'},
     {'d': '2026-12-22', 't': "Iqbal Sb's proposal received", 's': 'Dues, the bank loan, rent, two agreements and partnership.', 'k': 'landlords', 'doc': 'll-proposal-22dec'},
-    {'d': DATE, 't': 'Meeting on the hospital and medical college', 's': '6 PM, Nayyer Complex. Both agendas and one record.', 'k': 'landlords', 'now': True},
+    {'d': DATE, 't': 'Meeting on the hospital and medical college', 's': '6 PM, Nayyer Complex. Agenda and documents.', 'k': 'landlords', 'now': True},
 ]
 doc = lambda id, party, by, title, kind, date, summary, name: {'id': id, 'party': party, 'by': by, 'cat': 'landlords', 'title': title, 'kind': kind, 'date': date, 'period': '', 'access': 'board', 'summary': summary, 'topics': ['rent'], 'files': [{'name': name, 'label': 'PDF'}], 'sections': []}
 DOCS = [
@@ -230,4 +195,4 @@ DOCS = [
     doc('ll-summary', 'll', 'Iqbal Sb', 'Summary of the outstanding amount', 'Statement', '2026-12-21', 'Civil work and rent together: Rs 161.38M. Unsigned.', 'Iqbal Sb Summary of Outstanding Amount, 21 Dec 2026.pdf'),
     doc('ll-bills', 'll', 'Iqbal Sb', 'Bills of Shaheen Enterprises, 2022 and 2023', 'Bills', '2023-07-01', 'Ledger to July 2023, and four bills with measurements for each building. Phone numbers are masked and bank papers are left out.', 'Shaheen Enterprises Bills 2022 to 2023 (from Iqbal Sb).pdf'),
 ]
-SHORT = {'st-paper': 'Agenda (PDF)', 'st-map-pdf': 'Map (PDF)', 'll-agenda-23dec': 'Agenda (PDF)', 'll-worksheet': 'Worksheet', 'll-pmdc-sheet': 'What PMDC looks at', 'll-ways': 'Compare the ways', 'll-twoagr': 'Points for both papers', 'll-proposal-22dec': 'His proposal', 'll-rental-ledger': 'Rental ledger', 'll-civil-ledger': 'Civil work ledger', 'll-summary': 'Summary', 'll-bills': 'Bills 2022 and 2023'}
+SHORT = {'st-paper': 'Agenda (PDF)', 'st-map-pdf': 'Map (PDF)', 'll-agenda-23dec': 'Record (PDF)', 'll-worksheet': 'Worksheet', 'll-pmdc-sheet': 'What PMDC looks at', 'll-ways': 'Compare the ways', 'll-twoagr': 'Points for both papers', 'll-proposal-22dec': 'His proposal', 'll-rental-ledger': 'Rental ledger', 'll-civil-ledger': 'Civil work ledger', 'll-summary': 'Summary', 'll-bills': 'Bills 2022 and 2023'}
