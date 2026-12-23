@@ -4,7 +4,7 @@ import json, mimetypes, os, pathlib, sys, urllib.parse
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = pathlib.Path('/home/claude/dr_src')
+OUT = pathlib.Path('/home/claude/work/prn')
 mimetypes.add_type('text/javascript', '.mjs'); mimetypes.add_type('application/json', '.json'); mimetypes.add_type('image/webp', '.webp')
 
 
@@ -28,14 +28,15 @@ def jobs():
         head = f"Board meeting, {st['n']}, {int(d)} {mon[int(m) - 1]} {y}."
         return f"{head} Agenda item {x['n']}: {x['nav']}" if x['n'] else f"{head} Agenda"
     out = [(f"board-{x['id']}", lab(x)) for x in board['sections']]
-    out += [('notes-23nov', 'Meeting notes, 23 November 2026'), ('notes-24nov', 'Meeting notes, 24 November 2026')]
+    ml = {'11': 'November', '12': 'December'}
+    out += [(m['id'], f"Meeting notes, {int(m['date'][8:])} {ml[m['date'][5:7]]} 2026") for m in json.loads((ROOT / 'data' / 'meetings.json').read_text())['meetings']]
     return out
 
 
 def main(only=None):
     OUT.mkdir(exist_ok=True)
     with sync_playwright() as p:
-        b = p.chromium.launch()
+        b = p.chromium.launch(executable_path='/usr/bin/google-chrome')
         pg = b.new_page(viewport={'width': 900, 'height': 1200})
         pg.emulate_media(color_scheme='light')
         pg.route('**/*', handler)
@@ -50,7 +51,7 @@ def main(only=None):
                     f"<span>PIHS Data Room. {label}</span>"
                     '<span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>')
             pg.pdf(path=str(OUT / f"{pid}.pdf"), format='A4', print_background=True, display_header_footer=True,
-                   header_template='<span></span>', footer_template=foot, scale=0.74,
+                   header_template='<span></span>', footer_template=foot, scale={'notes-4dec': .67, 'notes-21dec': .62, 'notes-30nov': .67}.get(pid, .74),
                    margin={'top': '12mm', 'bottom': '15mm', 'left': '13mm', 'right': '13mm'})
             print('printed', pid)
         b.close()

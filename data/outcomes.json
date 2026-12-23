@@ -1,24 +1,24 @@
 {
  "key": [
   [
-   "hospital",
-   "The hospital is open",
-   "It works beside PIHS, with emergency, operating theatre and intensive care."
-  ],
-  [
-   "file-text",
-   "The college has a long lease",
-   "Signed in February 2026 for 33 years at Nayyer Complex."
-  ],
-  [
    "receipt",
    "Accounts of 2025-26 reviewed",
    "The first full set of accounts was put before the board, with each adjustment listed."
   ],
   [
+   "network",
+   "Three organograms on one table",
+   "The existing structure and both proposals can be compared and edited."
+  ],
+  [
    "graduation-cap",
    "A degree route chosen",
    "SZABMU is the first choice, with own degree status prepared alongside."
+  ],
+  [
+   "globe",
+   "The market studied",
+   "The future of education, competitors, partners and marketing are mapped."
   ],
   [
    "building-2",
@@ -33,120 +33,258 @@
  ],
  "items": [
   {
-   "d": "23 Dec",
-   "t": "Hospital and medical college",
-   "x": "6 PM, Nayyer Complex. Agenda and documents",
-   "a": [
-    "Agenda, valuation, position paper and map are ready",
-    "Iqbal Sb's points are placed beside each topic"
-   ],
-   "o": [
-    "One joint plan, on conditions",
-    "Fair separate agreements with each owner"
-   ],
-   "n": [
-    "An answer on each of the six gates",
-    "Names and dates for the next seven days"
-   ],
-   "l": [
-    "#/board/st-agenda",
-    "Open the meeting"
-   ]
-  },
-  {
-   "d": "22 Dec",
-   "t": "Iqbal Sb's proposal and statements",
-   "x": "Received in writing",
-   "a": [
-    "His proposal and three statements are on file",
-    "The statements add up correctly",
-    "A worksheet for the joint check is ready"
-   ],
-   "o": [
-    "Payment of dues with a new rent",
-    "A partnership in the institutions"
-   ],
-   "n": [
-    "Place the supporting paper beside each entry",
-    "First agreement for the two buildings"
-   ],
-   "l": [
-    "#/board/ll-iq",
-    "See his points"
-   ]
-  },
-  {
-   "d": "21 Dec",
+   "d": "2026-12-21",
    "t": "Iqbal Sb, Wajid Sb and N Capital",
-   "x": "First meeting of all three sides",
+   "k": "First meeting of all three sides",
+   "note": "notes-21dec",
+   "s": "Iqbal Sb named two roads: payment of his dues, or a share in the institutions. Wajid Sb was open to either one for the college and the hospital. It was agreed to write the options down. Accounts are opened and an outside valuer reports before any share is discussed.",
    "a": [
     "Everyone agreed to write the options down",
     "Two roads were named: payment of dues, or partnership",
-    "PMDC preparation was explained to all"
+    "PMDC preparation was explained to all",
+    "His proposal and statements came in writing the next day"
    ],
    "o": [
     "A long lease for the hospital buildings",
     "A joint plan for the campus"
    ],
    "n": [
-    "Written consent of the other partners",
+    "Papers beside each entry, and a joint check",
+    "Consent of the other partners",
     "Legal position of the site in writing"
+   ],
+   "docs": [
+    [
+     "d",
+     "#/d/ll-proposal-22dec",
+     "banknote",
+     "Iqbal Sb's proposal",
+     "22 December"
+    ],
+    [
+     "d",
+     "#/d/ll-summary",
+     "sigma",
+     "Summary of the outstanding amount",
+     ""
+    ],
+    [
+     "d",
+     "#/d/ll-rental-ledger",
+     "receipt",
+     "Rental ledger",
+     ""
+    ],
+    [
+     "d",
+     "#/d/ll-civil-ledger",
+     "hospital",
+     "Civil work ledger",
+     ""
+    ],
+    [
+     "d",
+     "#/d/ll-ways",
+     "handshake",
+     "Ways to work together",
+     ""
+    ],
+    [
+     "d",
+     "#/d/ll-pmdc-sheet",
+     "clipboard-check",
+     "What PMDC looks at",
+     ""
+    ],
+    [
+     "p",
+     "#/p/pmdc",
+     "stethoscope",
+     "PMDC and the medical college",
+     "Workstream paper"
+    ],
+    [
+     "b",
+     "#/board/ll-iq",
+     "user-round",
+     "His points, one by one",
+     ""
+    ]
    ]
   },
   {
-   "d": "10 Dec",
+   "d": "2026-12-10",
    "t": "Use of the premises",
-   "x": "How empty space can earn",
+   "k": "With two outside advisers",
+   "note": "notes-10dec",
+   "s": "The advice was to fill the space by scale, with many programmes at a low fee. Skills training, languages and courses for present students are the nearest to start.",
    "a": [
-    "Growth through short courses and skills training was identified",
-    "Possible training partners were listed"
+    "Eleven uses were discussed and put in order",
+    "Skills training, languages and student courses came first",
+    "The law college idea was checked: 2029 at the earliest"
    ],
    "o": [
     "Evening classes, language and IT courses",
-    "Hostel beds for outside students"
+    "Hostel beds for outside students",
+    "Corporate training and testing"
    ],
    "n": [
     "Costs, rooms and one person for each use"
+   ],
+   "docs": [
+    [
+     "p",
+     "#/p/growth",
+     "building-2",
+     "Growth and premises",
+     "Workstream paper"
+    ],
+    [
+     "b",
+     "#/board/ll-campus",
+     "layout-grid",
+     "A use for each building",
+     ""
+    ],
+    [
+     "b",
+     "#/board/s2-options?doc=future",
+     "globe",
+     "The future of education",
+     "Map, competitors, partners and programmes"
+    ]
    ]
   },
   {
-   "d": "4 Dec",
-   "t": "Accounts and rent",
-   "x": "The routes for the campus",
+   "d": "2026-12-04",
+   "t": "Accounts, shares and rent",
+   "k": "PIHS side and shareholder side",
+   "note": "notes-4dec",
+   "s": "A full record of loans was made the first task. Three routes were set out for the campus: PMDC, own degree status, or a smaller space. Each side is to put its position on shares and rent in writing.",
    "a": [
     "A full record of loans was set as the first task",
-    "Three routes were set out: PMDC, own degree status, or a smaller space"
+    "Four heads were set out for reading every payment",
+    "Three routes for the campus were set out"
    ],
    "o": [
     "PMDC and own degree status can move side by side"
    ],
    "n": [
     "Loan record with terms",
-    "Written position on shares and rent"
+    "Written positions on shares and rent"
+   ],
+   "docs": [
+    [
+     "b",
+     "#/board/rent",
+     "building-2",
+     "Premises and rent",
+     ""
+    ],
+    [
+     "d",
+     "#/d/affidavit-feb2026",
+     "file-text",
+     "Affidavit of February 2026",
+     ""
+    ],
+    [
+     "d",
+     "#/d/lease-pmdc-2026",
+     "key-round",
+     "Medical college lease",
+     ""
+    ],
+    [
+     "d",
+     "#/d/wajid-liabilities",
+     "landmark",
+     "Loans and liabilities",
+     ""
+    ],
+    [
+     "p",
+     "#/p/accounts",
+     "receipt",
+     "Accounts and loans",
+     "Workstream paper"
+    ],
+    [
+     "p",
+     "#/p/structure",
+     "network",
+     "Structure and shares",
+     "Workstream paper"
+    ]
    ]
   },
   {
-   "d": "30 Nov",
-   "t": "Follow-up sitting",
-   "x": "The university behind our degrees",
+   "d": "2026-11-30",
+   "t": "The university behind our degrees",
+   "k": "Follow-up meeting",
+   "note": "notes-30nov",
+   "s": "SZABMU and PUMHSW were set side by side. After the comparison and a test of the numbers, SZABMU was taken as the first choice, with own degree status prepared alongside.",
    "a": [
     "Two universities were compared side by side",
+    "The effect of the SZABMU entry test was worked out",
     "SZABMU was taken as the first choice"
    ],
    "o": [
-    "Own degree status, prepared alongside"
+    "Own degree status, prepared alongside",
+    "Federal Board diplomas",
+    "Hostel places for other colleges"
    ],
    "n": [
     "Written status from both universities"
+   ],
+   "docs": [
+    [
+     "d",
+     "#/d/uni-routes",
+     "graduation-cap",
+     "University routes compared",
+     "SZABMU, PUMHSW and own degree status"
+    ],
+    [
+     "p",
+     "#/p/degree",
+     "graduation-cap",
+     "Degree route",
+     "Workstream paper, with numbers"
+    ],
+    [
+     "d",
+     "#/d/options-brief",
+     "file-text",
+     "Institutional options: brief",
+     ""
+    ],
+    [
+     "d",
+     "#/d/options-paper",
+     "file-text",
+     "Institutional options: full paper",
+     ""
+    ],
+    [
+     "d",
+     "#/d/landscape-research",
+     "map",
+     "Education landscape and charters",
+     ""
+    ]
    ]
   },
   {
-   "d": "28 Nov",
-   "t": "Board, sitting II",
-   "x": "Roles, budget and marketing",
+   "d": "2026-11-28",
+   "t": "Roles, rent and the way forward",
+   "k": "Second board meeting",
+   "note": "notes-28nov",
+   "s": "The organograms were placed side by side and responsibilities were opened for discussion. The research on marketing, institutional options and the future of education was shown. All sides confirmed the wish to continue together.",
    "a": [
-    "The organograms were placed side by side",
-    "Roles and responsibilities were opened for discussion",
+    "Three organograms were placed side by side",
+    "Research on options, marketing and education was presented",
+    "Manuals and policies were put forward for approval",
     "All sides confirmed the wish to continue together"
    ],
    "o": [
@@ -156,17 +294,109 @@
     "Responsibility list with titles",
     "Rent proposal in writing"
    ],
-   "l": [
-    "#/board/s2-agenda",
-    "Open sitting II"
+   "docs": [
+    [
+     "b",
+     "#/board/s2-agenda",
+     "presentation",
+     "Agenda and all sections",
+     ""
+    ],
+    [
+     "b",
+     "#/board/s2-people?doc=org-old",
+     "network",
+     "Organogram: existing",
+     ""
+    ],
+    [
+     "b",
+     "#/board/s2-people?doc=org-wajid",
+     "network",
+     "Organogram: Wajid Sb proposed",
+     ""
+    ],
+    [
+     "b",
+     "#/board/s2-people?doc=org-dao",
+     "network",
+     "Organogram: DAO proposed",
+     ""
+    ],
+    [
+     "b",
+     "#/board/s2-people?doc=builder",
+     "pencil",
+     "Organogram builder",
+     "Draw and compare a structure"
+    ],
+    [
+     "b",
+     "#/board/s2-options?doc=future",
+     "globe",
+     "The future of education",
+     "Map, competitors, partners and programmes"
+    ],
+    [
+     "d",
+     "#/d/landscape-research",
+     "map",
+     "Education landscape and charters",
+     ""
+    ],
+    [
+     "d",
+     "#/d/options-paper",
+     "route",
+     "Institutional options",
+     ""
+    ],
+    [
+     "d",
+     "#/d/marketing-plan",
+     "megaphone",
+     "Marketing landscape and plan",
+     ""
+    ],
+    [
+     "b",
+     "#/board/s2-marketing?doc=directory",
+     "globe",
+     "Marketing directory",
+     "33 institutions"
+    ],
+    [
+     "d",
+     "#/d/ambassador-proposal",
+     "users",
+     "Ambassador programme",
+     ""
+    ],
+    [
+     "d",
+     "#/d/accounts-review-28nov",
+     "receipt",
+     "Revised accounts 2025-26",
+     ""
+    ],
+    [
+     "b",
+     "#/board/s2-policies",
+     "file-text",
+     "Policies and manuals",
+     ""
+    ]
    ]
   },
   {
-   "d": "26 Nov",
-   "t": "Board, sitting I",
-   "x": "The year in review",
+   "d": "2026-11-26",
+   "t": "The year in review",
+   "k": "First board meeting",
+   "note": "notes-26nov",
+   "s": "The accounts of 2025-26, the admissions year and the points raised by both sides were reviewed. Eleven decisions were recorded, with actions for each department.",
    "a": [
     "Accounts of 2025-26 were reviewed",
+    "Eleven decisions were recorded",
     "Spending outside the budget now goes to the board",
     "Admissions looks after a student until the second semester, then Student Affairs"
    ],
@@ -177,18 +407,94 @@
     "Register of lenders in the agreed format",
     "Policies ready for signature"
    ],
-   "l": [
-    "#/board/agenda",
-    "Open sitting I"
+   "docs": [
+    [
+     "b",
+     "#/board/agenda",
+     "presentation",
+     "Agenda and all sections",
+     ""
+    ],
+    [
+     "d",
+     "#/d/annual-accounts-fy26",
+     "receipt",
+     "Annual accounts 2025-26",
+     ""
+    ],
+    [
+     "d",
+     "#/d/budget-fy27",
+     "calculator",
+     "Budget 2026-27",
+     ""
+    ],
+    [
+     "d",
+     "#/d/funds-report-jul-oct26",
+     "banknote",
+     "Funds report, July to October",
+     ""
+    ],
+    [
+     "d",
+     "#/d/hr-vacancies-nov26",
+     "users",
+     "Staff requirement and open posts",
+     ""
+    ]
    ]
   },
   {
-   "d": "23, 24 Nov",
-   "t": "Site visit and working session",
-   "x": "Where PIHS stands",
+   "d": "2026-11-24",
+   "t": "Management working session",
+   "k": "Management side",
+   "note": "notes-24nov",
+   "s": "The accounts and the discussion of the day before were reviewed, and the agenda of the board meeting was prepared.",
+   "a": [
+    "The accounts of 2025-26 were gone through",
+    "The board agenda was prepared from the points of both sides"
+   ],
+   "o": [
+    "Each lead presents work done, with evidence"
+   ],
+   "n": [
+    "Governance, budget and marketing taken to the board"
+   ],
+   "docs": [
+    [
+     "d",
+     "#/d/annual-accounts-fy26",
+     "receipt",
+     "Annual accounts 2025-26",
+     ""
+    ],
+    [
+     "d",
+     "#/d/budget-fy27",
+     "calculator",
+     "Budget 2026-27",
+     ""
+    ],
+    [
+     "d",
+     "#/d/exec-delivery-brief",
+     "clipboard-list",
+     "Executive delivery brief",
+     ""
+    ]
+   ]
+  },
+  {
+   "d": "2026-11-23",
+   "t": "Site visit and discussion",
+   "k": "PIHS campus",
+   "note": "notes-23nov",
+   "s": "The hospital, the building, the solar plant and the hostel were visited. Enrolment, admissions, the medical college, rent and finance were discussed openly.",
    "a": [
     "The position of PIHS, the premises and the hospital was recorded",
-    "A market survey for new programmes was agreed"
+    "A market survey for new programmes was agreed",
+    "Regular board meetings were agreed"
    ],
    "o": [
     "A five to ten year plan for the premises"
@@ -196,10 +502,87 @@
    "n": [
     "Governance, budget and marketing taken to the board"
    ],
-   "l": [
-    "#/c/meetings",
-    "Read the notes"
+   "docs": [
+    [
+     "d",
+     "#/d/ncapital-performance-review",
+     "chart-column",
+     "Performance and opportunity review",
+     ""
+    ],
+    [
+     "d",
+     "#/d/exec-delivery-brief",
+     "clipboard-list",
+     "Executive delivery brief",
+     ""
+    ]
    ]
   }
+ ],
+ "research": [
+  [
+   "b",
+   "#/board/s2-options?doc=future",
+   "globe",
+   "The future of education",
+   "Map, competitors, partners and programmes"
+  ],
+  [
+   "d",
+   "#/d/uni-routes",
+   "graduation-cap",
+   "University routes compared",
+   "SZABMU, PUMHSW and own degree status"
+  ],
+  [
+   "d",
+   "#/d/landscape-research",
+   "map",
+   "Education landscape",
+   "Charters, partners and valuation"
+  ],
+  [
+   "d",
+   "#/d/options-paper",
+   "route",
+   "Institutional options",
+   "Four routes with risks and timelines"
+  ],
+  [
+   "b",
+   "#/board/s2-people?doc=org-dao",
+   "network",
+   "Organograms",
+   "Existing, two proposals and a builder"
+  ],
+  [
+   "d",
+   "#/d/marketing-plan",
+   "megaphone",
+   "Marketing landscape and plan",
+   "Seven institutions compared"
+  ],
+  [
+   "b",
+   "#/board/s2-marketing?doc=directory",
+   "globe",
+   "Marketing directory",
+   "33 institutions, events and tactics"
+  ],
+  [
+   "d",
+   "#/d/ll-pmdc-sheet",
+   "clipboard-check",
+   "What PMDC looks at",
+   "Steps and checklist"
+  ],
+  [
+   "p",
+   "#/p/growth",
+   "building-2",
+   "Growth and premises",
+   "A use for each floor"
+  ]
  ]
 }

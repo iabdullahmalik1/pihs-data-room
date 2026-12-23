@@ -282,7 +282,9 @@ M23['proposals'] = [dict(p, t='Use the 800 resident students and the campus for 
 for _x in M23['matters']:
     _x['p'] = [t.replace('; leasing space directly, for example as a hostel; and repurposing the premium room.', '.').replace('; and repurposing the premium room.', '.') for t in _x['p']]
 
-MEETINGS = [M23, M24]
+import sys as _s; _s.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from meetings2 import MEETINGS2
+MEETINGS = [M23, M24] + MEETINGS2
 
 if __name__ == "__main__":
     out = pathlib.Path(__file__).resolve().parent.parent / "data" / "meetings.json"

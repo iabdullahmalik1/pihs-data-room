@@ -548,6 +548,14 @@ NEW_DOCS += [
      'summary': 'ADM-00 to ADM-07 (policy and operations manual, SOP book, desk and applicant guides, form, register and merit workbook) and SFA-01 to SFA-06 (scholarship and financial aid manual, guides, forms and register).',
      'topics': ['students', 'governance'], 'files': _ls('manual-admissions'), 'sections': []},
 ]
+NEW_DOCS += [
+    {'id': 'notes-28nov', 'party': 'dao', 'by': 'DAO PropTech Consultants', 'cat': 'meetings', 'title': 'Meeting notes, 28 November 2026', 'kind': 'Meeting notes', 'date': '2026-11-28', 'period': '', 'access': 'board', 'summary': 'The organograms, roles, budget, rent, use of the space and the research shown, with the points agreed.', 'topics': ['governance', 'rent'], 'files': [{'name': 'PIHS Meeting Notes 28 Nov 2026.pdf', 'label': 'Notes (PDF)'}], 'sections': []},
+    {'id': 'notes-30nov', 'party': 'dao', 'by': 'DAO PropTech Consultants', 'cat': 'meetings', 'title': 'Meeting notes, 30 November 2026', 'kind': 'Meeting notes', 'date': '2026-11-30', 'period': '', 'access': 'board', 'summary': 'SZABMU and PUMHSW, what a move has to show, other options, and the work completed after the meeting.', 'topics': ['governance', 'students'], 'files': [{'name': 'PIHS Meeting Notes 30 Nov 2026.pdf', 'label': 'Notes (PDF)'}], 'sections': []},
+    {'id': 'notes-4dec', 'party': 'dao', 'by': 'DAO PropTech Consultants', 'cat': 'meetings', 'title': 'Meeting notes, 4 December 2026', 'kind': 'Meeting notes', 'date': '2026-12-04', 'period': '', 'access': 'board', 'summary': 'Accounts, loans, shares, rent and the three routes for the campus.', 'topics': ['governance', 'rent'], 'files': [{'name': 'PIHS Meeting Notes 4 Dec 2026.pdf', 'label': 'Notes (PDF)'}], 'sections': []},
+    {'id': 'notes-10dec', 'party': 'dao', 'by': 'DAO PropTech Consultants', 'cat': 'meetings', 'title': 'Meeting notes, 10 December 2026', 'kind': 'Meeting notes', 'date': '2026-12-10', 'period': '', 'access': 'board', 'summary': 'How the empty space can be used and can earn: eleven uses, and the nearest to start.', 'topics': ['rent'], 'files': [{'name': 'PIHS Meeting Notes 10 Dec 2026.pdf', 'label': 'Notes (PDF)'}], 'sections': []},
+    {'id': 'notes-21dec', 'party': 'dao', 'by': 'DAO PropTech Consultants', 'cat': 'meetings', 'title': 'Meeting notes, 21 December 2026', 'kind': 'Meeting notes', 'date': '2026-12-21', 'period': '', 'access': 'board', 'summary': 'The first meeting of Iqbal Sb, Wajid Sb and N Capital: two roads, PMDC, partnership and the site.', 'topics': ['governance', 'rent'], 'files': [{'name': 'PIHS Meeting Notes 21 Dec 2026.pdf', 'label': 'Notes (PDF)'}], 'sections': []},
+    {'id': 'uni-routes', 'party': 'dao', 'by': 'DAO PropTech Consultants', 'cat': 'strategy', 'title': 'University routes compared', 'kind': 'Research', 'date': '2026-12-02', 'period': '', 'access': 'board', 'summary': 'SZABMU, PUMHSW, a partner university and own degree status: what each one gives, what it asks, how long it takes and the letters needed.', 'topics': ['governance', 'students'], 'files': [{'name': 'University Routes Compared Dec 2026.pdf', 'label': 'Research (PDF)'}], 'sections': []},
+]
 import landlords as _LL
 NEW_DOCS += _LL.DOCS
 CAT = {'notes-23nov': 'meetings', 'notes-24nov': 'meetings', 'budget-fy27': 'budget', 'funds-report-jul-oct26': 'finance', 'annual-accounts-fy26': 'finance',
@@ -558,7 +566,7 @@ for _k, _v in CAT.items():
 # Documents supplied in chat, the meeting notes and the board meeting section papers. Drive documents and the N Capital
 # advisory strategy (marked not for circulation to the PIHS side) stay out.
 ROOM_SET = list(CAT) + ['wajid-liabilities', 'payroll-oct26', 'hr-vacancies-nov26', 'hr-inductions', 'affidavit-feb2026', 'lease-pmdc-2026',
-                        'notes-26nov', 'accounts-review-28nov', 'org-existing', 'options-brief', 'options-paper', 'landscape-research', 'marketing-plan', 'ambassador-proposal', 'ambassador-sop',
+                        'notes-26nov', 'notes-28nov', 'notes-30nov', 'notes-4dec', 'notes-10dec', 'notes-21dec', 'uni-routes', 'accounts-review-28nov', 'org-existing', 'options-brief', 'options-paper', 'landscape-research', 'marketing-plan', 'ambassador-proposal', 'ambassador-sop',
                         'manual-conduct', 'manual-admin', 'manual-admissions'] + [d['id'] for d in _LL.DOCS] + [f"board-{s['id']}" for s in _B['sections'] if s.get('sit') != 's3']
 DOCS = [_by[i] for i in ROOM_SET]
 IMPORT = {k: v for k, v in IMPORT.items() if k.split('/')[0] in ROOM_SET}

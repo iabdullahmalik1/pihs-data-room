@@ -443,6 +443,490 @@
      "l": "Monthly revenue since April"
     }
    ]
+  },
+  {
+   "id": "notes-28nov",
+   "title": "Meeting notes: roles, rent and the way forward, 28 November 2026",
+   "short": "Roles, rent and the way forward",
+   "date": "2026-11-28",
+   "venue": "",
+   "format": "",
+   "present": "PIHS side and shareholder side. The finance team attended for the first part.",
+   "purpose": "To settle who is responsible for what after the first board meeting, and to look at rent, marketing and the way forward.",
+   "matters": [
+    {
+     "h": "Roles and responsibility",
+     "i": "network",
+     "doc": null,
+     "p": [
+      "The existing organogram and the two proposed ones were placed side by side.",
+      "Revenue, finance, admissions and operations each need one named person, with a title and a written role.",
+      "Two ways were put forward. The PIHS side proposes the roles and all agree them together, with a budget and an owner for each. Or each side takes its own path and the accounts are settled.",
+      "A role was proposed for the chief executive: strategy, outside relations and carrying out the agreed plan, with daily operations shared with a person who reports to the board.",
+      "The PIHS side said that an institution should be built on systems, and not around people."
+     ],
+     "k": {
+      "v": "3",
+      "l": "organograms compared"
+     }
+    },
+    {
+     "h": "Budget and payments",
+     "i": "calculator",
+     "doc": null,
+     "p": [
+      "A budget has been made. Approval of payments through finance is still to be followed in practice.",
+      "The finance team said its role is bookkeeping unless responsibility for payments is given to it as well.",
+      "More payments should move to the bank."
+     ]
+    },
+    {
+     "h": "Rent and lease",
+     "i": "building-2",
+     "doc": null,
+     "p": [
+      "The PIHS side accepted that rent had been paid late, and said that it wants to continue.",
+      "A written proposal was requested for next year, the year after, and the past years.",
+      "The rent agreement is to be drafted so that it can be kept up and is clear on tax."
+     ]
+    },
+    {
+     "h": "Use of the space",
+     "i": "layout-grid",
+     "doc": null,
+     "p": [
+      "A large part of the space earns no income today. A record of how each area is used is being made.",
+      "Ideas raised: short training courses, languages, offices and call centres, a home-care partner, and a roadside food stop near the motorway."
+     ]
+    },
+    {
+     "h": "Research shown",
+     "i": "book-open",
+     "doc": null,
+     "p": [
+      "The marketing comparison with seven other institutions, and what PIHS can do in the community.",
+      "The institutional options, with routes, risks and timelines.",
+      "The future of education report: global health, clinical skills, health technology, digital skills and languages, with competitors and possible partners.",
+      "The organogram builder, which lets each side draw and compare its own structure."
+     ]
+    }
+   ],
+   "grievances": [],
+   "proposals": [],
+   "ah": "Requests and next steps",
+   "agreed": [
+    {
+     "t": "List of responsibilities with titles, reporting lines and job descriptions.",
+     "own": "PIHS side",
+     "when": "Next meeting"
+    },
+    {
+     "t": "Rent proposal for next year, the year after and the past years.",
+     "own": "PIHS side",
+     "when": "Two days"
+    },
+    {
+     "t": "Proposal on past dues, the arrangement ahead and the discount.",
+     "own": "PIHS side",
+     "when": "Next meeting"
+    },
+    {
+     "t": "Sources of revenue to be taken up.",
+     "own": "Both sides",
+     "when": "Next meeting"
+    }
+   ],
+   "confirm": [
+    "The names of those present are confirmed when the notes are read back."
+   ]
+  },
+  {
+   "id": "notes-30nov",
+   "title": "Meeting notes: the university behind our degrees, 30 November 2026",
+   "short": "The university behind our degrees",
+   "date": "2026-11-30",
+   "venue": "",
+   "format": "",
+   "present": "PIHS side and shareholder side.",
+   "purpose": "To decide which university should stand behind PIHS degrees, and how a decision on new funds should be prepared.",
+   "matters": [
+    {
+     "h": "Two universities",
+     "i": "graduation-cap",
+     "doc": null,
+     "p": [
+      "Two options remain for affiliation: SZABMU in Islamabad and PUMHSW in Sindh.",
+      "They are to be compared on revenue, business case and operations.",
+      "SZABMU has the stronger name. Its own entry test and examinations may bring fewer students at first.",
+      "PUMHSW offers more than one intake in a year."
+     ],
+     "k": {
+      "v": "2",
+      "l": "universities compared"
+     }
+    },
+    {
+     "h": "What a SZABMU plan has to show",
+     "i": "clipboard-list",
+     "doc": null,
+     "p": [
+      "A financial plan: the cost before and after, the fees, and what students can carry.",
+      "An operational plan: how present programmes continue, and which courses can be added.",
+      "One person responsible for the relationship with the university."
+     ]
+    },
+    {
+     "h": "Other options to check",
+     "i": "route",
+     "doc": null,
+     "p": [
+      "HSA, Riphah and Quaid-i-Azam University.",
+      "Federal Board diplomas in healthcare subjects, with a business case.",
+      "The hostel as a strength: many colleges in Islamabad have no space for their students."
+     ]
+    },
+    {
+     "h": "New funds",
+     "i": "wallet",
+     "doc": null,
+     "p": [
+      "The amount and its use are worked out first, before any arrangement is discussed.",
+      "Returns from education come over years, so short-term money does not suit it."
+     ]
+    },
+    {
+     "h": "Work completed after the meeting",
+     "i": "circle-check",
+     "doc": null,
+     "p": [
+      "The two universities were compared on 1 December, and the move to SZABMU was tested on 2 December for its effect on student numbers.",
+      "SZABMU was taken as the first choice. Own degree status is prepared alongside.",
+      "Students already enrolled should finish with the university that admitted them."
+     ]
+    }
+   ],
+   "grievances": [],
+   "proposals": [],
+   "ah": "Requests and next steps",
+   "agreed": [
+    {
+     "t": "Compare the two universities on revenue, business case and operations.",
+     "own": "DAO PropTech Consultants",
+     "when": "Done, 1 Dec"
+    },
+    {
+     "t": "Test the effect of the SZABMU entry test on admissions.",
+     "own": "DAO PropTech Consultants",
+     "when": "Done, 2 Dec"
+    },
+    {
+     "t": "Written status from both universities.",
+     "own": "PIHS side",
+     "when": "Awaited"
+    },
+    {
+     "t": "Check other universities and Federal Board diplomas.",
+     "own": "Both sides",
+     "when": "Open"
+    }
+   ],
+   "confirm": [
+    "Which PIHS programmes sit with each university, from the letters on file.",
+    "The names of those present are confirmed when the notes are read back."
+   ]
+  },
+  {
+   "id": "notes-4dec",
+   "title": "Meeting notes: accounts, shares and rent, 4 December 2026",
+   "short": "Accounts, shares and rent",
+   "date": "2026-12-04",
+   "venue": "",
+   "format": "",
+   "present": "PIHS side and shareholder side, with one participant for the accounts.",
+   "purpose": "To set the order of work on accounts, loans, shares and rent, and to look at the routes for the campus.",
+   "matters": [
+    {
+     "h": "Accounts",
+     "i": "book-open",
+     "doc": null,
+     "p": [
+      "Payments are to be read under four heads: running costs, capital works, drawings and loan repayments.",
+      "Entries moved from one account to another need their receipts.",
+      "Personal and company accounts are to be kept apart."
+     ],
+     "k": {
+      "v": "4",
+      "l": "heads for every payment"
+     }
+    },
+    {
+     "h": "Loans",
+     "i": "landmark",
+     "doc": null,
+     "p": [
+      "Only totals are on record today. A full record of each loan, with its terms, is the first task.",
+      "The terms of present loans are to be looked at again."
+     ]
+    },
+    {
+     "h": "Shares",
+     "i": "users",
+     "doc": null,
+     "p": [
+      "Each side described how the shares relate to the rent discount.",
+      "Each side is to put its understanding in writing."
+     ]
+    },
+    {
+     "h": "Rent",
+     "i": "building-2",
+     "doc": null,
+     "p": [
+      "A schedule was discussed: a part in December, the balance after that, and the monthly rent alongside.",
+      "Security for the rent is the first point of the new paper."
+     ]
+    },
+    {
+     "h": "Three routes for the campus",
+     "i": "route",
+     "doc": null,
+     "p": [
+      "Route one: PMDC approval for the medical college.",
+      "Route two: own degree status, which can move side by side with the first.",
+      "Route three: PIHS in a smaller space, with the rest returned."
+     ],
+     "k": {
+      "v": "3",
+      "l": "routes"
+     }
+    },
+    {
+     "h": "Working together",
+     "i": "handshake",
+     "doc": null,
+     "p": [
+      "The choice is to continue together with roles, targets and accountability, or for one side to take full charge."
+     ]
+    }
+   ],
+   "grievances": [],
+   "proposals": [],
+   "ah": "Requests and next steps",
+   "agreed": [
+    {
+     "t": "Full record of loans, with terms.",
+     "own": "PIHS side",
+     "when": "First task"
+    },
+    {
+     "t": "Written position on the shares.",
+     "own": "Both sides",
+     "when": "Open"
+    },
+    {
+     "t": "Rent schedule and security in writing.",
+     "own": "PIHS side",
+     "when": "Open"
+    },
+    {
+     "t": "Date of the PMDC inspection, and what decides between the routes.",
+     "own": "PIHS side",
+     "when": "Open"
+    }
+   ],
+   "confirm": [
+    "The recording covers the first part of the meeting. Points from the later part are added when the notes are read back.",
+    "The names of those present are confirmed when the notes are read back."
+   ]
+  },
+  {
+   "id": "notes-10dec",
+   "title": "Meeting notes: use of the premises, 10 December 2026",
+   "short": "Use of the premises",
+   "date": "2026-12-10",
+   "venue": "",
+   "format": "",
+   "present": "Shareholder side, with two outside advisers.",
+   "purpose": "To hear from advisers in education and skills how the empty space can be used and can earn.",
+   "matters": [
+    {
+     "h": "Main advice",
+     "i": "lightbulb",
+     "doc": null,
+     "p": [
+      "The space is filled by scale: many programmes at a low fee, and not a few costly ones.",
+      "Bring present classes and the hostel into a smaller, fuller area, and plan other institutes in the rest.",
+      "A two-year institute does not need degree status."
+     ]
+    },
+    {
+     "h": "Nearest to start",
+     "i": "zap",
+     "doc": null,
+     "p": [
+      "Construction trades under NAVTTC, with a builder as partner and placements for trainees.",
+      "English and Arabic.",
+      "Skills for present students and for madrasa students."
+     ]
+    },
+    {
+     "h": "Next in line",
+     "i": "layers",
+     "doc": null,
+     "p": [
+      "Two-year IT programmes with a university.",
+      "A culinary school, using the hostel and the cafeteria.",
+      "Corporate training and events, short finance courses and a testing centre."
+     ]
+    },
+    {
+     "h": "Checked after the meeting",
+     "i": "search",
+     "doc": null,
+     "p": [
+      "A law college was discussed. New affiliations are closed for three years from January 2026, so it could admit students in 2029 at the earliest."
+     ]
+    }
+   ],
+   "grievances": [],
+   "proposals": [],
+   "ah": "Requests and next steps",
+   "agreed": [
+    {
+     "t": "A short research note on each option: licence, fees, rooms, competitors and next questions.",
+     "own": "DAO PropTech Consultants",
+     "when": "Growth paper ready"
+    },
+    {
+     "t": "A plan for skills training with a builder partner.",
+     "own": "Shareholder side",
+     "when": "Open"
+    },
+    {
+     "t": "One person, a room and a cost for each use.",
+     "own": "Both sides",
+     "when": "Open"
+    }
+   ],
+   "confirm": [
+    "The names of those present are confirmed when the notes are read back."
+   ],
+   "kpis": [
+    {
+     "v": "11",
+     "l": "uses discussed"
+    },
+    {
+     "v": "3",
+     "l": "nearest to start"
+    }
+   ]
+  },
+  {
+   "id": "notes-21dec",
+   "title": "Meeting notes: Iqbal Sb, Wajid Sb and N Capital, 21 December 2026",
+   "short": "Iqbal Sb, Wajid Sb and N Capital",
+   "date": "2026-12-21",
+   "venue": "",
+   "format": "",
+   "present": "Ch. Muhammad Iqbal Sb, Wajid Sb and Jawad Sb, with their teams.",
+   "purpose": "The first meeting of all three sides, to find a way forward for the hospital buildings and the medical college.",
+   "matters": [
+    {
+     "h": "The hospital buildings",
+     "i": "hospital",
+     "doc": null,
+     "p": [
+      "Iqbal Sb asked for a decision after several years, with clear dates.",
+      "His first road: payment of what is due, a part first and the rest by a monthly schedule.",
+      "His second road: a share in the institutions, with part of the rent in cash and part as investment. The property stays in his name."
+     ],
+     "k": {
+      "v": "2",
+      "l": "roads named"
+     }
+    },
+    {
+     "h": "The medical college and the hospital",
+     "i": "stethoscope",
+     "doc": null,
+     "p": [
+      "Wajid Sb is open to either road for the college and the hospital. He asked that PIHS stays outside.",
+      "He explained what PMDC asks for: a working teaching hospital, enough patients each day, and faculty.",
+      "A practice inspection is expected in the last week of December."
+     ]
+    },
+    {
+     "h": "Partnership",
+     "i": "handshake",
+     "doc": null,
+     "p": [
+      "A new company with the building owners was suggested.",
+      "Accounts are opened and an outside valuer reports before any share is discussed.",
+      "Wajid Sb proposed a board seat for Iqbal Sb."
+     ]
+    },
+    {
+     "h": "If more time is needed",
+     "i": "graduation-cap",
+     "doc": null,
+     "p": [
+      "A partner university was mentioned as another road. HEC has to approve any new campus in writing first."
+     ]
+    },
+    {
+     "h": "The site",
+     "i": "map-pin",
+     "doc": null,
+     "p": [
+      "The legal position of the site is to be confirmed in writing.",
+      "The road is to become a dual road with service roads."
+     ]
+    },
+    {
+     "h": "Received the next day",
+     "i": "inbox",
+     "doc": null,
+     "p": [
+      "On 22 December Iqbal Sb sent his proposal, a rental ledger, a civil work ledger and a summary.",
+      "He also asked for two papers on e-stamp: the revised rent and the payment schedule."
+     ]
+    }
+   ],
+   "grievances": [],
+   "proposals": [],
+   "ah": "Requests and next steps",
+   "agreed": [
+    {
+     "t": "Write down the options for everyone.",
+     "own": "N Capital",
+     "when": "Done, 23 Dec"
+    },
+    {
+     "t": "Collect the papers for each entry, and check them together.",
+     "own": "Both accountants",
+     "when": "29 Dec"
+    },
+    {
+     "t": "Accounts of the college and the hospital.",
+     "own": "Wajid Sb",
+     "when": "Awaited"
+    },
+    {
+     "t": "Legal position of the site, in writing.",
+     "own": "Owners and lawyer",
+     "when": "Open"
+    },
+    {
+     "t": "Consent of the other partners.",
+     "own": "Wajid Sb",
+     "when": "Meeting on 5 Jan"
+    }
+   ],
+   "confirm": [
+    "Amounts mentioned in the meeting are confirmed only by the joint check.",
+    "The names of those present are confirmed when the notes are read back."
+   ]
   }
  ]
 }

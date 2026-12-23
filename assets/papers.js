@@ -97,9 +97,18 @@ export function library(app, repaint) {
     <p class="vlk"><button class="btn sm ghost" data-lk>${ic('key-round', 's')}<span>Close the private papers on this device</span></button></p></div>${H.footer()}`;
   app.querySelector('[data-lk]').onclick = () => { lock(); repaint(); }; scrollTo(0, 0);
 }
-export function outcomes(app, D) {
+/* the meetings timeline: one dated entry for each meeting, with its summary, notes, documents and research */
+const lnk = l => `<a class="tll ${l[0]}" href="${l[1]}"><span class="dic">${H.ic(l[2], 's')}</span><span><b>${H.esc(l[3])}</b>${l[4] ? `<small>${H.esc(l[4])}</small>` : ''}</span>${l[0] === 'p' && !unlocked() ? H.ic('key-round', 's') : H.ic('chevron-right', 's')}</a>`;
+export function timeline(D, open = -1) {
   const { ic, esc } = H, L = (h, i, k, xs) => xs?.length ? `<div class="oco ${k}"><h4>${ic(i, 's')}${h}</h4><ul>${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
-  app.innerHTML = `<div class="wrap page"><a class="back" href="#/">${ic('arrow-left', 's')}Data room</a><header class="phead"><span class="cic big">${ic('calendar-check')}</span><div><h1>Meetings and outcomes</h1><p>What each meeting achieved, what it opened, and what is still to be done.</p></div></header>
-    <h2 class="sh">Key achievements</h2><ul class="kach">${D.key.map(([i, t, x]) => `<li>${ic(i)}<span><b>${esc(t)}</b><small>${esc(x)}</small></span></li>`).join('')}</ul>
-    <h2 class="sh">Meeting by meeting</h2><div class="mts">${D.items.map((m, n) => `<details class="acc big" ${n === 0 ? 'open' : ''}><summary><span class="md num">${esc(m.d)}</span><span><b>${esc(m.t)}</b><small>${esc(m.x)}</small></span>${ic('chevron-right', 's')}</summary><div class="accb ocos">${L('Achieved', 'circle-check', 'g', m.a)}${L('Options opened', 'route', 't', m.o)}${L('Still to do', 'hourglass', 'y', m.n)}${m.l ? `<p class="ocol"><a class="btn sm ghost" href="${m.l[0]}">${ic('arrow-right', 's')}<span>${esc(m.l[1])}</span></a></p>` : ''}</div></details>`).join('')}</div></div>${H.footer()}`; scrollTo(0, 0);
+  const day = d => { const x = new Date(d + 'T00:00'); return `<b class="num">${x.getDate()}</b><span>${x.toLocaleDateString('en-GB', { month: 'short' })}</span><small>${x.toLocaleDateString('en-GB', { weekday: 'short' })}</small>`; };
+  return `<ol class="tml">${D.items.map((m, n) => `<li><time class="tmd" datetime="${m.d}">${day(m.d)}</time><details class="acc tmc" name="tml" ${n === open ? 'open' : ''}><summary><span class="tms"><small class="tmk">${esc(m.k)}</small><b>${esc(m.t)}</b><span class="tmx">${esc(m.s)}</span><span class="tmg"><i>${ic('notebook-pen', 's')}Notes</i><i>${ic('folder', 's')}${m.docs.length} documents</i></span></span>${ic('chevron-right', 's')}</summary>
+    <div class="accb"><div class="tmb">${H.hasNotes(m.note) ? `<button class="btn sm" type="button" data-note="${m.note}" aria-expanded="false">${ic('notebook-pen', 's')}<span>Read the meeting notes</span></button><a class="btn sm ghost" href="#/d/${m.note}">${ic('file-text', 's')}<span>PDF</span></a>` : `<a class="btn sm" href="#/d/${m.note}">${ic('notebook-pen', 's')}<span>Read the signed notes</span></a>`}</div><div class="tmn" hidden></div><div class="ocos">${L('Achieved', 'circle-check', 'g', m.a)}${L('Options opened', 'route', 't', m.o)}${L('Still to do then', 'hourglass', 'y', m.n)}</div><h4 class="tmh">Documents and research</h4><div class="tls">${m.docs.map(lnk).join('')}</div></div></details></li>`).join('')}</ol>`;
+}
+export const achieved = D => `<ul class="kach">${D.key.map(([i, t, x]) => `<li>${H.ic(i)}<span><b>${H.esc(t)}</b><small>${H.esc(x)}</small></span></li>`).join('')}</ul>`;
+export const research = D => `<div class="tls">${D.research.map(lnk).join('')}</div>`;
+export function outcomes(app, D) {
+  const { ic } = H;
+  app.innerHTML = `<div class="wrap page"><a class="back" href="#/">${ic('arrow-left', 's')}Data room</a><header class="phead"><span class="cic big">${ic('calendar-check')}</span><div><h1>Meetings and achievements</h1><p>Every meeting from 23 November to 21 December, with its summary, notes, documents and research.</p></div></header>
+    <h2 class="sh">Timeline of meetings</h2>${timeline(D, 0)}<h2 class="sh">Key achievements</h2>${achieved(D)}<h2 class="sh">Research completed</h2>${research(D)}</div>${H.footer()}`; scrollTo(0, 0);
 }

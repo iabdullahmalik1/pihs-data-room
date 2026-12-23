@@ -1,6 +1,6 @@
 /* PIHS data room: renderers for the board sections and the meeting notes. Plain functions that return HTML. */
-import { ICONS } from './icons.js?v=202612231257';
-import { BRANDS } from './brands.js?v=202612231257';
+import { ICONS } from './icons.js?v=202612231307';
+import { BRANDS } from './brands.js?v=202612231307';
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS['circle'] || ''}</svg>`;
@@ -308,7 +308,7 @@ const R = {
   /* meeting notes (print) */
   meeting(b, data) {
     const m = data.meetings.find(x => x.id === b.id), sides = data.sides;
-    const head = `<section class="nhead full"><p class="nk">${ic('calendar', 's')}${esc(fmtDate(m.date))}<i></i>${ic('map-pin', 's')}${esc(m.venue)}</p>
+    const head = `<section class="nhead full"><p class="nk">${ic('calendar', 's')}${esc(fmtDate(m.date))}${m.venue ? `<i></i>${ic('map-pin', 's')}${esc(m.venue)}` : ''}</p>
       <h3>${esc(m.short || m.title)}</h3><p class="np">${esc(m.purpose)}</p>
       <p class="nw">${ic('users', 's')}<span>${esc(m.present)}</span></p></section>`;
     const kp = m.kpis ? `<section class="kpis nkpis full">${m.kpis.map(k => `<div class="kpi ${k.tone || ''}"><b class="num">${esc(k.v)}</b><span>${esc(k.l)}</span></div>`).join('')}</section>` : '';
@@ -316,7 +316,7 @@ const R = {
         ${x.k ? `<div class="nmk"><b class="num">${esc(x.k.v)}</b><span>${esc(x.k.l)}</span></div>` : ''}
         <ul>${x.p.map(p => `<li>${esc(p)}</li>`).join('')}</ul></section>`).join('')}</div>`;
     const bySide = (list, h) => list.length ? `<div class="nsides full">${['pihs', 'sh', 'mt'].filter(s => list.some(x => x.by === s)).map(s => `<section class="nsd s-${s}"><header><i class="dot"></i><h4>${esc(h)}: ${esc(sides[s])}</h4><span class="cnt num">${list.filter(x => x.by === s).length}</span></header><ul>${list.filter(x => x.by === s).map(x => `<li>${esc(x.t)}</li>`).join('')}</ul></section>`).join('')}</div>` : '';
-    const agreed = `<section class="nag full"><h4>${ic('circle-check', 's')}Agreed</h4><ol>${m.agreed.map(a => `<li><span>${esc(a.t)}</span><em>${esc(a.own)}</em><em class="when">${esc(a.when)}</em></li>`).join('')}</ol></section>`;
+    const agreed = `<section class="nag full"><h4>${ic('circle-check', 's')}${esc(m.ah || 'Agreed')}</h4><ol>${m.agreed.map(a => `<li><span>${esc(a.t)}</span><em>${esc(a.own)}</em><em class="when">${esc(a.when)}</em></li>`).join('')}</ol></section>`;
     const conf = m.confirm.length ? `<section class="ncf full"><h4>${ic('info', 's')}To confirm</h4><ul>${m.confirm.map(c => `<li>${esc(c)}</li>`).join('')}</ul></section>` : '';
     return head + kp + mats + bySide(m.grievances, 'Grievances') + bySide(m.proposals, 'Proposals') + agreed + conf;
   },

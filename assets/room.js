@@ -1,9 +1,9 @@
 /* PIHS Data Room. Home: categories, the board meeting, the timeline of events and systems.
    Board meeting: one section at a time, with the agenda as a table that also opens as a pop-up.
    Every document opens in a page with its files, sections and pages, and in the original viewer. */
-import { ICONS } from './icons.js?v=202612231257';
-import * as P from './papers.js?v=202612231257';
-import { renderBlocks, wire, setCtx, agendaTable } from './viz.js?v=202612231257';
+import { ICONS } from './icons.js?v=202612231307';
+import * as P from './papers.js?v=202612231307';
+import { renderBlocks, wire, setCtx, agendaTable } from './viz.js?v=202612231307';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -30,13 +30,13 @@ const KIND_ICON = d => d.files[0]?.view?.type === 'sheet' ? 'file-spreadsheet' :
 async function boot() {
   try {
     const get = u => fetch(u, { cache: 'no-cache' }).then(r => r.json());
-    const [m, b, mt, ln] = await Promise.all(['data/manifest.json', 'data/board.json', 'data/meetings.json', 'data/links.json'].map(get));
-    S.m = m; S.board = b; S.meet = mt; S.links = ln.links;
+    const [m, b, mt, ln, tl] = await Promise.all(['data/manifest.json', 'data/board.json', 'data/meetings.json', 'data/links.json', 'data/outcomes.json'].map(get));
+    S.tl = tl; S.m = m; S.board = b; S.meet = mt; S.links = ln.links;
   } catch (e) { $('#app').innerHTML = `<div class="wrap"><p class="err">The data room could not load. Check the connection and reload the page.</p></div>`; return; }
   S.docs = S.m.docs.slice().sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
   S.docs.forEach(d => (S.byId[d.id] = d));
   S.secById = Object.fromEntries(S.board.sections.map(s => [s.id, s]));
-  setCtx(CTX); P.setHelp({ ic, esc, store, toast, footer });
+  setCtx(CTX); P.setHelp({ ic, esc, store, toast, footer, hasNotes: id => S.meet.meetings.some(m => m.id === id) });
   if (PRINT) return printView(PRINT);
   await P.resume();
   chrome(); route();
@@ -60,6 +60,8 @@ function chrome() {
   $('#agd-x').onclick = () => dlg.close();
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   $$('#agd-body a', dlg).forEach(a => a.addEventListener('click', () => dlg.close()));
+  document.addEventListener('click', e => { const t = e.target.closest('[data-note]'); if (!t) return; const box = t.closest('.accb').querySelector('.tmn'), on = box.hidden; box.hidden = !on; t.setAttribute('aria-expanded', on); t.lastElementChild.textContent = on ? 'Close the notes' : 'Read the meeting notes';
+    if (on && !box.dataset.ready) { box.dataset.ready = '1'; box.innerHTML = `<div class="sgrid">${renderBlocks([{ t: 'meeting', id: t.dataset.note }], { ...S.board, meetings: S.meet.meetings, sides: S.meet.sides })}</div>`; wire(box); } });
   document.addEventListener('click', e => { const t = e.target.closest('[data-go]'); if (t) { e.preventDefault(); go(t.dataset.go); } });
   document.addEventListener('click', e => { const t = e.target.closest('[data-agenda]'); if (t) { e.preventDefault(); const st = sitOf(S.secById[S.curSec]?.sit) || curSit(), on = location.hash.startsWith('#/board') ? st : curSit(); $('#agd-body').innerHTML = agendaTable(S.board, on.id); $('#agd .ppk').textContent = `${on.title || 'Board meeting'}, ${longDate(on.date)}`; $$('#agd-body a', dlg).forEach(a => a.addEventListener('click', () => dlg.close())); wire($('#agd-body')); dlg.showModal(); } });
   addEventListener('scroll', () => $('#nav').classList.toggle('s', scrollY > 4), { passive: true });
@@ -115,7 +117,7 @@ function renderMain(key) {
   document.body.dataset.view = key.split('/')[0] || 'home';
   if (key.startsWith('board/')) return renderBoard(key.slice(6), prevBoard);
   if (key.startsWith('c/')) return renderCat(key.slice(2));
-  if (key === 'm/') { fetch('data/outcomes.json', { cache: 'no-cache' }).then(r => r.json()).then(d => { if (S.view === key) P.outcomes($('#app'), d); }); return; }
+  if (key === 'm/') return P.outcomes($('#app'), S.tl);
   if (key.startsWith('p/')) { const id = key.slice(2), again = () => { S.view = null; route(); }; if (id && P.unlocked() && P.reader($('#app'), id, S.at)) return; P.library($('#app'), again); return; }
   renderHome();
 }
@@ -148,14 +150,16 @@ function renderHome() {
         <p>${esc(curSit().limit || 'Nine items, under three hours')}. ${esc(curSit().x)}</p></div>
       <div class="fr"><span class="btn light">${ic('arrow-right')}Open the meeting</span>${curSit().hub ? `<button class="btn ghost" data-go="#/d/${curSit().hub.agenda}">${ic('clipboard-list')}Agenda</button>` : `<button class="btn ghost" data-agenda>${ic('clipboard-list')}Agenda</button>`}</div>
     </a>
-    <div class="fx2"><a class="feature sm" href="#/p"><div class="fl"><span class="fe">${ic('folder', 's')}Papers${P.unlocked() ? '' : '<i class="fsit">Private</i>'}</span><b>Valuation, live model, position paper and workstreams</b></div><span class="fgo">${ic(P.unlocked() ? 'arrow-right' : 'key-round', 's')}<span>Open</span></span></a>
-      <a class="feature sm" href="#/m"><div class="fl"><span class="fe">${ic('calendar-check', 's')}Meetings</span><b>What each meeting achieved, and what is still to do</b></div><span class="fgo">${ic('arrow-right', 's')}<span>Open</span></span></a></div>
-    ${(B.sittings || []).filter(x => x.id !== curSit().id).map(x => `<a class="feature sm" href="#/board/${x.home}"><div class="fl"><span class="fe">${ic('history', 's')}${esc(longDate(x.date))}<i class="fsit">${esc(x.n)}</i></span><b>${esc(x.x)}</b></div><span class="fgo">${ic('arrow-right', 's')}<span>Open ${esc(x.n)}</span></span></a>`).join('')}
+    ${S.tl.items.length ? `<h2 class="sh" id="meetings">Timeline of meetings</h2><p class="hsub">What was discussed, achieved and prepared in each meeting. Open one to read its notes and documents.</p>
+    ${P.timeline(S.tl)}
+    <h2 class="sh">Key achievements</h2>${P.achieved(S.tl)}
+    <h2 class="sh">Research completed</h2>${P.research(S.tl)}` : ''}
+    <h2 class="sh">Valuation and workstreams</h2><a class="feature sm" href="#/p"><div class="fl"><span class="fe">${ic('folder', 's')}Papers${P.unlocked() ? '' : '<i class="fsit">Private</i>'}</span><b>Valuation, live model, position paper and workstreams</b></div><span class="fgo">${ic(P.unlocked() ? 'arrow-right' : 'key-round', 's')}<span>Open</span></span></a>
     ${awaited}
     <h2 class="sh">Documents by category</h2>
     <div class="cats">${cats}</div>
-    <h2 class="sh">Timeline of events</h2>
-    <div class="evs" id="evs" tabindex="0" aria-label="Timeline of events">${ev}</div>
+    <h2 class="sh">Key dates of the institute</h2>
+    <div class="evs" id="evs" tabindex="0" aria-label="Key dates of the institute">${ev}</div>
     <h2 class="sh">Systems</h2>
     <div class="syss">${links}</div>
   </div>
@@ -229,7 +233,7 @@ function renderHub(st, s) {
     <h2 class="sh">Agenda</h2>${row(['d', h.agenda, 'clipboard-list', 'Agenda', 'PDF, with space for comments']).replace('class="acc big hbd"', 'class="acc big hbd ag" open')}
     ${h.groups.map(g => `<h2 class="sh">${esc(g.h)}</h2><p class="hsub">${esc(g.x)}</p><div class="hgr">${g.items.filter(x => x[0] === 'p' || S.byId[x[1]]).map(row).join('')}</div>`).join('')}
     ${need.length ? `<h2 class="sh">Still needed</h2><details class="acc big hbd"><summary><span class="dic">${ic('hourglass')}</span><span><b>Papers still to come</b><small>Who brings each one. Add it here when it is received</small></span><i class="cnt num">${need.length}</i>${ic('chevron-right', 's')}</summary><div class="accb" id="hneed">${renderBlocks([{ t: 'await', h: 'Papers still to come', items: need }], B)}</div></details>` : ''}
-    <h2 class="sh">More</h2><div class="hmore"><a class="drow" href="#/p"><span class="dic">${ic('folder')}</span><span class="dm"><b>Workstream papers</b><span class="dsum">Partnership, property, licences, accounts and agreements, each on its own</span></span><span class="dx">${ic('chevron-right', 's')}</span></a>
+    <h2 class="sh">More</h2><div class="hmore">${S.tl.items.length ? `<a class="drow" href="#/m"><span class="dic">${ic('calendar-check')}</span><span class="dm"><b>Previous meetings</b><span class="dsum">Timeline, notes, achievements and research</span></span><span class="dx">${ic('chevron-right', 's')}</span></a>` : ''}<a class="drow" href="#/p"><span class="dic">${ic('folder')}</span><span class="dm"><b>Workstream papers</b><span class="dsum">Partnership, property, licences, accounts and agreements, each on its own</span></span><span class="dx">${ic('chevron-right', 's')}</span></a>
       ${st.tracks.map(t => `<a class="drow" href="#/board/${t.home}"><span class="dic">${ic(t.i)}</span><span class="dm"><b>${esc(t.n)}</b><span class="dsum">${esc(t.x)}</span></span><span class="dx">${ic('chevron-right', 's')}</span></a>`).join('')}</div></div>${footer()}`;
   const fillRow = d => { if (!d.open || !d.dataset.h || d.dataset.ready) return; d.dataset.ready = '1'; const box = $('.hbx', d), id = d.dataset.h;
     if (d.dataset.k === 'p') return P.embed(box, id, () => { $$('.hlk').forEach(x => x.remove()); $$('.hbd[data-k=p]').forEach(x => { delete x.dataset.ready; fillRow(x); }); cmtPaint(); });

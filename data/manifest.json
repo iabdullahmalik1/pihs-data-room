@@ -1,5 +1,5 @@
 {
- "built": "2026-12-23T12:57",
+ "built": "2026-12-23T13:06",
  "parties": {
   "pihs": {
    "name": "PIHS",
@@ -1283,6 +1283,209 @@
    "sheets": 0,
    "collection": false,
    "cat": "meetings"
+  },
+  {
+   "id": "notes-28nov",
+   "title": "Meeting notes, 28 November 2026",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Meeting notes",
+   "date": "2026-11-28",
+   "access": "board",
+   "summary": "The organograms, roles, budget, rent, use of the space and the research shown, with the points agreed.",
+   "topics": [
+    "governance",
+    "rent"
+   ],
+   "files": [
+    {
+     "name": "PIHS Meeting Notes 28 Nov 2026.pdf",
+     "label": "Notes (PDF)",
+     "ext": "pdf",
+     "size": "370.3 KB",
+     "url": "files/notes-28nov/PIHS Meeting Notes 28 Nov 2026.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/notes-28nov/PIHS Meeting Notes 28 Nov 2026.pdf",
+      "pages": 2
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/notes-28nov/thumb.webp",
+   "pages": 2,
+   "sheets": 0,
+   "collection": false,
+   "cat": "meetings"
+  },
+  {
+   "id": "notes-30nov",
+   "title": "Meeting notes, 30 November 2026",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Meeting notes",
+   "date": "2026-11-30",
+   "access": "board",
+   "summary": "SZABMU and PUMHSW, what a move has to show, other options, and the work completed after the meeting.",
+   "topics": [
+    "governance",
+    "students"
+   ],
+   "files": [
+    {
+     "name": "PIHS Meeting Notes 30 Nov 2026.pdf",
+     "label": "Notes (PDF)",
+     "ext": "pdf",
+     "size": "365.4 KB",
+     "url": "files/notes-30nov/PIHS Meeting Notes 30 Nov 2026.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/notes-30nov/PIHS Meeting Notes 30 Nov 2026.pdf",
+      "pages": 2
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/notes-30nov/thumb.webp",
+   "pages": 2,
+   "sheets": 0,
+   "collection": false,
+   "cat": "meetings"
+  },
+  {
+   "id": "notes-4dec",
+   "title": "Meeting notes, 4 December 2026",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Meeting notes",
+   "date": "2026-12-04",
+   "access": "board",
+   "summary": "Accounts, loans, shares, rent and the three routes for the campus.",
+   "topics": [
+    "governance",
+    "rent"
+   ],
+   "files": [
+    {
+     "name": "PIHS Meeting Notes 4 Dec 2026.pdf",
+     "label": "Notes (PDF)",
+     "ext": "pdf",
+     "size": "350.7 KB",
+     "url": "files/notes-4dec/PIHS Meeting Notes 4 Dec 2026.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/notes-4dec/PIHS Meeting Notes 4 Dec 2026.pdf",
+      "pages": 1
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/notes-4dec/thumb.webp",
+   "pages": 1,
+   "sheets": 0,
+   "collection": false,
+   "cat": "meetings"
+  },
+  {
+   "id": "notes-10dec",
+   "title": "Meeting notes, 10 December 2026",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Meeting notes",
+   "date": "2026-12-10",
+   "access": "board",
+   "summary": "How the empty space can be used and can earn: eleven uses, and the nearest to start.",
+   "topics": [
+    "rent"
+   ],
+   "files": [
+    {
+     "name": "PIHS Meeting Notes 10 Dec 2026.pdf",
+     "label": "Notes (PDF)",
+     "ext": "pdf",
+     "size": "357.5 KB",
+     "url": "files/notes-10dec/PIHS Meeting Notes 10 Dec 2026.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/notes-10dec/PIHS Meeting Notes 10 Dec 2026.pdf",
+      "pages": 1
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/notes-10dec/thumb.webp",
+   "pages": 1,
+   "sheets": 0,
+   "collection": false,
+   "cat": "meetings"
+  },
+  {
+   "id": "notes-21dec",
+   "title": "Meeting notes, 21 December 2026",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Meeting notes",
+   "date": "2026-12-21",
+   "access": "board",
+   "summary": "The first meeting of Iqbal Sb, Wajid Sb and N Capital: two roads, PMDC, partnership and the site.",
+   "topics": [
+    "governance",
+    "rent"
+   ],
+   "files": [
+    {
+     "name": "PIHS Meeting Notes 21 Dec 2026.pdf",
+     "label": "Notes (PDF)",
+     "ext": "pdf",
+     "size": "366.5 KB",
+     "url": "files/notes-21dec/PIHS Meeting Notes 21 Dec 2026.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/notes-21dec/PIHS Meeting Notes 21 Dec 2026.pdf",
+      "pages": 1
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/notes-21dec/thumb.webp",
+   "pages": 1,
+   "sheets": 0,
+   "collection": false,
+   "cat": "meetings"
+  },
+  {
+   "id": "uni-routes",
+   "title": "University routes compared",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Research",
+   "date": "2026-12-02",
+   "access": "board",
+   "summary": "SZABMU, PUMHSW, a partner university and own degree status: what each one gives, what it asks, how long it takes and the letters needed.",
+   "topics": [
+    "governance",
+    "students"
+   ],
+   "files": [
+    {
+     "name": "University Routes Compared Dec 2026.pdf",
+     "label": "Research (PDF)",
+     "ext": "pdf",
+     "size": "353.7 KB",
+     "url": "files/uni-routes/University Routes Compared Dec 2026.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/uni-routes/University Routes Compared Dec 2026.pdf",
+      "pages": 2
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/uni-routes/thumb.webp",
+   "pages": 2,
+   "sheets": 0,
+   "collection": false,
+   "cat": "strategy"
   },
   {
    "id": "accounts-review-28nov",

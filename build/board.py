@@ -13,7 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # ------------------------------------------------------------------ data room categories
 CATS = [
     {'k': 'board', 'n': 'Board papers', 'i': 'presentation', 'd': 'The agenda and each section of both sittings of the board meeting, 26 and 28 November, as PDFs.'},
-    {'k': 'meetings', 'n': 'Meetings', 'i': 'message-square', 'd': 'Notes of the meetings held before the board.'},
+    {'k': 'meetings', 'n': 'Meetings', 'i': 'message-square', 'd': 'Notes of each meeting from 23 November to 21 December.'},
     {'k': 'finance', 'n': 'Accounts and finance', 'i': 'banknote', 'd': 'Annual accounts, funds report and working files.'},
     {'k': 'budget', 'n': 'Budget', 'i': 'calculator', 'd': 'Budget FY 2026-27 with the projection to FY 2028-29.'},
     {'k': 'people', 'n': 'People and payroll', 'i': 'users', 'd': 'Payroll, open posts, new inductions and the organogram.'},
