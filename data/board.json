@@ -26,7 +26,11 @@
   "options-paper": "Decision paper",
   "landscape-research": "Landscape research",
   "st-paper": "Agenda (PDF)",
-  "st-map-pdf": "Map (PDF)",
+  "st-mind": "Mind map",
+  "st-map-pdf": "Collaboration map",
+  "st-gates-pdf": "Gates",
+  "st-run-pdf": "How it will be run",
+  "st-days-pdf": "Next seven days",
   "ll-agenda-23dec": "Record (PDF)",
   "ll-worksheet": "Worksheet",
   "ll-pmdc-sheet": "What PMDC looks at",
@@ -6163,7 +6167,11 @@
    "lede": "Wednesday 23 December 2026, 6 PM, Nayyer Complex.",
    "docs": [
     "st-paper",
+    "st-mind",
     "st-map-pdf",
+    "st-gates-pdf",
+    "st-run-pdf",
+    "st-days-pdf",
     "ll-proposal-22dec",
     "ll-summary",
     "ll-rental-ledger",
@@ -7681,11 +7689,59 @@
       "x": "Open a document to read it here, or download it.",
       "items": [
        [
+        "d",
+        "st-mind",
+        "network",
+        "Mind map",
+        "The whole picture on one page"
+       ],
+       [
+        "d",
+        "st-map-pdf",
+        "map",
+        "What collaboration can create",
+        "The collaboration map, and where the value comes from"
+       ],
+       [
+        "d",
+        "st-gates-pdf",
+        "key-round",
+        "The gates to cross",
+        "Six gates, the papers for each, and what follows from each answer"
+       ],
+       [
+        "d",
+        "st-run-pdf",
+        "shield-check",
+        "How it will be run",
+        "The board, one page of authority and the first steps"
+       ],
+       [
+        "d",
+        "st-days-pdf",
+        "calendar-check",
+        "The next seven days",
+        "The plan for each day, and the data collection list"
+       ]
+      ]
+     },
+     {
+      "h": "Valuation and position",
+      "x": "These papers open with the code.",
+      "items": [
+       [
         "p",
         "valuation",
         "trending-up",
         "Valuation",
-        "Hospital, medical college and PIHS, with the cases for each side"
+        "What the hospital, medical college and PIHS can be worth"
+       ],
+       [
+        "p",
+        "cases",
+        "users",
+        "Cases and shares",
+        "Who holds what in each path"
        ],
        [
         "p",
@@ -7700,13 +7756,6 @@
         "file-text",
         "Position paper",
         "Hospital and medical college: where things stand and what is to be decided"
-       ],
-       [
-        "d",
-        "st-map-pdf",
-        "map",
-        "Collaboration map",
-        "One page on what the sides can build together"
        ]
       ]
      },

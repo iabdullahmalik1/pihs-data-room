@@ -17,7 +17,7 @@ def S(id, trk, n, nav, i, title, lede, docs, blocks, st='open', by=''):
 GO = ['Yes', 'Not yet', 'Another way']
 SECTIONS = [
     # ------------------------------------------------------------ starting agenda
-    S('st-agenda', 'start', 0, 'Agenda', 'flag', 'Agenda and documents', 'Wednesday 23 December 2026, 6 PM, Nayyer Complex.', ['st-paper', 'st-map-pdf', IQP] + LED + ['ll-pmdc-sheet', 'll-ways', 'll-twoagr', 'll-worksheet', 'll-agenda-23dec'], []),
+    S('st-agenda', 'start', 0, 'Agenda', 'flag', 'Agenda and documents', 'Wednesday 23 December 2026, 6 PM, Nayyer Complex.', ['st-paper', 'st-mind', 'st-map-pdf', 'st-gates-pdf', 'st-run-pdf', 'st-days-pdf', IQP] + LED + ['ll-pmdc-sheet', 'll-ways', 'll-twoagr', 'll-worksheet', 'll-agenda-23dec'], []),
     # ------------------------------------------------------------ our agenda
     S('ll-agenda', 'ours', 0, 'Agenda', 'clipboard-list', 'One campus, one plan', 'A working hospital and medical college on a settled campus, with terms that are fair to everyone in the room.', ['ll-agenda-23dec'], [
         {'t': 'agx', 'k': 'ours'}]),
@@ -156,10 +156,16 @@ FLOW = []
 # the page of the meeting: [kind, id, icon, title, line]; kind 'd' is an open document, 'p' a paper that opens with the code
 HUB = {'agenda': 'st-paper', 'groups': [
     {'h': 'Documents for the meeting', 'x': 'Open a document to read it here, or download it.', 'items': [
-        ['p', 'valuation', 'trending-up', 'Valuation', 'Hospital, medical college and PIHS, with the cases for each side'],
+        ['d', 'st-mind', 'network', 'Mind map', 'The whole picture on one page'],
+        ['d', 'st-map-pdf', 'map', 'What collaboration can create', 'The collaboration map, and where the value comes from'],
+        ['d', 'st-gates-pdf', 'key-round', 'The gates to cross', 'Six gates, the papers for each, and what follows from each answer'],
+        ['d', 'st-run-pdf', 'shield-check', 'How it will be run', 'The board, one page of authority and the first steps'],
+        ['d', 'st-days-pdf', 'calendar-check', 'The next seven days', 'The plan for each day, and the data collection list']]},
+    {'h': 'Valuation and position', 'x': 'These papers open with the code.', 'items': [
+        ['p', 'valuation', 'trending-up', 'Valuation', 'What the hospital, medical college and PIHS can be worth'],
+        ['p', 'cases', 'users', 'Cases and shares', 'Who holds what in each path'],
         ['p', 'model', 'calculator', 'Valuation model', 'The live sheet. Change a number and see the result'],
-        ['p', 'position', 'file-text', 'Position paper', 'Hospital and medical college: where things stand and what is to be decided'],
-        ['d', 'st-map-pdf', 'map', 'Collaboration map', 'One page on what the sides can build together']]},
+        ['p', 'position', 'file-text', 'Position paper', 'Hospital and medical college: where things stand and what is to be decided']]},
     {'h': 'Documents from Iqbal Sb', 'x': 'As received from his side.', 'items': [
         ['d', 'll-proposal-22dec', 'banknote', 'His proposal', '22 December 2026'],
         ['d', 'll-summary', 'sigma', 'Summary of the outstanding amount', 'Statement of 21 December 2026'],
@@ -183,7 +189,11 @@ EVENTS = [
 doc = lambda id, party, by, title, kind, date, summary, name: {'id': id, 'party': party, 'by': by, 'cat': 'landlords', 'title': title, 'kind': kind, 'date': date, 'period': '', 'access': 'board', 'summary': summary, 'topics': ['rent'], 'files': [{'name': name, 'label': 'PDF'}], 'sections': []}
 DOCS = [
     doc('st-paper', 'dao', 'DAO PropTech Consultants', 'Starting agenda, 23 December 2026', 'Agenda', DATE, 'Six items, where each side stands, six gates, the next seven days and the page to sign.', 'Starting Agenda 23 Dec 2026.pdf'),
-    doc('st-map-pdf', 'dao', 'DAO PropTech Consultants', 'Collaboration map', 'Map', DATE, 'What the sides can build together, step by step, and what happens if they do not.', 'Collaboration Map 23 Dec 2026.pdf'),
+    doc('st-mind', 'dao', 'DAO PropTech Consultants', 'Mind map', 'Map', DATE, 'The institutions, the property, what each side brings, the gates and the work ahead, on one page.', 'Mind Map 23 Dec 2026.pdf'),
+    doc('st-map-pdf', 'dao', 'DAO PropTech Consultants', 'What collaboration can create', 'Map and explainer', DATE, 'What the sides can build together, step by step, where the value comes from, and the four paths side by side.', 'What Collaboration Can Create 23 Dec 2026.pdf'),
+    doc('st-gates-pdf', 'dao', 'DAO PropTech Consultants', 'The gates to cross', 'Guide', DATE, 'Six gates, with the papers, the people and the dates for each, and what follows from each answer.', 'The Gates to Cross 23 Dec 2026.pdf'),
+    doc('st-run-pdf', 'dao', 'DAO PropTech Consultants', 'How it will be run', 'Proposal', DATE, 'The board, who decides what, the monthly page and the first steps. A starting proposal.', 'How It Will Be Run 23 Dec 2026.pdf'),
+    doc('st-days-pdf', 'dao', 'DAO PropTech Consultants', 'The next seven days', 'Plan', DATE, 'Each day from 24 to 30 December, and the data collection list with space to mark what is received and checked.', 'The Next Seven Days 23 Dec 2026.pdf'),
     doc('ll-agenda-23dec', 'dao', 'DAO PropTech Consultants', 'Agenda and record, 23 December 2026', 'Agenda', DATE, 'Our agenda, Iqbal Sb\'s agenda, and the page to fill in and sign.', 'Agenda and Record 23 Dec 2026.pdf'),
     doc('ll-pmdc-sheet', 'dao', 'DAO PropTech Consultants', 'What PMDC looks at', 'Guide', DATE, 'The steps to approval and the main points of the checklist for the hospital and the college.', 'What PMDC Looks At 23 Dec 2026.pdf'),
     doc('ll-ways', 'dao', 'DAO PropTech Consultants', 'Ways to work together', 'Comparison', DATE, 'Seven arrangements side by side: what the owner receives, what the partners keep, and what each one needs.', 'Ways to Work Together 23 Dec 2026.pdf'),
@@ -195,4 +205,4 @@ DOCS = [
     doc('ll-summary', 'll', 'Iqbal Sb', 'Summary of the outstanding amount', 'Statement', '2026-12-21', 'Civil work and rent together: Rs 161.38M. Unsigned.', 'Iqbal Sb Summary of Outstanding Amount, 21 Dec 2026.pdf'),
     doc('ll-bills', 'll', 'Iqbal Sb', 'Bills of Shaheen Enterprises, 2022 and 2023', 'Bills', '2023-07-01', 'Ledger to July 2023, and four bills with measurements for each building. Phone numbers are masked and bank papers are left out.', 'Shaheen Enterprises Bills 2022 to 2023 (from Iqbal Sb).pdf'),
 ]
-SHORT = {'st-paper': 'Agenda (PDF)', 'st-map-pdf': 'Map (PDF)', 'll-agenda-23dec': 'Record (PDF)', 'll-worksheet': 'Worksheet', 'll-pmdc-sheet': 'What PMDC looks at', 'll-ways': 'Compare the ways', 'll-twoagr': 'Points for both papers', 'll-proposal-22dec': 'His proposal', 'll-rental-ledger': 'Rental ledger', 'll-civil-ledger': 'Civil work ledger', 'll-summary': 'Summary', 'll-bills': 'Bills 2022 and 2023'}
+SHORT = {'st-paper': 'Agenda (PDF)', 'st-mind': 'Mind map', 'st-map-pdf': 'Collaboration map', 'st-gates-pdf': 'Gates', 'st-run-pdf': 'How it will be run', 'st-days-pdf': 'Next seven days', 'll-agenda-23dec': 'Record (PDF)', 'll-worksheet': 'Worksheet', 'll-pmdc-sheet': 'What PMDC looks at', 'll-ways': 'Compare the ways', 'll-twoagr': 'Points for both papers', 'll-proposal-22dec': 'His proposal', 'll-rental-ledger': 'Rental ledger', 'll-civil-ledger': 'Civil work ledger', 'll-summary': 'Summary', 'll-bills': 'Bills 2022 and 2023'}

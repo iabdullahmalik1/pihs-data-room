@@ -1,5 +1,5 @@
 {
- "built": "2026-12-23T12:54",
+ "built": "2026-12-23T12:57",
  "parties": {
   "pihs": {
    "name": "PIHS",
@@ -2250,34 +2250,166 @@
    "cat": "landlords"
   },
   {
-   "id": "st-map-pdf",
-   "title": "Collaboration map",
+   "id": "st-mind",
+   "title": "Mind map",
    "party": "dao",
    "by": "DAO PropTech Consultants",
    "kind": "Map",
    "date": "2026-12-23",
    "access": "board",
-   "summary": "What the sides can build together, step by step, and what happens if they do not.",
+   "summary": "The institutions, the property, what each side brings, the gates and the work ahead, on one page.",
    "topics": [
     "rent"
    ],
    "files": [
     {
-     "name": "Collaboration Map 23 Dec 2026.pdf",
+     "name": "Mind Map 23 Dec 2026.pdf",
      "label": "PDF",
      "ext": "pdf",
-     "size": "385.6 KB",
-     "url": "files/st-map-pdf/Collaboration Map 23 Dec 2026.pdf",
+     "size": "519.4 KB",
+     "url": "files/st-mind/Mind Map 23 Dec 2026.pdf",
      "view": {
       "type": "pdf",
-      "url": "files/st-map-pdf/Collaboration Map 23 Dec 2026.pdf",
+      "url": "files/st-mind/Mind Map 23 Dec 2026.pdf",
       "pages": 1
      }
     }
    ],
    "sections": [],
-   "thumb": "derived/st-map-pdf/thumb.webp",
+   "thumb": "derived/st-mind/thumb.webp",
    "pages": 1,
+   "sheets": 0,
+   "collection": false,
+   "cat": "landlords"
+  },
+  {
+   "id": "st-map-pdf",
+   "title": "What collaboration can create",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Map and explainer",
+   "date": "2026-12-23",
+   "access": "board",
+   "summary": "What the sides can build together, step by step, where the value comes from, and the four paths side by side.",
+   "topics": [
+    "rent"
+   ],
+   "files": [
+    {
+     "name": "What Collaboration Can Create 23 Dec 2026.pdf",
+     "label": "PDF",
+     "ext": "pdf",
+     "size": "416.8 KB",
+     "url": "files/st-map-pdf/What Collaboration Can Create 23 Dec 2026.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/st-map-pdf/What Collaboration Can Create 23 Dec 2026.pdf",
+      "pages": 2
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/st-map-pdf/thumb.webp",
+   "pages": 2,
+   "sheets": 0,
+   "collection": false,
+   "cat": "landlords"
+  },
+  {
+   "id": "st-gates-pdf",
+   "title": "The gates to cross",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Guide",
+   "date": "2026-12-23",
+   "access": "board",
+   "summary": "Six gates, with the papers, the people and the dates for each, and what follows from each answer.",
+   "topics": [
+    "rent"
+   ],
+   "files": [
+    {
+     "name": "The Gates to Cross 23 Dec 2026.pdf",
+     "label": "PDF",
+     "ext": "pdf",
+     "size": "354.1 KB",
+     "url": "files/st-gates-pdf/The Gates to Cross 23 Dec 2026.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/st-gates-pdf/The Gates to Cross 23 Dec 2026.pdf",
+      "pages": 2
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/st-gates-pdf/thumb.webp",
+   "pages": 2,
+   "sheets": 0,
+   "collection": false,
+   "cat": "landlords"
+  },
+  {
+   "id": "st-run-pdf",
+   "title": "How it will be run",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Proposal",
+   "date": "2026-12-23",
+   "access": "board",
+   "summary": "The board, who decides what, the monthly page and the first steps. A starting proposal.",
+   "topics": [
+    "rent"
+   ],
+   "files": [
+    {
+     "name": "How It Will Be Run 23 Dec 2026.pdf",
+     "label": "PDF",
+     "ext": "pdf",
+     "size": "358.3 KB",
+     "url": "files/st-run-pdf/How It Will Be Run 23 Dec 2026.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/st-run-pdf/How It Will Be Run 23 Dec 2026.pdf",
+      "pages": 2
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/st-run-pdf/thumb.webp",
+   "pages": 2,
+   "sheets": 0,
+   "collection": false,
+   "cat": "landlords"
+  },
+  {
+   "id": "st-days-pdf",
+   "title": "The next seven days",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Plan",
+   "date": "2026-12-23",
+   "access": "board",
+   "summary": "Each day from 24 to 30 December, and the data collection list with space to mark what is received and checked.",
+   "topics": [
+    "rent"
+   ],
+   "files": [
+    {
+     "name": "The Next Seven Days 23 Dec 2026.pdf",
+     "label": "PDF",
+     "ext": "pdf",
+     "size": "376.7 KB",
+     "url": "files/st-days-pdf/The Next Seven Days 23 Dec 2026.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/st-days-pdf/The Next Seven Days 23 Dec 2026.pdf",
+      "pages": 2
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/st-days-pdf/thumb.webp",
+   "pages": 2,
    "sheets": 0,
    "collection": false,
    "cat": "landlords"
