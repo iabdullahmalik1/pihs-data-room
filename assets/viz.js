@@ -1,6 +1,6 @@
 /* PIHS data room: renderers for the board sections and the meeting notes. Plain functions that return HTML. */
-import { ICONS } from './icons.js?v=202612222102';
-import { BRANDS } from './brands.js?v=202612222102';
+import { ICONS } from './icons.js?v=202612231006';
+import { BRANDS } from './brands.js?v=202612231006';
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS['circle'] || ''}</svg>`;
@@ -219,7 +219,7 @@ const R = {
   },
   opts(b) {
     return card(b.h, `<div class="opts">${b.items.map((o, k) => `<div class="opt"><div class="oph"><span class="opi">${ic(o.i)}</span><div><small>Option ${String.fromCharCode(65 + k)}</small><b>${esc(o.t)}</b></div></div><p>${esc(o.x)}</p>
-      <ul class="opg">${o.good.map(t => `<li>${ic('circle-check', 's')}<span>${esc(t)}</span></li>`).join('')}</ul><ul class="opb">${o.bad.map(t => `<li>${ic('triangle-alert', 's')}<span>${esc(t)}</span></li>`).join('')}</ul></div>`).join('')}</div>
+      <ul class="opg">${o.good.map(t => `<li>${ic('circle-check', 's')}<span>${esc(t)}</span></li>`).join('')}</ul><ul class="opb ${b.need ? 'nd' : ''}">${o.bad.map(t => `<li>${ic(b.need ? 'clipboard-list' : 'triangle-alert', 's')}<span>${esc(t)}</span></li>`).join('')}</ul></div>`).join('')}</div>
       ${b.rec ? `<p class="oprec">${ic('arrow-right', 's')}<span><b>Our view.</b> ${esc(b.rec)}</span></p>` : ''}`, { cls: 'full', sub: `${b.items.length} options` });
   },
   chips(b) {
@@ -422,6 +422,10 @@ Object.assign(R, {
     return card(b.h, `<div class="dnut"><svg viewBox="0 0 180 180" role="img" aria-label="${esc(b.h)}"><g transform="rotate(-90 90 90)">${segs}</g><text x="90" y="86" class="dnv num" text-anchor="middle">${n1(tot)}</text><text x="90" y="104" class="dnl" text-anchor="middle">${esc(b.unit)}</text></svg>
       <ul class="dleg">${b.items.map(([l, v], k) => `<li data-dk="${k}"><i class="d${k}"></i><span>${esc(l)}</span><em class="num">${n1(v)}</em><small class="num">${Math.round(v / tot * 100)}%</small></li>`).join('')}</ul></div>`, { sub: b.unit, doc: b.doc });
   },
+  gate(b) {
+    const c = (k, i, l, x) => `<div class="gtc ${k}"><small>${ic(i, 's')}${l}</small><span>${esc(x)}</span></div>`;
+    return card(b.h, `<ol class="gate">${b.items.map(([t, q, y, w, n], k) => `<li><span class="gtn num">${k + 1}</span><div class="gtq"><b>${esc(t)}</b><span>${esc(q)}</span></div>${c('y', 'circle-check', 'If yes', y)}${c('w', 'clock', 'If not yet', w)}${c('n', 'arrow-right', 'If no', n)}</li>`).join('')}</ol>`, { cls: 'full' });
+  },
   ctiles(b) {
     return card(b.h, `<div class="ctl">${b.items.map(([i, t, x]) => `<div class="ctr"><span class="cti">${ic(i)}</span><b>${esc(t)}</b><small>${esc(x)}</small></div>`).join('')}</div>`, { cls: 'full' });
   },
@@ -537,9 +541,51 @@ Object.assign(R, {
   },
 });
 
+
+/* ------------------------------------------------------------------ the meeting of 23 December: two agendas, topics and decisions */
+const STT = { done: ['circle-check', 'Achieved'], go: ['hourglass', 'In progress'], open: ['circle-dot', 'To decide'], ref: ['folder', 'Papers'], info: ['eye', 'Overview'] };
+const pill = k => STT[k] ? `<span class="stp ${k}">${ic(STT[k][0], 's')}${STT[k][1]}</span>` : '';
+const DK = 'pihs-dec-23';
+const decGet = () => { try { return JSON.parse(localStorage.getItem(DK) || '{}'); } catch { return window.__dec || {}; } };
+const decSet = v => { window.__dec = v; try { localStorage.setItem(DK, JSON.stringify(v)); } catch {} };
+export function trackList(data, k) {
+  const st = data.sittings.find(x => x.tracks), secs = Object.fromEntries(data.sections.map(s => [s.id, s]));
+  return `<ol class="agx">${st.agenda.filter(a => a.trk === k).map(a => { const s = secs[a.s];
+    const docs = a.docs.filter(d => C?.docTitle(d)).map(d => `<a class="dchip" href="#/board/${s.id}?doc=${d}">${ic('file-text', 's')}<span>${esc(C.docShort(d))}</span></a>`).join('');
+    return `<li><a class="agl" href="#/board/${s.id}"><span class="agn num">${s.n}</span><span class="agb"><b>${esc(a.t)}</b><small>${esc(a.x)}</small></span>${pill(a.st)}${ic('chevron-right', 's')}</a>${docs ? `<div class="agd">${docs}</div>` : ''}</li>`; }).join('')}</ol>`;
+}
+Object.assign(R, {
+  agx(b, data) { return `<section class="card full agc">${trackList(data, b.k)}</section>`; },
+  now(b) { return `<section class="nowb full">${pill(b.st)}<p>${esc(b.x)}</p></section>`; },
+  prog(b) {
+    return `<section class="prg full">${b.cols.map(([k, h, x, items]) => `<div class="prc ${k}"><header>${ic(STT[k][0])}<div><h3>${esc(h)}</h3><small>${esc(x)}</small></div></header><ul>${items.map(([i, t, d, to]) => { const inn = `<span class="pri">${ic(i)}</span><span><b>${esc(t)}</b><small>${esc(d)}</small></span>`; return `<li>${to ? `<a href="#/board/${to}">${inn}</a>` : `<div>${inn}</div>`}</li>`; }).join('')}</ul></div>`).join('')}</section>`;
+  },
+  pts(b) {
+    return card(b.h, `${b.x ? `<p class="hx">${esc(b.x)}</p>` : ''}<ul class="pts ${b.n === 1 ? 'one' : ''}">${b.items.map(([i, t, d, to, lab]) => `<li><span class="pri">${ic(i)}</span><div><b>${esc(t)}</b><p>${esc(d)}</p>${to ? `<a class="src" href="${to.startsWith('?') ? `#/board/${b.sec}${to}` : `#/board/${to}`}">${ic(to.startsWith('?') || to.includes('?doc') ? 'file-text' : 'arrow-right', 's')}${esc(lab)}</a>` : ''}</div></li>`).join('')}</ul>`, { cls: 'full' });
+  },
+  ask(b) {
+    return `<section class="card full askc"><header class="ch"><h3>As Iqbal Sb has asked</h3><span class="chs">${esc(b.p)}</span></header><ul>${b.items.map(t => `<li>${ic('quote', 's')}<span>${esc(t)}</span></li>`).join('')}</ul><footer class="cf"><a class="src" href="#/board/${b.sec}?doc=ll-proposal-22dec">${ic('file-text', 's')}Read the full proposal</a></footer></section>`;
+  },
+  dec(b) {
+    const o = b.o || ['Yes', 'Not yet', 'No'], cur = decGet()[b.k]?.v;
+    return `<section class="card full decc" data-dec="${b.k}"><header><span class="pri">${ic('gavel')}</span><div><small>Decision</small><h3>${esc(b.q)}</h3></div></header>
+      <div class="dco" role="radiogroup" aria-label="${esc(b.q)}">${['y', 'l', 'n'].map((v, i) => `<button type="button" role="radio" class="${v}" data-v="${v}" aria-checked="${cur === v}"><span class="dch">${ic(['circle-check', 'hourglass', 'route'][i], 's')}<b>${esc(o[i])}</b></span><span>${esc(b[v])}</span></button>`).join('')}</div></section>`;
+  },
+  drec(b, data) {
+    const st = data.sittings.find(x => x.tracks), g = decGet();
+    const grp = st.tracks.map(tr => { const rows = data.sections.filter(s => s.trk === tr.k).flatMap(s => (s.blocks || []).filter(x => x.t === 'dec').map(d => [s, d]));
+      return `<h4>${esc(tr.n)}</h4>${rows.map(([s, d]) => { const o = d.o || ['Yes', 'Not yet', 'No'], c = g[d.k] || {}; return `<div class="drr" data-drow="${d.k}" data-q="${esc(d.q)}" data-o="${esc(o.join('|'))}"><a href="#/board/${s.id}"><b>${esc(s.nav)}</b><small>${esc(d.q)}</small></a><span class="drv ${c.v || ''}">${c.v ? esc(o[{ y: 0, l: 1, n: 2 }[c.v]]) : 'Not yet taken up'}</span><input type="text" maxlength="160" value="${esc(c.t || '')}" placeholder="Person and date" aria-label="Person and date for ${esc(s.nav)}"></div>`; }).join('')}`; }).join('');
+    return card(b.h, `<p class="hx">${esc(b.x)}</p><div class="drl">${grp}</div><div class="drb"><button class="btn sm" type="button" data-dcopy>${ic('copy', 's')}<span>Copy the record</span></button><button class="btn sm ghost" type="button" data-dclear>${ic('rotate-ccw', 's')}<span>Start again</span></button></div>`, { cls: 'full' });
+  },
+  steps(b) {
+    return card(b.h, `${b.x ? `<p class="hx">${esc(b.x)}</p>` : ''}<ol class="stl">${b.items.map(([d, t, x]) => `<li><span class="std num">${esc(d)}</span><b>${esc(t)}</b><small>${esc(x)}</small></li>`).join('')}</ol>`, { cls: 'full' });
+  },
+});
+
 export function agendaTable(data, sit) {
   const secs = Object.fromEntries(data.sections.map(s => [s.id, s]));
   const st = (data.sittings || []).find(x => x.id === (sit || data.meeting.sit)), agenda = st ? st.agenda : data.agenda;
+  if (st?.tracks) return `<div data-tabs><div class="trs sm">${st.tracks.map((t, i) => `<button type="button" data-t="${t.k}" aria-pressed="${!i}">${ic(t.i, 's')}<b>${esc(t.n)}</b></button>`).join('')}</div>${st.tracks.map((t, i) => `<div class="tpanel" data-p="${t.k}" ${i ? 'hidden' : ''}>${trackList(data, t.k)}</div>`).join('')}</div>`;
   const rows = agenda.map((a, k) => {
     const s = a.s && secs[a.s];
     const docs = a.docs.filter(d => C?.docTitle(d)).map(d => `<a class="dchip" href="#/board/${s.id}?doc=${d}">${ic('file-text', 's')}<span>${esc(C.docShort ? C.docShort(d) : C.docTitle(d))}</span></a>`).join('');
@@ -555,6 +601,14 @@ export function renderBlocks(blocks, data) {
 }
 
 export function wire(root) {
+  root.querySelectorAll('[data-dec]').forEach(c => c.querySelectorAll('[data-v]').forEach(btn => btn.onclick = () => {
+    const g = decGet(), k = c.dataset.dec, on = btn.getAttribute('aria-checked') === 'true'; g[k] = { ...(g[k] || {}), v: on ? '' : btn.dataset.v }; decSet(g);
+    c.querySelectorAll('[data-v]').forEach(x => x.setAttribute('aria-checked', String(!on && x === btn))); }));
+  root.querySelectorAll('[data-drow] input').forEach(i => i.oninput = () => { const g = decGet(), k = i.closest('[data-drow]').dataset.drow; g[k] = { ...(g[k] || {}), t: i.value }; decSet(g); });
+  root.querySelectorAll('[data-dcopy]').forEach(btn => btn.onclick = async () => {
+    const g = decGet(), tx = ['Record of the meeting, 23 December 2026', ''].concat([...root.querySelectorAll('[data-drow]')].map(r => { const c = g[r.dataset.drow] || {}, o = r.dataset.o.split('|'); return `${r.dataset.q}\n   ${c.v ? o[{ y: 0, l: 1, n: 2 }[c.v]] : 'Not yet taken up'}${c.t ? ', ' + c.t : ''}`; }), ['', 'This is a note of the discussion. It is not an agreement.']).join('\n');
+    try { await navigator.clipboard.writeText(tx); btn.lastElementChild.textContent = 'Copied'; } catch { btn.lastElementChild.textContent = 'Copy is blocked here'; } setTimeout(() => btn.lastElementChild.textContent = 'Copy the record', 1800); });
+  root.querySelectorAll('[data-dclear]').forEach(btn => btn.onclick = () => { if (!confirm('Clear all answers on this device?')) return; decSet({}); root.querySelectorAll('[data-drow]').forEach(r => { const v = r.querySelector('.drv'); v.className = 'drv'; v.textContent = 'Not yet taken up'; r.querySelector('input').value = ''; }); });
   root.querySelectorAll('[data-tabs]').forEach(tb => { const bs = [...tb.querySelectorAll('[data-t]')], ps = [...tb.querySelectorAll(':scope > .tpanel')];
     bs.forEach(btn => btn.onclick = () => { bs.forEach(x => x.setAttribute('aria-pressed', String(x === btn))); ps.forEach(p => p.hidden = p.dataset.p !== btn.dataset.t); }); });
   root.querySelectorAll('.dv').forEach(dv => {

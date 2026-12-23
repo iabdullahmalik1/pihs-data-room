@@ -1,7 +1,7 @@
 /* Marketing directory: renders data/mktdir.json into the hero, the directory (cards and comparison), events, the year,
    tactics, student life, steps for PIHS and sources, with a profile sheet for every institution. */
-import { ICONS } from '../assets/icons.js?v=202612222102';
-import { BRANDS } from '../assets/brands.js?v=202612222102';
+import { ICONS } from '../assets/icons.js?v=202612231006';
+import { BRANDS } from '../assets/brands.js?v=202612231006';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

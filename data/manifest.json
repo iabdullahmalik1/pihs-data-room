@@ -1,5 +1,5 @@
 {
- "built": "2026-12-22T21:02",
+ "built": "2026-12-23T10:06",
  "parties": {
   "pihs": {
    "name": "PIHS",
@@ -2218,33 +2218,132 @@
   },
   {
    "id": "ll-agenda-23dec",
-   "title": "Agenda, 23 December 2026",
+   "title": "Agenda and record, 23 December 2026",
    "party": "dao",
    "by": "DAO PropTech Consultants",
    "kind": "Agenda",
    "date": "2026-12-23",
    "access": "board",
-   "summary": "Eleven items with times, where each point from Iqbal Sb is taken, and the papers each side brings.",
+   "summary": "Our agenda, Iqbal Sb's agenda, and the page to fill in and sign.",
    "topics": [
     "rent"
    ],
    "files": [
     {
-     "name": "Meeting Agenda 23 Dec 2026.pdf",
+     "name": "Agenda and Record 23 Dec 2026.pdf",
      "label": "PDF",
      "ext": "pdf",
-     "size": "325.3 KB",
-     "url": "files/ll-agenda-23dec/Meeting Agenda 23 Dec 2026.pdf",
+     "size": "374.7 KB",
+     "url": "files/ll-agenda-23dec/Agenda and Record 23 Dec 2026.pdf",
      "view": {
       "type": "pdf",
-      "url": "files/ll-agenda-23dec/Meeting Agenda 23 Dec 2026.pdf",
-      "pages": 2
+      "url": "files/ll-agenda-23dec/Agenda and Record 23 Dec 2026.pdf",
+      "pages": 3
      }
     }
    ],
    "sections": [],
    "thumb": "derived/ll-agenda-23dec/thumb.webp",
-   "pages": 2,
+   "pages": 3,
+   "sheets": 0,
+   "collection": false,
+   "cat": "landlords"
+  },
+  {
+   "id": "ll-pmdc-sheet",
+   "title": "What PMDC looks at",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Guide",
+   "date": "2026-12-23",
+   "access": "board",
+   "summary": "The steps to approval and the main points of the checklist for the hospital and the college.",
+   "topics": [
+    "rent"
+   ],
+   "files": [
+    {
+     "name": "What PMDC Looks At 23 Dec 2026.pdf",
+     "label": "PDF",
+     "ext": "pdf",
+     "size": "322.8 KB",
+     "url": "files/ll-pmdc-sheet/What PMDC Looks At 23 Dec 2026.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/ll-pmdc-sheet/What PMDC Looks At 23 Dec 2026.pdf",
+      "pages": 1
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/ll-pmdc-sheet/thumb.webp",
+   "pages": 1,
+   "sheets": 0,
+   "collection": false,
+   "cat": "landlords"
+  },
+  {
+   "id": "ll-ways",
+   "title": "Ways to work together",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Comparison",
+   "date": "2026-12-23",
+   "access": "board",
+   "summary": "Seven arrangements side by side: what the owner receives, what the partners keep, and what each one needs.",
+   "topics": [
+    "rent"
+   ],
+   "files": [
+    {
+     "name": "Ways to Work Together 23 Dec 2026.pdf",
+     "label": "PDF",
+     "ext": "pdf",
+     "size": "308.5 KB",
+     "url": "files/ll-ways/Ways to Work Together 23 Dec 2026.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/ll-ways/Ways to Work Together 23 Dec 2026.pdf",
+      "pages": 1
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/ll-ways/thumb.webp",
+   "pages": 1,
+   "sheets": 0,
+   "collection": false,
+   "cat": "landlords"
+  },
+  {
+   "id": "ll-twoagr",
+   "title": "Points for the two agreements",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Checklist",
+   "date": "2026-12-23",
+   "access": "board",
+   "summary": "What the revised rental agreement and the payment schedule agreement each have to say.",
+   "topics": [
+    "rent"
+   ],
+   "files": [
+    {
+     "name": "Points for the Two Agreements 23 Dec 2026.pdf",
+     "label": "PDF",
+     "ext": "pdf",
+     "size": "317.3 KB",
+     "url": "files/ll-twoagr/Points for the Two Agreements 23 Dec 2026.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/ll-twoagr/Points for the Two Agreements 23 Dec 2026.pdf",
+      "pages": 1
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/ll-twoagr/thumb.webp",
+   "pages": 1,
    "sheets": 0,
    "collection": false,
    "cat": "landlords"
@@ -2415,6 +2514,39 @@
    "cat": "landlords"
   },
   {
+   "id": "ll-bills",
+   "title": "Bills of Shaheen Enterprises, 2022 and 2023",
+   "party": "ll",
+   "by": "Iqbal Sb",
+   "kind": "Bills",
+   "date": "2023-07-01",
+   "access": "board",
+   "summary": "Ledger to July 2023, and four bills with measurements for each building. Phone numbers are masked and bank papers are left out.",
+   "topics": [
+    "rent"
+   ],
+   "files": [
+    {
+     "name": "Shaheen Enterprises Bills 2022 to 2023 (from Iqbal Sb).pdf",
+     "label": "PDF",
+     "ext": "pdf",
+     "size": "2.2 MB",
+     "url": "files/ll-bills/Shaheen Enterprises Bills 2022 to 2023 (from Iqbal Sb).pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/ll-bills/Shaheen Enterprises Bills 2022 to 2023 (from Iqbal Sb).pdf",
+      "pages": 15
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/ll-bills/thumb.webp",
+   "pages": 15,
+   "sheets": 0,
+   "collection": false,
+   "cat": "landlords"
+  },
+  {
    "id": "board-agenda",
    "title": "Sitting I: agenda",
    "party": "dao",
@@ -2446,7 +2578,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 18
+   "order": 24
   },
   {
    "id": "board-background",
@@ -2480,7 +2612,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 19
+   "order": 25
   },
   {
    "id": "board-review",
@@ -2514,7 +2646,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 20
+   "order": 26
   },
   {
    "id": "board-accounts",
@@ -2548,7 +2680,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 21
+   "order": 27
   },
   {
    "id": "board-business",
@@ -2582,7 +2714,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 22
+   "order": 28
   },
   {
    "id": "board-matters",
@@ -2616,7 +2748,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 23
+   "order": 29
   },
   {
    "id": "board-people",
@@ -2650,7 +2782,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 24
+   "order": 30
   },
   {
    "id": "board-rent",
@@ -2684,7 +2816,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 25
+   "order": 31
   },
   {
    "id": "board-budget",
@@ -2718,7 +2850,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 26
+   "order": 32
   },
   {
    "id": "board-s2-agenda",

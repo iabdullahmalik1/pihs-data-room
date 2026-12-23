@@ -1,8 +1,8 @@
 /* PIHS Data Room. Home: categories, the board meeting, the timeline of events and systems.
    Board meeting: one section at a time, with the agenda as a table that also opens as a pop-up.
    Every document opens in a page with its files, sections and pages, and in the original viewer. */
-import { ICONS } from './icons.js?v=202612222102';
-import { renderBlocks, wire, setCtx, agendaTable } from './viz.js?v=202612222102';
+import { ICONS } from './icons.js?v=202612231006';
+import { renderBlocks, wire, setCtx, agendaTable } from './viz.js?v=202612231006';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -58,7 +58,7 @@ function chrome() {
   $('#agd-x').onclick = () => dlg.close();
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   $$('#agd-body a', dlg).forEach(a => a.addEventListener('click', () => dlg.close()));
-  document.addEventListener('click', e => { const t = e.target.closest('[data-agenda]'); if (t) { e.preventDefault(); const st = sitOf(S.secById[S.curSec]?.sit) || curSit(), on = location.hash.startsWith('#/board') ? st : curSit(); $('#agd-body').innerHTML = agendaTable(S.board, on.id); $('#agd .ppk').textContent = `${on.title || 'Board meeting'}, ${longDate(on.date)}`; $$('#agd-body a', dlg).forEach(a => a.addEventListener('click', () => dlg.close())); dlg.showModal(); } });
+  document.addEventListener('click', e => { const t = e.target.closest('[data-agenda]'); if (t) { e.preventDefault(); const st = sitOf(S.secById[S.curSec]?.sit) || curSit(), on = location.hash.startsWith('#/board') ? st : curSit(); $('#agd-body').innerHTML = agendaTable(S.board, on.id); $('#agd .ppk').textContent = `${on.title || 'Board meeting'}, ${longDate(on.date)}`; $$('#agd-body a', dlg).forEach(a => a.addEventListener('click', () => dlg.close())); wire($('#agd-body')); dlg.showModal(); } });
   addEventListener('scroll', () => $('#nav').classList.toggle('s', scrollY > 4), { passive: true });
   live();
 }
@@ -178,11 +178,12 @@ function renderCat(k) {
 
 /* ------------------------------------------------------------------ board meeting */
 function renderBoard(id, keepScroll) {
-  const B = S.board, s = S.secById[id] || S.secById[curSit().home], st = sitOf(s.sit) || curSit(), secs = B.sections.filter(x => (x.sit || 's1') === st.id), i = secs.indexOf(s);
+  const B = S.board, s = S.secById[id] || S.secById[curSit().home], st = sitOf(s.sit) || curSit(), secs = B.sections.filter(x => (x.sit || 's1') === st.id && (!st.tracks || x.trk === s.trk)), i = secs.indexOf(s);
   S.curSec = s.id;
   const num = x => x.n ? `<span class="sbn num">${x.n}</span>` : `<span class="sbn">${ic(x.i, 's')}</span>`;
   const sw = (B.sittings || []).length > 1 ? `<nav class="sitsw" aria-label="Sittings">${B.sittings.map(x => `<a href="#/board/${x.home}" class="${x.id === st.id ? 'on' : ''}" ${x.id === st.id ? 'aria-current="page"' : ''}><b>${esc(x.n)}</b><span>${esc(fmtDate(x.date))}</span></a>`).join('')}</nav>` : '';
   const side = secs.map(x => `<a href="#/board/${x.id}" class="${x.id === s.id ? 'on' : ''}" ${x.id === s.id ? 'aria-current="page"' : ''}>${num(x)}<span>${esc(x.nav)}</span></a>`).join('');
+  const trk = st.tracks ? `<div class="trw"><span class="trh">Agenda</span><nav class="trs" aria-label="Choose an agenda">${st.tracks.map(t => `<a href="#/board/${t.home}" ${t.k === s.trk ? 'aria-current="true"' : ''}>${ic(t.i)}<span><b>${esc(t.n)}</b><small>${esc(t.x)}</small></span></a>`).join('')}</nav></div>` : '';
   const docs = s.docs.filter(d => S.byId[d]);
   const pdf = S.byId[s.pdf]?.files[0];
   const prev = secs[i - 1], next = secs[i + 1];
@@ -190,7 +191,8 @@ function renderBoard(id, keepScroll) {
   const pages = s.pages || [];
   const tabs = docs.length || pages.length ? `<nav class="stabs" aria-label="Views of this item"><a href="#/board/${s.id}" data-tab="">${ic('chart-column', 's')}<span>Overview</span></a>${pages.map(p => `<a href="#/board/${s.id}?doc=${p.id}" data-tab="${p.id}" class="pg">${ic(p.i || 'globe', 's')}<span>${esc(p.t)}</span></a>`).join('')}${docs.map(d => `<a href="#/board/${s.id}?doc=${d}" data-tab="${d}">${ic(KIND_ICON(S.byId[d]), 's')}<span>${esc(CTX.docShort(d))}</span></a>`).join('')}</nav>` : '';
   const html = `<div class="bhead"><div class="bt"><a class="back" href="#/">${ic('arrow-left', 's')}Data room</a><h1>${esc(st.title || 'Board meeting')}<span>${esc(st.n)}, ${esc(fmtDate(st.date))}</span></h1></div>
-      <div class="bact">${sw}<button class="btn sm" data-agenda>${ic('clipboard-list', 's')}Agenda</button></div></div>
+      <div class="bact">${sw}${st.tracks ? '' : `<button class="btn sm" data-agenda>${ic('clipboard-list', 's')}Agenda</button>`}</div></div>
+    ${trk}
     <div class="blay"><nav class="bside" aria-label="Agenda items">${side}</nav>
       <main class="bmain" id="bmain" tabindex="-1">
         <header class="shead">${s.n ? `<span class="sn num">${s.n}</span>` : `<span class="sn">${ic(s.i)}</span>`}<div><h2>${esc(s.title)}</h2><p>${esc(s.lede)}</p></div>${pdf ? `<a class="pdfb" href="${encodeURI(pdf.url)}" download="${esc(pdf.name)}" aria-label="Download this item as PDF">${ic('download', 's')}<span>PDF</span></a>` : ''}</header>
@@ -339,7 +341,7 @@ function sectionHref(d, s) { if (!s) return `#/d/${d.id}`; const f = s.file || 0
 function inlineDoc(box, d) {
   const fi = pickFile(d), f = d.files[fi], sheet = f.view?.type === 'sheet';
   box.innerHTML = `<section class="idoc"><header class="idh"><span class="dic ${sheet ? 'sheet' : ''}">${ic(KIND_ICON(d))}</span><div class="idt"><b>${esc(d.title)}</b><span>${esc(d.kind)}<i></i>${esc(fmtDate(d.date))}<i></i>${esc(extent(d))}</span></div>
-    <div class="ida"><a class="btn sm ghost" href="#/d/${d.id}?f=${fi}">${ic('maximize-2', 's')}<span>${S.meet?.meetings.some(m => m.id === d.id) ? 'Open the PDF' : 'Full screen'}</span></a><a class="btn sm ghost" href="${encodeURI(f.url)}" download="${esc(f.name)}">${ic('download', 's')}<span>Download</span></a></div></header>
+    <div class="ida">${sheet || S.meet?.meetings.some(m => m.id === d.id) ? '' : `<span class="izm" role="group" aria-label="Zoom"><button class="ib" type="button" data-iz="-" aria-label="Zoom out" title="Zoom out">${ic('zoom-out', 's')}</button><button class="izv num" type="button" data-iz="0" aria-label="Fit to width" title="Fit to width">Fit</button><button class="ib" type="button" data-iz="+" aria-label="Zoom in" title="Zoom in">${ic('zoom-in', 's')}</button></span>`}<a class="btn sm ghost" href="#/d/${d.id}?f=${fi}">${ic('maximize-2', 's')}<span>${S.meet?.meetings.some(m => m.id === d.id) ? 'Open the PDF' : 'Full screen'}</span></a><a class="btn sm ghost" href="${encodeURI(f.url)}" download="${esc(f.name)}">${ic('download', 's')}<span>Download</span></a></div></header>
     ${d.summary && !S.meet?.meetings.some(m => m.id === d.id) ? `<p class="ids">${esc(d.summary)}</p>` : ''}<div class="idb"></div></section>`;
   const body = $('.idb', box);
   if (S.meet?.meetings.some(m => m.id === d.id)) {   // meeting notes read as a designed page; the PDF stays one click away
@@ -357,6 +359,12 @@ async function inlinePdf(body, f) {
   catch { body.innerHTML = `<p class="empty">This file cannot be shown here. Use Download to open it.</p>`; return; }
   const v1 = (await doc.getPage(1)).getViewport({ scale: 1 }), n = doc.numPages;
   body.innerHTML = `<div class="ipgs">${Array.from({ length: n }, (_, k) => `<figure class="ipg" data-p="${k + 1}" style="aspect-ratio:${v1.width}/${v1.height}"><figcaption class="num">Page ${k + 1} of ${n}</figcaption></figure>`).join('')}</div>`;
+  let z = 1; const wrap = $('.ipgs', body), box = body.closest('.idoc'), lab = $('.izv', box);
+  const zoom = v => { z = Math.max(.5, Math.min(3, v)); const mid = (body.scrollLeft + body.clientWidth / 2) / Math.max(1, body.scrollWidth);
+    wrap.style.setProperty('--iz', z); wrap.style.setProperty('--ibw', body.clientWidth - 2 + 'px'); body.classList.toggle('izd', z > 1); if (lab) lab.textContent = z === 1 ? 'Fit' : Math.round(z * 100) + '%';
+    body.scrollLeft = mid * body.scrollWidth - body.clientWidth / 2;
+    clearTimeout(body._t); body._t = setTimeout(() => $$('.ipg', body).forEach(x => { x.dataset.old = '1'; io.unobserve(x); io.observe(x); }), 180); };
+  $$('[data-iz]', box).forEach(b => b.onclick = () => zoom(b.dataset.iz === '0' ? 1 : b.dataset.iz === '+' ? z * 1.25 : z / 1.25));
   const io = new IntersectionObserver(es => es.forEach(async e => {
     if (!e.isIntersecting) return; io.unobserve(e.target);
     const pg = await doc.getPage(+e.target.dataset.p), vp0 = pg.getViewport({ scale: 1 });
@@ -364,6 +372,7 @@ async function inlinePdf(body, f) {
     const dpr = Math.min(devicePixelRatio || 1, 2), vp = pg.getViewport({ scale: (e.target.clientWidth || 800) * dpr / vp0.width });
     const cv = document.createElement('canvas'); cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
     await pg.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+    if (e.target.dataset.old) { delete e.target.dataset.old; e.target.querySelectorAll('canvas').forEach(c => c.remove()); }
     e.target.prepend(cv);
   }), { rootMargin: '900px 0px' });
   $$('.ipg', body).forEach(x => io.observe(x));
@@ -672,7 +681,7 @@ async function pdfViewer(stage, file, opt) {
   const pnum = $('#pnum'), zv = $('#vzv');
   eventBus.on('pagesinit', () => {
     viewer.currentScaleValue = fitW();
-    $('#pload')?.remove();
+    $('#pload')?.remove(); pnum.value = viewer.currentPageNumber || 1;
     if (opt.p) viewer.currentPageNumber = Math.min(opt.p, doc.numPages);
     if (opt.q) { $('#vfind input').value = opt.q; find(opt.q, 0); }
     thumbs();
