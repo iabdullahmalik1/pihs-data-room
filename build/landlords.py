@@ -52,7 +52,7 @@ SECTIONS = [
         {'t': 'dec', 'k': 'pmdc', 'q': 'Shall we keep one PMDC folder and one list of gaps, with one person responsible?', 'y': 'The list reaches everyone two days after the practice inspection.', 'l': 'The principal keeps the folder until a person is named.', 'n': 'Each owner receives a copy of every PMDC letter and reply.'},
         {'t': 'await', 'h': 'Papers that will help', 'items': [AW('ll-w-pmdc', 'PMDC file number and first inspection report', 'Wajid Sb'), AW('ll-p-beds', 'Beds, daily patients and staff list of the hospital', 'Wajid Sb')]}], st='go', by='Wajid Sb'),
     S('ll-check', 'ours', 3, 'One agreed account', 'list-checks', 'One agreed account', 'A joint check of rent, building work and payments, so that both sides work from the same page.', ['ll-worksheet'], [
-        {'t': 'now', 'st': 'go', 'x': 'The statements add up. What remains is to place the supporting paper beside each entry.'},
+        {'t': 'now', 'st': 'go', 'x': 'The statements add up. Proper data collection comes next, so that every entry has its supporting paper beside it.'},
         {'t': 'pts', 'h': 'What the check looks at', 'x': 'Each entry is marked agreed, agreed in part, or open with a reason.', 'items': [
             ['file-text', 'The first agreement', 'It shows which buildings and which works were agreed at the start, so that each entry sits in the right place.'],
             ['receipt', 'Bills and measurements', 'Signed bills show the work done, and separate the work of the building from work ordered for the hospital.', 'll-iq-papers?doc=ll-bills', 'Open the bills'],

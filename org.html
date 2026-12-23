@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="assets/brand/favicon-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/room.css?v=202612231242">
+<link rel="stylesheet" href="assets/room.css?v=202612231255">
 <style>
 body{min-height:100dvh;background:var(--bg)}
 .ohd{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;padding:10px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -44,8 +44,8 @@ body{min-height:100dvh;background:var(--bg)}
 <div class="oswrow"><nav class="osw" id="osw2" aria-label="Organograms"></nav></div>
 <main class="omain" id="om"><p style="padding:60px;text-align:center;color:var(--ink3)">Loading…</p></main>
 <script type="module">
-import { ICONS } from './assets/icons.js?v=202612231242';
-import { renderBlocks, wire, setCtx } from './assets/viz.js?v=202612231242';
+import { ICONS } from './assets/icons.js?v=202612231255';
+import { renderBlocks, wire, setCtx } from './assets/viz.js?v=202612231255';
 const $ = s => document.querySelector(s), ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ''}</svg>`;
 const paint = () => document.querySelectorAll('[data-i]').forEach(e => { e.outerHTML = ic(e.dataset.i); });
 const root = document.documentElement;
