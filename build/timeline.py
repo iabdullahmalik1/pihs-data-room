@@ -41,6 +41,13 @@ IT = [
       docs=[D('ncapital-performance-review', 'chart-column', 'Performance and opportunity review'), D('exec-delivery-brief', 'clipboard-list', 'Executive delivery brief')]),
 ]
 RES = [FUT, UNI, D('landscape-research', 'map', 'Education landscape', 'Charters, partners and valuation'), D('options-paper', 'route', 'Institutional options', 'Four routes with risks and timelines'), B('s2-people?doc=org-dao', 'network', 'Organograms', 'Existing, two proposals and a builder'), D('marketing-plan', 'megaphone', 'Marketing landscape and plan', 'Seven institutions compared'), B('s2-marketing?doc=directory', 'globe', 'Marketing directory', '33 institutions, events and tactics'), D('ll-pmdc-sheet', 'clipboard-check', 'What PMDC looks at', 'Steps and checklist'), P('growth', 'building-2', 'Growth and premises', 'A use for each floor')]
+DAYS = '#/d/st-days-pdf'
+PLAN = [
+    ['2026-12-24', 'Note of the meeting shared', 'Each side names one person.', DAYS], ['2026-12-25', 'PMDC folder opened', 'The file number and the first report are placed in it.', DAYS],
+    ['2026-12-26', 'Practice inspection', 'On 26 or 27 December, for PMDC, as Wajid Sb has told us.', DAYS], ['2026-12-28', 'List of gaps shared', 'With a person and a date beside each item.', DAYS],
+    ['2026-12-29', 'Data collection complete', 'Papers are listed and exchanged for the joint check.', DAYS], ['2026-12-30', 'Short check-in', 'The lawyer and the outside valuer are agreed.', DAYS],
+    ['2027-01-05', 'Hospital partners', 'Meeting on the lease and their consent.', '#/d/st-gates-pdf'], ['2027-01-08', 'First statement', 'After the joint check of the account.', '#/d/st-gates-pdf'],
+    ['2027-03-31', 'Review of the plan', 'With the PMDC result, if it has come.', '#/d/st-gates-pdf']]
 if __name__ == '__main__':
     M = {d['id'] for d in json.loads((R / 'data/manifest.json').read_text())['docs']}; S = {s['id']: s for s in json.loads((R / 'data/board.json').read_text())['sections']}
     for it in IT:
@@ -50,4 +57,4 @@ if __name__ == '__main__':
         if h.startswith('#/d/'): assert h[4:] in M, h
         if h.startswith('#/board/'):
             a, _, q = h[8:].partition('?doc='); assert a in S and (not q or q in S[a]['docs'] or q in [p['id'] for p in S[a].get('pages', [])]), h
-    (R / 'data/outcomes.json').write_text(json.dumps({'key': KEY, 'items': IT, 'research': RES}, ensure_ascii=False, indent=1)); print('timeline', len(IT))
+    (R / 'data/outcomes.json').write_text(json.dumps({'key': KEY, 'items': IT, 'research': RES, 'plan': PLAN}, ensure_ascii=False, indent=1)); print('timeline', len(IT))

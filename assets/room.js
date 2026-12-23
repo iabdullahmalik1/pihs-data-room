@@ -1,9 +1,9 @@
 /* PIHS Data Room. Home: categories, the board meeting, the timeline of events and systems.
    Board meeting: one section at a time, with the agenda as a table that also opens as a pop-up.
    Every document opens in a page with its files, sections and pages, and in the original viewer. */
-import { ICONS } from './icons.js?v=202612231307';
-import * as P from './papers.js?v=202612231307';
-import { renderBlocks, wire, setCtx, agendaTable } from './viz.js?v=202612231307';
+import { ICONS } from './icons.js?v=202612231318';
+import * as P from './papers.js?v=202612231318';
+import { renderBlocks, wire, setCtx, agendaTable } from './viz.js?v=202612231318';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -36,7 +36,7 @@ async function boot() {
   S.docs = S.m.docs.slice().sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
   S.docs.forEach(d => (S.byId[d.id] = d));
   S.secById = Object.fromEntries(S.board.sections.map(s => [s.id, s]));
-  setCtx(CTX); P.setHelp({ ic, esc, store, toast, footer, hasNotes: id => S.meet.meetings.some(m => m.id === id) });
+  setCtx(CTX); P.setHelp({ ic, esc, store, toast, footer, reduced, hasNotes: id => S.meet.meetings.some(m => m.id === id), dates: () => S.board.events.map(e => ({ ...e, href: evHref(e) })), meeting: () => ({ date: curSit().date, title: curSit().title, x: curSit().x, href: `#/board/${curSit().home}` }) });
   if (PRINT) return printView(PRINT);
   await P.resume();
   chrome(); route();
@@ -55,17 +55,29 @@ function chrome() {
   th.onclick = () => { const dark = document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches); document.documentElement.dataset.theme = dark ? 'light' : 'dark'; store.set('pihs-theme', document.documentElement.dataset.theme); paintTheme(); };
   paintTheme();
   $('#searchbtn').onclick = () => openPalette();
+  menu();
   const dlg = $('#agd');
   $('#agd-body').innerHTML = agendaTable(S.board);
   $('#agd-x').onclick = () => dlg.close();
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   $$('#agd-body a', dlg).forEach(a => a.addEventListener('click', () => dlg.close()));
-  document.addEventListener('click', e => { const t = e.target.closest('[data-note]'); if (!t) return; const box = t.closest('.accb').querySelector('.tmn'), on = box.hidden; box.hidden = !on; t.setAttribute('aria-expanded', on); t.lastElementChild.textContent = on ? 'Close the notes' : 'Read the meeting notes';
+  document.addEventListener('click', e => { const t = e.target.closest('[data-note]'); if (!t) return; const box = t.closest('.accb').querySelector('.tmn'), on = box.hidden; box.hidden = !on; t.setAttribute('aria-expanded', on); t.lastElementChild.textContent = on ? 'Close the notes' : 'Read the notes';
     if (on && !box.dataset.ready) { box.dataset.ready = '1'; box.innerHTML = `<div class="sgrid">${renderBlocks([{ t: 'meeting', id: t.dataset.note }], { ...S.board, meetings: S.meet.meetings, sides: S.meet.sides })}</div>`; wire(box); } });
+  document.addEventListener('click', e => { const t = e.target.closest('.nlink[href^="#/s/"]'); if (t && t.getAttribute('href') === location.hash) { e.preventDefault(); openSec(location.hash.split('/')[2]); } });
   document.addEventListener('click', e => { const t = e.target.closest('[data-go]'); if (t) { e.preventDefault(); go(t.dataset.go); } });
   document.addEventListener('click', e => { const t = e.target.closest('[data-agenda]'); if (t) { e.preventDefault(); const st = sitOf(S.secById[S.curSec]?.sit) || curSit(), on = location.hash.startsWith('#/board') ? st : curSit(); $('#agd-body').innerHTML = agendaTable(S.board, on.id); $('#agd .ppk').textContent = `${on.title || 'Board meeting'}, ${longDate(on.date)}`; $$('#agd-body a', dlg).forEach(a => a.addEventListener('click', () => dlg.close())); wire($('#agd-body')); dlg.showModal(); } });
   addEventListener('scroll', () => $('#nav').classList.toggle('s', scrollY > 4), { passive: true });
   live();
+}
+/* full-screen menu for phones and tablets: large links that drop in one after another */
+function menu() {
+  const d = $('#mn'), b = $('#menub'), L = [['Latest meeting', `#/board/${curSit().home}`], S.tl.items.length && ['Calendar', '#/s/meetings'], S.tl.items.length && ['Achievements', '#/s/achievements'], S.tl.items.length && ['Research', '#/s/research'], ['Valuation', '#/s/papers'], ['Papers awaited', '#/s/awaited'], ['Documents', '#/s/documents'], ['Key dates', '#/s/dates'], S.links.length && ['Systems', '#/s/systems']].filter(Boolean);
+  $('#mn-n').innerHTML = [['Home', '#/'], ...L].map(([t, h], i) => `<a href="${h}" style="--i:${i}">${esc(t)}</a>`).join('');
+  const shut = () => { if (d.open) d.close(); };
+  b.onclick = () => { $$('#mn-n a').forEach(a => { const h = a.getAttribute('href'), on = h === (location.hash || '#/') || h.startsWith('#/board') && location.hash.startsWith('#/board'); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); d.showModal(); b.setAttribute('aria-expanded', 'true'); document.documentElement.style.overflow = 'hidden'; };
+  d.addEventListener('close', () => { b.setAttribute('aria-expanded', 'false'); document.documentElement.style.overflow = ''; });
+  d.addEventListener('click', e => { const a = e.target.closest('a'); if (a) { shut(); if (a.getAttribute('href') === location.hash) { e.preventDefault(); const k = location.hash.split('/')[2]; if (location.hash.startsWith('#/s/')) openSec(k); else scrollTo(0, 0); } } if (e.target.closest('[data-mx]')) shut(); if (e.target.closest('[data-ms]')) { shut(); openPalette(); } if (e.target.closest('[data-mt]')) $('#theme').click(); });
+  matchMedia('(min-width:861px)').addEventListener('change', e => { if (e.matches) shut(); });
 }
 function live() {
   const cv = $('#live'); if (!cv || reduced) return;
@@ -107,14 +119,14 @@ function route() {
   if (top === 'board' && ALIAS[parts[1]]) return go(`#/board/${ALIAS[parts[1]]}`, true);
   const key = top === 'p' ? `p/${parts[1] || ''}` : top === 'm' ? 'm/' : top === 'board' ? `board/${S.secById[parts[1]] ? parts[1] : curSit().home}` : top === 'c' && parts[1] ? `c/${parts[1]}` : '';
   if (key.startsWith('p/') && S.view === key && q.s) return;
-  S.at = +q.s || 0; renderMain(key);
+  S.at = +q.s || 0; renderMain(key); if (top === 's' && parts[1]) openSec(parts[1]);
   if (key.startsWith('board/')) showTab(q.doc || '');
 }
 function renderMain(key) {
   if (S.view === key) return;
   const prevBoard = (S.view || '').startsWith('board/');
   S.view = key;
-  document.body.dataset.view = key.split('/')[0] || 'home';
+  document.body.dataset.view = key.split('/')[0] || 'home'; $$('.nlink').forEach(a => a.toggleAttribute('data-on', key !== '' && a.dataset.n === key.split('/')[0]));
   if (key.startsWith('board/')) return renderBoard(key.slice(6), prevBoard);
   if (key.startsWith('c/')) return renderCat(key.slice(2));
   if (key === 'm/') return P.outcomes($('#app'), S.tl);
@@ -126,15 +138,29 @@ const sitOf = id => (S.board.sittings || []).find(x => x.id === id);
 const curSit = () => sitOf(S.board.meeting.sit) || { id: 's1', n: 'Sitting I', date: S.board.meeting.date, home: 'agenda' };
 /* ------------------------------------------------------------------ home */
 const catDocs = k => S.docs.filter(d => d.cat === k);
+const evHref = e => e.now ? '#/board' : e.link && !e.doc ? e.link : e.doc ? '#/d/' + e.doc : '#/board/background';
+function openSec(k) { const d = $(`.hs[data-s="${CSS.escape(k)}"]`); if (!d) return; d.open = true; requestAnimationFrame(() => d.scrollIntoView({ block: 'start' })); }
 function renderHome() {
   const B = S.board, M = B.meeting;
   const cats = B.cats.map(c => { const ds = catDocs(c.k); return `<a class="cat ${c.k}" href="${c.k === 'board' ? '#/board' : '#/c/' + c.k}"><span class="cic">${ic(c.i)}</span><span class="cn">${esc(c.n)}</span><span class="cd">${esc(c.d)}</span><span class="cc num">${ds.length} document${ds.length === 1 ? '' : 's'}${ic('chevron-right', 's')}</span></a>`; }).join('');
-  const ev = B.events.map(e => `<a class="ev ${e.now ? 'now' : ''} ${e.d > new Date().toISOString().slice(0, 10) ? 'fut' : ''}" href="${e.now ? '#/board' : e.link && !e.doc ? e.link : e.doc ? '#/d/' + e.doc : '#/board/background'}"><span class="evd num">${esc(fmtDate(e.d))}</span><b>${esc(e.t)}</b><span>${esc(e.s)}</span></a>`).join('');
+  const now = new Date().toISOString().slice(0, 10), past = B.events.filter(e => e.d <= now || e.now), kd = (h, xs, full) => xs.length ? `<section><h4 class="num">${h}</h4><ul>${xs.map(e => `<li><a href="${evHref(e)}" class="${e.now ? 'now' : ''}"><time class="num" datetime="${e.d}">${esc(full ? fmtDate(e.d) : fmtDate(e.d).replace(/ \d{4}$/, ''))}</time><span><b>${esc(e.t)}</b><small>${esc(e.s)}</small></span>${ic('chevron-right', 's')}</a></li>`).join('')}</ul></section>` : '';
+  const ev = `<div class="kds">${[...new Set(past.map(e => e.d.slice(0, 4)))].reverse().map(y => kd(y, past.filter(e => e.d.startsWith(y)).reverse())).join('')}${kd('Ahead', B.events.filter(e => !past.includes(e)), true)}</div>`;
   const links = S.links.map(l => l.u ? `<a class="sys" href="${esc(l.u)}" target="_blank" rel="noopener">${ic(l.i)}<span><b>${esc(l.t)}</b><small>${esc(l.d)}</small></span>${ic('external-link', 's')}</a>` : `<span class="sys off">${ic(l.i)}<span><b>${esc(l.t)}</b><small>Link to be added</small></span></span>`).join('');
   const aw = B.sections.map(x => [x, (x.blocks || []).filter(b => b.t === 'await').flatMap(b => b.items).filter(a => a.st !== 'in')]).filter(x => x[1].length);
   const awN = aw.reduce((n, x) => n + x[1].length, 0);
-  const awaited = awN ? `<h2 class="sh">Papers awaited</h2><div class="awhome" role="status"><p>${ic('hourglass')}<b>${awN} papers are still to come.</b> Open a section to see the list or add one.</p><div>${aw.map(([x, a]) => `<a href="#/board/${x.id}"><span>${esc(x.nav === 'Agenda' ? sitOf(x.sit).n : x.nav)}</span><i class="num">${a.length}</i></a>`).join('')}</div></div>` : '';
-  const nowIdx = B.events.findIndex(e => e.now);
+  const awaited = `<div class="tls">${aw.map(([x, a]) => `<a class="tll" href="#/board/${x.id}"><span class="dic">${ic(x.i || 'inbox', 's')}</span><span><b>${esc(x.nav === 'Agenda' ? sitOf(x.sit).n : x.nav)}</b><small>${esc([...new Set(a.map(y => y.from))].join(', '))}</small></span><i class="cnt num">${a.length}</i></a>`).join('')}</div>`;
+  const lockd = `<div class="vlock sm">${ic('key-round')}<b>These papers are private</b><p>They open with the code, once for all papers on this device.</p><button class="btn sm" type="button" data-un>${ic('arrow-right', 's')}<span>Enter the code</span></button></div>`;
+  const op = store.get('pihs-home', ['meetings']), T = S.tl;
+  const secs = [
+    T.items.length && ['meetings', 'calendar-days', 'Calendar of meetings', 'Choose a day to see its notes, achievements and documents', T.items.length, P.calendar(T)],
+    T.items.length && ['achievements', 'award', 'Key achievements', 'What the meetings have brought so far', T.key.length, P.achieved(T)],
+    T.items.length && ['research', 'book-open', 'Research completed', 'Universities, education, structure, marketing and premises', T.research.length, P.research(T)],
+    ['papers', 'folder', 'Valuation and workstreams', 'The valuation, the live model and each workstream', P.unlocked() ? P.papers().length : '', P.unlocked() ? `<div class="tls">${P.paperRows()}</div>` : lockd],
+    awN && ['awaited', 'hourglass', 'Papers awaited', 'Open one to see the list, or to add a paper', awN, awaited],
+    ['documents', 'folder', 'Documents by category', 'Every paper in the room, in its own group', S.docs.length, `<div class="cats">${cats}</div>`],
+    ['dates', 'calendar-range', 'Key dates of the institute', 'From the first lease to the years ahead', B.events.length, ev],
+    S.links.length && ['systems', 'monitor', 'Systems', 'Website, portals and tools', S.links.length, `<div class="syss">${links}</div>`],
+  ].filter(Boolean).map(x => [...x, op.includes(x[0])]);
   $('#app').innerHTML = `
   <section class="hero" id="top"><canvas id="live" aria-hidden="true"></canvas>
     <div class="hin">
@@ -150,23 +176,13 @@ function renderHome() {
         <p>${esc(curSit().limit || 'Nine items, under three hours')}. ${esc(curSit().x)}</p></div>
       <div class="fr"><span class="btn light">${ic('arrow-right')}Open the meeting</span>${curSit().hub ? `<button class="btn ghost" data-go="#/d/${curSit().hub.agenda}">${ic('clipboard-list')}Agenda</button>` : `<button class="btn ghost" data-agenda>${ic('clipboard-list')}Agenda</button>`}</div>
     </a>
-    ${S.tl.items.length ? `<h2 class="sh" id="meetings">Timeline of meetings</h2><p class="hsub">What was discussed, achieved and prepared in each meeting. Open one to read its notes and documents.</p>
-    ${P.timeline(S.tl)}
-    <h2 class="sh">Key achievements</h2>${P.achieved(S.tl)}
-    <h2 class="sh">Research completed</h2>${P.research(S.tl)}` : ''}
-    <h2 class="sh">Valuation and workstreams</h2><a class="feature sm" href="#/p"><div class="fl"><span class="fe">${ic('folder', 's')}Papers${P.unlocked() ? '' : '<i class="fsit">Private</i>'}</span><b>Valuation, live model, position paper and workstreams</b></div><span class="fgo">${ic(P.unlocked() ? 'arrow-right' : 'key-round', 's')}<span>Open</span></span></a>
-    ${awaited}
-    <h2 class="sh">Documents by category</h2>
-    <div class="cats">${cats}</div>
-    <h2 class="sh">Key dates of the institute</h2>
-    <div class="evs" id="evs" tabindex="0" aria-label="Key dates of the institute">${ev}</div>
-    <h2 class="sh">Systems</h2>
-    <div class="syss">${links}</div>
+    <div class="hss">${secs.map(([k, i, t, x, n, body, op]) => `<details class="acc big hs" data-s="${k}" ${op ? 'open' : ''}><summary><span class="dic">${ic(i)}</span><span><b>${t}</b><small>${x}</small></span>${n ? `<i class="cnt num">${n}</i>` : ''}${ic('chevron-right', 's')}</summary><div class="accb">${body}</div></details>`).join('')}</div>
   </div>
   ${footer()}`;
   $('#hsearch').onclick = () => openPalette();
-  const evs = $('#evs'), nowEl = evs.children[nowIdx];
-  if (nowEl) requestAnimationFrame(() => { evs.scrollLeft = Math.max(0, nowEl.offsetLeft - evs.clientWidth / 2 + nowEl.clientWidth / 2); });
+  P.wireCal($('#app'), T);
+  $$('.hs').forEach(d => d.addEventListener('toggle', () => store.set('pihs-home', $$('.hs[open]').map(x => x.dataset.s))));
+  const un = $('.hs [data-un]'); if (un) un.onclick = () => P.ask(() => { S.view = null; renderMain(''); openSec('papers'); });
   live(); scrollTo(0, 0);
 }
 const footer = () => `<footer class="foot"><div class="wrap"><div class="fm"><img src="assets/brand/pihs-seal-96.png" alt="" width="28" height="28"><span>PIHS Data Room</span></div><p>Prepared by DAO PropTech Consultants. Original files stay downloadable. Identity and account numbers are masked.</p><p class="built">Updated ${esc(fmtDate(S.m.built.slice(0, 10)))}</p></div></footer>`;

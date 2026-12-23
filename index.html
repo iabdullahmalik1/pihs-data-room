@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="vendor/pdfjs/pdf_viewer.css">
-<link rel="stylesheet" href="assets/room.css?v=202612231307">
-<link rel="modulepreload" href="assets/room.js?v=202612231307">
+<link rel="stylesheet" href="assets/room.css?v=202612231318">
+<link rel="modulepreload" href="assets/room.js?v=202612231318">
 <link rel="preload" href="data/manifest.json" as="fetch" crossorigin>
 <script>try{const t=localStorage.getItem('pihs-theme');if(t)document.documentElement.dataset.theme=JSON.parse(t)}catch{}</script>
 </head>
@@ -26,10 +26,19 @@
 <nav class="nav" id="nav" aria-label="Main">
   <a class="brand" href="#/" aria-label="PIHS Data Room, home"><img src="assets/brand/pihs-seal-96.png" alt="" width="26" height="26"><span>PIHS Data Room</span></a>
   <span class="sp"></span>
-  <a class="nlink" href="#/board">Meetings</a>
+  <a class="nlink" data-n="board" href="#/board">Meeting</a>
+  <a class="nlink" data-n="m" href="#/m">Calendar</a>
+  <a class="nlink" data-n="p" href="#/p">Valuation</a>
+  <a class="nlink" data-n="c" href="#/s/documents">Documents</a>
   <button class="tb sb" id="searchbtn" aria-label="Search all documents" title="Search (Ctrl K)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search</span><kbd>⌘K</kbd></button>
   <button class="tb" id="theme" aria-label="Switch to dark theme"></button>
+  <button class="menub" id="menub" aria-label="Open menu" aria-expanded="false" aria-controls="mn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
 </nav>
+<dialog class="mn" id="mn" aria-label="Menu">
+  <header><a class="brand" href="#/" aria-label="PIHS Data Room, home"><img src="assets/brand/pihs-seal-96.png" alt="" width="26" height="26"><span>PIHS Data Room</span></a><button class="menub" data-mx aria-label="Close menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></header>
+  <nav id="mn-n" aria-label="All sections"></nav>
+  <div class="mn-end"><button class="btn" data-ms><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search</span></button><button class="btn ghost" data-mt><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>Light or dark</span></button></div>
+</dialog>
 <div id="app" tabindex="-1"></div>
 
 <dialog class="sheet" id="agd" aria-labelledby="agd-h">
@@ -46,6 +55,6 @@
 </div>
 <div class="vw" id="vw" role="dialog" aria-modal="true" aria-label="Document viewer" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script type="module" src="assets/room.js?v=202612231307"></script>
+<script type="module" src="assets/room.js?v=202612231318"></script>
 </body>
 </html>

@@ -99,16 +99,59 @@ export function library(app, repaint) {
 }
 /* the meetings timeline: one dated entry for each meeting, with its summary, notes, documents and research */
 const lnk = l => `<a class="tll ${l[0]}" href="${l[1]}"><span class="dic">${H.ic(l[2], 's')}</span><span><b>${H.esc(l[3])}</b>${l[4] ? `<small>${H.esc(l[4])}</small>` : ''}</span>${l[0] === 'p' && !unlocked() ? H.ic('key-round', 's') : H.ic('chevron-right', 's')}</a>`;
+const box3 = m => { const { ic, esc } = H, L = (h, i, k, xs) => xs?.length ? `<div class="oco ${k}"><h4>${ic(i, 's')}${h}</h4><ul>${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''; return `<div class="ocos">${L('Achieved', 'circle-check', 'g', m.a)}${L('Options opened', 'route', 't', m.o)}${L('Still to do then', 'hourglass', 'y', m.n)}</div>`; };
+const entry = (m, fold) => { const { ic } = H, sub = (i, t, n, b, o) => `<details class="acc sbd" ${o ? 'open' : ''}><summary>${ic(i)}<span><b>${t}</b></span><i class="cnt num">${n}</i>${ic('chevron-right', 's')}</summary><div class="accb">${b}</div></details>`; return `<div class="tmb">${H.hasNotes(m.note) ? `<button class="btn sm" type="button" data-note="${m.note}" aria-expanded="false">${ic('notebook-pen', 's')}<span>Read the notes</span></button><a class="btn sm ghost" href="#/d/${m.note}">${ic('file-text', 's')}<span>PDF</span></a>` : `<a class="btn sm" href="#/d/${m.note}">${ic('notebook-pen', 's')}<span>Read the signed notes</span></a>`}</div><div class="tmn" hidden></div>${fold ? sub('circle-check', 'What came out of it', m.a.length + m.o.length + m.n.length, box3(m), true) + sub('folder', 'Documents and research', m.docs.length, `<div class="tls">${m.docs.map(lnk).join('')}</div>`) : `${box3(m)}<h4 class="tmh">Documents and research</h4><div class="tls">${m.docs.map(lnk).join('')}</div>`}`; };
+const dt = (d, o) => new Date(d + 'T00:00').toLocaleDateString('en-GB', o);
 export function timeline(D, open = -1) {
-  const { ic, esc } = H, L = (h, i, k, xs) => xs?.length ? `<div class="oco ${k}"><h4>${ic(i, 's')}${h}</h4><ul>${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
-  const day = d => { const x = new Date(d + 'T00:00'); return `<b class="num">${x.getDate()}</b><span>${x.toLocaleDateString('en-GB', { month: 'short' })}</span><small>${x.toLocaleDateString('en-GB', { weekday: 'short' })}</small>`; };
-  return `<ol class="tml">${D.items.map((m, n) => `<li><time class="tmd" datetime="${m.d}">${day(m.d)}</time><details class="acc tmc" name="tml" ${n === open ? 'open' : ''}><summary><span class="tms"><small class="tmk">${esc(m.k)}</small><b>${esc(m.t)}</b><span class="tmx">${esc(m.s)}</span><span class="tmg"><i>${ic('notebook-pen', 's')}Notes</i><i>${ic('folder', 's')}${m.docs.length} documents</i></span></span>${ic('chevron-right', 's')}</summary>
-    <div class="accb"><div class="tmb">${H.hasNotes(m.note) ? `<button class="btn sm" type="button" data-note="${m.note}" aria-expanded="false">${ic('notebook-pen', 's')}<span>Read the meeting notes</span></button><a class="btn sm ghost" href="#/d/${m.note}">${ic('file-text', 's')}<span>PDF</span></a>` : `<a class="btn sm" href="#/d/${m.note}">${ic('notebook-pen', 's')}<span>Read the signed notes</span></a>`}</div><div class="tmn" hidden></div><div class="ocos">${L('Achieved', 'circle-check', 'g', m.a)}${L('Options opened', 'route', 't', m.o)}${L('Still to do then', 'hourglass', 'y', m.n)}</div><h4 class="tmh">Documents and research</h4><div class="tls">${m.docs.map(lnk).join('')}</div></div></details></li>`).join('')}</ol>`;
+  const { ic, esc } = H, day = d => `<b class="num">${+d.slice(8)}</b><span>${dt(d, { month: 'short' })}</span><small>${dt(d, { weekday: 'short' })}</small>`;
+  return `<ol class="tml">${D.items.map((m, n) => `<li><time class="tmd" datetime="${m.d}">${day(m.d)}</time><details class="acc tmc" name="tml" ${n === open ? 'open' : ''}><summary><span class="tms"><small class="tmk">${esc(m.k)}</small><b>${esc(m.t)}</b><span class="tmx">${esc(m.s)}</span><span class="tmg"><i>${ic('notebook-pen', 's')}Notes</i><i>${ic('folder', 's')}${m.docs.length} documents</i></span></span>${ic('chevron-right', 's')}</summary><div class="accb">${entry(m)}</div></details></li>`).join('')}</ol>`;
 }
+
+/* the calendar of meetings: a month at a time, and the chosen day beside it */
+const KIND = { meet: 'Meeting', now: 'Latest meeting', plan: 'Planned', date: 'Key date' };
+function dayList(D) {
+  const M = H.meeting(), E = D.items.map(m => ({ d: m.d, k: 'meet', t: m.t, m }));
+  E.push({ d: M.date, k: 'now', t: M.title, x: M.x, l: M.href, a: 'Open the meeting' });
+  D.plan.forEach(([d, t, x, l]) => E.push({ d, k: 'plan', t, x, l, a: 'Open the plan' }));
+  H.dates().forEach(e => { if (e.d >= '2026-10-01' && e.d < '2027-07-01' && !E.some(y => y.d === e.d)) E.push({ d: e.d, k: 'date', t: e.t, x: e.s, l: e.href, a: 'Open' }); });
+  return E.sort((a, b) => a.d.localeCompare(b.d));
+}
+export function calendar(D) {
+  const { ic } = H;
+  if (!D.items.length) return '';
+  return `<div class="cal" data-cal><div class="cvs" role="group" aria-label="View"><button type="button" data-cv="cal">${ic('calendar-days', 's')}Calendar</button><button type="button" data-cv="list">${ic('list', 's')}List</button></div>
+    <div class="cgr" data-cp="cal"><div class="cbx"></div><div class="cdy" aria-live="polite" tabindex="-1"></div></div><div data-cp="list" hidden>${timeline(D)}</div></div>`;
+}
+export function wireCal(root, D) {
+  const el = root.querySelector('[data-cal]'); if (!el || !D.items.length) return; const { ic, esc } = H, E = dayList(D), by = Object.fromEntries(E.map(e => [e.d, e])), months = [...new Set(E.map(e => e.d.slice(0, 7)))];
+  let sel = D.items[0].d, mon = sel.slice(0, 7); const box = el.querySelector('.cbx'), pan = el.querySelector('.cdy'), pad = n => String(n).padStart(2, '0'), n0 = new Date(), today = `${n0.getFullYear()}-${pad(n0.getMonth() + 1)}-${pad(n0.getDate())}`;
+  const grid = () => {
+    const [y, m] = mon.split('-').map(Number), first = (new Date(y, m - 1, 1).getDay() + 6) % 7, len = new Date(y, m, 0).getDate(), i = months.indexOf(mon);
+    const cells = Array.from({ length: len }, (_, k) => { const d = `${mon}-${pad(k + 1)}`, e = by[d], c = `${d === today ? ' tdy' : ''}`; return e ? `<button type="button" class="cd ${e.k}${c}" data-d="${d}" aria-pressed="${d === sel}" aria-label="${esc(dt(d, { day: 'numeric', month: 'long' }))}: ${esc(e.t)}, ${KIND[e.k]}"><b class="num">${k + 1}</b><span>${esc(e.t)}</span></button>` : `<span class="cd${c}"><b class="num">${k + 1}</b></span>`; }).join('');
+    box.innerHTML = `<header class="chd"><button type="button" class="ib" data-mv="-1" ${i ? '' : 'disabled'} aria-label="Earlier month">${ic('chevron-left', 's')}</button><h3>${dt(mon + '-01', { month: 'long', year: 'numeric' })}</h3><button type="button" class="ib" data-mv="1" ${i < months.length - 1 ? '' : 'disabled'} aria-label="Later month">${ic('chevron-right', 's')}</button></header>
+      <div class="cwk" aria-hidden="true">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(x => `<span>${x}</span>`).join('')}</div><div class="cds" style="--f:${first + 1}">${cells}</div>
+      <p class="clg">${Object.entries(KIND).filter(([k]) => E.some(e => e.k === k && e.d.startsWith(mon))).map(([k, t]) => `<span class="${k}"><i></i>${t}</span>`).join('')}</p>`;
+  };
+  const panel = () => {
+    const e = by[sel], i = E.indexOf(e), p = E[i - 1], n = E[i + 1], sm = d => dt(d, { day: 'numeric', month: 'short' });
+    pan.innerHTML = `<header class="cph ${e.k}"><div><small>${esc(dt(sel, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))}</small><h3>${esc(e.t)}</h3></div><span class="ckd">${KIND[e.k]}</span></header>
+      <p class="cpx">${esc(e.m ? e.m.s : e.x)}</p>${e.m ? `<div class="accb cpb">${entry(e.m, true)}</div>` : e.l ? `<p><a class="btn sm" href="${e.l}">${ic('arrow-right', 's')}<span>${e.a}</span></a></p>` : ''}
+      <nav class="cpn" aria-label="Other dates">${p ? `<button type="button" data-d="${p.d}">${ic('chevron-left', 's')}<span><small>${sm(p.d)}</small>${esc(p.t)}</span></button>` : '<span></span>'}${n ? `<button type="button" data-d="${n.d}" class="n"><span><small>${sm(n.d)}</small>${esc(n.t)}</span>${ic('chevron-right', 's')}</button>` : '<span></span>'}</nav>`;
+  };
+  const view = v => { el.querySelectorAll('[data-cv]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cv === v)); el.querySelectorAll('[data-cp]').forEach(x => { x.hidden = x.dataset.cp !== v; }); };
+  grid(); panel(); view(H.store.get('pihs-cal', 'cal'));
+  el.addEventListener('click', ev => {
+    const v = ev.target.closest('[data-cv]'), m = ev.target.closest('[data-mv]'), d = ev.target.closest('[data-d]');
+    if (v) { view(v.dataset.cv); H.store.set('pihs-cal', v.dataset.cv); }
+    if (m) { const to = +m.dataset.mv; mon = months[months.indexOf(mon) + to]; grid(); (box.querySelector(`[data-mv="${to}"]:not(:disabled)`) || box.querySelector('[data-mv]:not(:disabled)'))?.focus({ preventScroll: true }); }
+    if (d) { const inCal = box.contains(d); sel = d.dataset.d; mon = sel.slice(0, 7); grid(); panel(); if (inCal) box.querySelector(`[data-d="${sel}"]`)?.focus({ preventScroll: true }); if (matchMedia('(max-width:900px)').matches || !inCal && pan.getBoundingClientRect().top < 0) pan.scrollIntoView({ block: 'start', behavior: H.reduced ? 'auto' : 'smooth' }); }
+  });
+}
+export const paperRows = () => papers().map(p => ['p', `#/p/${p.id}`, p.i, p.t, p.model ? 'Live sheet' : `${p.s.length} sections`]).map(lnk).join('');
 export const achieved = D => `<ul class="kach">${D.key.map(([i, t, x]) => `<li>${H.ic(i)}<span><b>${H.esc(t)}</b><small>${H.esc(x)}</small></span></li>`).join('')}</ul>`;
 export const research = D => `<div class="tls">${D.research.map(lnk).join('')}</div>`;
 export function outcomes(app, D) {
   const { ic } = H;
   app.innerHTML = `<div class="wrap page"><a class="back" href="#/">${ic('arrow-left', 's')}Data room</a><header class="phead"><span class="cic big">${ic('calendar-check')}</span><div><h1>Meetings and achievements</h1><p>Every meeting from 23 November to 21 December, with its summary, notes, documents and research.</p></div></header>
-    <h2 class="sh">Timeline of meetings</h2>${timeline(D, 0)}<h2 class="sh">Key achievements</h2>${achieved(D)}<h2 class="sh">Research completed</h2>${research(D)}</div>${H.footer()}`; scrollTo(0, 0);
+    ${calendar(D)}<h2 class="sh">Key achievements</h2>${achieved(D)}<h2 class="sh">Research completed</h2>${research(D)}</div>${H.footer()}`; wireCal(app, D); scrollTo(0, 0);
 }
