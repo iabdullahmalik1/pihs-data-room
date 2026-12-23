@@ -22,7 +22,7 @@ SECTIONS = [
         {'t': 'prog', 'cols': [
             ['done', 'Achieved', 'Work that is complete and can be built on', [
                 ['hospital', 'The hospital is open', 'Emergency, operating theatre and intensive care are in place beside the institute.', ''],
-                ['file-text', 'The medical college has its lease', 'It was signed in February 2026 for 33 years at Nayyer Complex.', 'll-lease?doc=lease-pmdc-2026'],
+                ['file-text', 'The medical college has its lease', 'It was signed in February 2026 for 33 years at Nayyer Complex.', 'll-lease'],
                 ['users', 'All sides have met', 'On 21 December everyone agreed to write the options down and look at them together.', ''],
                 ['receipt', "Iqbal Sb's papers are in", 'His proposal and statements are in writing, and the statements add up correctly.', 'll-iq-papers']]],
             ['go', 'In progress', 'Work that has started and has a next date', [
@@ -57,7 +57,7 @@ SECTIONS = [
             ['landmark', 'Bank charges', 'Any bank mark-up in the account is shown on a line of its own, with the letter from the bank.']]},
         {'t': 'dec', 'k': 'check', 'q': 'Shall each side name one person to check the papers together?', 'y': 'Papers are exchanged by 29 December. The first statement is signed on 8 January.', 'l': 'Papers are exchanged by 29 December, and the names are given with them.', 'n': 'One outside accountant, accepted by both sides, carries out the check.'},
         {'t': 'await', 'h': 'Papers that will help', 'items': [AW('ll-w-agreement', 'First agreement for Buildings 1 and 2', 'Iqbal Sb'), AW('ll-w-pay', 'Payment records of the hospital and the institute', 'Wajid Sb')]}], st='go', by='Both accountants'),
-    S('ll-lease', 'ours', 4, 'A long lease', 'key-round', 'A long lease for the hospital buildings', 'For how long the hospital can use the buildings, and what this gives to the owner, the hospital and PMDC.', ['lease-pmdc-2026'], [
+    S('ll-lease', 'ours', 4, 'A long lease', 'key-round', 'A long lease for the hospital buildings', 'For how long the hospital can use the buildings, and what this gives to the owner, the hospital and PMDC.', ['ll-twoagr'], [
         {'t': 'now', 'st': 'open', 'x': 'The college has a long lease at Nayyer Complex. The hospital buildings need the same clarity.'},
         {'t': 'pts', 'h': 'To discuss', 'items': [
             ['calendar-range', 'Why 33 years', "PMDC's checklist asks for a lease of this length when the hospital building is not owned by the college side.", 'll-pmdc?doc=ll-pmdc-sheet', 'See the checklist'],

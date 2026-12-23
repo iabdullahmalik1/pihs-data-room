@@ -6191,7 +6191,7 @@
          "file-text",
          "The medical college has its lease",
          "It was signed in February 2026 for 33 years at Nayyer Complex.",
-         "ll-lease?doc=lease-pmdc-2026"
+         "ll-lease"
         ],
         [
          "users",
@@ -6465,7 +6465,7 @@
    "title": "A long lease for the hospital buildings",
    "lede": "For how long the hospital can use the buildings, and what this gives to the owner, the hospital and PMDC.",
    "docs": [
-    "lease-pmdc-2026"
+    "ll-twoagr"
    ],
    "blocks": [
     {
@@ -7514,7 +7514,7 @@
      "trk": "ours",
      "st": "open",
      "docs": [
-      "lease-pmdc-2026"
+      "ll-twoagr"
      ]
     },
     {
