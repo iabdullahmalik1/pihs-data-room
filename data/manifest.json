@@ -1,5 +1,5 @@
 {
- "built": "2026-12-23T10:11",
+ "built": "2026-12-23T12:28",
  "parties": {
   "pihs": {
    "name": "PIHS",
@@ -2217,6 +2217,72 @@
    "cat": "policies"
   },
   {
+   "id": "st-paper",
+   "title": "Starting agenda, 23 December 2026",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Agenda",
+   "date": "2026-12-23",
+   "access": "board",
+   "summary": "Six items, where each side stands, six gates, the next seven days and the page to sign.",
+   "topics": [
+    "rent"
+   ],
+   "files": [
+    {
+     "name": "Starting Agenda 23 Dec 2026.pdf",
+     "label": "PDF",
+     "ext": "pdf",
+     "size": "403.3 KB",
+     "url": "files/st-paper/Starting Agenda 23 Dec 2026.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/st-paper/Starting Agenda 23 Dec 2026.pdf",
+      "pages": 4
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/st-paper/thumb.webp",
+   "pages": 4,
+   "sheets": 0,
+   "collection": false,
+   "cat": "landlords"
+  },
+  {
+   "id": "st-map-pdf",
+   "title": "Collaboration map",
+   "party": "dao",
+   "by": "DAO PropTech Consultants",
+   "kind": "Map",
+   "date": "2026-12-23",
+   "access": "board",
+   "summary": "What the sides can build together, step by step, and what happens if they do not.",
+   "topics": [
+    "rent"
+   ],
+   "files": [
+    {
+     "name": "Collaboration Map 23 Dec 2026.pdf",
+     "label": "PDF",
+     "ext": "pdf",
+     "size": "385.6 KB",
+     "url": "files/st-map-pdf/Collaboration Map 23 Dec 2026.pdf",
+     "view": {
+      "type": "pdf",
+      "url": "files/st-map-pdf/Collaboration Map 23 Dec 2026.pdf",
+      "pages": 1
+     }
+    }
+   ],
+   "sections": [],
+   "thumb": "derived/st-map-pdf/thumb.webp",
+   "pages": 1,
+   "sheets": 0,
+   "collection": false,
+   "cat": "landlords"
+  },
+  {
    "id": "ll-agenda-23dec",
    "title": "Agenda and record, 23 December 2026",
    "party": "dao",
@@ -2578,7 +2644,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 24
+   "order": 31
   },
   {
    "id": "board-background",
@@ -2612,7 +2678,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 25
+   "order": 32
   },
   {
    "id": "board-review",
@@ -2646,7 +2712,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 26
+   "order": 33
   },
   {
    "id": "board-accounts",
@@ -2680,7 +2746,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 27
+   "order": 34
   },
   {
    "id": "board-business",
@@ -2714,7 +2780,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 28
+   "order": 35
   },
   {
    "id": "board-matters",
@@ -2748,7 +2814,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 29
+   "order": 36
   },
   {
    "id": "board-people",
@@ -2782,7 +2848,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 30
+   "order": 37
   },
   {
    "id": "board-rent",
@@ -2816,7 +2882,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 31
+   "order": 38
   },
   {
    "id": "board-budget",
@@ -2850,7 +2916,7 @@
    "sheets": 0,
    "collection": false,
    "cat": "board",
-   "order": 32
+   "order": 39
   },
   {
    "id": "board-s2-agenda",

@@ -1,6 +1,6 @@
 /* PIHS data room: renderers for the board sections and the meeting notes. Plain functions that return HTML. */
-import { ICONS } from './icons.js?v=202612231011';
-import { BRANDS } from './brands.js?v=202612231011';
+import { ICONS } from './icons.js?v=202612231230';
+import { BRANDS } from './brands.js?v=202612231230';
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS['circle'] || ''}</svg>`;
@@ -556,6 +556,8 @@ export function trackList(data, k) {
 }
 Object.assign(R, {
   agx(b, data) { return `<section class="card full agc">${trackList(data, b.k)}</section>`; },
+  cap(b) { return `<section class="full"><div class="cap" data-cap="${b.k}"></div></section>`; },
+  stand(b) { return `<section class="full stn">${b.rows.map((r, i) => `<details class="acc big" ${i ? '' : 'open'}><summary><span><b>${esc(r[0])}</b><small>${esc(r[4])}</small></span>${ic('chevron-right', 's')}</summary><div class="accb"><div class="stg">${['Iqbal Sb', 'Wajid Sb', 'Jawad Sb'].map((n, k) => `<div><b>${n}</b>${esc(r[k + 1])}</div>`).join('')}</div><div class="stm"><b>Where we can meet</b>${esc(r[4])}</div></div></details>`).join('')}</section>`; },
   now(b) { return `<section class="nowb full">${pill(b.st)}<p>${esc(b.x)}</p></section>`; },
   prog(b) {
     return `<section class="prg full">${b.cols.map(([k, h, x, items]) => `<div class="prc ${k}"><header>${ic(STT[k][0])}<div><h3>${esc(h)}</h3><small>${esc(x)}</small></div></header><ul>${items.map(([i, t, d, to]) => { const inn = `<span class="pri">${ic(i)}</span><span><b>${esc(t)}</b><small>${esc(d)}</small></span>`; return `<li>${to ? `<a href="#/board/${to}">${inn}</a>` : `<div>${inn}</div>`}</li>`; }).join('')}</ul></div>`).join('')}</section>`;
@@ -573,7 +575,7 @@ Object.assign(R, {
   },
   drec(b, data) {
     const st = data.sittings.find(x => x.tracks), g = decGet();
-    const grp = st.tracks.map(tr => { const rows = data.sections.filter(s => s.trk === tr.k).flatMap(s => (s.blocks || []).filter(x => x.t === 'dec').map(d => [s, d]));
+    const grp = st.tracks.filter(t => !b.only || t.k === b.only).map(tr => { const rows = data.sections.filter(s => s.trk === tr.k).flatMap(s => (s.blocks || []).filter(x => x.t === 'dec').map(d => [s, d]));
       return `<h4>${esc(tr.n)}</h4>${rows.map(([s, d]) => { const o = d.o || ['Yes', 'Not yet', 'No'], c = g[d.k] || {}; return `<div class="drr" data-drow="${d.k}" data-q="${esc(d.q)}" data-o="${esc(o.join('|'))}"><a href="#/board/${s.id}"><b>${esc(s.nav)}</b><small>${esc(d.q)}</small></a><span class="drv ${c.v || ''}">${c.v ? esc(o[{ y: 0, l: 1, n: 2 }[c.v]]) : 'Not yet taken up'}</span><input type="text" maxlength="160" value="${esc(c.t || '')}" placeholder="Person and date" aria-label="Person and date for ${esc(s.nav)}"></div>`; }).join('')}`; }).join('');
     return card(b.h, `<p class="hx">${esc(b.x)}</p><div class="drl">${grp}</div><div class="drb"><button class="btn sm" type="button" data-dcopy>${ic('copy', 's')}<span>Copy the record</span></button><button class="btn sm ghost" type="button" data-dclear>${ic('rotate-ccw', 's')}<span>Start again</span></button></div>`, { cls: 'full' });
   },

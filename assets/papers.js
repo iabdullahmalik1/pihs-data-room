@@ -1,0 +1,93 @@
+/* Papers of the room as web pages: collapsible sections, a live model, and private papers that open with a code.
+   Private papers are kept encrypted (AES-GCM, key from the code by PBKDF2), so the files in the repository cannot be read without it. */
+let H; export const setHelp = h => (H = h);
+const V = { idx: null, key: null, meta: null };
+const u8 = b => Uint8Array.from(atob(b), c => c.charCodeAt(0)), b64 = a => btoa(String.fromCharCode(...new Uint8Array(a)));
+const bin = async n => { const r = await fetch(`vault/${n}.bin`, { cache: 'no-cache' }); if (!r.ok) throw new Error('net'); return new Uint8Array(await r.arrayBuffer()); };
+const dec = async (d, key = V.key) => new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.slice(0, 12) }, key, d.slice(12)));
+export const unlocked = () => !!V.idx;
+export const papers = () => V.idx?.papers || [];
+async function load(raw) { V.key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']); V.idx = JSON.parse(new TextDecoder().decode(await dec(await bin('index')))); }
+export async function resume() { const k = H.store.get('pihs-vault', '') || sessionStorage.getItem('pihs-vault') || ''; if (!k || !globalThis.crypto?.subtle) return false; try { await load(u8(k)); return true; } catch (e) { if (e.message !== 'net' && e.name === 'OperationError') lock(); V.idx = null; return false; } }
+export function lock() { V.idx = V.key = null; H.store.set('pihs-vault', ''); try { sessionStorage.removeItem('pihs-vault'); } catch {} }
+async function unlock(code, keep) {
+  if (!globalThis.crypto?.subtle) throw new Error('https');
+  V.meta ||= await fetch('vault/meta.json', { cache: 'no-cache' }).then(r => r.json());
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(code.toUpperCase().replace(/[^A-Z0-9]/g, '')), 'PBKDF2', false, ['deriveBits']);
+  const raw = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: u8(V.meta.salt), iterations: V.meta.iter }, base, 256);
+  await load(raw); if (keep) H.store.set('pihs-vault', b64(raw)); else try { sessionStorage.setItem('pihs-vault', b64(raw)); } catch {}
+}
+export function ask(done) {
+  const { ic } = H; let d = document.getElementById('vlt'); if (!d) { d = document.createElement('dialog'); d.id = 'vlt'; d.className = 'sheet rsd vlt'; document.body.append(d); }
+  d.innerHTML = `<form method="dialog" class="rsf"><p class="rsq">${ic('key-round')} Private papers</p><p class="vlh">These papers open with a code. Ask Abdullah if you do not have it.</p>
+    <label class="rsk">${ic('key-round', 's')}<input name="c" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" aria-label="Code" required></label>
+    <label class="vlc"><input type="checkbox" name="k" checked><span>Keep open on this device</span></label><p class="rse" role="alert" hidden></p>
+    <div class="rsb"><button type="button" class="btn sm ghost" data-close>Cancel</button><button type="submit" class="btn sm">${ic('arrow-right', 's')}<span>Open</span></button></div></form>`;
+  const f = d.querySelector('form'), er = d.querySelector('.rse'), b = f.querySelector('[type=submit]'); d.querySelector('[data-close]').onclick = () => d.close();
+  f.onsubmit = async e => { e.preventDefault(); er.hidden = true; b.disabled = true; b.lastElementChild.textContent = 'Opening…';
+    try { await unlock(f.c.value, f.k.checked); d.close(); done?.(); } catch (x) { V.idx = null; er.hidden = false; er.textContent = x.message === 'https' ? 'This page has to be opened with https for private papers to work.' : x.message === 'net' ? 'The papers could not load. Check the connection.' : 'That code does not open the papers. Check it and try again.'; }
+    b.disabled = false; b.lastElementChild.textContent = 'Open'; };
+  d.showModal(); setTimeout(() => f.c.focus(), 30);
+}
+const MIME = { pdf: 'application/pdf', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' };
+export async function file(ref, name, view) {
+  const w = view ? open('', '_blank') : null;
+  try { const u = URL.createObjectURL(new Blob([await dec(await bin(ref))], { type: MIME[name.split('.').pop()] })); if (w) { w.location = u; return; } const a = document.createElement('a'); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }
+  catch { w?.close(); H.toast('The file could not open'); }
+}
+
+/* ------------------------------------------------------------------ one printed page shown as a web section */
+const FIX = `:host{display:block;color:#15111F;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;line-height:1.45;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}svg.ic,.ic{flex:none}.zzz{overflow-wrap:break-word}.gap{height:14px}.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}.xt{width:100%}.xt td,.xt th{font-size:14px!important;line-height:1.42!important}.ex,.s,.src{font-size:13.5px!important;line-height:1.45!important}.c li,.c{font-size:14px;line-height:1.45}h2{font-size:17px!important}h3{font-size:15.5px!important}.c{height:auto!important}
+.zzz{min-width:0;max-width:100%}.zzz :is(div,section)>*{min-width:0}.ovf,.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+@media (max-width:900px){[style*="grid-template-columns"]:not(.keep){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important}[style*="grid-template-columns"].two:not(.keep){grid-template-columns:minmax(0,1fr)!important}}
+@media (max-width:640px){[style*="grid-template-columns"]:not(.keep){grid-template-columns:minmax(0,1fr)!important}.xt.stk,.xt.stk tbody{display:block}.xt.stk tr{display:block;border:1px solid #E6E2EC;border-radius:12px;padding:10px 12px;margin-bottom:10px;background:#fff}.xt.stk tr:has(th){display:none}.xt.stk td{display:block;border:0!important;padding:5px 0!important;text-align:left!important}.xt.stk td[data-l]:not(:first-child):before{content:attr(data-l);display:block;font-size:12px;font-weight:650;color:#716B7E;margin-bottom:2px}.xt.stk colgroup{display:none}.lead,.q{font-size:17px!important}}`;
+export function paint(box, html, css) {
+  const root = box.shadowRoot || box.attachShadow({ mode: 'open' });
+  root.innerHTML = `<style>${css}</style><style>${FIX}</style><div class="zzz">${html}</div>`;
+  root.querySelectorAll('[style*="grid-template-columns"]').forEach(g => { const n = g.children.length; if (n > 12) { g.classList.add('keep'); g.style.minWidth = '860px'; const w = document.createElement('div'); w.className = 'ovf'; g.replaceWith(w); w.append(g); } else if (n < 3) g.classList.add('two'); });
+  root.querySelectorAll('table').forEach(t => { const hd = [...t.querySelectorAll('th')].map(x => x.textContent.trim()), cells = [...t.querySelectorAll('td')], avg = cells.reduce((a, c) => a + c.textContent.length, 0) / (cells.length || 1), cols = hd.length;
+    if (cols > 2 && avg > 15 || cols > 3 && avg > 11) { t.classList.add('stk'); t.querySelectorAll('tr').forEach(r => r.querySelectorAll('td').forEach((d, i) => { if (hd[i]) d.dataset.l = hd[i]; })); } else { const w = document.createElement('div'); w.className = 'tw'; t.replaceWith(w); w.append(t); } });
+  root.querySelectorAll('svg.ch').forEach(s => { const vb = (s.getAttribute('viewBox') || '').split(' '), w = Math.min(+vb[2] || 500, 1100); const d = document.createElement('div'); d.className = 'ovf'; if (vb.length === 4) s.setAttribute('viewBox', `${vb[0]} ${vb[1]} ${Math.round(vb[2] * 1.03)} ${vb[3]}`); s.style.minWidth = Math.round(w * (w > 700 ? .72 : .82)) + 'px'; s.replaceWith(d); d.append(s); });
+}
+const acc = (i, s, open) => H && `<details class="acc big pap" id="s${i + 1}" data-i="${i}" ${open ? 'open' : ''}><summary><span class="an num">${i + 1}</span><span><b>${H.esc(s[0])}</b><small>${H.esc(s[1])}</small></span>${H.ic('chevron-right', 's')}</summary><div class="accb"><div class="cap"></div></div></details>`;
+const fill = (d, s, css) => { const c = d.querySelector('.cap'); if (!c.shadowRoot) paint(c, s[2], css); };
+
+export function reader(app, id, at) {
+  const { ic, esc } = H, p = papers().find(x => x.id === id); if (!p) return false;
+  const act = `${p.pdf ? `<button class="btn sm" data-dl>${ic('download', 's')}<span>Download PDF</span></button><button class="btn sm ghost" data-vw>${ic('external-link', 's')}<span>Open PDF</span></button>` : ''}`;
+  app.innerHTML = `<div class="wrap page prd"><a class="back" href="#/p">${ic('arrow-left', 's')}Papers</a>
+    <header class="phead"><span class="cic big">${ic(p.i)}</span><div><h1>${esc(p.t)}</h1><p>${esc(p.x)}</p></div></header>
+    <div class="pact">${act}${p.s ? `<button class="btn sm ghost" data-all>${ic('maximize-2', 's')}<span>Open all</span></button>` : ''}</div>
+    ${p.model ? '<div id="mdl"></div>' : `<div class="prl"><nav class="pnv" aria-label="Sections">${p.s.map((s, i) => `<a href="#/p/${id}?s=${i + 1}" data-j="${i}"><span class="num">${i + 1}</span>${esc(s[0])}</a>`).join('')}</nav><div class="prb">${p.s.map((s, i) => acc(i, s, at ? at === i + 1 : i === 0)).join('')}</div></div>`}</div>${H.footer()}`;
+  const $$ = s => [...app.querySelectorAll(s)];
+  app.querySelector('[data-dl]')?.addEventListener('click', () => file(p.pdf, p.n + '.pdf')); app.querySelector('[data-vw]')?.addEventListener('click', () => file(p.pdf, p.n + '.pdf', true));
+  if (p.model) { const box = app.querySelector('#mdl'); dec0().then(m => m.mount(box, { ic, esc, store: H.store, download: () => file(p.xl, p.n + '.xlsx') })).catch(() => { box.innerHTML = '<p class="err">The model could not load. Reload the page.</p>'; }); scrollTo(0, 0); return true; }
+  const ds = $$('.pap'); ds.forEach(d => { const s = p.s[+d.dataset.i]; if (d.open) fill(d, s, p.css); d.addEventListener('toggle', () => { if (d.open) fill(d, s, p.css); }); });
+  const go = i => { const d = ds[i]; d.open = true; fill(d, p.s[i], p.css); d.scrollIntoView({ block: 'start' }); };
+  $$('[data-j]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(+a.dataset.j); history.replaceState(null, '', a.getAttribute('href')); }));
+  const all = app.querySelector('[data-all]'); all?.addEventListener('click', () => { const o = !ds.every(d => d.open); ds.forEach(d => { d.open = o; }); all.lastElementChild.textContent = o ? 'Close all' : 'Open all'; });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('[data-j]').forEach(a => a.toggleAttribute('data-on', a.dataset.j === e.target.dataset.i)); }), { rootMargin: '-15% 0px -70% 0px' }); ds.forEach(d => io.observe(d));
+  if (at) go(at - 1); else scrollTo(0, 0); return true;
+}
+let mod; const dec0 = async () => (mod ||= await import(URL.createObjectURL(new Blob([await dec(await bin('model'))], { type: 'text/javascript' }))));
+
+export function library(app, repaint) {
+  const { ic, esc } = H;
+  if (!unlocked()) {
+    app.innerHTML = `<div class="wrap page"><a class="back" href="#/">${ic('arrow-left', 's')}Data room</a><header class="phead"><span class="cic big">${ic('folder')}</span><div><h1>Papers and valuation model</h1><p>The valuation, the live model, the position paper and the workstream papers.</p></div></header>
+      <div class="vlock">${ic('key-round')}<b>These papers are private</b><p>They open with a code, on this device only.</p><button class="btn" data-un>${ic('arrow-right', 's')}Enter the code</button></div></div>${H.footer()}`;
+    app.querySelector('[data-un]').onclick = () => ask(repaint); scrollTo(0, 0); return;
+  }
+  const row = p => `<a class="drow" href="#/p/${p.id}"><span class="dic ${p.model ? 'sheet' : ''}">${ic(p.i)}</span><span class="dm"><b>${esc(p.t)}</b><span class="dsum">${esc(p.x)}</span></span><span class="dx num">${p.model ? 'Live' : p.s.length + ' sections'}${ic('chevron-right', 's')}</span></a>`;
+  app.innerHTML = `<div class="wrap page"><a class="back" href="#/">${ic('arrow-left', 's')}Data room</a><header class="phead"><span class="cic big">${ic('folder')}</span><div><h1>Papers and valuation model</h1><p>Open a paper to read it in sections, or download it as a PDF.</p></div></header>
+    ${V.idx.groups.map(([k, t, x]) => { const ps = papers().filter(p => p.g === k); return `<details class="acc big lib" open><summary><span><b>${esc(t)}</b><small>${esc(x)}</small></span><i class="cnt">${ps.length}</i>${ic('chevron-right', 's')}</summary><div class="accb"><div class="dlist">${ps.map(row).join('')}</div></div></details>`; }).join('')}
+    <p class="vlk"><button class="btn sm ghost" data-lk>${ic('key-round', 's')}<span>Close the private papers on this device</span></button></p></div>${H.footer()}`;
+  app.querySelector('[data-lk]').onclick = () => { lock(); repaint(); }; scrollTo(0, 0);
+}
+export function outcomes(app, D) {
+  const { ic, esc } = H, L = (h, i, k, xs) => xs?.length ? `<div class="oco ${k}"><h4>${ic(i, 's')}${h}</h4><ul>${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
+  app.innerHTML = `<div class="wrap page"><a class="back" href="#/">${ic('arrow-left', 's')}Data room</a><header class="phead"><span class="cic big">${ic('calendar-check')}</span><div><h1>Meetings and outcomes</h1><p>What each meeting achieved, what it opened, and what is still to be done.</p></div></header>
+    <h2 class="sh">Key achievements</h2><ul class="kach">${D.key.map(([i, t, x]) => `<li>${ic(i)}<span><b>${esc(t)}</b><small>${esc(x)}</small></span></li>`).join('')}</ul>
+    <h2 class="sh">Meeting by meeting</h2><div class="mts">${D.items.map((m, n) => `<details class="acc big" ${n === 0 ? 'open' : ''}><summary><span class="md num">${esc(m.d)}</span><span><b>${esc(m.t)}</b><small>${esc(m.x)}</small></span>${ic('chevron-right', 's')}</summary><div class="accb ocos">${L('Achieved', 'circle-check', 'g', m.a)}${L('Options opened', 'route', 't', m.o)}${L('Still to do', 'hourglass', 'y', m.n)}${m.l ? `<p class="ocol"><a class="btn sm ghost" href="${m.l[0]}">${ic('arrow-right', 's')}<span>${esc(m.l[1])}</span></a></p>` : ''}</div></details>`).join('')}</div></div>${H.footer()}`; scrollTo(0, 0);
+}

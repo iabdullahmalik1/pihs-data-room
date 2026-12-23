@@ -1,8 +1,9 @@
 /* PIHS Data Room. Home: categories, the board meeting, the timeline of events and systems.
    Board meeting: one section at a time, with the agenda as a table that also opens as a pop-up.
    Every document opens in a page with its files, sections and pages, and in the original viewer. */
-import { ICONS } from './icons.js?v=202612231011';
-import { renderBlocks, wire, setCtx, agendaTable } from './viz.js?v=202612231011';
+import { ICONS } from './icons.js?v=202612231230';
+import * as P from './papers.js?v=202612231230';
+import { renderBlocks, wire, setCtx, agendaTable } from './viz.js?v=202612231230';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -35,8 +36,9 @@ async function boot() {
   S.docs = S.m.docs.slice().sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
   S.docs.forEach(d => (S.byId[d.id] = d));
   S.secById = Object.fromEntries(S.board.sections.map(s => [s.id, s]));
-  setCtx(CTX);
+  setCtx(CTX); P.setHelp({ ic, esc, store, toast, footer });
   if (PRINT) return printView(PRINT);
+  await P.resume();
   chrome(); route();
   document.body.classList.add('ready');
   setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(() => loadSearch()) : loadSearch()), 1500);
@@ -100,8 +102,9 @@ function route() {
   closeViewer(true);
   S.back = location.hash || '#/';
   if (top === 'board' && ALIAS[parts[1]]) return go(`#/board/${ALIAS[parts[1]]}`, true);
-  const key = top === 'board' ? `board/${S.secById[parts[1]] ? parts[1] : curSit().home}` : top === 'c' && parts[1] ? `c/${parts[1]}` : '';
-  renderMain(key);
+  const key = top === 'p' ? `p/${parts[1] || ''}` : top === 'm' ? 'm/' : top === 'board' ? `board/${S.secById[parts[1]] ? parts[1] : curSit().home}` : top === 'c' && parts[1] ? `c/${parts[1]}` : '';
+  if (key.startsWith('p/') && S.view === key && q.s) return;
+  S.at = +q.s || 0; renderMain(key);
   if (key.startsWith('board/')) showTab(q.doc || '');
 }
 function renderMain(key) {
@@ -111,6 +114,8 @@ function renderMain(key) {
   document.body.dataset.view = key.split('/')[0] || 'home';
   if (key.startsWith('board/')) return renderBoard(key.slice(6), prevBoard);
   if (key.startsWith('c/')) return renderCat(key.slice(2));
+  if (key === 'm/') { fetch('data/outcomes.json', { cache: 'no-cache' }).then(r => r.json()).then(d => { if (S.view === key) P.outcomes($('#app'), d); }); return; }
+  if (key.startsWith('p/')) { const id = key.slice(2), again = () => { S.view = null; route(); }; if (id && P.unlocked() && P.reader($('#app'), id, S.at)) return; P.library($('#app'), again); return; }
   renderHome();
 }
 
@@ -142,6 +147,8 @@ function renderHome() {
         <p>${esc(curSit().limit || 'Nine items, under three hours')}. ${esc(curSit().x)}</p></div>
       <div class="fr"><span class="btn light">${ic('arrow-right')}Open the meeting</span><button class="btn ghost" data-agenda>${ic('clipboard-list')}Agenda</button></div>
     </a>
+    <div class="fx2"><a class="feature sm" href="#/p"><div class="fl"><span class="fe">${ic('folder', 's')}Papers${P.unlocked() ? '' : '<i class="fsit">Private</i>'}</span><b>Valuation, live model, position paper and workstreams</b></div><span class="fgo">${ic(P.unlocked() ? 'arrow-right' : 'key-round', 's')}<span>Open</span></span></a>
+      <a class="feature sm" href="#/m"><div class="fl"><span class="fe">${ic('calendar-check', 's')}Meetings</span><b>What each meeting achieved, and what is still to do</b></div><span class="fgo">${ic('arrow-right', 's')}<span>Open</span></span></a></div>
     ${(B.sittings || []).filter(x => x.id !== curSit().id).map(x => `<a class="feature sm" href="#/board/${x.home}"><div class="fl"><span class="fe">${ic('history', 's')}${esc(longDate(x.date))}<i class="fsit">${esc(x.n)}</i></span><b>${esc(x.x)}</b></div><span class="fgo">${ic('arrow-right', 's')}<span>Open ${esc(x.n)}</span></span></a>`).join('')}
     ${awaited}
     <h2 class="sh">Documents by category</h2>
@@ -183,7 +190,7 @@ function renderBoard(id, keepScroll) {
   const num = x => x.n ? `<span class="sbn num">${x.n}</span>` : `<span class="sbn">${ic(x.i, 's')}</span>`;
   const sw = (B.sittings || []).length > 1 ? `<nav class="sitsw" aria-label="Sittings">${B.sittings.map(x => `<a href="#/board/${x.home}" class="${x.id === st.id ? 'on' : ''}" ${x.id === st.id ? 'aria-current="page"' : ''}><b>${esc(x.n)}</b><span>${esc(fmtDate(x.date))}</span></a>`).join('')}</nav>` : '';
   const side = secs.map(x => `<a href="#/board/${x.id}" class="${x.id === s.id ? 'on' : ''}" ${x.id === s.id ? 'aria-current="page"' : ''}>${num(x)}<span>${esc(x.nav)}</span></a>`).join('');
-  const trk = st.tracks ? `<div class="trw"><span class="trh">Agenda</span><nav class="trs" aria-label="Choose an agenda">${st.tracks.map(t => `<a href="#/board/${t.home}" ${t.k === s.trk ? 'aria-current="true"' : ''}>${ic(t.i)}<span><b>${esc(t.n)}</b><small>${esc(t.x)}</small></span></a>`).join('')}</nav></div>` : '';
+  const trk = st.tracks ? `<div class="trw"><span class="trh">Agenda</span><nav class="trs" aria-label="Choose an agenda">${st.tracks.map(t => `<a href="#/board/${t.home}" ${t.k === s.trk ? 'aria-current="true"' : ''}>${ic(t.i)}<span><b>${esc(t.n)}</b><small>${esc(t.x)}</small></span></a>`).join('')}${P.unlocked() ? `<a href="#/p">${ic('folder')}<span><b>Valuation and papers</b><small>The live model, valuation and position paper</small></span></a>` : ''}</nav></div>` : '';
   const docs = s.docs.filter(d => S.byId[d]);
   const pdf = S.byId[s.pdf]?.files[0];
   const prev = secs[i - 1], next = secs[i + 1];
@@ -205,6 +212,7 @@ function renderBoard(id, keepScroll) {
   if (!shell) { $('#app').innerHTML = `<div class="board" id="board">${html}</div>`; }
   else shell.innerHTML = html;
   wire($('#bmain')); resPaint($('#bmain'));
+  $$('[data-cap]', $('#bmain')).forEach(async el => { const o = await (S.open ||= fetch('data/open.json').then(r => r.json())); P.paint(el, o[el.dataset.cap].h, o[el.dataset.cap].css); });
   const on = $('.bside a.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
   if (keepScroll) { const top = $('#board').offsetTop; if (scrollY > top) scrollTo(0, 0); } else scrollTo(0, 0);
   S.tabOf = null;

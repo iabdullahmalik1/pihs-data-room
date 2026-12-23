@@ -1,0 +1,205 @@
+{
+ "key": [
+  [
+   "hospital",
+   "The hospital is open",
+   "It works beside PIHS, with emergency, operating theatre and intensive care."
+  ],
+  [
+   "file-text",
+   "The college has a long lease",
+   "Signed in February 2026 for 33 years at Nayyer Complex."
+  ],
+  [
+   "receipt",
+   "Accounts of 2025-26 reviewed",
+   "The first full set of accounts was put before the board, with each adjustment listed."
+  ],
+  [
+   "graduation-cap",
+   "A degree route chosen",
+   "SZABMU is the first choice, with own degree status prepared alongside."
+  ],
+  [
+   "building-2",
+   "New uses for the premises found",
+   "Short courses and skills training can fill rooms that stand empty."
+  ],
+  [
+   "users",
+   "All sides at one table",
+   "Iqbal Sb, Wajid Sb and N Capital met and agreed to write the options down."
+  ]
+ ],
+ "items": [
+  {
+   "d": "23 Dec",
+   "t": "Hospital and medical college",
+   "x": "6 PM, Nayyer Complex. The starting agenda",
+   "a": [
+    "Agenda, collaboration map and record page are ready",
+    "Iqbal Sb's points are placed beside each topic"
+   ],
+   "o": [
+    "One joint plan, on conditions",
+    "Fair separate agreements with each owner"
+   ],
+   "n": [
+    "An answer on each of the six gates",
+    "Names and dates for the next seven days"
+   ],
+   "l": [
+    "#/board/st-agenda",
+    "Open the meeting"
+   ]
+  },
+  {
+   "d": "22 Dec",
+   "t": "Iqbal Sb's proposal and statements",
+   "x": "Received in writing",
+   "a": [
+    "His proposal and three statements are on file",
+    "The statements add up correctly",
+    "A worksheet for the joint check is ready"
+   ],
+   "o": [
+    "Payment of dues with a new rent",
+    "A partnership in the institutions"
+   ],
+   "n": [
+    "Place the supporting paper beside each entry",
+    "First agreement for the two buildings"
+   ],
+   "l": [
+    "#/board/ll-iq",
+    "See his points"
+   ]
+  },
+  {
+   "d": "21 Dec",
+   "t": "Iqbal Sb, Wajid Sb and N Capital",
+   "x": "First meeting of all three sides",
+   "a": [
+    "Everyone agreed to write the options down",
+    "Two roads were named: payment of dues, or partnership",
+    "PMDC preparation was explained to all"
+   ],
+   "o": [
+    "A long lease for the hospital buildings",
+    "A joint plan for the campus"
+   ],
+   "n": [
+    "Written consent of the other partners",
+    "Legal position of the site in writing"
+   ]
+  },
+  {
+   "d": "10 Dec",
+   "t": "Use of the premises",
+   "x": "How empty space can earn",
+   "a": [
+    "Growth through short courses and skills training was identified",
+    "Possible training partners were listed"
+   ],
+   "o": [
+    "Evening classes, language and IT courses",
+    "Hostel beds for outside students"
+   ],
+   "n": [
+    "Costs, rooms and one person for each use"
+   ]
+  },
+  {
+   "d": "4 Dec",
+   "t": "Accounts and rent",
+   "x": "The routes for the campus",
+   "a": [
+    "A full record of loans was set as the first task",
+    "Three routes were set out: PMDC, own degree status, or a smaller space"
+   ],
+   "o": [
+    "PMDC and own degree status can move side by side"
+   ],
+   "n": [
+    "Loan record with terms",
+    "Written position on shares and rent"
+   ]
+  },
+  {
+   "d": "30 Nov",
+   "t": "Follow-up sitting",
+   "x": "The university behind our degrees",
+   "a": [
+    "Two universities were compared side by side",
+    "SZABMU was taken as the first choice"
+   ],
+   "o": [
+    "Own degree status, prepared alongside"
+   ],
+   "n": [
+    "Written status from both universities"
+   ]
+  },
+  {
+   "d": "28 Nov",
+   "t": "Board, sitting II",
+   "x": "Roles, budget and marketing",
+   "a": [
+    "The organograms were placed side by side",
+    "Roles and responsibilities were opened for discussion",
+    "All sides confirmed the wish to continue together"
+   ],
+   "o": [
+    "Roles agreed with a budget and an owner for each"
+   ],
+   "n": [
+    "Responsibility list with titles",
+    "Rent proposal in writing"
+   ],
+   "l": [
+    "#/board/s2-agenda",
+    "Open sitting II"
+   ]
+  },
+  {
+   "d": "26 Nov",
+   "t": "Board, sitting I",
+   "x": "The year in review",
+   "a": [
+    "Accounts of 2025-26 were reviewed",
+    "Spending outside the budget now goes to the board",
+    "Admissions looks after a student until the second semester, then Student Affairs"
+   ],
+   "o": [
+    "Four university and affiliation options for comparison"
+   ],
+   "n": [
+    "Register of lenders in the agreed format",
+    "Policies ready for signature"
+   ],
+   "l": [
+    "#/board/agenda",
+    "Open sitting I"
+   ]
+  },
+  {
+   "d": "23, 24 Nov",
+   "t": "Site visit and working session",
+   "x": "Where PIHS stands",
+   "a": [
+    "The position of PIHS, the premises and the hospital was recorded",
+    "A market survey for new programmes was agreed"
+   ],
+   "o": [
+    "A five to ten year plan for the premises"
+   ],
+   "n": [
+    "Governance, budget and marketing taken to the board"
+   ],
+   "l": [
+    "#/c/meetings",
+    "Read the notes"
+   ]
+  }
+ ]
+}

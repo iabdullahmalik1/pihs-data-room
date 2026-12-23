@@ -7,7 +7,7 @@ def sub(path, pats):
     for a, b in pats: s = re.sub(a, b, s)
     p.write_text(s)
 sub('index.html', [(r'assets/room\.css(\?v=\w+)?', f'assets/room.css?v={V}'), (r'assets/room\.js(\?v=\w+)?', f'assets/room.js?v={V}')])
-sub('assets/room.js', [(r"'\./icons\.js(\?v=\w+)?'", f"'./icons.js?v={V}'"), (r"'\./viz\.js(\?v=\w+)?'", f"'./viz.js?v={V}'")])
+sub('assets/room.js', [(r"'\./icons\.js(\?v=\w+)?'", f"'./icons.js?v={V}'"), (r"'\./viz\.js(\?v=\w+)?'", f"'./viz.js?v={V}'"), (r"'\./papers\.js(\?v=\w+)?'", f"'./papers.js?v={V}'")])
 sub('assets/viz.js', [(r"'\./icons\.js(\?v=\w+)?'", f"'./icons.js?v={V}'"), (r"'\./brands\.js(\?v=\w+)?'", f"'./brands.js?v={V}'")])
 sub('orgbuilder.html', [(r'assets/orgbuilder\.js(\?v=\w+)?', f'assets/orgbuilder.js?v={V}'), (r'assets/orgbuilder\.css(\?v=\w+)?', f'assets/orgbuilder.css?v={V}')])
 sub('assets/orgbuilder.js', [(r"'\./icons\.js(\?v=\w+)?'", f"'./icons.js?v={V}'")])

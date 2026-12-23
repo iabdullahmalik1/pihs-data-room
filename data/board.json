@@ -25,6 +25,8 @@
   "org-existing": "Existing organogram",
   "options-paper": "Decision paper",
   "landscape-research": "Landscape research",
+  "st-paper": "Agenda (PDF)",
+  "st-map-pdf": "Map (PDF)",
   "ll-agenda-23dec": "Agenda (PDF)",
   "ll-worksheet": "Worksheet",
   "ll-pmdc-sheet": "What PMDC looks at",
@@ -223,6 +225,13 @@
    "s": "Loan records, the rent schedule and the use of the premises.",
    "k": "board",
    "link": "#/board/rent"
+  },
+  {
+   "d": "2026-12-10",
+   "t": "Meeting on the use of the premises",
+   "s": "Short courses and skills training.",
+   "k": "landlords",
+   "link": "#/m"
   },
   {
    "d": "2026-12-21",
@@ -6144,6 +6153,452 @@
    "n": 8
   },
   {
+   "id": "st-agenda",
+   "n": 0,
+   "sit": "s3",
+   "trk": "start",
+   "nav": "Agenda",
+   "i": "flag",
+   "title": "Starting agenda",
+   "lede": "We look for the ground where all of us can stand together. What we agree is agreed on conditions, and becomes firm after the checks.",
+   "docs": [
+    "st-paper"
+   ],
+   "blocks": [
+    {
+     "t": "agx",
+     "k": "start"
+    },
+    {
+     "t": "now",
+     "st": "info",
+     "x": "Wednesday 23 December 2026, 6 PM, Nayyer Complex. One item at a time. Each page opens with what it is about and ends with what we decide."
+    }
+   ]
+  },
+  {
+   "id": "st-aim",
+   "n": 1,
+   "sit": "s3",
+   "trk": "start",
+   "nav": "Our shared aim",
+   "i": "flag",
+   "title": "Our shared aim",
+   "lede": "What we have achieved so far, and what the three sides can build together that nobody can build alone.",
+   "docs": [],
+   "blocks": [
+    {
+     "t": "prog",
+     "cols": [
+      [
+       "done",
+       "Achieved",
+       "Work we can build on",
+       [
+        [
+         "hospital",
+         "The hospital is open",
+         "Emergency, operating theatre and intensive care are in place beside PIHS.",
+         ""
+        ],
+        [
+         "file-text",
+         "The medical college has its lease",
+         "It was signed in February 2026 for 33 years at Nayyer Complex.",
+         ""
+        ],
+        [
+         "users",
+         "All sides have met",
+         "On 21 December everyone agreed to write the options down.",
+         ""
+        ]
+       ]
+      ],
+      [
+       "go",
+       "In progress",
+       "Work with a next date",
+       [
+        [
+         "stethoscope",
+         "PMDC preparation",
+         "A practice inspection is expected on 26 or 27 December.",
+         "ll-pmdc"
+        ],
+        [
+         "list-checks",
+         "Checking the papers",
+         "A worksheet is ready for both accountants.",
+         "ll-check"
+        ]
+       ]
+      ],
+      [
+       "open",
+       "What we can build",
+       "Only together",
+       [
+        [
+         "graduation-cap",
+         "A recognised medical college",
+         "It needs a building, a working hospital and one clean file.",
+         ""
+        ],
+        [
+         "building-2",
+         "A campus in full use",
+         "Every building has a purpose and a steady income.",
+         "ll-campus"
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "t": "dec",
+     "k": "aim",
+     "q": "Do we start from one shared aim?",
+     "y": "A working hospital and a recognised medical college on one settled campus.",
+     "l": "Each side adds what is missing from the aim, and we read it again at the end.",
+     "n": "We go through the points of each side first, and return to the aim."
+    }
+   ]
+  },
+  {
+   "id": "st-sides",
+   "n": 2,
+   "sit": "s3",
+   "trk": "start",
+   "nav": "Each side speaks",
+   "i": "users",
+   "title": "Each side speaks",
+   "lede": "What I need, what I can give, and what worries me. Everyone is heard before anything is discussed.",
+   "docs": [],
+   "blocks": [
+    {
+     "t": "pts",
+     "h": "Three questions for each side",
+     "n": 1,
+     "x": "No decision is taken here. The points are written down.",
+     "items": [
+      [
+       "message-square",
+       "What do I need?",
+       "The one or two things without which the plan cannot work for me."
+      ],
+      [
+       "handshake",
+       "What can I give?",
+       "Something I can move on, so that the others can move too."
+      ],
+      [
+       "circle-alert",
+       "What worries me?",
+       "Said openly now, so that it can be answered in the plan."
+      ]
+     ],
+     "sec": "st-sides"
+    },
+    {
+     "t": "stand",
+     "rows": [
+      [
+       "PMDC and the hospital",
+       "Wants the approval to succeed, and offers his support.",
+       "Has prepared the college and the hospital. Asks for time to finish.",
+       "Wants the result known early, so that plans can be made.",
+       "One shared folder and one list of gaps after the practice inspection."
+      ],
+      [
+       "The amount due",
+       "Asks for his dues on clear dates, with the bank loan first.",
+       "Asks that each entry sits with its paper and its building.",
+       "Asks that the figures are checked before anyone signs.",
+       "A joint check, then one signed statement and a schedule."
+      ],
+      [
+       "The buildings",
+       "Keeps the property in his name. Asks for a new rent and rent in advance.",
+       "Needs a long and settled lease for the approval.",
+       "Open to a long lease at a discount, with the property kept outside.",
+       "Property stays with its owner. A long lease goes into the plan."
+      ],
+      [
+       "The partnership",
+       "Would accept his dues alone, or a share in all three institutions.",
+       "Open to a partnership in the college and hospital.",
+       "Open to either road, if the accounts are open to all.",
+       "Shares follow what each one puts in, valued in one way for all."
+      ],
+      [
+       "How it is run",
+       "Asks for a voice, so that he is not left outside.",
+       "Asks for clear targets and room to deliver.",
+       "Asks for a board, controls and regular reports.",
+       "A board with a seat for each side. Daily work stays with Wajid Sb and his team."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "st-map",
+   "n": 3,
+   "sit": "s3",
+   "trk": "start",
+   "nav": "What we can build",
+   "i": "map",
+   "title": "What collaboration can create",
+   "lede": "Where the hospital and college can reach together, and where each of us stands if we do not.",
+   "docs": [
+    "st-map-pdf"
+   ],
+   "blocks": [
+    {
+     "t": "cap",
+     "k": "map"
+    }
+   ]
+  },
+  {
+   "id": "st-gates",
+   "n": 4,
+   "sit": "s3",
+   "trk": "start",
+   "nav": "Six gates",
+   "i": "key-round",
+   "title": "The gates to cross",
+   "lede": "One gate at a time. Every answer has a next step, so the talk moves forward whatever is chosen.",
+   "docs": [],
+   "blocks": [
+    {
+     "t": "dec",
+     "k": "g1",
+     "o": [
+      "Yes",
+      "Not yet",
+      "Another way"
+     ],
+     "q": "1. Shall we work together?",
+     "y": "We prepare one joint plan, on conditions.",
+     "l": "Each side writes what would make it a yes. We meet on 5 January.",
+     "n": "Fair separate agreements with each owner."
+    },
+    {
+     "t": "dec",
+     "k": "g2",
+     "o": [
+      "Yes",
+      "Not yet",
+      "Another way"
+     ],
+     "q": "2. One PMDC folder and one list of gaps?",
+     "y": "The list reaches everyone two days after the practice inspection.",
+     "l": "The principal keeps the folder until a person is named.",
+     "n": "Each owner receives a copy of every letter."
+    },
+    {
+     "t": "dec",
+     "k": "g3",
+     "o": [
+      "Yes",
+      "Not yet",
+      "Another way"
+     ],
+     "q": "3. A joint check of the account?",
+     "y": "Papers by 29 December, first statement on 8 January.",
+     "l": "The papers are exchanged now, the names follow.",
+     "n": "One outside accountant, accepted by both."
+    },
+    {
+     "t": "dec",
+     "k": "g4",
+     "o": [
+      "Yes",
+      "Not yet",
+      "Another way"
+     ],
+     "q": "4. A long lease at a discounted rent?",
+     "y": "The lawyer drafts. The bank and the partners are asked.",
+     "l": "The lawyer first explains the cost.",
+     "n": "A shorter lease with a planned return date."
+    },
+    {
+     "t": "dec",
+     "k": "g5",
+     "o": [
+      "Yes",
+      "Not yet",
+      "Another way"
+     ],
+     "q": "5. Partners now, or partners later?",
+     "y": "Now: accounts are opened and an outside valuer is named.",
+     "l": "Later: the right to join is written now, and the price is set after PMDC.",
+     "n": "A lease, security and a seat on the committee."
+    },
+    {
+     "t": "dec",
+     "k": "g6",
+     "o": [
+      "Yes",
+      "Not yet",
+      "Another way"
+     ],
+     "q": "6. A board and payment rules from January?",
+     "y": "First board meeting and monthly report in January.",
+     "l": "Two signatures and bank payments start first.",
+     "n": "Each owner receives a monthly report."
+    },
+    {
+     "t": "pts",
+     "h": "What a yes means",
+     "items": [
+      [
+       "file-text",
+       "It is given on conditions",
+       "Nothing is signed as an agreement or a lease in this meeting."
+      ],
+      [
+       "search",
+       "The checks make it firm",
+       "The records are checked by both sides. A lawyer and an outside valuer confirm."
+      ],
+      [
+       "circle-dot",
+       "Amounts stay open",
+       "Amounts, shares and rent rates are settled after the checks."
+      ]
+     ],
+     "sec": "st-gates"
+    }
+   ]
+  },
+  {
+   "id": "st-run",
+   "n": 5,
+   "sit": "s3",
+   "trk": "start",
+   "nav": "How it will be run",
+   "i": "shield-check",
+   "title": "How it will be run",
+   "lede": "A board, clear authority for payments, one set of accounts, and fair reward for the team that delivers.",
+   "docs": [],
+   "blocks": [
+    {
+     "t": "pts",
+     "h": "Rules that can start in January",
+     "items": [
+      [
+       "users",
+       "A board with a seat for each side",
+       "It approves the budget, new loans and new shares. Daily work stays with Wajid Sb and his team."
+      ],
+      [
+       "pen-line",
+       "Two signatures on payments",
+       "Large payments carry two names, and all payments go through the bank."
+      ],
+      [
+       "chart-column",
+       "One page every month",
+       "Income, costs, dues paid and PMDC progress reach every owner on the same day."
+      ],
+      [
+       "award",
+       "Reward for results",
+       "The team earns more when a target is met, such as the approval and the first class."
+      ]
+     ],
+     "sec": "st-run"
+    }
+   ]
+  },
+  {
+   "id": "st-days",
+   "n": 6,
+   "sit": "s3",
+   "trk": "start",
+   "nav": "Next seven days",
+   "i": "calendar-check",
+   "title": "The next seven days, and the record",
+   "lede": "Records, checks and names. The meeting closes on work to be done, so that what is agreed can be made firm.",
+   "docs": [
+    "st-paper"
+   ],
+   "blocks": [
+    {
+     "t": "steps",
+     "h": "The next seven days",
+     "items": [
+      [
+       "Thu 24",
+       "Note of the meeting shared",
+       "One person named by each side"
+      ],
+      [
+       "Fri 25",
+       "PMDC folder opened",
+       "File number and first report placed in it"
+      ],
+      [
+       "Sat 26, Sun 27",
+       "Practice inspection",
+       "As Wajid Sb has told us"
+      ],
+      [
+       "Mon 28",
+       "List of gaps shared",
+       "With a person beside each"
+      ],
+      [
+       "Tue 29",
+       "Papers exchanged",
+       "For the joint check"
+      ],
+      [
+       "Wed 30",
+       "Short check-in",
+       "Lawyer and valuer agreed"
+      ]
+     ]
+    },
+    {
+     "t": "pts",
+     "h": "Records each side brings",
+     "items": [
+      [
+       "user-round",
+       "Iqbal Sb",
+       "First agreement, bank letter, signed bills, ownership papers and drawings."
+      ],
+      [
+       "heart-pulse",
+       "Wajid Sb",
+       "PMDC file, share registers, hospital and college accounts, payment records, bed and staff lists."
+      ],
+      [
+       "building-2",
+       "Jawad Sb",
+       "College lease, drawings of Nayyer Complex, ownership papers."
+      ],
+      [
+       "folder",
+       "Together",
+       "A lawyer for the leases, an outside valuer and one shared folder."
+      ]
+     ],
+     "sec": "st-days"
+    },
+    {
+     "t": "drec",
+     "h": "Record of the meeting",
+     "only": "start",
+     "x": "The answers chosen on each page appear here. Add the person and the date, read it aloud, then sign the printed page. Answers stay on this device until they are copied. It is a note of the discussion and does not bind anyone."
+    }
+   ]
+  },
+  {
    "id": "ll-agenda",
    "n": 0,
    "sit": "s3",
@@ -7471,10 +7926,68 @@
    "id": "s3",
    "n": "Hospital and college",
    "title": "Meeting on the hospital and medical college",
-   "limit": "Two agendas, one record",
+   "limit": "Six items, one record",
    "date": "2026-12-23",
-   "home": "ll-agenda",
+   "home": "st-agenda",
    "agenda": [
+    {
+     "t": "Our shared aim",
+     "x": "What we have achieved so far, and what the three sides can build together that nobody can build alone.",
+     "by": "Fawad Sb",
+     "s": "st-aim",
+     "trk": "start",
+     "st": "open",
+     "docs": []
+    },
+    {
+     "t": "Each side speaks",
+     "x": "What I need, what I can give, and what worries me. Everyone is heard before anything is discussed.",
+     "by": "Iqbal Sb, Wajid Sb and Jawad Sb",
+     "s": "st-sides",
+     "trk": "start",
+     "st": "info",
+     "docs": []
+    },
+    {
+     "t": "What collaboration can create",
+     "x": "Where the hospital and college can reach together, and where each of us stands if we do not.",
+     "by": "Jawad Sb",
+     "s": "st-map",
+     "trk": "start",
+     "st": "info",
+     "docs": [
+      "st-map-pdf"
+     ]
+    },
+    {
+     "t": "The gates to cross",
+     "x": "One gate at a time. Every answer has a next step, so the talk moves forward whatever is chosen.",
+     "by": "All",
+     "s": "st-gates",
+     "trk": "start",
+     "st": "open",
+     "docs": []
+    },
+    {
+     "t": "How it will be run",
+     "x": "A board, clear authority for payments, one set of accounts, and fair reward for the team that delivers.",
+     "by": "Jawad Sb and Wajid Sb",
+     "s": "st-run",
+     "trk": "start",
+     "st": "open",
+     "docs": []
+    },
+    {
+     "t": "The next seven days, and the record",
+     "x": "Records, checks and names. The meeting closes on work to be done, so that what is agreed can be made firm.",
+     "by": "Fawad Sb",
+     "s": "st-days",
+     "trk": "start",
+     "st": "open",
+     "docs": [
+      "st-paper"
+     ]
+    },
     {
      "t": "Where we stand",
      "x": "What has been achieved, what is moving and what is still open, so that all of us start from the same place.",
@@ -7625,8 +8138,15 @@
    "flow": [],
    "tracks": [
     {
+     "k": "start",
+     "n": "Starting agenda",
+     "i": "flag",
+     "home": "st-agenda",
+     "x": "Six items for the meeting, with the gates and the next seven days"
+    },
+    {
      "k": "ours",
-     "n": "Our agenda",
+     "n": "Topics in detail",
      "i": "clipboard-list",
      "home": "ll-agenda",
      "x": "PMDC, the buildings, working together and the campus"
@@ -7639,7 +8159,7 @@
      "x": "The points he sent on 22 December, in his order"
     }
    ],
-   "x": "6 PM, Nayyer Complex. Our agenda and Iqbal Sb's agenda, each with its papers and decisions."
+   "x": "6 PM, Nayyer Complex. The starting agenda, the topics in detail and Iqbal Sb's points."
   }
  ],
  "orgcur": {
@@ -10466,6 +10986,6 @@
   "date": "2026-12-23",
   "sit": "s3",
   "sub": "Prime Institute of Health Sciences",
-  "limit": "Two agendas, one record"
+  "limit": "Six items, one record"
  }
 }
